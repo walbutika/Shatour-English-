@@ -1,0 +1,24 @@
+{
+ "when": "2026-12-03 13:02",
+ "browser": "Chromium 158.0.8127.88 headless (Linux)",
+ "results": [
+  {
+   "category": "answers",
+   "test": "Wrong answer is counted and the word comes back later in the lesson",
+   "status": "PASS",
+   "detail": "wrong run: mistakes=1, questions=14 vs perfect 13"
+  },
+  {
+   "category": "answers",
+   "test": "Matching: a wrong pair is rejected and counted; a right pair is accepted",
+   "status": "PASS",
+   "detail": "{\"afterBad\": 1, \"done\": true}"
+  },
+  {
+   "category": "answers",
+   "test": "Spelling: a wrong spelling (\"banana\" reversed) is marked wrong and re-asked",
+   "status": "PASS",
+   "detail": "{\"m\": 1, \"requeued\": true}"
+  }
+ ]
+}
