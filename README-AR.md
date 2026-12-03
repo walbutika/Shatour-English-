@@ -17,3 +17,7 @@
 
 ## التحديث
 ارفع `index.html` الجديد، وغيّر `shatour-v2` في `sw.js` لرقم جديد (`shatour-v3`…)، باش التلفونات تاخذ النسخة الجديدة.
+
+## Google Play
+- رابط سياسة الخصوصية: `https://اسمك.github.io/shatour/privacy.html`
+- قبل الرفع: افتح `privacy.html` (القلم ✏️) وحط ايميلك مكان «[ايميلك هنا]» و «[your email here]».
