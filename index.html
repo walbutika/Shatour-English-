@@ -1223,8 +1223,10 @@ function answer(ok,q,matchDone){
  else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
  else{LS.earned+=3;sGood()}
  $('#lsE').textContent=LS.earned;save();
- setTimeout(()=>{LS.i++;step()},ok?1100:1900);
+ afterSpeech(()=>{LS.i++;step()},ok?1100:1900);
 }
+/* wait until the phone has finished saying the word (max 6s) before moving on */
+function afterSpeech(fn,min){const t0=Date.now();const tick=()=>{let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if(Date.now()-t0<min||(busy&&Date.now()-t0<6000))return setTimeout(tick,120);setTimeout(fn,250)};setTimeout(tick,min)}
 function finishLesson(){
  window.__B={b:[]};endTimer();const t=LS.t,key=t.id+LS.j,secs=(Date.now()-LS.start)/1000,isRev=t.id==='review';
  const stars=LS.mistakes===0?3:LS.mistakes<=2?2:1;
@@ -1243,13 +1245,13 @@ function finishLesson(){
  $('#app').innerHTML=`<div class="pad" style="text-align:center"><div class="h2" style="margin-top:10px">${stars===3?tx('ممتاز! 💯','PERFECT! 💯'):stars===2?tx('عفيه عليك! 🎉','Great job! 🎉'):tx('برافو! 👍','Well done! 👍')}</div><div style="font-size:50px">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
  <div style="width:${rewards?38:62}%;margin:0 auto">${avW(S.look,stars===3?(S.look.move||'victory'):'jump')}</div>${rewards}
  <div class="card" style="margin-top:6px"><div class="stat"><span>${tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.earned} ⭐</b></div>${bonus.map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}<div class="stat" style="border:0;font-size:20px"><span>${tx('المجموع','Total')}</span><b style="color:#ff8a3d">+${tot} ⭐</b></div></div>
- <div class="row2" style="margin-top:12px"><button class="btn pu" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn" id="next">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button></div><button class="btn wh" id="shopB" style="margin-top:10px">🛒 ${tx('اصرف نجومي','Spend my stars')}</button></div>`;
+ <div class="row2" style="margin-top:12px"><button class="btn pu" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn" id="next">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button></div><div class="row2" style="margin-top:10px"><button class="btn wh" id="homeB">🏠 ${tx('الرئيسية','Home')}</button><button class="btn wh" id="shopB">🛒 ${tx('اصرف نجومي','Spend my stars')}</button></div></div>`;
  sWin();confetti(stars===3||B.lv||B.b.length?55:25);speakLine(B.lv?tx(`مستوى جديد! برافو ${batal()}!`,`Level up! Level ${B.lv}!`):stars===3?tx(`ممتاز! برافو ${batal()}!`,`Perfect! Bravo!`):tx(`برافو! جمعت ${tot} نجمة!`,`Well done! You earned ${tot} stars!`));
  $$('.rw-b').forEach(x=>x.onclick=()=>{const b=BADGES.find(z=>z.id===x.dataset.b);queueModal(()=>badgeWin(b))});
  const ti=TOPICS.indexOf(t),j=LS.j;
  $('#again').onclick=()=>isRev?map():lesson(ti,j);if(isRev)$('#again').style.display='none';
  $('#next').onclick=()=>{if(isRev)return map();const k=t.seq.indexOf(j);if(k<t.seq.length-1)lesson(ti,t.seq[k+1]);else if(ti+1<TOPICS.length)lesson(ti+1,0);else map()};
- $('#shopB').onclick=()=>shop('hair');
+ $('#shopB').onclick=()=>shop('hair');$('#homeB').onclick=()=>home();
 }
 
 /* ================= SHARE CARD ================= */
@@ -1661,7 +1663,7 @@ function streakDay(d){const y=new Date();y.setDate(y.getDate()-1);const y2=new D
  if(S.st.last===dkey(y))S.st.streak++;else if(S.st.last===dkey(y2)&&(S.st.freeze||0)>0&&S.st.streak>0){S.st.freeze--;S.st.streak++;note=tx('🧊 حامي السلسلة حمى سلسلتك!','🧊 Your streak saver kept your streak!')}else S.st.streak=1;
  return note}
 // Libya trip: each unit is a city
-const CITIES={days:['درنة','Derna','derna'],numbers2:['سوسة','Susa','susa'],clothes:['اجدابيا','Ajdabiya','ajdabiya'],weather:['غات','Ghat','ghat'],abc:['طرابلس','Tripoli','tripoli'],hello:['زوارة','Zuwara','zuwara'],animals:['صبراتة','Sabratha','sabratha'],colors:['غدامس','Ghadames','ghadames'],numbers:['أكاكوس','Akakus','akakus'],family:['بنغازي','Benghazi','benghazi'],food:['مصراتة','Misrata','misrata'],body:['سبها','Sabha','sabha'],school:['الخمس','Al-Khums','khums'],jobs:['طبرق','Tobruk','tobruk']};
+const CITIES={days:['درنة','Derna','derna'],numbers2:['سوسة','Susa','susa'],clothes:['اجدابيا','Ajdabiya','ajdabiya'],weather:['غات','Ghat','ghat'],abc:['طرابلس','Tripoli','tripoli'],hello:['زوارة','Zuwara','zuwara'],animals:['أكاكوس','Akakus','akakus'],colors:['غدامس','Ghadames','ghadames'],numbers:['صبراتة','Sabratha','sabratha'],family:['بنغازي','Benghazi','benghazi'],food:['مصراتة','Misrata','misrata'],body:['سبها','Sabha','sabha'],school:['الخمس','Al-Khums','khums'],jobs:['طبرق','Tobruk','tobruk']};
 const topicDone=t=>(S.lessons[t.id+t.seq[t.seq.length-1]]||0)>0;
 function tripBar(){const n=TOPICS.filter(topicDone).length,cur=TOPICS.findIndex(t=>!topicDone(t));
  return`<div class="card" style="margin-bottom:12px;padding:10px 12px"><div style="display:flex;justify-content:space-between"><b>🚗 ${tx('رحلتك في ليبيا','Your trip across Libya')}</b><span dir="ltr" style="color:#8a7a99">${n}/${TOPICS.length} 🏙️</span></div>
