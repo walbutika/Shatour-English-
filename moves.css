@@ -1,0 +1,138 @@
+/* ===== moves v3: arms bend at the elbow, extra hand pictures (fist, thumbs-up, clap) ===== */
+[class*="mv-"] .g,[class*="mv-"] .av,[class*="mv-"] .hn,.mv-moonwalk{animation:none}
+.av .ab{isolation:isolate}.av .ecap{position:absolute;aspect-ratio:1;border-radius:50%}.av .fw,.av .hn{opacity:0}.av .hc.l{clip-path:inset(0 50% 0 0);transform-origin:30% 100%}.av .hc.r{clip-path:inset(0 0 0 50%);transform-origin:70% 100%}
+.av .kb{position:absolute;left:52.5%;bottom:7%;width:13%;opacity:0;pointer-events:none;z-index:3}.av .kb svg{width:100%;display:block}
+@keyframes m3on{0%,8%,92%,100%{opacity:0}10%,90%{opacity:1}}@keyframes m3off{0%,8%,92%,100%{opacity:1}10%,90%{opacity:0}}
+@keyframes m2bob{0%,100%{transform:none}50%{transform:translateY(-1.5%)}}
+@keyframes m2nod{0%,100%{transform:rotate(0)}30%{transform:rotate(6deg)}50%{transform:rotate(-3deg)}70%{transform:rotate(5deg)}}
+@keyframes m2head{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+/* wave: upper arm out, forearm up, hand waves side to side */
+.mv-wave .armR{animation:m3wA 2.2s ease-in-out}.mv-wave .armR .fo{animation:m3wF 2.2s ease-in-out}.mv-wave .hd{animation:m3tilt 2.2s ease-in-out}.mv-wave .ab{animation:m2bob .55s ease-in-out 4}
+@keyframes m3wA{0%,100%{transform:rotate(0)}14%,86%{transform:rotate(-80deg)}}
+@keyframes m3wF{0%,100%{transform:rotate(0)}14%{transform:rotate(-60deg)}26%,50%,74%{transform:rotate(-35deg)}38%,62%{transform:rotate(-80deg)}86%{transform:rotate(-60deg)}}
+@keyframes m3tilt{0%,100%{transform:rotate(0)}15%,85%{transform:rotate(5deg)}}
+/* thumbs up in front of the chest */
+.mv-thumbs .hd{animation:m2nod 2s ease-in-out}.mv-thumbs .ab{animation:m3hop1 2s ease-in-out}
+@keyframes m3tA{0%,100%{transform:rotate(0)}15%,85%{transform:rotate(-80deg)}50%{transform:rotate(-90deg)}}
+@keyframes m3tF{0%,100%{transform:rotate(0)}15%,85%{transform:rotate(-15deg)}50%{transform:rotate(-25deg)}}
+@keyframes m3hop1{0%,35%,65%,100%{transform:none}50%{transform:translateY(-3%)}}
+/* clap: forearms come together, clapping hands picture on contact */
+.mv-clap .armL .fo{animation:m3cFL .5s ease-in-out 4}.mv-clap .armR .fo{animation:m3cFR .5s ease-in-out 4}
+.mv-clap .ab{animation:m3cB .5s ease-in-out 4}
+@keyframes m3cAL{0%,100%{transform:rotate(18deg)}40%,60%{transform:rotate(8deg)}}@keyframes m3cAR{0%,100%{transform:rotate(-18deg)}40%,60%{transform:rotate(-8deg)}}
+@keyframes m3cFL{0%,100%{transform:rotate(-85deg)}40%,60%{transform:rotate(-115deg)}}@keyframes m3cFR{0%,100%{transform:rotate(85deg)}40%,60%{transform:rotate(115deg)}}
+@keyframes m3cHL{0%,100%{transform:translateX(-9%) rotate(-10deg)}40%,60%{transform:none}}@keyframes m3cHR{0%,100%{transform:translateX(9%) rotate(10deg)}40%,60%{transform:none}}
+@keyframes m3cB{0%,100%{transform:none}50%{transform:translateY(-1.5%)}}
+/* jump */
+.mv-jump .ab{animation:m2hop .7s ease-in-out 3}.mv-jump .armL{animation:m2flapL .7s ease-in-out 3}.mv-jump .armR{animation:m2flapR .7s ease-in-out 3}.mv-jump .armL .fo{animation:m3jFL .7s ease-in-out 3}.mv-jump .armR .fo{animation:m3jFR .7s ease-in-out 3}.mv-jump .legL{animation:m2legL .7s ease-in-out 3}.mv-jump .legR{animation:m2legR .7s ease-in-out 3}
+@keyframes m2hop{0%,100%{transform:none}15%{transform:translateY(2%) scale(1.05,.92)}50%{transform:translateY(-15%) scale(.97,1.04)}85%{transform:translateY(1%) scale(1.04,.95)}}
+@keyframes m2flapL{0%,100%{transform:rotate(0)}50%{transform:rotate(120deg)}}@keyframes m2flapR{0%,100%{transform:rotate(0)}50%{transform:rotate(-120deg)}}
+@keyframes m3jFL{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}@keyframes m3jFR{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
+@keyframes m2legL{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}@keyframes m2legR{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+/* happy dance: arms take turns going up, bent at the elbow */
+.mv-dance .ab{animation:m2sway .6s ease-in-out 4 alternate}.mv-dance .armL{animation:m3dAL .6s ease-in-out 4 alternate}.mv-dance .armR{animation:m3dAR .6s ease-in-out 4 alternate}.mv-dance .armL .fo{animation:m3dFL .6s ease-in-out 4 alternate}.mv-dance .armR .fo{animation:m3dFR .6s ease-in-out 4 alternate}.mv-dance .hd{animation:m2head .6s ease-in-out 4 alternate}
+@keyframes m2sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-2%)}}
+@keyframes m3dAL{from{transform:rotate(120deg)}to{transform:rotate(25deg)}}@keyframes m3dAR{from{transform:rotate(-25deg)}to{transform:rotate(-120deg)}}
+@keyframes m3dFL{from{transform:rotate(-10deg)}to{transform:rotate(-60deg)}}@keyframes m3dFR{from{transform:rotate(60deg)}to{transform:rotate(10deg)}}
+/* dabke: arms out holding hands, kick and stomp */
+.mv-dabke .armL{animation:m3hold 2.4s ease-in-out}.mv-dabke .armR{animation:m3holdR 2.4s ease-in-out}.mv-dabke .armL .fo{animation:m3holdF 2.4s ease-in-out}.mv-dabke .armR .fo{animation:m3holdFR 2.4s ease-in-out}.mv-dabke .legL{animation:m2dkL 1.2s ease-in-out 2}.mv-dabke .legR{animation:m2dkR 1.2s ease-in-out 2}.mv-dabke .ab{animation:m2dkB 1.2s ease-in-out 2}
+@keyframes m3hold{0%,100%{transform:rotate(0)}10%,90%{transform:rotate(78deg)}}@keyframes m3holdR{0%,100%{transform:rotate(0)}10%,90%{transform:rotate(-78deg)}}
+@keyframes m3holdF{0%,100%{transform:rotate(0)}10%,90%{transform:rotate(28deg)}}@keyframes m3holdFR{0%,100%{transform:rotate(0)}10%,90%{transform:rotate(-28deg)}}
+@keyframes m2dkL{0%,30%,100%{transform:rotate(0)}15%{transform:rotate(26deg)}}@keyframes m2dkR{0%,50%,80%,100%{transform:rotate(0)}65%{transform:rotate(-26deg)}}
+@keyframes m2dkB{0%,40%,90%,100%{transform:none}15%,65%{transform:translateY(-4%)}30%,80%{transform:translateY(1.5%) scaleY(.96)}}
+/* floss: both arms swing to one side; one arm passes behind the back, hips go the other way */
+.mv-floss .armL{animation:m3flL .3s ease-in-out 8 alternate}.mv-floss .armR{animation:m3flR .3s ease-in-out 8 alternate}.mv-floss .ab{animation:m2flossB .3s ease-in-out 8 alternate}
+@keyframes m3flL{0%{transform:rotate(-40deg);z-index:-1}49%{z-index:-1}51%{z-index:2}100%{transform:rotate(40deg);z-index:2}}
+@keyframes m3flR{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
+@keyframes m2flossB{from{transform:translateX(5%) rotate(-3deg)}to{transform:translateX(-5%) rotate(3deg)}}
+/* robot: sharp poses with bent elbows and fists */
+.mv-robot .armL{animation:m3rAL 2.4s steps(1)}.mv-robot .armR{animation:m3rAR 2.4s steps(1)}.mv-robot .armL .fo{animation:m3rFL 2.4s steps(1)}.mv-robot .armR .fo{animation:m3rFR 2.4s steps(1)}.mv-robot .hd{animation:m2robH 2.4s steps(1)}.mv-robot .ab{animation:m2robB 2.4s steps(1)}
+@keyframes m3rAL{0%,87.5%,100%{transform:rotate(0)}12.5%,25%,37.5%,62.5%{transform:rotate(90deg)}50%{transform:rotate(90deg)}75%{transform:rotate(20deg)}}
+@keyframes m3rAR{0%,12.5%,87.5%,100%{transform:rotate(0)}25%,37.5%,50%{transform:rotate(-90deg)}62.5%,75%{transform:rotate(-20deg)}}
+@keyframes m3rFL{0%,87.5%,100%{transform:rotate(0)}12.5%,25%,62.5%{transform:rotate(-90deg)}37.5%,50%{transform:rotate(0)}75%{transform:rotate(-90deg)}}
+@keyframes m3rFR{0%,12.5%,87.5%,100%{transform:rotate(0)}25%,37.5%,50%{transform:rotate(90deg)}62.5%,75%{transform:rotate(90deg)}}
+@keyframes m2robH{0%,25%,50%,87.5%,100%{transform:rotate(0)}12.5%,62.5%{transform:rotate(8deg)}37.5%,75%{transform:rotate(-8deg)}}
+@keyframes m2robB{0%,25%,50%,75%,100%{transform:none}12.5%{transform:translateX(-2%)}37.5%{transform:translateX(2%)}62.5%{transform:translateY(-2%)}}
+/* spin */
+.mv-spin .av{animation:m2turn 2.2s linear}.mv-spin .ab{animation:m2spinB 2.2s ease-in-out}.mv-spin .armL{animation:m2outL 2.2s ease-in-out}.mv-spin .armR{animation:m2outR 2.2s ease-in-out}
+@keyframes m2turn{0%{transform:scaleX(1)}17%,57%{transform:scaleX(.8)}20%,60%{transform:scaleX(-.8)}23%,63%{transform:scaleX(-1)}37%,77%{transform:scaleX(-.8)}40%,80%{transform:scaleX(.8)}43%,83%,100%{transform:scaleX(1)}}
+@keyframes m2spinB{0%,100%{transform:none}40%{transform:translateY(-6%)}80%{transform:none}}
+@keyframes m2outL{0%,100%{transform:rotate(0)}8%,80%{transform:rotate(70deg)}}@keyframes m2outR{0%,100%{transform:rotate(0)}8%,80%{transform:rotate(-70deg)}}
+/* kick-ups */
+.mv-kickups .kb{opacity:1;animation:m2ball .4s ease-in 5 alternate}.mv-kickups .legR{animation:m2knee .4s ease-in 5 alternate}.mv-kickups .armL{animation:m2balL 2s ease-in-out}.mv-kickups .armR{animation:m2balR 2s ease-in-out}
+@keyframes m2ball{from{transform:translateY(-330%) rotate(0)}to{transform:translateY(0) rotate(200deg)}}
+@keyframes m2knee{from{transform:none}to{transform:translateY(-6%) rotate(-6deg)}}
+@keyframes m2balL{0%,100%{transform:rotate(0)}10%,90%{transform:rotate(28deg)}}@keyframes m2balR{0%,100%{transform:rotate(0)}10%,90%{transform:rotate(-28deg)}}
+/* victory: jump, fists up in a V, fist pumps */
+.mv-victory .ab{animation:m2vicB 2.2s ease-in-out}.mv-victory .armL{animation:m2vicL 2.2s ease-in-out}.mv-victory .armR{animation:m2vicR 2.2s ease-in-out}.mv-victory .armL .fo{animation:m3vFL 2.2s ease-in-out}.mv-victory .armR .fo{animation:m3vFR 2.2s ease-in-out}.mv-victory .hd{animation:m2nod 2.2s ease-in-out}
+@keyframes m2vicB{0%,50%,100%{transform:none}12%{transform:translateY(2%) scale(1.05,.92)}28%{transform:translateY(-16%) scale(.97,1.04)}42%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes m2vicL{0%,100%{transform:rotate(0)}20%,50%,66%,82%{transform:rotate(132deg)}58%,74%{transform:rotate(118deg)}}
+@keyframes m2vicR{0%,100%{transform:rotate(0)}20%,50%,66%,82%{transform:rotate(-132deg)}58%,74%{transform:rotate(-118deg)}}
+@keyframes m3vFL{0%,50%,66%,82%,100%{transform:rotate(0)}58%,74%{transform:rotate(-35deg)}}@keyframes m3vFR{0%,50%,66%,82%,100%{transform:rotate(0)}58%,74%{transform:rotate(35deg)}}
+/* moonwalk */
+.mv-moonwalk{animation:m2glide 2.4s ease-in-out}.mv-moonwalk .legL{animation:m2heelA .3s ease-in-out 8 alternate}.mv-moonwalk .legR{animation:m2heelB .3s ease-in-out 8 alternate}.mv-moonwalk .ab{animation:m2lean 2.4s ease-in-out}.mv-moonwalk .armL,.mv-moonwalk .armR{animation:m2swing .6s ease-in-out 4 alternate}.mv-moonwalk .armL .fo{animation:m3mwF .6s ease-in-out 4 alternate}.mv-moonwalk .armR .fo{animation:m3mwF .6s ease-in-out 4 alternate-reverse}
+@keyframes m2glide{0%,100%{transform:translateX(-50%)}45%,55%{transform:translateX(-74%)}}
+@keyframes m2heelA{from{transform:none}to{transform:scaleY(.9)}}@keyframes m2heelB{from{transform:scaleY(.9)}to{transform:none}}
+@keyframes m2lean{0%,100%{transform:none}20%,45%{transform:rotate(4deg)}60%,85%{transform:rotate(-4deg)}}
+@keyframes m2swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}@keyframes m3mwF{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+/* breakdance */
+.mv-breakdance .ab{transform-origin:50% 55%!important;animation:m2brk 2.4s ease-in-out}.mv-breakdance .armL{animation:m2brkL 2.4s ease-in-out}.mv-breakdance .armR{animation:m2brkR 2.4s ease-in-out}.mv-breakdance .armR .fo{animation:m3bFR 2.4s ease-in-out}
+@keyframes m2brk{0%{transform:none}10%{transform:translateY(6%) scale(.9)}20%{transform:translateY(10%) rotate(-90deg) scale(.82)}70%{transform:translateY(10%) rotate(-720deg) scale(.82)}80%,100%{transform:rotate(-720deg)}}
+@keyframes m2brkL{0%,100%{transform:rotate(0)}15%,75%{transform:rotate(90deg)}82%,95%{transform:rotate(130deg)}}
+@keyframes m2brkR{0%,100%{transform:rotate(0)}15%,75%{transform:rotate(-90deg)}82%,95%{transform:rotate(-45deg)}}
+@keyframes m3bFR{0%,75%,100%{transform:rotate(0)}82%,95%{transform:rotate(120deg)}}
+/* wedding dance: hands up high, waving, body sways */
+.mv-zaffa .armL{animation:m3zAL 2.4s ease-in-out}.mv-zaffa .armR{animation:m3zAR 2.4s ease-in-out}.mv-zaffa .armL .fo{animation:m3zF .2s ease-in-out 12 alternate}.mv-zaffa .armR .fo{animation:m3zFR .2s ease-in-out 12 alternate}.mv-zaffa .ab{animation:m2zB .8s ease-in-out 3}.mv-zaffa .hd{animation:m2head .4s ease-in-out 6 alternate}
+@keyframes m3zAL{0%,100%{transform:rotate(0)}8%,92%{transform:rotate(127deg)}}@keyframes m3zAR{0%,100%{transform:rotate(0)}8%,92%{transform:rotate(-127deg)}}
+@keyframes m3zF{from{transform:rotate(5deg)}to{transform:rotate(-22deg)}}@keyframes m3zFR{from{transform:rotate(-5deg)}to{transform:rotate(22deg)}}
+@keyframes m2zB{0%,100%{transform:rotate(-5deg)}25%,75%{transform:translateY(-2.5%)}50%{transform:rotate(5deg)}}
+/* superstar */
+.mv-superstar .ab{animation:m2ssB 2.4s ease-in-out}.mv-superstar .av{animation:m2ssT 2.4s linear}.mv-superstar .armL{animation:m2ssL 2.4s ease-in-out}.mv-superstar .armR{animation:m2ssR 2.4s ease-in-out}.mv-superstar .armL .fo{animation:m3sFL 2.4s ease-in-out}.mv-superstar .hd{animation:m2ssH 2.4s ease-in-out}
+@keyframes m2ssB{0%,58%,100%{transform:none}10%{transform:translateY(2%) scale(1.05,.92)}30%{transform:translateY(-18%)}50%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes m2ssT{0%,24%,40%,100%{transform:scaleX(1)}27%,37%{transform:scaleX(-1)}}
+@keyframes m2ssL{0%,100%{transform:rotate(0)}15%,50%{transform:rotate(130deg)}62%,92%{transform:rotate(60deg)}}
+@keyframes m3sFL{0%,50%,100%{transform:rotate(0)}62%,92%{transform:rotate(-110deg)}}
+@keyframes m2ssR{0%,100%{transform:rotate(0)}15%,50%{transform:rotate(-130deg)}62%,92%{transform:rotate(-138deg)}}
+@keyframes m2ssH{0%,58%,100%{transform:rotate(0)}66%,92%{transform:rotate(-6deg)}}
+/* ===== SKELETAL ARMS (limb engine in skel.js) ===== */
+.av .sk{display:none}.av img.pf,.av img.hn{display:none}.av .sk img{pointer-events:none;max-width:none}.av .skh{opacity:0}
+.av .skm{position:absolute;width:3%;aspect-ratio:1;margin:-1.5% 0 0 -1.5%;border-radius:50%;border:2px solid #000;display:none;z-index:9;box-sizing:border-box}
+.skdbg .skm{display:block}.av .ms{background:#ff3030}.av .me{background:#ffe100}.av .mw{background:#00e5ff}
+/* thumbs-up: skeletal arm (left of screen) */
+[class*="mv-"] .sk{display:block}[class*="mv-"] .armL>:not(.sk),[class*="mv-"] .armR>:not(.sk){visibility:hidden}
+.mv-thumbs .armL{animation:skThU 2s both}.mv-thumbs .armL .skf{animation:skThF 2s both}
+.mv-thumbs .armL .sko{animation:skThO 2s steps(1,end) both}.mv-thumbs .armL .skh-thumb{animation:skThT 2s steps(1,end) both}
+@keyframes skThO{0%{opacity:1}16%{opacity:0}80%{opacity:1}}@keyframes skThT{0%{opacity:0}16%{opacity:1}80%{opacity:0}}
+@keyframes skThU{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,0,.2,1)}26%{transform:rotate(-6deg);animation-timing-function:ease-in-out}48%{transform:rotate(-6deg)}56%{transform:rotate(-6deg)}64%{transform:rotate(-6deg);animation-timing-function:cubic-bezier(.5,0,.6,1)}92%,100%{transform:rotate(0)}}
+@keyframes skThF{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,0,.2,1)}26%{transform:rotate(-120deg);animation-timing-function:ease-in-out}34%{transform:rotate(-114deg)}48%{transform:rotate(-114deg)}56%{transform:rotate(-122deg)}64%{transform:rotate(-114deg);animation-timing-function:cubic-bezier(.5,0,.6,1)}92%,100%{transform:rotate(0)}}
+
+/* elbow animations, now on the skeletal forearm */
+.mv-wave .armR .skf{animation:m3wF 2.2s ease-in-out}
+
+
+.mv-jump .armL .skf{animation:m3jFL .7s ease-in-out 3}
+.mv-jump .armR .skf{animation:m3jFR .7s ease-in-out 3}
+.mv-dance .armL .skf{animation:m3dFL .6s ease-in-out 4 alternate}
+.mv-dance .armR .skf{animation:m3dFR .6s ease-in-out 4 alternate}
+.mv-dabke .armL .skf{animation:m3holdF 2.4s ease-in-out}
+.mv-dabke .armR .skf{animation:m3holdFR 2.4s ease-in-out}
+.mv-robot .armL .skf{animation:m3rFL 2.4s steps(1)}
+.mv-robot .armR .skf{animation:m3rFR 2.4s steps(1)}
+.mv-victory .armL .skf{animation:m3vFL 2.2s ease-in-out}
+.mv-victory .armR .skf{animation:m3vFR 2.2s ease-in-out}
+.mv-moonwalk .armL .skf{animation:m3mwF .6s ease-in-out 4 alternate}
+.mv-moonwalk .armR .skf{animation:m3mwF .6s ease-in-out 4 alternate-reverse}
+.mv-breakdance .armR .skf{animation:m3bFR 2.4s ease-in-out}
+.mv-zaffa .armL .skf{animation:m3zF .2s ease-in-out 12 alternate}
+.mv-zaffa .armR .skf{animation:m3zFR .2s ease-in-out 12 alternate}
+.mv-superstar .armL .skf{animation:m3sFL 2.4s ease-in-out}
+
+/* clap: elbows out, forearms up, flat gesture hands meet in front of the chest */
+.mv-clap .sko{animation:skClO 2.2s steps(1,end) both}
+@keyframes skClO{0%{opacity:1}7%{opacity:0}93%{opacity:1}}@keyframes skClHo{0%{opacity:0}7%{opacity:1}93%{opacity:0}}
+.mv-clap .armL,.mv-clap .armR{animation:skClU 2.2s ease-in-out both}
+.mv-clap .armL .skf,.mv-clap .armR .skf{animation:skClF 2.2s both}
+@keyframes skClU{0%,100%{transform:rotate(0)}12%,88%{transform:rotate(var(--clu))}}
+@keyframes skClF{0%,100%{transform:rotate(0)}12%,29%,47%,65%,84%{transform:rotate(var(--opf))}21%,39%,57%,75%{transform:rotate(var(--clf))}}
+@keyframes skClH{0%,12%,29%,47%,65%,84%,100%{transform:rotate(var(--oph))}21%,39%,57%,75%{transform:rotate(var(--clh))}}
+.mv-clap .skh-clap{animation:skClH 2.2s ease-in-out both,skClHo 2.2s steps(1,end) both}
