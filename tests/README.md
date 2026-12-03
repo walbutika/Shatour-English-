@@ -13,3 +13,8 @@ All tests run the real game (`index.html`) in headless Chrome. Nothing here is l
 Requirements: Python 3, `pip install playwright pillow`, Chrome (`CHROME=/path/to/chrome` if not at /usr/bin/google-chrome).
 
 Status words in reports: `PASS`, `FAIL` (test or game broke unexpectedly), `DEFECT` (known game defect confirmed by the test; expected to flip to PASS once fixed), `SKIP`.
+
+## Phase 0.1 evidence (tests/evidence.py)
+Run: `python3 tests/evidence.py` (env: SEED=12345 default, CHROME=/usr/bin/google-chrome, ONLY="e1 e2" to run a subset).
+Output: tests/evidence/evidence.json and raw-log.txt. Checks E1–E9 are described at the top of the script.
+Browser-only evidence: nothing here was run on a physical phone.
