@@ -300,7 +300,57 @@ async def a2(b):
     rec('1A.2/N6', 'Opening a family link shows it for confirmation; nothing changes until someone taps Open', hl['inbox'] and not hl['applied'] and hl['hash'] == '', json.dumps(hl))
     await pg._c.close()
 
-PKG = {'a1': a1, 'a2': a2}
+# ============================================================ 1A.3 privacy, local fonts, no microphone
+def serve(directory):
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=directory))
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start(); return srv
+
+SPY = "(()=>{window.__mic=0;const f=function(){window.__mic++;return {start(){},stop(){},abort(){}}};window.SpeechRecognition=f;window.webkitSpeechRecognition=f;try{navigator.mediaDevices.getUserMedia=async()=>{window.__mic++;throw new Error('no')}}catch(e){}})();"
+
+async def a3(b):
+    P = '1A.3'
+    srv = serve(ROOT); base = f'http://127.0.0.1:{srv.server_address[1]}'
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(SEEDJS % SEEDS[0]); await ctx.add_init_script(FAST); await ctx.add_init_script(SPY)
+    reqs = []; ctx.on('request', lambda r: reqs.append(r.url))
+    await ctx.route(lambda u: not u.startswith(base) and not u.startswith('data:') and not u.startswith('blob:'), lambda r: r.abort())
+    pg = await page(b, ctx=ctx, url=base + '/index.html')
+    await pg.wait_for_timeout(1500)
+    fonts = await pg.evaluate("async()=>{await document.fonts.ready;const r={};for(const f of ['700 20px Tajawal','800 20px Tajawal','500 20px Tajawal','600 20px Fredoka']){await document.fonts.load(f,'Aب');r[f]=document.fonts.check(f,'Aب')}return r}")
+    rec(P, 'Fonts load from the game itself with the internet blocked', all(fonts.values()), json.dumps(fonts))
+    # play every screen a child and a parent can reach, with speaking practice ON
+    await pg.evaluate("()=>{QA.fresh('girl');S.noMic=false;S.pin='4821';save();home();map();shop('top');closet&&closet();badges();games();home()}")
+    said = 0; selfok = 0
+    for t in ['animals', 'food', 'colors']:
+        ti = await pg.evaluate(f"()=>TOPICS.findIndex(x=>x.id==='{t}')")
+        await pg.evaluate(f"()=>lesson({ti},0)")
+        for _ in range(120):
+            if await pg.evaluate("()=>!!document.getElementById('again')"): break
+            k = await pg.evaluate("()=>LS.q[LS.i]&&LS.q[LS.i].k")
+            if k == 'say':
+                said += 1
+                await pg.click('#mic'); await pg.wait_for_selector('#yes', timeout=8000); await pg.click('#yes'); selfok += 1; await pg.wait_for_timeout(500)
+                continue
+            await pg.evaluate("()=>QA.act(true)"); await pg.wait_for_timeout(150)
+    await pg.evaluate("()=>{gateLock();parent()}")
+    for ch in '4821': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    await pg.wait_for_timeout(500)
+    mic = await pg.evaluate("()=>window.__mic")
+    outside = sorted(set(u.split('/')[2] for u in reqs if u.startswith('http') and not u.startswith(base)))
+    rec(P, 'No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page', not outside, f'{len(reqs)} requests, all to the game itself; outside hosts: {outside}')
+    rec(P, 'Speaking practice never starts speech recognition or the microphone; the child repeats and confirms', mic == 0 and said >= 1 and selfok == said, f'speaking questions met: {said}, completed by listen-and-repeat: {selfok}, microphone/recognition calls: {mic}')
+    srv.shutdown(); await ctx.close()
+    pol = open(os.path.join(ROOT, 'privacy.html'), encoding='utf-8').read()
+    checks = {'contact email (twice: Arabic and English)': pol.count('jawnastudiosly@gmail.com') == 2, 'no placeholder left': 'ايميلك هنا' not in pol and 'your email here' not in pol,
+              'says the microphone is not used': 'ما تستعملش الميكروفون' in pol and 'does not use the microphone' in pol, 'names WhatsApp and the share menu': 'WhatsApp' in pol and 'share menu' in pol,
+              'mentions GitHub Pages for the web version': 'GitHub Pages' in pol, 'no Google Fonts left in any file': not any('googleapis' in open(os.path.join(ROOT, f), encoding='utf-8', errors='ignore').read() for f in ['index.html', 'privacy.html', 'sw.js', 'manifest.webmanifest'])}
+    rec(P, 'Privacy policy (Arabic and English) matches what the game actually does', all(checks.values()), json.dumps(checks))
+    lic = all(os.path.exists(os.path.join(ROOT, 'fonts', f)) for f in ['OFL-Fredoka.txt', 'OFL-Tajawal.txt', 'README.md'])
+    rec(P, 'Font licence notices are shipped with the fonts', lic, 'fonts/OFL-Fredoka.txt, fonts/OFL-Tajawal.txt, fonts/README.md')
+
+PKG = {'a1': a1, 'a2': a2, 'a3': a3}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
