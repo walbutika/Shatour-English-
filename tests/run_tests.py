@@ -18,7 +18,7 @@ RESULTS = []
 
 def rec(cat, name, status, detail=''):
     RESULTS.append({'category': cat, 'test': name, 'status': status, 'detail': detail})
-    mark = {'PASS': 'ok ', 'FAIL': 'XX ', 'DEFECT': '!! ', 'SKIP': '-- '}[status]
+    mark = {'PASS': 'ok ', 'FAIL': 'XX ', 'DEFECT': '!! ', 'SKIP': '-- ', 'ACCEPTED RISK': '~~ '}[status]
     print(f'{mark}[{cat}] {name}' + (f' -- {detail}' if detail else ''))
 
 async def page(b, viewport=(390, 844), fast=True, url=URL, speech=False):
@@ -178,7 +178,7 @@ async def t_backup(b):
       const forged=(()=>{const o=JSON.parse(JSON.stringify(S));o.pts=999999;const d=b64e(o);return 'SHB1.'+d+'.'+SHA.hmac(BKK,d).slice(0,10)})();
       return {round:ok.o&&ok.o.pts===77,tamperRejected:!!bad.err,forgedAccepted:!!(bkRead(forged).o&&bkRead(forged).o.pts===999999)}}""")
     rec('save', 'Backup code round-trips and rejects a damaged code', 'PASS' if r['round'] and r['tamperRejected'] else 'FAIL', json.dumps(r))
-    rec('save', 'Backup code cannot be forged (the signing key is inside the public game file)', 'DEFECT' if r['forgedAccepted'] else 'PASS', 'a hand-made backup with 999,999 stars was accepted' if r['forgedAccepted'] else '')
+    rec('save', 'Backup code cannot be forged (the signing key is inside the public game file)', 'ACCEPTED RISK' if r['forgedAccepted'] else 'PASS', 'a hand-made backup with 999,999 stars was accepted; accepted risk D10a since Phase 1A (stars are cosmetic, no server)' if r['forgedAccepted'] else '')
     await pg._ctx.close()
 
 async def t_daily(b):
@@ -242,9 +242,9 @@ async def t_audio(b):
 async def t_pin(b):
     pg = await page(b)
     r = await pg.evaluate("""()=>{QA.fresh('boy');S.pin='4821';save();parent();let tries=0,opened=false;
-      for(let n=0;n<10000&&!opened;n++){const code=String(n).padStart(4,'0');for(const ch of code){const k=[...document.querySelectorAll('[data-k]')].find(x=>x.dataset.k===ch);k.click()}tries++;opened=!!document.getElementById('micT')}
-      return {tries,opened}}""")
-    rec('privacy', 'Parent PIN locks after repeated wrong guesses', 'DEFECT' if r['opened'] else 'PASS', f"guessed every code in a row: opened after {r['tries']} tries with no lock-out" if r['opened'] else '')
+      let locked=false;for(let n=0;n<10000&&!opened&&!locked;n++){const code=String(n).padStart(4,'0');for(const ch of code){const k=[...document.querySelectorAll('[data-k]')].find(x=>x.dataset.k===ch);if(!k){locked=true;break}k.click()}if(!locked)tries++;opened=!!document.getElementById('micT')}
+      return {tries,opened,locked}}""")
+    rec('privacy', 'Parent PIN locks after repeated wrong guesses', 'DEFECT' if r['opened'] else 'PASS', f"guessed every code in a row: opened after {r['tries']} tries with no lock-out" if r['opened'] else f"locked after {r['tries']} wrong tries")
     await pg._ctx.close()
 
 async def t_xss(b):

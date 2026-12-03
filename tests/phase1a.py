@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Phase 1A acceptance tests.
+
+  python3 tests/phase1a.py                 all packages
+  ONLY="a1 a2" python3 tests/phase1a.py    some packages
+  SEEDS="11 222 3333"                      seeds for the generated tests (default: 3 seeds)
+
+Writes tests/phase1a_report.json. Every test states what it proves. Browser: headless Chromium (not a phone).
+"""
+import asyncio, os, sys, json, time, random, functools, threading, http.server, socketserver, shutil, tempfile, hashlib
+from playwright.async_api import async_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+URL = 'file://' + os.path.join(ROOT, 'index.html')
+CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
+HELPERS = open(os.path.join(ROOT, 'tests', 'helpers.js')).read()
+SEEDS = [int(x) for x in os.environ.get('SEEDS', '11 222 3333').split()]
+FAST = "(()=>{const o=window.setTimeout;window.setTimeout=(f,ms,...a)=>o(f,ms>150?ms*0.1:ms,...a)})();"
+SEEDJS = "(()=>{let s=%d;Math.random=()=>{s=(s*16807)%%2147483647;return (s-1)/2147483646}})();"
+FIX = {f[:-5]: json.load(open(os.path.join(ROOT, 'tests', 'fixtures', f)))['raw'] for f in sorted(os.listdir(os.path.join(ROOT, 'tests', 'fixtures'))) if f.endswith('.json')}
+OUT = []
+
+def rec(pkg, name, ok, detail=''):
+    st = ok if isinstance(ok, str) else ('PASS' if ok else 'FAIL')
+    OUT.append({'package': pkg, 'test': name, 'status': st, 'detail': detail})
+    print(f"{'ok ' if st == 'PASS' else st[:4]+' '}[{pkg}] {name}" + (f' -- {str(detail)[:300]}' if detail else ''), flush=True)
+
+async def page(b, seed=12345, fast=True, url=URL, w=390, h=844, ctx=None, **ctxargs):
+    own = ctx is None
+    if own:
+        ctx = await b.new_context(viewport={'width': w, 'height': h}, **ctxargs)
+        await ctx.add_init_script(SEEDJS % seed)
+        if fast: await ctx.add_init_script(FAST)
+    pg = await ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(url); await pg.wait_for_function('typeof TOPICS!=="undefined"&&typeof S!=="undefined"', timeout=30000); await pg.wait_for_timeout(900)
+    await pg.add_script_tag(content=HELPERS)
+    await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
+    pg._e = errs; pg._c = ctx
+    return pg
+
+async def reload(pg):
+    await pg.reload(); await pg.wait_for_function('typeof S!=="undefined"&&typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(1500)
+    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
+
+async def put_save(pg, raw, extra=''):
+    """Write a raw save and reload, without the running page saving over it on the way out."""
+    await pg.evaluate("([r,x])=>{save=()=>true;localStorage.clear();sessionStorage.clear();if(r!==null)localStorage.setItem(SK,r);if(x)eval(x)}", [raw, extra])
+    await reload(pg)
+
+SCREEN = "()=>({app:document.getElementById('app').innerText.length,nan:/NaN|undefined/.test(document.getElementById('app').innerText),pts:S.pts,ptsT:typeof S.pts,info:LOADINFO})"
+
+# ============================================================ 1A.1 save protection
+async def a1(b):
+    P = '1A.1'
+    pg = await page(b)
+    # existing players' saves load unchanged
+    keys = ['pts', 'total', 'lessons', 'owned', 'look', 'mast', 'weak', 'fam', 'pin', 'name', 'g', 'badges']
+    for name, raw in FIX.items():
+        await put_save(pg, raw)
+        o = json.loads(raw)
+        got = await pg.evaluate("()=>JSON.parse(localStorage.getItem(SK))")
+        info = await pg.evaluate("()=>LOADINFO")
+        lost = [k for k in keys if k in o and k not in ('pts', 'total', 'badges', 'look') and got.get(k) != o[k]]
+        lost += [k for k in ('pts', 'total') if got.get(k, 0) < o.get(k, 0)]
+        lost += ['badge:' + k for k in o.get('badges', {}) if k not in got.get('badges', {})]
+        lost += ['look.' + k for k in (o.get('look') or {}) if (o.get('look') or {}).get(k) != (got.get('look') or {}).get(k) and k != 'g']
+        mig = ''
+        if name == 'legacy_before_v2':
+            mig = f" goal {o['goal']['target']}->{got['goal']['target']} (v2 rule halves old goals), freeze={got['st'].get('freeze')}"
+            lost = [x for x in lost if x != 'goal']
+        rec(P, f'Existing save "{name}" loads with nothing lost or repaired', not lost and not info['rep'] and not pg._e, f"lost={lost} repaired={info['rep']} format v{info['ver']}->v{got.get('sv')}{mig}")
+    # generated malformed saves: every field gets broken in turn, the rest must survive
+    base = json.loads(FIX['girl_4_lessons_pin_goal'])
+    junk = ['"text"', 'null', '[]', '{}', '-5', '1e309', 'true', '"<img src=x onerror=alert(1)>"', '{"__proto__":{"polluted":1}}', '[1,2,3]', '"NaN"', '12.7']
+    for seed in SEEDS:
+        rnd = random.Random(seed); bad_inv = []; n = 0
+        cases = []
+        for _ in range(400):
+            o = json.loads(json.dumps(base)); path = []
+            k = rnd.choice(list(o.keys())); path.append(k)
+            if isinstance(o[k], dict) and o[k] and rnd.random() < .6:
+                k2 = rnd.choice(list(o[k].keys())); path.append(k2)
+            cases.append((path, rnd.choice(junk), rnd.random() < .15))
+        res = await pg.evaluate("""([base,cases])=>{const out=[];for(const [path,j,del] of cases){const o=JSON.parse(JSON.stringify(base));
+            let t=o;for(let i=0;i<path.length-1;i++)t=t[path[i]];const last=path[path.length-1];if(del)delete t[last];else t[last]=JSON.parse(j==='1e309'?'1e308':j);if(j==='1e309')t[last]=Infinity;
+            let r,err='';try{r=normState(JSON.parse(JSON.stringify(o)))}catch(e){err=String(e)}
+            const s=r&&r.s;const lostKeys=[];if(s)for(const k of ['lessons','owned','badges','mast','weak','look','name','g','pin']){if(k!==path[0]&&JSON.stringify(s[k])!==JSON.stringify(base[k]))lostKeys.push(k)}
+            const proto=({}).polluted!==undefined;
+            const typesOk=s&&typeof s.pts==='number'&&isFinite(s.pts)&&typeof s.total==='number'&&isFinite(s.total)&&s.pts>=0&&isObj(s.st)&&isObj(s.lessons)&&isObj(s.owned)&&typeof s.name==='string';
+            out.push({path:path.join('.'),j,del,err,lostKeys,proto,typesOk,starsKept:path[0]==='pts'||path[0]==='total'||path[0]==='st'?null:(s&&s.pts===base.pts&&s.total===base.total)})}return out}""", [base, cases])
+        for r in res:
+            n += 1
+            if r['err'] or r['lostKeys'] or r['proto'] or not r['typesOk'] or r['starsKept'] is False: bad_inv.append(r)
+        rec(P, f'Generated broken saves (seed {seed}, {n} cases): repaired, other fields kept, stars kept, no crash', not bad_inv, json.dumps(bad_inv[:3]))
+    # the same idea through the full game: reload with a broken save and check the screen
+    rnd = random.Random(SEEDS[0]); screen_bad = []
+    for i in range(12):
+        o = json.loads(json.dumps(base)); k = rnd.choice(['pts', 'total', 'look', 'st', 'lessons', 'owned', 'goal', 'mast', 'name', 'badges', 'log', 'fam'])
+        o[k] = json.loads(rnd.choice(junk)) if k != 'fam' else {'k': 5}
+        await put_save(pg, json.dumps(o)); pg._e.clear()
+        s = await pg.evaluate(SCREEN); rk = await pg.evaluate("()=>(JSON.parse(localStorage.getItem(SK+'.recovery'))||[]).length")
+        if s['app'] < 20 or s['nan'] or s['ptsT'] != 'number' or pg._e or (s['info']['rep'] and rk < 1): screen_bad.append({k: o[k], 's': s, 'e': pg._e[:2], 'rec': rk})
+    rec(P, 'Game opens normally after 12 different broken saves, and keeps an untouched copy of each original', not screen_bad, json.dumps(screen_bad[:2], ensure_ascii=False))
+    for name, raw in {'cut off half way': FIX['girl_4_lessons_pin_goal'][:700], 'not JSON at all': '{not json', 'empty text': ''}.items():
+        await put_save(pg, FIX['girl_4_lessons_pin_goal'], "localStorage.setItem(SK+'.lastgood',localStorage.getItem(SK))")
+        await pg.evaluate("r=>{save=()=>true;localStorage.setItem(SK,r)}", raw); await reload(pg)
+        s = await pg.evaluate(SCREEN); rk = await pg.evaluate("()=>(JSON.parse(localStorage.getItem(SK+'.recovery'))||[]).map(x=>x.why)")
+        rec(P, f'Unreadable save ({name}): last good copy is used and the broken one is kept', s['info']['from'] == 'lastgood' and s['pts'] >= json.loads(FIX['girl_4_lessons_pin_goal'])['pts'] and s['app'] > 20 and any('unreadable' in w for w in rk), f"{s['info']} recovery={rk}")
+    await pg._c.close()
+    # storage failure: warning, retry, recovery when storage works again
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844})
+    # storage failure that survives a reload of the same tab (window.name stays with the tab)
+    await ctx.add_init_script("(()=>{const o=Storage.prototype.setItem;window.__o=o;Storage.prototype.setItem=function(k,v){if(window.name==='FAIL'&&this===localStorage)throw new DOMException('full','QuotaExceededError');return o.call(this,k,v)}})()")
+    pg = await page(b, ctx=ctx)
+    await pg.evaluate("()=>{QA.fresh('boy');home();window.name='FAIL'}")
+    await pg.evaluate("()=>addPts(954)")
+    w1 = await pg.evaluate("()=>({warn:!!document.getElementById('saveWarn'),text:(document.getElementById('saveWarn')||{}).innerText,mem:S.pts,disk:JSON.parse(localStorage.getItem(SK)).pts})")
+    await pg.evaluate("()=>{window.name=''}"); await pg.wait_for_timeout(7000)
+    w2 = await pg.evaluate("()=>({warn:!!document.getElementById('saveWarn'),disk:JSON.parse(localStorage.getItem(SK)).pts})")
+    rec(P, 'Storage full: child is warned at once, progress stays in memory', w1['warn'] and w1['mem'] == 954 and w1['disk'] == 0, json.dumps(w1, ensure_ascii=False))
+    rec(P, 'Storage works again: the game saves by itself and the warning goes away', not w2['warn'] and w2['disk'] == 954, json.dumps(w2))
+    # interruption before recovery: storage still failing, the tab is reloaded
+    await pg.evaluate("()=>{window.name='FAIL';addPts(46)}")
+    await pg.reload(); await pg.wait_for_function('typeof S!=="undefined"'); await pg.wait_for_timeout(1500)
+    w3 = await pg.evaluate("()=>({pts:S.pts,from:LOADINFO.from,disk:JSON.parse(localStorage.getItem(SK)).pts})")
+    rec(P, 'Reloaded before storage recovered: the unsaved stars come back in the same tab', w3['pts'] >= 1000 and w3['from'] == 'pending' and w3['disk'] == 954, json.dumps(w3))
+    ctx2 = pg._c; await pg.close()  # a new tab = the game was closed; window.name is empty, storage works
+    pg2 = await ctx2.new_page(); await pg2.goto(URL); await pg2.wait_for_timeout(2000)
+    w4 = await pg2.evaluate("()=>({pts:S.pts,from:LOADINFO.from,rep:LOADINFO.rep})")
+    rec(P, 'Game fully closed before storage recovered: the last saved progress loads intact (only the unsaved part is lost)', 954 <= w4['pts'] < 1000 and w4['from'] == 'main' and not w4['rep'], json.dumps(w4))
+    await ctx2.close()
+    # portable backups: made on phone A, restored on a brand-new phone B through the real buttons
+    pa = await page(b)
+    await put_save(pa, FIX['girl_4_lessons_pin_goal'])
+    code = await pa.evaluate("()=>bkMake()")
+    want = await pa.evaluate("()=>({pts:S.pts,total:S.total,lessons:S.lessons,owned:S.owned,look:S.look,name:S.name})")
+    await pa._c.close()
+    pb = await page(b)
+    await pb.evaluate("()=>{onboard()}"); await pb.click('#obBk'); await pb.fill('#bkT', 'here it is\n' + code); await pb.click('#bkGo'); await pb.wait_for_timeout(200); await pb.click('#bkGo')
+    await pb.wait_for_timeout(2500)
+    got = await pb.evaluate("()=>({pts:S.pts,total:S.total,lessons:S.lessons,owned:S.owned,look:S.look,name:S.name,pin:S.pin})")
+    same = all(got[k] == want[k] for k in want if k != 'look') and got['look']['top'] == want['look']['top']
+    rec(P, 'Backup made on one phone restores fully on a new phone (no device lock)', same and got['pin'] == '', f"stars {want['total']}->{got['total']}, lessons {len(got['lessons'])}, PIN not carried over: {got['pin']==''}")
+    # untrusted backups
+    hostile = await pb.evaluate("""()=>{const mk=o=>{const d=b64e(o);return 'SHB1.'+d+'.'+SHA.hmac(BKK,d).slice(0,10)};
+        const good=JSON.parse(JSON.stringify(S));const before=localStorage.getItem(SK);
+        const cases={tooLong:'SHB1.'+'A'.repeat(500000)+'.0123456789',notBackup:mk({hello:1}),arrayInside:mk([1,2]),
+          prototype:mk(Object.assign(JSON.parse(JSON.stringify(good)),JSON.parse('{"__proto__":{"evil":1},"pts":"9x"}'))),
+          scriptName:mk(Object.assign(JSON.parse(JSON.stringify(good)),{name:'<img src=x onerror="window.__xss=1">'})),
+          wrongTypes:mk(Object.assign(JSON.parse(JSON.stringify(good)),{lessons:'all',owned:[1],st:7,total:-50}))};
+        const out={};for(const [k,c] of Object.entries(cases)){const r=bkRead(c);out[k]={refused:!!r.err,rep:r.rep,pts:r.o&&r.o.pts,proto:({}).evil!==undefined,lessonsObj:r.o?isObj(r.o.lessons):null}}
+        out.storageUnchanged=localStorage.getItem(SK)===before;return out}""")
+    ok = hostile['tooLong']['refused'] and hostile['notBackup']['refused'] and hostile['arrayInside']['refused'] and not hostile['prototype']['proto'] and hostile['wrongTypes']['lessonsObj'] and hostile['storageUnchanged']
+    rec(P, 'Bad or hostile backup codes are refused or repaired; reading one never changes the saved game', ok, json.dumps(hostile))
+    await pb.evaluate("()=>{onboard()}"); await pb.click('#obBk')
+    await pb.fill('#bkT', await pb.evaluate("()=>{const o=JSON.parse(JSON.stringify(S));o.name='<img src=x onerror=\"window.__xss=1\">';const d=b64e(o);return 'SHB1.'+d+'.'+SHA.hmac(BKK,d).slice(0,10)}"))
+    await pb.click('#bkGo'); await pb.wait_for_timeout(200); await pb.click('#bkGo'); await pb.wait_for_timeout(2500)
+    x = await pb.evaluate("()=>({xss:!!window.__xss,rec:(JSON.parse(localStorage.getItem(SK+'.recovery'))||[]).map(r=>r.why)})")
+    await pb.evaluate("()=>{home()}"); await pb.wait_for_timeout(500); x['xssAfterHome'] = await pb.evaluate("()=>!!window.__xss")
+    rec(P, 'Restoring keeps a copy of the replaced progress, and a script hidden in the name never runs', not x['xss'] and not x['xssAfterHome'] and any('before restoring' in w for w in x['rec']), json.dumps(x))
+    rec(P, 'Accepted risk (D10a): a hand-edited backup with extra stars is accepted, because the game has no server; stars are cosmetic', 'ACCEPTED RISK', 'documented in the issue register')
+    await pb._c.close()
+
+
+# ============================================================ 1A.2 parent gate, safe sharing, family links
+FAMJS = """()=>{QA.fresh('boy');S.name='Yusuf';S.pin='4821';const k='k'.repeat(32);S.fam={k,id:famIdOf(k),an:'Mum',ar:'mum',aph:'0912345678',ap:false,m:{},rev:{},g:[],seen:{}};S.lg=[{id:'lg1',m:'p',ts:Date.now(),st:'done',gt:'stars',v:10}];
+  S.goal={target:50,reward:'Cake'};save();window.__ext=[];window.__shared=0;HTMLAnchorElement.prototype.click=function(){window.__ext.push(this.href)};navigator.share=async()=>{window.__shared++};navigator.canShare=()=>true;home()}"""
+GATE_STATE = "()=>({gate:!!document.querySelector('.modal.gate'),dash:!!document.getElementById('cpin'),ext:window.__ext.length,shared:window.__shared,preview:!!document.querySelector('#epGo,#scGo')})"
+
+async def a2(b):
+    P = '1A.2'
+    pg = await page(b)
+    paths = {
+        'home: parents button': "document.getElementById('hParent').click()",
+        'tutorial: set goals button': "tutorial(false);[...document.querySelectorAll('button')].forEach(()=>{});const g=document.getElementById('setG')||(()=>{let i=0;while(!document.getElementById('setG')&&i++<12){const n=document.getElementById('nxt');if(n)n.click()}return document.getElementById('setG')})();g&&g.click()",
+        'direct call to the parents page': "dash()",
+        'home: share card button': "document.getElementById('hShare').click()",
+        'badge card: share button': "badges();const c=document.querySelector('.bdg,[data-b]');if(c)c.click();const s=document.getElementById('shb')||document.querySelector('[onclick^=shareCard]');s?s.click():shareCard(BADGES[0].id)",
+        'home: send my report': "document.getElementById('hRep').click();const m=document.querySelector('.modal [data-m]');m&&m.click()",
+        'weekly goal: tell mum and dad': "goalSend()",
+        'family goal finished: send': "lgSend('lg1')",
+        'report to one family member': "famSendTo('a','x')",
+        'any WhatsApp message': "waOpen('0911','hello')",
+        'any outside link (future Facebook/Messenger)': "openExternal('https://m.me/jawnastudios')",
+        'new phone: I am a parent': "onboard();document.getElementById('obPar').click()",
+        'change PIN without the gate': "pinSetup(()=>{})",
+    }
+    bad = {}
+    for name, js in paths.items():
+        await pg.evaluate(FAMJS); await pg.evaluate("()=>{gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove())}")
+        try: await pg.evaluate(f"()=>{{{js}}}")
+        except Exception as ex: bad[name] = 'error ' + str(ex)[:120]; continue
+        await pg.wait_for_timeout(400)
+        st = await pg.evaluate(GATE_STATE)
+        if not st['gate'] or st['dash'] or st['ext'] or st['shared'] or st['preview']: bad[name] = st
+    rec(P, f'All {len(paths)} adult-only paths stop at the grown-up gate (PIN set)', not bad, json.dumps(bad))
+    # through the gate: preview first, nothing leaves until "Send"; name left out by default
+    await pg.evaluate(FAMJS)
+    await pg.evaluate("()=>{gateLock();goalSend()}")
+    for ch in '4821': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    await pg.wait_for_timeout(200)
+    st = await pg.evaluate("()=>({preview:document.querySelector('.modal')&&document.querySelector('.modal').innerText,ext:window.__ext.length})")
+    await pg.click('#epGo'); ext = await pg.evaluate("()=>window.__ext")
+    rec(P, 'After the PIN, the exact message is shown before anything is sent, without the child\'s name', st['ext'] == 0 and 'Yusuf' not in (st['preview'] or 'Yusuf') and len(ext) == 1 and ext[0].startswith('https://wa.me/218912345678') and 'Yusuf' not in ext[0], f"preview starts: {(st['preview'] or '')[:80]!r}; sent to {ext[0][:40] if ext else None}")
+    nm = await pg.evaluate("async()=>{const seen=[];const f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){seen.push(String(t));return f.call(this,t,...a)};await shareCardMake(null,false);const off=seen.slice();seen.length=0;await shareCardMake(null,true);CanvasRenderingContext2D.prototype.fillText=f;return {off:off.some(t=>t.includes('Yusuf')),on:seen.some(t=>t.includes('Yusuf'))}}")
+    S_on = await pg.evaluate("()=>{const a=famReportText('a').includes('Yusuf');S.shareName=true;const b=famReportText('a').includes('Yusuf');S.shareName=false;return [a,b]}")
+    rec(P, 'Name is left out of share cards and reports by default, and only included when a parent turns it on', not nm['off'] and nm['on'] and S_on == [False, True], f"card name off/on: {nm}; report off/on: {S_on}")
+    await pg.evaluate("()=>{gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());shareCard()}")
+    for ch in '4821': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    await pg.wait_for_selector('#scGo'); sh0 = await pg.evaluate("()=>window.__shared")
+    await pg.click('#scGo'); await pg.wait_for_timeout(300); sh1 = await pg.evaluate("()=>window.__shared")
+    rec(P, 'Share card: preview first, the share menu opens only on "Share"', sh0 == 0 and sh1 == 1, f'before={sh0} after={sh1}')
+    # repeated taps
+    await pg.evaluate("()=>{gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());home();for(let i=0;i<6;i++)document.getElementById('hShare').click()}")
+    n = await pg.evaluate("()=>document.querySelectorAll('.modal.gate').length")
+    rec(P, 'Tapping a locked button 6 times quickly opens one gate, not six', n == 1, f'gates open: {n}')
+    # lock-out
+    await pg.evaluate("()=>{gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());localStorage.removeItem(GK);GMEM={};parent()}")
+    for t in range(5):
+        for ch in '1111': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    lk = await pg.evaluate("()=>({locked:!!document.getElementById('gLock'),keys:document.querySelectorAll('.modal.gate [data-k]').length,left:Math.round(gLockLeft()/1000)})")
+    await reload(pg); await pg.evaluate("()=>parent()")
+    lk2 = await pg.evaluate("()=>({locked:!!document.getElementById('gLock'),left:Math.round(gLockLeft()/1000)})")
+    await pg.evaluate("()=>{const o=JSON.parse(localStorage.getItem(GK));o.until=Date.now()-1;localStorage.setItem(GK,JSON.stringify(o));GMEM={};document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
+    await pg.wait_for_timeout(200)
+    for ch in '1111': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    lk3 = await pg.evaluate("()=>({locked:!!document.getElementById('gLock'),left:Math.round(gLockLeft()/1000)})")
+    rec(P, '5 wrong PINs lock the gate for 1 minute; the lock survives closing the game; the next wrong try locks for 2 minutes', lk['locked'] and lk['keys'] == 0 and 55 <= lk['left'] <= 60 and lk2['locked'] and lk3['locked'] and 110 <= lk3['left'] <= 120, f'{lk} after reload {lk2} next {lk3}')
+    # no PIN yet: adult question, then a PIN must be chosen
+    await pg.evaluate("()=>{localStorage.removeItem(GK);GMEM={};QA.fresh('boy');S.pin='';save();gateLock();parent()}")
+    q = await pg.evaluate("()=>document.getElementById('gQ').innerText")
+    ans = await pg.evaluate("()=>{const w=document.getElementById('gQ').innerText;const a=AR_N.findIndex((x,i)=>i>=12&&w.includes(x)),b=AR_N.findIndex((x,i)=>i>=3&&i<=9&&w.includes(' '+x+'؟'));return a*b}")
+    for ch in str(ans): await pg.click(f'.modal.gate [data-k="{ch}"]')
+    await pg.click('.modal.gate [data-k="ok"]'); await pg.wait_for_timeout(200)
+    setup = await pg.evaluate("()=>!!document.querySelector('.modal.gateUse .pad3')")
+    for ch in '13571357': await pg.click(f'.modal.gateUse [data-k="{ch}"]')
+    await pg.wait_for_timeout(300)
+    done = await pg.evaluate("()=>({pin:S.pin,dash:!!document.getElementById('cpin')})")
+    rec(P, 'First visit with no PIN: an adult question, then a PIN must be chosen before the parents page opens', setup and done == {'pin': '1357', 'dash': True}, f'question: {q!r}; {done}')
+    # re-lock on leaving, and after 2 minutes idle
+    await pg.evaluate("()=>{home();dash()}"); left = await pg.evaluate("()=>({gate:!!document.querySelector('.modal.gate'),dash:!!document.getElementById('cpin')})")
+    await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove())}")
+    for ch in '1357': await pg.click(f'.modal.gate [data-k="{ch}"]') if await pg.evaluate("()=>!!document.querySelector('.modal.gate')") else None
+    await pg.evaluate("()=>{parent()}"); await pg.wait_for_timeout(100)
+    if await pg.evaluate("()=>!!document.querySelector('.modal.gate')"):
+        for ch in '1357': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    await pg.evaluate("()=>{GATE_ACT=Date.now()-121000}"); await pg.wait_for_timeout(3500)
+    idle = await pg.evaluate("()=>({dash:!!document.getElementById('cpin'),open:gateOpen()})")
+    rec(P, 'Leaving the parents page locks it again; 2 minutes idle closes it', not left['dash'] and not idle['dash'] and not idle['open'], f'after home: {left}; after idle: {idle}')
+    # PIN recovery keeps progress
+    await pg.evaluate("()=>{S.pts=777;S.lessons.food0=3;save();gateLock();parent()}")
+    await pg.click('#gForgot')
+    for _ in range(2):
+        ans = await pg.evaluate("()=>{const w=document.getElementById('gQ').innerText;const a=AR_N.findIndex((x,i)=>i>=12&&w.includes(x)),b=AR_N.findIndex((x,i)=>i>=3&&i<=9&&w.includes(' '+x+'؟'));return a*b}")
+        for ch in str(ans): await pg.click(f'.modal.gate [data-k="{ch}"]')
+        await pg.click('.modal.gate [data-k="ok"]'); await pg.wait_for_timeout(150)
+    for ch in '24682468': await pg.click(f'.modal.gateUse [data-k="{ch}"]')
+    await pg.wait_for_timeout(300)
+    rc = await pg.evaluate("()=>({pin:S.pin,pts:S.pts,les:S.lessons.food0,dash:!!document.getElementById('cpin')})")
+    rec(P, 'Forgot PIN: two adult questions, a new PIN, progress untouched', rc == {'pin': '2468', 'pts': 777, 'les': 3, 'dash': True}, json.dumps(rc))
+    await pg._c.close()
+
+    # ---------- N6 untrusted family links
+    pg = await page(b)
+    await pg.evaluate(FAMJS)
+    r = await pg.evaluate("""()=>{const F=S.fam;const mk=(p,key)=>'SH1.'+b64e({p,s:sign(key||F.k,p)});const base={f:F.id,m:'a',ts:Date.now()};
+      const cases={
+        goodGoal:mk(Object.assign({t:'g',id:'m1',gid:'gx',gt:'stars',v:40,rw:'Park'},base)),
+        numberIsScript:mk(Object.assign({t:'g',id:'m2',gid:'gy',gt:'stars',v:'<img src=x onerror=window.__x=1>',rw:'x'},base)),
+        textHasTags:mk(Object.assign({t:'g',id:'m3',gid:'gz',gt:'stars',v:5,rw:'<b>hi</b>'},base)),
+        unknownType:mk(Object.assign({t:'zz',id:'m4'},base)),
+        protoKey:'SH1.'+b64e(JSON.parse('{"p":{"t":"g","id":"m5","__proto__":{"x":1}},"s":"a"}')),
+        huge:'SH1.'+'A'.repeat(30000),
+        notJson:'SH1.@@@',
+        deep:'SH1.'+b64e({p:{t:'g',a:{b:{c:{d:{e:{f:{g:{h:1}}}}}}}}}),
+        wrongFamily:mk(Object.assign({t:'g',id:'m6',gid:'q',gt:'stars',v:5},base,{f:'other'})),
+        replay:null};
+      cases.replay=cases.goodGoal;const out={};
+      for(const [k,c] of Object.entries(cases)){const o=parseFam(c);let r=null;if(o&&!famSensitive(o))r=famApply(o);out[k]={parsed:!!o,ok:r&&r.ok}}
+      out.goals=S.fam.g.map(g=>g.id);out.xss=!!window.__x;return out}""")
+    ok = r['goodGoal'] == {'parsed': True, 'ok': True} and not r['replay']['ok'] and not r['wrongFamily']['ok'] and all(not r[k]['parsed'] for k in ['numberIsScript', 'textHasTags', 'unknownType', 'protoKey', 'huge', 'notJson', 'deep']) and r['goals'] == ['gx'] and not r['xss']
+    rec('1A.2/N6', 'Family messages are checked: only well-formed, genuine, unused messages from this family change anything', ok, json.dumps(r))
+    # sensitive: removing a person or changing where reports go needs a grown-up
+    await pg.evaluate("""()=>{const F=S.fam;F.m.x1={mid:'x1',n:'Aunt',ph:'0910000000',v:1};save();const p={t:'v',f:F.id,m:'a',id:'r1',who:'x1',ts:Date.now()};window.__code='SH1.'+b64e({p,s:sign(F.k,p)});
+      const p2={t:'w',f:F.id,m:'a',id:'r2',ts:Date.now(),ro:{aph:'0999999999',m:[],rev:[]}};window.__code2='SH1.'+b64e({p:p2,s:sign(F.k,p2)});gateLock();famInbox(window.__code)}""")
+    await pg.wait_for_timeout(500)
+    before = await pg.evaluate("()=>({gate:!!document.querySelector('.modal.gate'),removed:!!(S.fam.rev.x1)})")
+    await pg.click('#fmOk'); await pg.wait_for_timeout(200)
+    mid = await pg.evaluate("()=>({gate:!!document.querySelector('.modal.gate'),removed:!!(S.fam.rev.x1)})")
+    for ch in '4821': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    await pg.wait_for_timeout(300)
+    after = await pg.evaluate("()=>({removed:!!(S.fam.rev.x1)})")
+    await pg.evaluate("()=>{gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());famInbox(window.__code2)}"); await pg.click('#fmOk'); await pg.wait_for_timeout(200)
+    ph = await pg.evaluate("()=>({gate:!!document.querySelector('.modal.gate'),aph:S.fam.aph})")
+    rec('1A.2/N6', 'A family link never applies by itself; removing a person or changing the report number needs the parent gate', not before['removed'] and not before['gate'] and mid['gate'] and not mid['removed'] and after['removed'] and ph == {'gate': True, 'aph': '0912345678'}, f'opened: {before}; tapped Open: {mid}; after PIN: {after}; number change: {ph}')
+    # a link in the address bar fills the inbox but does not apply it
+    code = await pg.evaluate("()=>{const F=S.fam;const p={t:'g',f:F.id,m:'a',id:'h1',gid:'gh',gt:'stars',v:30,ts:Date.now()};return 'SH1.'+b64e({p,s:sign(F.k,p)})}")
+    await pg.goto('about:blank'); await pg.goto(URL + '#' + code); await pg.wait_for_timeout(2500)
+    hl = await pg.evaluate("()=>({inbox:!!document.getElementById('fmT'),applied:S.fam.g.some(g=>g.id==='gh'),hash:location.hash})")
+    rec('1A.2/N6', 'Opening a family link shows it for confirmation; nothing changes until someone taps Open', hl['inbox'] and not hl['applied'] and hl['hash'] == '', json.dumps(hl))
+    await pg._c.close()
+
+PKG = {'a1': a1, 'a2': a2}
+
+async def main():
+    only = os.environ.get('ONLY', ' '.join(PKG)).split()
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=CHROME)
+        for k in only:
+            try: await PKG[k](b)
+            except Exception as ex:
+                import traceback; traceback.print_exc(); rec(k, 'harness error', 'ERROR', str(ex)[:300])
+        ver = b.version; await b.close()
+    old = {}
+    pth = os.path.join(ROOT, 'tests', 'phase1a_report.json')
+    if os.path.exists(pth) and os.environ.get('ONLY'):
+        old = {r['package'] + r['test']: r for r in json.load(open(pth))['results']}
+    for r in OUT: old[r['package'] + r['test']] = r
+    json.dump({'when': time.strftime('%Y-%m-%d %H:%M'), 'browser': 'Chromium ' + ver + ' headless', 'seeds': SEEDS, 'results': list(old.values())}, open(pth, 'w'), indent=1, ensure_ascii=False)
+    bad = [r for r in OUT if r['status'] not in ('PASS', 'ACCEPTED RISK')]
+    print(f"\n{len(OUT) - len(bad)} of {len(OUT)} passed")
+    sys.exit(1 if bad else 0)
+asyncio.run(main())

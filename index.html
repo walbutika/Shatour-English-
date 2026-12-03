@@ -312,12 +312,84 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today=()=>dkey(new Date());
 
-/* ================= SAVE ================= */
+/* ================= SAVE (Phase 1A.1: protected loading, recovery copies, save-failure warning) ================= */
 const SK='shatour-english-1';
+const SV=3; /* save format version. 1 = before v2 rules, 2 = v2 flag, 3 = checked and repaired by normState */
+const SK_LAST=SK+'.lastgood', SK_REC=SK+'.recovery', SK_PEND=SK+'.pending';
 const DEF={lang:'ar',g:null,name:'',pts:0,total:0,owned:{},look:null,badges:{},lessons:{},pin:'',goal:{target:0,reward:''},log:{},tut:0,st:{correct:0,wrong:0,lessons:0,perfect:0,streak:0,best:0,last:'',days:0,spent:0,listen:0,outfit:0,moves:0,shares:0,goals:0,tickle:0,spell:0,match:0,listenOk:0,early:0,night:0,weekend:0,speedy:0,comeback:0,lastStars:3},weak:{}};
-let S;try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
-S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});if(S.st&&S.st.freeze==null){S.st=S.st||{};}S.st=Object.assign({},DEF.st,S.st||{});S.goal=Object.assign({target:0,reward:''},S.goal||{});if(S.st.freeze==null)S.st.freeze=1;if(!S.v2){S.v2=1;if(S.st.speedy&&!S.st.pstreak)S.st.speedy=0;if(S.goal&&S.goal.target)S.goal.target=Math.round(S.goal.target/2);}
-const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const badKey=k=>k==='__proto__'||k==='constructor'||k==='prototype';
+/* a number from a number or a numeric string, kept inside [lo,hi]; undefined when it cannot be read */
+function nOK(v,lo,hi){if(typeof v==='boolean')v=+v;if(typeof v==='string'&&v.trim()!==''&&isFinite(+v))v=+v;if(typeof v!=='number'||!isFinite(v))return undefined;return Math.min(hi,Math.max(lo,v))}
+/* Check every part of a save and repair only what is broken. Unknown fields are kept untouched.
+   Returns {s: the repaired state, rep: list of repaired fields}. Never throws. */
+function normState(raw){const rep=[],D=JSON.parse(JSON.stringify(DEF));
+ if(!isObj(raw)){if(raw!=null)rep.push('whole save');return{s:D,rep}}
+ const s={};Object.keys(raw).forEach(k=>{if(!badKey(k))s[k]=raw[k]});
+ const fix=(k,v)=>{rep.push(k);return v};
+ const map=(k,each)=>{let o=s[k];if(o==null){s[k]={};return}if(Array.isArray(o)&&!o.length){s[k]=fix(k,{});return}
+  if(!isObj(o)){s[k]=fix(k,{});return}const r={};let bad=0;Object.keys(o).forEach(x=>{if(badKey(x)){bad++;return}const v=each(o[x],x);if(v===undefined)bad++;else r[x]=v});if(bad)rep.push(k+' ('+bad+' entries)');s[k]=r};
+ const num=(o,k,lo,hi,def,path)=>{const v=nOK(o[k],lo,hi);if(v===undefined){if(o[k]!=null)rep.push(path||k);o[k]=def}else{if(v!==o[k])rep.push(path||k);o[k]=v}};
+ if(s.lang!=='ar'&&s.lang!=='en')s.lang=s.lang==null?'ar':fix('lang','ar');
+ if(s.g!=='boy'&&s.g!=='girl')s.g=s.g==null?null:fix('g',null);
+ if(typeof s.name!=='string')s.name=s.name==null?'':fix('name',typeof s.name==='number'?String(s.name):'');s.name=s.name.slice(0,40);
+ if(typeof s.pin!=='string'||!/^(\d{4})?$/.test(s.pin))s.pin=s.pin==null?'':fix('pin',/^\d{4}$/.test(String(s.pin))?String(s.pin):'');
+ num(s,'tut',0,1,0);
+ map('owned',v=>v?1:undefined);map('badges',v=>v===true?1:nOK(v,0,1e14));map('lessons',v=>{const n=nOK(v,0,3);return n===undefined?undefined:Math.round(n)});
+ map('weak',v=>nOK(v,0,1e6));map('gbest',v=>nOK(v,0,1e9));
+ map('mast',v=>{if(!isObj(v))return undefined;const l=nOK(v.l,0,5),d=nOK(v.d,0,1e14);return l===undefined?undefined:Object.assign({},v,{l:Math.round(l),d:d||0})});
+ map('log',v=>{if(!isObj(v))return undefined;const r={};['pts','sec','les'].forEach(k=>{r[k]=nOK(v[k],0,1e9)||0});return r});
+ if(!isObj(s.st))s.st=s.st==null?{}:fix('st',{});
+ const st=Object.assign({},DEF.st);Object.keys(s.st).forEach(k=>{if(!badKey(k))st[k]=s.st[k]});s.st=st;
+ Object.keys(st).forEach(k=>{if(k==='last'){if(typeof st.last!=='string')st.last=fix('st.last','');return}num(st,k,0,1e9,DEF.st[k]||0,'st.'+k)});
+ if(!isObj(s.goal))s.goal=s.goal==null?{target:0,reward:''}:fix('goal',{target:0,reward:''});
+ num(s.goal,'target',0,1e6,0,'goal.target');if(typeof s.goal.reward!=='string')s.goal.reward=s.goal.reward==null?'':fix('goal.reward',String(s.goal.reward));
+ /* stars: spendable (pts) and lifetime (total). If one is unreadable, rebuild it from the other and the stars spent. */
+ const P=nOK(s.pts,0,1e9),T=nOK(s.total,0,1e9);
+ if(P===undefined&&T===undefined){if(s.pts!=null)rep.push('pts');if(s.total!=null)rep.push('total');s.pts=0;s.total=0}
+ else if(P===undefined){s.pts=fix('pts',Math.max(0,T-st.spent));s.total=T}
+ else if(T===undefined){s.pts=P;s.total=s.total==null&&!P?0:fix('total',P+st.spent)}
+ else{if(P!==s.pts)rep.push('pts');if(T!==s.total)rep.push('total');s.pts=Math.round(P);s.total=Math.round(T)}
+ if(s.look!=null&&!isObj(s.look))s.look=fix('look',null);
+ if(isObj(s.look))Object.keys(s.look).forEach(k=>{if(badKey(k)||typeof s.look[k]!=='string'&&!(k==='skin'&&typeof s.look[k]==='number')){delete s.look[k];rep.push('look.'+k)}});
+ ['hist','lg'].forEach(k=>{if(s[k]!=null&&!Array.isArray(s[k]))s[k]=fix(k,[])});
+ if(Array.isArray(s.hist)){const h=s.hist.filter(x=>isObj(x)&&nOK(x.t,0,1e14)!==undefined);if(h.length!==s.hist.length)rep.push('hist');s.hist=h.slice(-400)}
+ if(Array.isArray(s.lg)){const h=s.lg.filter(x=>isObj(x)&&typeof x.id==='string');if(h.length!==s.lg.length)rep.push('lg');s.lg=h}
+ ['dq','gd'].forEach(k=>{if(s[k]!=null&&!(isObj(s[k])&&typeof s[k].d==='string'))delete s[k]}); /* daily data: rebuilt each day */
+ if(s.dq&&!(Array.isArray(s.dq.q)&&isObj(s.dq.c)))delete s.dq;
+ ['bkAt','gift','v2'].forEach(k=>{if(s[k]!=null&&nOK(s[k],0,1e14)===undefined){delete s[k];rep.push(k)}});
+ if(s.revDay!=null&&typeof s.revDay!=='string')delete s.revDay;
+ if(s.fam!=null){const F=s.fam;if(!isObj(F)||typeof F.k!=='string'||typeof F.id!=='string')s.fam=fix('fam',null);
+  else{['m','rev','seen'].forEach(k=>{if(!isObj(F[k]))F[k]=fix('fam.'+k,{})});if(!Array.isArray(F.g))F.g=fix('fam.g',[]);F.g=F.g.filter(g=>isObj(g)&&typeof g.id==='string')}}
+ return{s,rep}}
+/* keep up to 3 untouched copies of a save before anything replaces it */
+function keepRecovery(txt,why){if(txt==null)return;try{let L=[];try{L=JSON.parse(localStorage.getItem(SK_REC))||[]}catch(e){}if(!Array.isArray(L))L=[];
+ if(L.some(x=>x&&x.data===txt))return;L.push({t:Date.now(),why:String(why).slice(0,200),data:txt});localStorage.setItem(SK_REC,JSON.stringify(L.slice(-3)))}catch(e){try{sessionStorage.setItem(SK_REC,JSON.stringify([{t:Date.now(),why,data:txt}]))}catch(e2){}}}
+let LOADINFO={from:'new',rep:[],ver:0};
+function loadState(){let txt=null,raw,from='new';
+ try{txt=localStorage.getItem(SK)}catch(e){LOADINFO.storageBlocked=1}
+ if(txt!=null){from='main';try{raw=JSON.parse(txt)}catch(e){raw=undefined;keepRecovery(txt,'unreadable save');from='lastgood';try{raw=JSON.parse(localStorage.getItem(SK_LAST))}catch(e2){raw=undefined}if(raw==null)from='unreadable'}}
+ /* progress that could not be written last time (storage full) but survived in this tab */
+ try{const p=JSON.parse(sessionStorage.getItem(SK_PEND));if(isObj(p)&&(!isObj(raw)||(nOK(p.ts,0,1e14)||0)>(nOK(raw.ts,0,1e14)||0))){raw=p;from='pending'}}catch(e){}
+ const ver=isObj(raw)?(nOK(raw.sv,0,99)||(raw.v2?2:1)):0;
+ const r=normState(raw);if(r.rep.length&&txt!=null)keepRecovery(txt,'repaired: '+r.rep.join(', '));
+ LOADINFO={from,rep:r.rep,ver};return r.s}
+let S=loadState();
+if(!S.v2){S.v2=1;if(S.st.speedy&&!S.st.pstreak)S.st.speedy=0;if(S.goal&&S.goal.target)S.goal.target=Math.round(S.goal.target/2);}
+if(S.st.freeze==null)S.st.freeze=1;S.sv=SV;
+/* Saving. A failed save keeps the progress in memory, warns, and retries; nothing already stored is overwritten with less. */
+let SAVEFAIL=0,saveRT=null,lastGoodAt=0;
+function saveRaw(){S.ts=Date.now();const j=JSON.stringify(S);localStorage.setItem(SK,j);return j}
+function save(){let j;try{j=saveRaw()}catch(e){j=null}
+ if(j){if(SAVEFAIL){SAVEFAIL=0;saveWarn(false)}try{sessionStorage.removeItem(SK_PEND)}catch(e){}
+  if(Date.now()-lastGoodAt>20000){try{localStorage.setItem(SK_LAST,j);lastGoodAt=Date.now()}catch(e){}}return true}
+ SAVEFAIL++;try{sessionStorage.setItem(SK_PEND,JSON.stringify(S))}catch(e){}saveWarn(true);clearTimeout(saveRT);saveRT=setTimeout(save,Math.min(30000,3000*SAVEFAIL));return false}
+function saveWarn(on){let b=document.getElementById('saveWarn');if(!on){if(b)b.remove();return}if(b||!document.body)return;
+ b=document.createElement('div');b.id='saveWarn';b.setAttribute('role','alert');
+ b.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#fff3cd;color:#5a3a00;border:3px solid #e0a800;border-radius:16px;padding:10px 12px;font:700 15px Tajawal,Fredoka,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center';
+ b.innerHTML=`<span style="font-size:26px">⚠️</span><span style="flex:1">${S.lang==='en'?'Your progress could not be saved — the phone storage may be full. Don\'t close the game. We will keep trying.':'ما قدرناش نحفظو تقدّمك — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وبنعاودو نحاولو.'}</span><button id="saveTry" style="font:inherit;border:0;border-radius:12px;padding:8px 10px;background:#e0a800;color:#2b1a00;min-height:44px">${S.lang==='en'?'Try again':'عاود'}</button>`;
+ document.body.append(b);b.querySelector('#saveTry').onclick=()=>save()}
+addEventListener('pagehide',()=>save());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 
 /* ================= LANGUAGE ================= */
 const AR=()=>S.lang!=='en';
@@ -967,7 +1039,7 @@ function weekPts(){let s=0;const now=new Date();for(let i=0;i<7;i++){const d=new
 function weekKey(){const d=new Date(),o=new Date(d.getFullYear(),0,1);return d.getFullYear()+'w'+Math.floor((d-o)/6048e5)}
 function checkGoal(){checkFam();if(!S.goal.target)return;const wk=weekKey();if(S.goal.hit===wk)return;if(weekPts()>=S.goal.target){S.goal.hit=wk;S.st.goals++;save();
  queueModal(()=>{setTimeout(()=>{sWin();confetti(60)},100);return`<div style="font-size:70px">🎯</div><h2 style="margin:4px 0;color:#5a2a82">${tx('وصلت للهدف الأسبوعي!','Weekly goal reached!')}</h2><div>${tx(`جمعت ${S.goal.target} ⭐ هالأسبوع!`,`You earned ${S.goal.target} ⭐ this week!`)}</div>${S.goal.reward?`<div style="margin:10px 0;font-size:22px">🎁 ${tx('جايزتك:','Your reward:')} <b>${esc(S.goal.reward)}</b></div>`:''}<button class="btn gr" style="margin-top:10px" onclick="goalSend()">📲 ${tx('ابعث لماما وبابا!','Tell mum and dad!')}</button>`},tx('سكّر','Close'))}}
-function goalSend(){const t=`🎉 ${tx(`${S.name} وصل للهدف الأسبوعي في شطور إنجليزي!`,`${S.name} reached the weekly goal in Shatour English!`)}
+function goalSend(){const t=`🎉 ${tx(`${kidName()} وصل للهدف الأسبوعي في شطور إنجليزي!`,`${kidName()} reached the weekly goal in Shatour English!`)}
 ⭐ ${weekPts()} / ${S.goal.target}${S.goal.reward?`
 🎁 ${tx('الجايزة:','Reward:')} ${S.goal.reward}`:''}
 ${tx('(تقدروا تتأكدوا من «للوالدين» في اللعبة)','(You can check it in the "Parents" page in the game)')}`;waOpen((S.fam&&S.fam.aph)||'',t)}
@@ -1012,7 +1084,7 @@ function onboard(){
  <button class="hb" id="pg" style="padding:6px"><div style="width:100%">${avW(g)}</div><b style="font-size:24px">${tx('شطورة','Shatoura')}</b><small>${tx('بنت','Girl')}</small></button></div>
  <button class="btn wh" id="obPar" style="margin-top:16px;font-size:17px">👨‍👩‍👦 ${tx('أنا ولي أمر — لوحة العيلة','I\'m a parent — Family panel')}</button>
  <button class="btn wh" id="obBk" style="margin-top:8px;font-size:15px;background:transparent;box-shadow:none;color:#fff;text-decoration:underline">♻️ ${tx('عندي نسخة احتياطية','I have a backup')}</button></div>`;
- $('#obPar').onclick=remote;$('#obBk').onclick=bkRestore;
+ $('#obPar').onclick=()=>parentGate('family',remote);$('#obBk').onclick=bkRestore;
  $('#langB').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();onboard()};
  const go=gg=>{S.g=gg;S.look=DEFLOOK(gg);freeOwn();save();
   $('#app').innerHTML=`<div class="pad"><div class="h2" style="margin-top:20px">${tx('شن اسمك؟','What\'s your name?')}</div><div style="width:60%;margin:0 auto">${avW(S.look,'wave')}</div><div class="card"><input class="inp" id="nm" maxlength="14" placeholder="${tx('اكتب اسمك','Your name')}" style="text-align:center;font-size:22px" autocomplete="off"><button class="btn" id="ok" style="margin-top:8px">${tx('يلا نبدوا! 🚀','Let\'s go! 🚀')}</button></div></div>`;
@@ -1055,6 +1127,7 @@ function welcome(){setTimeout(()=>queueModal(()=>`<div style="font-size:60px">�
 /* ================= HOME ================= */
 const HELLO=()=>AR()?[`يلا ${esc(S.name)}، نتعلّموا! 📚`,'اضغط عليّ تشوف حركتي! 🕺','كمّل درس واجمع نجوم ⭐',`برافو ${batal()}! 💪`,'شوف الستايل متاعي! 😎','يلا نجمعوا أوسمة! 🏅']:[`Yalla ${esc(S.name)}! Let's learn! 📚`,'Tap me to see my move! 🕺','Finish a lesson, earn stars ⭐',`Bravo ${batal()}! 💪`,'Look at my style! 😎',"Let's get more badges! 🏅"];
 function home(){
+ gateLock();
  window.scrollTo(0,0);const L=S.look,nb=BADGES.filter(b=>S.badges[b.id]).length;
  const played=S.log[today()]&&S.log[today()].les;const wk=weekPts(),gp=S.goal.target?Math.min(100,wk/S.goal.target*100):0;
  $('#app').innerHTML=`<div class="pad">${topbar(0,1)}${speechOK()?'':noVoiceMsg()}${stageHTML(L)}
@@ -1258,14 +1331,14 @@ function finishLesson(){
 }
 
 /* ================= SHARE CARD ================= */
-async function shareCard(badgeId){
+async function shareCardMake(badgeId,withName){
  const L=S.look,cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#9c6cff');g.addColorStop(1,'#4a2aa8');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  const img=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
  const rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
  const bi=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=ART.bg[L.bg]||ART.bg.tripoli});x.save();rr(90,150,900,820,60);x.clip();if(bi)x.drawImage(bi,90,110,900,900);x.restore();
  await drawAvatar(x,L,330,200,420);
- x.textAlign='center';x.direction=AR()?'rtl':'ltr';x.fillStyle='#fff';x.font='bold 64px Tajawal, Fredoka, Arial';x.fillText(S.name||NM(),540,100);
+ x.textAlign='center';x.direction=AR()?'rtl':'ltr';x.fillStyle='#fff';x.font='bold 64px Tajawal, Fredoka, Arial';x.fillText(withName&&S.name?S.name:tx('شطور إنجليزي','Shatour English'),540,100);
  const ti=ITEM['title:'+L.title]||{rar:'common'};x.font='bold 40px Tajawal, Fredoka, Arial';const tn=titleName(L.title);const tw=x.measureText(tn).width+50;x.fillStyle=RARC[ti.rar];rr(540-tw/2,880,tw,64,32);x.fill();x.fillStyle='#fff';x.fillText(tn,540,926);
  x.fillStyle='rgba(255,255,255,.95)';rr(90,1000,900,250,40);x.fill();
  x.fillStyle='#5a2a82';x.font='bold 46px Tajawal, Fredoka, Arial';x.fillText(`${tx('المستوى','Level')} ${lvlOf(S.total)}  ·  ⭐ ${S.total}  ·  🏅 ${Object.keys(S.badges).length}`,540,1070);
@@ -1274,26 +1347,112 @@ async function shareCard(badgeId){
   if(FR){const fi=await new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>r(null);m.src=FR[0]});if(fi){const h=130,w=h*FR[5],ox=cx+(130-w)/2;x.drawImage(fi,ox,1100,w,h);x.font=`${Math.round(h*FR[4]*.62)}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(B.ico,ox+w*(FR[1]+FR[3]/2),1100+h*(FR[2]+FR[4]/2));x.textBaseline='alphabetic'}continue}
   const s=badgeSVG(B);const svg=s.slice(s.indexOf('<svg'),s.indexOf('</svg>')+6).replace('<svg ','<svg width="130" height="130" ');const b2=await img(svg);if(b2)x.drawImage(b2,cx,1100,130,130)}
  x.fillStyle='#fff';x.font='bold 36px Tajawal, Fredoka, Arial';x.fillText(tx('شطور إنجليزي ⭐ Shatour English','Shatour English ⭐ شطور'),540,1310);
- S.st.shares++;save();checkBadges();
- cv.toBlob(async blob=>{const file=new File([blob],'shatour-card.png',{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){}
-  const u=URL.createObjectURL(blob);const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${tx('كرتي 📸','My card 📸')}</h2><img src="${u}" style="width:100%;border-radius:16px"><div style="margin:8px 0;color:#8a7a99;font-size:14px">${tx('اضغط على الصورة مطوّل باش تحفظها أو تبعثها','Press and hold the picture to save or share it')}</div><button class="btn" id="cl">${tx('تمام','OK')}</button></div>`;document.body.append(d);d.querySelector('#cl').onclick=()=>d.remove()},'image/png');
-}
-
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+/* sharing the card: grown-up gate, then a preview; the name is off unless the parent ticks it */
+function shareCard(badgeId){parentGate('share',async()=>{let withName=false;const d=document.createElement('div');d.className='modal gateUse';document.body.append(d);let blob=null,u='';
+ const draw=async()=>{d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${tx('هذا الكرت اللي بيتشارك','This is the card that will be shared')}</h2><div style="min-height:120px;display:grid;place-items:center">⏳</div></div>`;
+  blob=await shareCardMake(badgeId,withName);if(u)URL.revokeObjectURL(u);u=URL.createObjectURL(blob);
+  d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${tx('هذا الكرت اللي بيتشارك','This is the card that will be shared')}</h2><img src="${u}" alt="${tx('كرت شطور','Shatour card')}" style="width:100%;border-radius:16px">
+  <label style="display:flex;gap:10px;align-items:center;margin:8px 0;font-size:16px;color:#2b1d3a"><input type="checkbox" id="scN" ${withName?'checked':''} style="width:24px;height:24px">${tx('حط اسم الطفل في الكرت','Show the child\'s name on the card')}</label>
+  <div class="row2"><button class="btn gr" id="scGo">📤 ${tx('شارك','Share')}</button><button class="btn gy" id="scX">${tx('إلغاء','Cancel')}</button></div><div id="scTip" style="margin-top:6px;color:#5f4f73;font-size:14px"></div></div>`;
+  d.querySelector('#scX').onclick=()=>d.remove();d.querySelector('#scN').onchange=e=>{withName=e.target.checked;draw()};
+  d.querySelector('#scGo').onclick=async()=>{S.st.shares++;save();checkBadges();const file=new File([blob],'shatour-card.png',{type:'image/png'});
+   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});d.remove();return}}catch(e){}
+   d.querySelector('#scTip').textContent=tx('اضغطوا على الصورة مطوّل باش تحفظوها أو تبعثوها','Press and hold the picture to save or share it')}};
+ draw()})}
 /* ================= PARENTS (always Arabic-first) ================= */
-function parent(setup){
- let entry='',first=!S.pin,confirmPin='';
- const draw=msg=>{$('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="card" style="margin-top:14px;text-align:center"><div style="font-size:50px">👨‍👩‍👦</div><h2 style="margin:4px 0;color:#5a2a82">${tx('صفحة الوالدين','For parents')}</h2>
-  <div style="font-size:17px">${first?(confirmPin?tx('عاود نفس الرقم السري','Repeat the PIN'):tx('اختاروا رقم سري من 4 أرقام — باش الطفل ما يدخلش هنا','Choose a 4-digit PIN so the child can\'t open this page')):tx('دخّلوا الرقم السري','Enter your PIN')}</div>
-  <div class="pin">${[0,1,2,3].map(i=>`<i class="${entry.length>i?'f':''}"></i>`).join('')}</div><div style="color:#e04a5a;min-height:22px">${msg||''}</div><div class="pad3" dir="ltr">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div></div></div>`;
-  $('#back').onclick=home;
-  $$('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();if(k==='⌫')entry=entry.slice(0,-1);else if(entry.length<4)entry+=k;
-   if(entry.length===4){if(first){if(!confirmPin){confirmPin=entry;entry='';return draw()}if(entry===confirmPin){S.pin=entry;save();return dash(setup)}confirmPin='';entry='';return draw(tx('الرقمين مش زي بعض، عاودوا','PINs did not match'))}
-    if(entry===S.pin)return dash(setup);entry='';return draw(tx('الرقم غلط','Wrong PIN'))}draw()})};
- draw()}
+/* ================= PARENT GATE (Phase 1A.2) =================
+   One gate for everything a child should not do alone: the parents page, PIN setup and recovery, family settings,
+   sharing cards, sending reports or any message, and every link that leaves the game (WhatsApp now; Facebook or
+   Messenger later must also use openExternal). With a PIN: the PIN. Without a PIN: an adult question.
+   5 wrong answers lock it for 1 minute, then 2, 4 ... up to 1 hour; the lock survives closing the game.
+   Once open, it stays open only while an adult keeps using it: 2 minutes idle or leaving the parents area locks it. */
+const GK='shatour-gate',GATE_IDLE=120000,EXT_OK=/^https:\/\/(wa\.me|api\.whatsapp\.com|(www\.|m\.)?facebook\.com|m\.me)\//;
+let GATE_UNTIL=0,GATE_ACT=0,GMEM={};
+function gGet(){let o={};try{o=JSON.parse(localStorage.getItem(GK))||{}}catch(e){}if(!isObj(o))o={};return{n:Math.max(nOK(o.n,0,1e6)||0,GMEM.n||0),until:Math.max(nOK(o.until,0,1e14)||0,GMEM.until||0)}}
+function gPut(o){GMEM=o;try{localStorage.setItem(GK,JSON.stringify(o))}catch(e){}}
+const gLockLeft=()=>Math.max(0,gGet().until-Date.now());
+function gFail(){const o=gGet();o.n++;if(o.n>=5)o.until=Date.now()+Math.min(3600e3,60e3*Math.pow(2,o.n-5));gPut(o)}
+function gPass(){gPut({n:0,until:0});GATE_ACT=Date.now();GATE_UNTIL=GATE_ACT+GATE_IDLE}
+const gateOpen=()=>GATE_UNTIL>Date.now()&&Date.now()-GATE_ACT<GATE_IDLE;
+function gateLock(){GATE_UNTIL=0}
+addEventListener('pointerdown',()=>{if(gateOpen()){GATE_ACT=Date.now();GATE_UNTIL=GATE_ACT+GATE_IDLE}},true);
+setInterval(()=>{if(GATE_UNTIL&&!gateOpen()){GATE_UNTIL=0;if(document.getElementById('cpin')||document.querySelector('.gateUse')){document.querySelectorAll('.modal').forEach(m=>m.remove());home()}}},3000);
+const AR_N=['','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','احداش','اثناش','ثلطاش','أربعطاش','خمسطاش','سطاش','سبعطاش','ثمنطاش','تسعطاش'];
+const EN_N=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const WHY={parents:['صفحة الوالدين','Parents page'],share:['مشاركة كرت الطفل','Sharing your child\'s card'],whatsapp:['إرسال رسالة على واتساب','Sending a WhatsApp message'],link:['فتح رابط برّا اللعبة','Opening a link outside the game'],family:['إعدادات العيلة','Family settings'],pin:['تغيير الرقم السري','Changing the PIN']};
+/* parentGate(why, onPass): runs onPass only after an adult passes. */
+function parentGate(why,onPass){if(gateOpen()){GATE_ACT=Date.now();return onPass()}
+ const w=WHY[why]||WHY.parents;document.querySelectorAll('.modal.gate').forEach(m=>m.remove());
+ const d=document.createElement('div');d.className='modal gate';d.setAttribute('role','dialog');d.setAttribute('aria-label',tx('للكبار فقط','Grown-ups only'));
+ let mode=S.pin?'pin':'adult',entry='',q=null,need=1,msg='',recov=false;
+ const newQ=()=>{const a=12+Math.floor(Math.random()*8),b=3+Math.floor(Math.random()*7);q={a,b,ans:a*b}};
+ const close=()=>d.remove();
+ const draw=()=>{const lock=gLockLeft();const sec=Math.ceil(lock/1000);
+  const title=mode==='pin'?tx('دخّلوا الرقم السري','Enter your PIN'):tx(`سؤال للكبار: قدّاش ${AR_N[q.a]} ضرب ${AR_N[q.b]}؟`,`Grown-ups: what is ${EN_N[q.a]} times ${EN_N[q.b]}?`);
+  d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔒</div><h2 style="margin:2px 0;color:#5a2a82">${tx('للكبار فقط','Grown-ups only')}</h2>
+  <div style="font-size:15px;color:#5f4f73">${tx(w[0],w[1])}</div>
+  ${lock?`<div id="gLock" role="status" style="margin:14px 0;font-size:18px;font-weight:700;color:#b3261e">${tx(`محاولات غلط برشا. استنّوا ${sec} ثانية`,`Too many wrong tries. Wait ${sec} seconds`)}</div>`:
+  `<div id="gQ" style="font-size:19px;font-weight:700;margin:10px 0">${title}</div>
+  <div class="pin">${(mode==='pin'?[0,1,2,3]:[0,1,2]).map(i=>`<i class="${entry.length>i?'f':''}"></i>`).join('')}</div><div id="gMsg" role="alert" style="color:#b3261e;min-height:22px">${msg}</div>
+  <div class="pad3" dir="ltr">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?(mode==='adult'?`<button data-k="ok" aria-label="${tx('تأكيد','OK')}">✔</button>`:'<span></span>'):`<button data-k="${k}" aria-label="${k==='⌫'?tx('امسح','Delete'):k}">${k}</button>`).join('')}</div>`}
+  ${mode==='pin'&&!lock?`<button class="btn gy" id="gForgot" style="margin-top:8px;font-size:15px">${tx('نسيت الرقم السري','Forgot PIN')}</button>`:''}
+  <button class="btn gy" id="gX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
+  d.querySelector('#gX').onclick=close;
+  if(lock){setTimeout(()=>{if(d.isConnected)draw()},1000);return}
+  const fg=d.querySelector('#gForgot');if(fg)fg.onclick=()=>{mode='adult';need=2;recov=true;entry='';msg=tx('باش تغيّروا الرقم السري جاوبوا على سؤالين','Answer two questions to set a new PIN');newQ();draw()};
+  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';
+   if(k==='⌫'){entry=entry.slice(0,-1);return draw()}
+   if(mode==='pin'){if(entry.length<4)entry+=k;if(entry.length<4)return draw();
+    if(entry===S.pin){close();gPass();return onPass()}gFail();entry='';msg=tx('الرقم غلط','Wrong PIN');return draw()}
+   if(k!=='ok'){if(entry.length<3)entry+=k;return draw()}
+   if(+entry===q.ans){need--;entry='';if(need>0){newQ();return draw()}
+    close();gPass();if(recov||(!S.pin&&why==='parents'))return pinSetup(onPass);return onPass()}
+   gFail();entry='';newQ();msg=tx('الجواب غلط','Wrong answer');draw()})};
+ if(mode==='adult')newQ();document.body.append(d);draw()}
+/* choose a new PIN (only reachable through the gate). Progress is never touched. */
+function pinSetup(done){if(!gateOpen())return parentGate('pin',()=>pinSetup(done));
+ const d=document.createElement('div');d.className='modal gate gateUse';let entry='',first='',msg='';
+ const draw=()=>{d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔑</div><h2 style="margin:2px 0;color:#5a2a82">${first?tx('عاودوا نفس الرقم','Repeat the PIN'):tx('اختاروا رقم سري من 4 أرقام','Choose a 4-digit PIN')}</h2>
+  <div style="font-size:15px;color:#5f4f73">${tx('باش الطفل ما يدخلش لصفحة الوالدين ولا يبعث رسايل','So the child can\'t open the parents page or send messages')}</div>
+  <div class="pin">${[0,1,2,3].map(i=>`<i class="${entry.length>i?'f':''}"></i>`).join('')}</div><div role="alert" style="color:#b3261e;min-height:22px">${msg}</div>
+  <div class="pad3" dir="ltr">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" aria-label="${k==='⌫'?tx('امسح','Delete'):k}">${k}</button>`).join('')}</div>
+  <button class="btn gy" id="psX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
+  d.querySelector('#psX').onclick=()=>d.remove();
+  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(k==='⌫')entry=entry.slice(0,-1);else if(entry.length<4)entry+=k;
+   if(entry.length===4){if(!first){first=entry;entry=''}else if(entry===first){S.pin=entry;save();d.remove();return done&&done()}else{first='';entry='';msg=tx('الرقمين مش زي بعض، عاودوا','PINs did not match')}}draw()})};
+ document.body.append(d);draw()}
+/* every link that leaves the game goes through here */
+function openExternal(url){if(!EXT_OK.test(url))return false;if(!gateOpen())return parentGate('link',()=>openExternal(url));
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();return true}
+/* show exactly what will be sent before it leaves the game */
+function extPreview(title,text,onSend){const d=document.createElement('div');d.className='modal gateUse';
+ d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${title}</h2><div dir="auto" style="white-space:pre-wrap;text-align:start;background:#f4eeff;border-radius:14px;padding:10px;max-height:46vh;overflow:auto;font-size:15px;color:#2b1d3a">${esc(text)}</div>
+ <div class="row2" style="margin-top:10px"><button class="btn gr" id="epGo">${tx('ابعث','Send')}</button><button class="btn gy" id="epX">${tx('إلغاء','Cancel')}</button></div></div>`;
+ document.body.append(d);d.querySelector('#epX').onclick=()=>d.remove();d.querySelector('#epGo').onclick=()=>{d.remove();onSend()}}
+/* the child's name is left out of anything shared unless a parent turns it on */
+const kidName=()=>S.shareName&&S.name?S.name:tx('بطلنا الصغير','our little learner');
+/* ================= FAMILY LINKS ARE UNTRUSTED (N6) =================
+   A family message can arrive from anyone (a link, a pasted text). Before the game reads it:
+   size limit, only known message types, numbers must be numbers, text short and free of < >, no hidden object keys.
+   A message that changes who is in the family or where reports go needs a grown-up (famSensitive). */
+const FAM_TYPES=['g','i','p','s','v','w','x'],FAM_NUM=['ts','v','wk','les','min','lv','st','bd','p','d','max','ap'];
+function famClean(x,depth,key){if(depth>6)return false;
+ if(x===null||typeof x==='boolean')return true;
+ if(typeof x==='number')return isFinite(x);
+ if(FAM_NUM.includes(key)&&typeof x==='string')return false;
+ if(typeof x==='string')return x.length<=600&&!/[<>]/.test(x);
+ if(Array.isArray(x))return x.length<=60&&x.every(v=>famClean(v,depth+1,''));
+ if(isObj(x)){const k=Object.keys(x);return k.length<=60&&k.every(n=>!badKey(n)&&n.length<=20&&famClean(x[n],depth+1,n))}
+ return false}
+function famValid(o){return isObj(o)&&isObj(o.p)&&FAM_TYPES.includes(o.p.t)&&(o.s==null||typeof o.s==='string'&&o.s.length<=64)&&famClean(o,0,'')}
+const famSensitive=o=>!!(o&&o.p&&(o.p.t==='v'||o.p.ro));
+
+function parent(setup){parentGate('parents',()=>dash(setup))}
 const PRESETS=[[150,'سهل','Easy','حوالي 3 دروس في الأسبوع','about 3 lessons a week','🙂'],[300,'متوسط','Medium','حوالي 5 إلى 6 دروس في الأسبوع','about 5–6 lessons a week','💪'],[500,'تحدّي','Challenge','حوالي درس كل يوم وزيادة','about a lesson every day','🔥']];
 const REWARDS=[['🍦','آيس كريم','Ice cream'],['🏖️','طلعة للبحر','A trip to the beach'],['🍕','بيتزا','Pizza night'],['🎮','وقت زيادة للعب','Extra game time'],['🎁','لعبة صغيرة','A small toy'],['📚','قصة قبل النوم','A bedtime story'],['🎡','طلعة للملاهي','Theme park trip'],['🍫','شوكولاتة','Chocolate']];
 function dash(focusGoal){
+ if(!gateOpen())return parent(focusGoal);
  window.scrollTo(0,0);const now=new Date();const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);days.push([d.toLocaleDateString(AR()?'ar-LY':'en-GB',{weekday:'short'}),S.log[dkey(d)]||{pts:0,sec:0,les:0}])}
  const mx=Math.max(50,...days.map(d=>d[1].pts)),wk=weekPts(),mins=Math.round(days.reduce((a,d)=>a+d[1].sec,0)/60),les=days.reduce((a,d)=>a+d[1].les,0);
  const acc=S.st.correct+S.st.wrong?Math.round(S.st.correct/(S.st.correct+S.st.wrong)*100):0;
@@ -1322,10 +1481,11 @@ function dash(focusGoal){
  <div class="card" style="margin-bottom:10px"><b>📊 ${tx('بشكل عام','Overall')}</b>
   <div class="stat"><span>${tx('المستوى','Level')}</span><b>${lvlOf(S.total)}</b></div><div class="stat"><span>${tx('كل النجوم اللي جمعها','Total stars earned')}</span><b>${S.total}</b></div><div class="stat"><span>${tx('دروس كمّلها','Lessons finished')}</span><b>${S.st.lessons}</b></div><div class="stat"><span>📚 ${tx('كلمات وحروف أتقنها','Words & letters mastered')}</span><b>${mastCount()}</b></div><div class="stat"><span>🌱 ${tx('قاعد يتعلّم فيها','Still learning')}</span><b>${learnCount()}</b></div><div class="stat"><span>${tx('دروس مختلفة','Different lessons')}</span><b dir="ltr">${Object.keys(S.lessons).length} / 24</b></div><div class="stat"><span>${tx('دروس بدون غلط','Perfect lessons')}</span><b>${S.st.perfect}</b></div><div class="stat"><span>${tx('إجابات صح','Correct answers')}</span><b>${S.st.correct} (${acc}%)</b></div><div class="stat"><span>${tx('أيام ورا بعض','Day streak')}</span><b>🔥 ${S.st.streak} (${tx('أحسن','best')} ${S.st.best})</b></div><div class="stat" style="border:0"><span>${tx('الأوسمة','Badges')}</span><b dir="ltr">🏅 ${Object.keys(S.badges).length}/${BADGES.length}</b></div></div>
  <div class="card" style="margin-bottom:10px"><b>🧠 ${tx('كلمات يحتاج يراجعها','Words to practise')}</b><div style="margin-top:6px">${weak.length?`<div style="font-size:14px;color:#8a7a99;margin-bottom:4px">${tx('هذي الكلمات اللي يغلط فيها أكثر. اضغطوا 🔊 وقولوها معاه — وهي ترجعله في «مراجعة اليوم».','The words they get wrong most. Tap 🔊 and say them together — they also come back in the daily review.')}</div>`+weak.map(([w,n])=>`<div class="stat"><span style="display:flex;align-items:center;gap:8px">${allW[w]?`<span class="wkp">${WP(allW[w])}</span>`:''}<span><b dir="ltr">${en(w)}</b> <span style="font-size:14px;color:#8a7a99">${allW[w]?allW[w].ar:''}</span></span></span><span><button class="say wkS" data-w="${esc(w)}">🔊</button> <b style="color:#e04a5a">✗ ${n}</b></span></div>`).join(''):`<div style="color:#8a7a99">${tx('مافيش كلمات صعبة لين توا 👍','No weak words yet 👍')}</div>`}</div></div>
- <a class="btn gr" id="wa" target="_blank" style="text-align:center;text-decoration:none;margin-bottom:10px">📲 ${tx('ابعث التقرير على واتساب','Send report on WhatsApp')}</a>
+ <a class="btn gr" id="wa" href="#" style="text-align:center;text-decoration:none;margin-bottom:10px">📲 ${tx('ابعث التقرير على واتساب','Send report on WhatsApp')}</a>
  <div class="card" style="margin-bottom:10px"><b>💾 ${tx('نسخة احتياطية','Backup')}</b><div style="font-size:14px;color:#8a7a99;margin:4px 0 8px">${tx('كل تقدّم الطفل محفوظ في هذا التلفون بس. احفظوا نسخة عندكم — لو تمسح اللعبة أو تبدّلوا التلفون، ترجعوه كله.','All progress is saved only on this phone. Keep a copy — if the game is cleared or you change phones, you can bring it all back.')}${S.bkAt?`<br>✅ ${tx('آخر نسخة:','Last backup:')} ${new Date(S.bkAt).toLocaleDateString(AR()?'ar-LY':'en-GB')}`:''}</div>
  <div class="row2"><button class="btn gr" id="bkWa" style="font-size:16px">📲 ${tx('ابعثها لروحي','Send to me')}</button><button class="btn wh" id="bkCp" style="font-size:16px">📋 ${tx('انسخ','Copy')}</button></div><button class="btn gy" id="bkIn" style="margin-top:8px;font-size:16px">♻️ ${tx('رجّع من نسخة','Restore a backup')}</button></div>
  <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="micT" ${S.noMic?'':'checked'} style="width:24px;height:24px"><span>🎤 ${tx('تمارين النطق (يقول الكلمة بصوته)','Speaking practice (say the word out loud)')}${canTalk()?'':`<br><small style="color:#8a7a99">${tx('هذا التلفون ما يدعمش فحص الصوت — الطفل يقول الكلمة ويأكّد بنفسه','This phone can\'t check speech — the child says it and confirms')}</small>`}</span></label>
+ <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="shN" ${S.shareName?'checked':''} style="width:24px;height:24px"><span>🪪 ${tx('حط اسم الطفل في التقارير والكروت اللي تتبعث','Include the child\'s name in reports and cards that are sent')}</span></label>
  <a href="privacy.html" target="_blank" rel="noopener" style="display:block;text-align:center;color:#fff;opacity:.85;margin:0 0 10px;font-size:14px">🔒 ${tx('سياسة الخصوصية — اللعبة ما تجمعش أي معلومات','Privacy policy — the game collects no data')}</a>
  <button class="btn wh" id="lng" style="margin-bottom:10px;font-size:16px">🌐 ${tx('غيّر لغة التطبيق إلى English','Switch app to Arabic (عربي)')}</button>
  <button class="btn gy" id="cpin" style="margin-bottom:10px;font-size:16px">🔑 ${tx('غيّر الرقم السري','Change PIN')}</button>
@@ -1336,12 +1496,12 @@ function dash(focusGoal){
  $$('.rw').forEach(b=>b.onclick=()=>{$('#gR').value=b.dataset.r;sTap()});
  $('#gS').onclick=()=>{if(!tgt){$('.pre').scrollIntoView({block:'center'});return}S.goal.target=tgt;S.goal.reward=$('#gR').value.trim();S.goal.hit='';save();sWin();confetti(30);
   queueModal(()=>`<div style="font-size:60px">🎯</div><h2 style="color:#5a2a82;margin:4px 0">${tx('تم حفظ الهدف!','Goal saved!')}</h2><div style="font-size:18px">${tx(`${tgt} ⭐ في الأسبوع`,`${tgt} ⭐ per week`)}${S.goal.reward?`<br>🎁 ${esc(S.goal.reward)}`:''}</div><div style="color:#8a7a99;margin-top:8px">${tx(`${nm} بيشوف الهدف في الصفحة الرئيسية. لما يوصل، التطبيق بيحتفل معاه 🎉`,`${nm} will see the goal on the home screen and celebrate when it's reached 🎉`)}</div>`,tx('تمام','OK'));window.onModalsDone=()=>dash()};
- const rep=AR()?`⭐ شطور إنجليزي — ${S.name}\n📅 هذا الأسبوع:\n• النجوم: ${wk}\n• الدروس: ${les}\n• الوقت: ${mins} دقيقة\n🏆 المستوى ${lvlOf(S.total)} · 🔥 ${S.st.streak} أيام ورا بعض · 🏅 ${Object.keys(S.badges).length} وسام\n✅ الإجابات الصح: ${acc}%\n${weak.length?'🧠 يراجع: '+weak.map(w=>w[0]).join('، '):'👍 مافيش كلمات صعبة'}\n${S.goal.target?`🎯 الهدف: ${wk}/${S.goal.target} ⭐${S.goal.reward?' ← '+S.goal.reward:''}`:''}`
-  :`⭐ Shatour English — ${S.name}\n📅 This week:\n• Stars: ${wk}\n• Lessons: ${les}\n• Time: ${mins} min\n🏆 Level ${lvlOf(S.total)} · 🔥 ${S.st.streak} day streak · 🏅 ${Object.keys(S.badges).length} badges\n✅ Accuracy: ${acc}%\n${weak.length?'🧠 Practise: '+weak.map(w=>w[0]).join(', '):'👍 No weak words'}\n${S.goal.target?`🎯 Goal: ${wk}/${S.goal.target} ⭐${S.goal.reward?' → '+S.goal.reward:''}`:''}`;
- $('#wa').href='https://wa.me/?text='+encodeURIComponent(rep);
+ const rep=AR()?`⭐ شطور إنجليزي — ${kidName()}\n📅 هذا الأسبوع:\n• النجوم: ${wk}\n• الدروس: ${les}\n• الوقت: ${mins} دقيقة\n🏆 المستوى ${lvlOf(S.total)} · 🔥 ${S.st.streak} أيام ورا بعض · 🏅 ${Object.keys(S.badges).length} وسام\n✅ الإجابات الصح: ${acc}%\n${weak.length?'🧠 يراجع: '+weak.map(w=>w[0]).join('، '):'👍 مافيش كلمات صعبة'}\n${S.goal.target?`🎯 الهدف: ${wk}/${S.goal.target} ⭐${S.goal.reward?' ← '+S.goal.reward:''}`:''}`
+  :`⭐ Shatour English — ${kidName()}\n📅 This week:\n• Stars: ${wk}\n• Lessons: ${les}\n• Time: ${mins} min\n🏆 Level ${lvlOf(S.total)} · 🔥 ${S.st.streak} day streak · 🏅 ${Object.keys(S.badges).length} badges\n✅ Accuracy: ${acc}%\n${weak.length?'🧠 Practise: '+weak.map(w=>w[0]).join(', '):'👍 No weak words'}\n${S.goal.target?`🎯 Goal: ${wk}/${S.goal.target} ⭐${S.goal.reward?' → '+S.goal.reward:''}`:''}`;
+ $('#wa').href='#';$('#wa').onclick=e=>{e.preventDefault();waOpen('',rep)};$('#shN').onchange=e=>{S.shareName=e.target.checked;save()};
  $$('.wkS').forEach(b=>b.onclick=()=>speak(b.dataset.w,.7));$('#micT').onchange=e=>{S.noMic=!e.target.checked;save()};bkBind();
  $('#lng').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();dash()};famBind();lgBind();
- $('#cpin').onclick=()=>{S.pin='';save();parent()};
+ $('#cpin').onclick=()=>pinSetup(()=>dash());
  $('#rst').onclick=()=>{const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><div style="font-size:50px">⚠️</div><h2 style="color:#5a2a82">${tx('تمسحوا كل شي؟','Erase everything?')}</h2><div>${tx('كل النجوم واللبسات والأوسمة بتنمسح.','All stars, items and badges will be deleted.')}</div><div class="row2" style="margin-top:12px"><button class="btn gy" id="n">${tx('لا','No')}</button><button class="btn" id="y" style="background:#e04a5a;box-shadow:0 5px 0 #a02a3a">${tx('إيه، امسح','Yes, erase')}</button></div></div>`;document.body.append(d);d.querySelector('#n').onclick=()=>d.remove();d.querySelector('#y').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}location.reload()}};
  if(focusGoal)setTimeout(()=>{$('#goalCard').scrollIntoView({block:'start',behavior:'smooth'})},200);
 }
@@ -1373,9 +1533,9 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/
 const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 function appUrl(){try{const u=location.href.split('#')[0];if(/^https?:/.test(u)&&!/claudeusercontent|localhost|127\.0/.test(u))return u}catch(e){}return''}
 function famLink(p,s){const code='SH1.'+b64e({p,s});const u=appUrl();return{code,link:u?u+'#'+code:''}}
-function parseFam(txt){const m=(txt||'').match(/SH1\.([A-Za-z0-9_-]+)/);if(!m)return null;try{return b64d(m[1])}catch(e){return null}}
+function parseFam(txt){if(typeof txt!=='string'||txt.length>20000)return null;const m=txt.match(/SH1\.([A-Za-z0-9_-]+)/);if(!m)return null;let o;try{o=b64d(m[1])}catch(e){return null}return famValid(o)?o:null}
 const waNum=n=>(n||'').replace(/[^0-9]/g,'').replace(/^00/,'').replace(/^0(9\d{8})$/,'218$1');
-function waOpen(num,text){const u='https://wa.me/'+(num?waNum(num):'')+'?text='+encodeURIComponent(text);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+function waOpen(num,text){parentGate('whatsapp',()=>extPreview(tx('هذا اللي بيتبعث على واتساب','This will be sent on WhatsApp'),text,()=>openExternal('https://wa.me/'+(num?waNum(num):'')+'?text='+encodeURIComponent(text))))}
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}ta.remove();return ok}}
 const RELS=[['👨','بابا','Dad'],['👩','ماما','Mum'],['👵','جدتي','Grandma'],['👴','جدي','Grandpa'],['👨‍🦱','عمي / خالي','Uncle'],['👩‍🦱','عمتي / خالتي','Aunt'],['🧑','خوي / أختي','Brother / sister']];
 const GTYPES={stars:['⭐','نجوم','stars',[100,200,300,500]],lessons:['📘','دروس يكمّلها','lessons finished',[2,3,5,10]],days:['📅','أيام يتعلّم فيها','days learning',[2,3,5,7]],perfect:['💯','دروس بدون ولا غلطة','perfect lessons',[1,2,3,5]],review:['🔁','أيام مراجعة','days of review',[1,3,5,7]],
@@ -1455,7 +1615,7 @@ function lgForm(){window.scrollTo(0,0);$('#app').innerHTML=`<div class="pad"><di
  const get=bindGoalForm();const back=()=>{dash();setTimeout(()=>$('#lgC')&&$('#lgC').scrollIntoView({block:'start'}),80)};$('#gX').onclick=back;
  $('#gGo').onclick=()=>{const f=get();if(!f)return;S.lg=S.lg||[];if(S.lg.filter(g=>g.st==='on').length>=5){alert(tx('أقصى شي 5 أهداف مع بعض','Max 5 goals at once'));return}
   S.lg.push(Object.assign({id:rndCode(8),m:'p',ts:Date.now(),st:'on'},f));save();sWin();confetti(20);checkFam();back()}}
-function lgSend(id){const g=(S.lg||[]).find(g=>g.id===id);const t=`🎉 ${tx(`${S.name} خلّص الهدف في شطور إنجليزي!`,`${S.name} finished a goal in Shatour English!`)}\n🎯 ${g?gTxt(g):''}${g&&g.rw?`\n🎁 ${tx('الجايزة:','Reward:')} ${g.rw}`:''}\n${tx('(تقدروا تتأكدوا من «للوالدين» في اللعبة)','(You can check it in the "Parents" page)')}`;waOpen((S.fam&&S.fam.aph)||'',t)}
+function lgSend(id){const g=(S.lg||[]).find(g=>g.id===id);const t=`🎉 ${tx(`${kidName()} خلّص الهدف في شطور إنجليزي!`,`${kidName()} finished a goal in Shatour English!`)}\n🎯 ${g?gTxt(g):''}${g&&g.rw?`\n🎁 ${tx('الجايزة:','Reward:')} ${g.rw}`:''}\n${tx('(تقدروا تتأكدوا من «للوالدين» في اللعبة)','(You can check it in the "Parents" page)')}`;waOpen((S.fam&&S.fam.aph)||'',t)}
 // --- kid device state ---
 function famS(){if(!S.fam)S.fam=null;return S.fam}
 function famMember(mid){const F=S.fam;if(mid==='p')return{n:tx('ماما وبابا','Mum & Dad'),r:'',ph:(F&&F.aph)||'',rep:'all',max:5};if(!F)return null;if(mid==='a')return{n:F.an||tx('ولي الأمر','Parent'),r:F.ar||'',ph:F.aph||'',rep:'all',max:9,admin:1};return F.m[mid]&&!F.m[mid].off?F.m[mid]:null}
@@ -1494,17 +1654,17 @@ function famInbox(prefill){const d=document.createElement('div');d.className='mo
  <textarea class="inp" id="fmT" rows="4" style="margin-top:8px;font-size:14px" dir="ltr">${esc(prefill||'')}</textarea><div id="fmR" style="min-height:24px;margin:6px 0;font-weight:700"></div>
  <div class="row2"><button class="btn gr" id="fmOk">${tx('افتح ✅','Open ✅')}</button><button class="btn gy" id="fmX">${tx('سكّر','Close')}</button></div></div>`;
  document.body.append(d);d.querySelector('#fmX').onclick=()=>{d.remove();home()};
- const go=()=>{const r=famApply(parseFam(d.querySelector('#fmT').value));const el=d.querySelector('#fmR');el.style.color=r.ok?'#1f8f55':'#e04a5a';el.innerHTML=r.msg;if(r.ok){sWin();confetti(25);setTimeout(()=>{d.remove();home()},1600)}};
- d.querySelector('#fmOk').onclick=go;if(prefill)setTimeout(go,300)}
+ const go=()=>{const o=parseFam(d.querySelector('#fmT').value);if(famSensitive(o)&&!gateOpen())return parentGate('family',go);const r=famApply(o);const el=d.querySelector('#fmR');el.style.color=r.ok?'#1f8f55':'#e04a5a';el.innerHTML=r.msg;if(r.ok){sWin();confetti(25);setTimeout(()=>{d.remove();home()},1600)}};
+ d.querySelector('#fmOk').onclick=go}
 
 function famReportText(mid){const m=famMember(mid),F=S.fam;const now=new Date();let wk=0,les=0,sec=0;
  for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-i);const v=S.log[dkey(d)];if(v){wk+=v.pts||0;les+=v.les||0;sec+=v.sec||0}}
  const gs=F.g.filter(g=>(g.st==='on'||g.st==='done'||g.st==='pend')&&(m.rep==='all'||g.m===mid)&&famMember(g.m));
  const gl=gs.map(g=>{const w=famMember(g.m),p=goalProg(g);return`${g.st==='done'?'✅':'🎯'} ${w.n}: ${Math.min(p,g.v)}/${g.v} ${(GTYPES[g.gt]||GTYPES.stars)[1]}${g.rw?' · 🎁 '+g.rw:''}`});
- const p={t:'p',f:F.id,to:mid,id:rndCode(8),ts:Date.now(),k:S.name,g:gs.map(g=>({w:famMember(g.m).n,gt:g.gt,v:g.v,p:Math.min(goalProg(g),g.v),rw:g.rw||'',d:g.st==='done'?1:0}))};
+ const p={t:'p',f:F.id,to:mid,id:rndCode(8),ts:Date.now(),k:kidName(),g:gs.map(g=>({w:famMember(g.m).n,gt:g.gt,v:g.v,p:Math.min(goalProg(g),g.v),rw:g.rw||'',d:g.st==='done'?1:0}))};
  if(m.rep==='all'){Object.assign(p,{wk,les,min:Math.round(sec/60),lv:lvlOf(S.total),st:S.st.streak,bd:Object.keys(S.badges).length})}
  const L=famLink(p,sign(mid==='a'?F.k:memKey(F.k,mid),p));
- let t=`⭐ شطور إنجليزي — تقرير ${S.name}\n📅 آخر 7 أيام:\n`;
+ let t=`⭐ شطور إنجليزي — تقرير ${kidName()}\n📅 آخر 7 أيام:\n`;
  if(m.rep==='all')t+=`• النجوم: ${wk}\n• الدروس: ${les}\n• الوقت: ${p.min} دقيقة\n🏆 المستوى ${p.lv} · 🔥 ${S.st.streak} أيام · 🏅 ${p.bd} وسام\n`;
  t+=gl.length?gl.join('\n'):'🎯 ما فيش أهداف حالياً';
  t+=`\n\n🔒 للتأكد إن التقرير أصلي، افتحه في لوحة العيلة:\n${L.link||L.code}`;return t}
@@ -1723,10 +1883,14 @@ function gSpd(){let sc=0,t=45,tm,target;
 
 /* ================= BACKUP ================= */
 const BKK='shatour-backup-v1';
-function bkMake(){const o=JSON.parse(JSON.stringify(S));delete o.fam;const d=b64e(o);return'SHB1.'+d+'.'+SHA.hmac(BKK,d).slice(0,10)}
-function bkRead(t){const m=(t||'').replace(/\s/g,'').match(/SHB1\.([A-Za-z0-9_-]+)\.([0-9a-f]{10})/);if(!m)return{err:tx('هذا مش كود نسخة احتياطية','This is not a backup code')};
- if(SHA.hmac(BKK,m[1]).slice(0,10)!==m[2])return{err:tx('الكود ناقص أو متغيّر — انسخوه كامل','The code is incomplete or changed — copy all of it')};try{return{o:b64d(m[1])}}catch(e){return{err:tx('الكود خربان','The code is broken')}}}
-function bkText(){return`💾 ${tx('نسخة احتياطية — شطور إنجليزي','Backup — Shatour English')}\n👦 ${S.name} · ${tx('المستوى','Level')} ${lvlOf(S.total)} · ⭐ ${S.total}\n${new Date().toLocaleDateString(AR()?'ar-LY':'en-GB')}\n${tx('خلّوا هذي الرسالة عندكم. باش ترجعوا التقدّم: افتحوا اللعبة ← «عندي نسخة احتياطية» والصقوها.','Keep this message. To restore: open the game → "I have a backup" and paste it.')}\n\n${bkMake()}`}
+/* The backup code carries no device identity, so it restores on any phone. The checksum only catches copy mistakes;
+   it is not a security seal (anyone can make a code), so imported data is always checked by normState. */
+function bkMake(){const o=JSON.parse(JSON.stringify(S));delete o.fam;delete o.pin;o.bk={t:Date.now(),sv:SV};const d=b64e(o);return'SHB1.'+d+'.'+SHA.hmac(BKK,d).slice(0,10)}
+function bkRead(t){if(typeof t!=='string'||t.length>400000)return{err:tx('الكود كبير برشا — هذا مش كود نسخة احتياطية','This is too long to be a backup code')};const m=t.replace(/\s/g,'').match(/SHB1\.([A-Za-z0-9_-]+)\.([0-9a-f]{10})/);if(!m)return{err:tx('هذا مش كود نسخة احتياطية','This is not a backup code')};
+ if(SHA.hmac(BKK,m[1]).slice(0,10)!==m[2])return{err:tx('الكود ناقص أو متغيّر — انسخوه كامل','The code is incomplete or changed — copy all of it')};let o;try{o=b64d(m[1])}catch(e){return{err:tx('الكود خربان','The code is broken')}}
+ if(!isObj(o)||(o.g!=='boy'&&o.g!=='girl')||!isObj(o.look))return{err:tx('الكود ما فيهش تقدّم لعبة','This code has no game progress in it')};
+ const r=normState(o);return{o:r.s,rep:r.rep}}
+function bkText(){return`💾 ${tx('نسخة احتياطية — شطور إنجليزي','Backup — Shatour English')}\n👦 ${kidName()} · ${tx('المستوى','Level')} ${lvlOf(S.total)} · ⭐ ${S.total}\n${new Date().toLocaleDateString(AR()?'ar-LY':'en-GB')}\n${tx('خلّوا هذي الرسالة عندكم. باش ترجعوا التقدّم: افتحوا اللعبة ← «عندي نسخة احتياطية» والصقوها.','Keep this message. To restore: open the game → "I have a backup" and paste it.')}\n\n${bkMake()}`}
 function bkBind(){const W=$('#bkWa');if(!W)return;
  W.onclick=()=>{S.bkAt=Date.now();save();waOpen((S.fam&&S.fam.aph)||'',bkText())};
  $('#bkCp').onclick=async()=>{const ok=await copyTxt(bkText());if(ok){S.bkAt=Date.now();save()}$('#bkCp').textContent=ok?'✅':'❌'};
@@ -1738,16 +1902,18 @@ function bkRestore(){const d=document.createElement('div');d.className='modal';
  d.querySelector('#bkX').onclick=()=>d.remove();
  d.querySelector('#bkGo').onclick=()=>{const r=bkRead(d.querySelector('#bkT').value),el=d.querySelector('#bkR');if(r.err){el.style.color='#e04a5a';el.textContent=r.err;return}
   const o=r.o;el.style.color='#5a2a82';el.innerHTML=`${tx('هذي نسخة','Backup of')} <b>${esc(o.name||'')}</b> · ⭐ ${o.total||0}<br>${tx('التقدّم اللي في هذا التلفون بيتبدّل بيها. متأكدين؟','The progress on this phone will be replaced. Are you sure?')}`;
-  const b=d.querySelector('#bkGo');b.textContent=tx('ايه، رجّع','Yes, restore');b.onclick=()=>{const fam=S.fam;S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);if(fam&&!S.fam)S.fam=fam;S.bkAt=Date.now();save();d.remove();sWin();setTimeout(()=>location.reload(),300)}}}
+  const b=d.querySelector('#bkGo');b.textContent=tx('ايه، رجّع','Yes, restore');b.onclick=()=>{const fam=S.fam,pin=S.pin;try{keepRecovery(localStorage.getItem(SK),'before restoring a backup')}catch(e){}S=o;S.sv=SV;delete S.bk;if(fam&&!S.fam)S.fam=fam;S.pin=pin||'';S.bkAt=Date.now();if(!save()){el.style.color='#e04a5a';el.textContent=tx('ما قدرناش نحفظو — ذاكرة التلفون مليانة','Could not save — the phone storage is full');return}d.remove();sWin();setTimeout(()=>location.reload(),300)}}}
 
 /* ================= START ================= */
 loadArt().then(()=>{
 if(famHash()){}else if((!S.g||!S.name||!S.look)&&FR)remote();else
 if(!S.g||!S.name||!S.look)onboard();else{
  // remove items from the other gender if an old save has them on
- const D0=DEFLOOK(S.g);Object.keys(D0).forEach(k=>{const x=ITEM[k+':'+S.look[k]];if(x&&!mine(x))S.look[k]=D0[k]});S.look.g=S.g;
+ const D0=DEFLOOK(S.g);CATS_ALL.forEach(([k])=>{const x=ITEM[k+':'+S.look[k]];if(!x||!mine(x))S.look[k]=D0[k]});if(typeof S.look.skin!=='number')S.look.skin=D0.skin;S.look.g=S.g;
  Object.keys(D0).forEach(k=>{const x=ITEM[k+':'+S.look[k]];if(x&&!hasArt(x))S.look[k]=D0[k]});
  freeOwn();save();if(!S.tut)tutorial(true);else home()}
+ /* ask the browser to keep our storage; nothing depends on it being granted */
+ try{if(S.tut&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 });
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js')}</script>
