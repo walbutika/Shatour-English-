@@ -30,7 +30,7 @@ SCREENS = {
   'finished': "QA.fresh('boy');lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.earned=26;finishLesson()",
   'shop': "QA.fresh('boy');S.pts=500;shop('top')",
   'games': "QA.fresh('boy');games()",
-  'parents': "QA.fresh('boy');dash()",
+  'parents': "QA.fresh('boy');if(window.gPass)gPass();dash()",
 }
 TOL = 0.5  # percent of pixels allowed to differ
 

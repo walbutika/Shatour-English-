@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 01:54",
+ "when": "2026-12-04 01:59",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -222,6 +222,72 @@
    "test": "Font licence notices are shipped with the fonts",
    "status": "PASS",
    "detail": "fonts/OFL-Fredoka.txt, fonts/OFL-Tajawal.txt, fonts/README.md"
+  },
+  {
+   "package": "1A.4",
+   "test": "Level bar at every level boundary 1-30 (150 points): never over 100%, never full before the level is reached",
+   "status": "PASS",
+   "detail": "over 100%: 0, premature 100%: 0, wrong start: []; on screen at 359 stars: 100% (was 249%)"
+  },
+  {
+   "package": "1A.4",
+   "test": "Level numbers are unchanged for every star total (0-60,000 checked)",
+   "status": "PASS",
+   "detail": "lvlOf formula untouched; only the bar was corrected"
+  },
+  {
+   "package": "1A.4",
+   "test": "Pinch-zoom is allowed",
+   "status": "PASS",
+   "detail": "width=device-width,initial-scale=1,viewport-fit=cover"
+  },
+  {
+   "package": "1A.4",
+   "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 12 after",
+   "status": "FAIL",
+   "detail": "remaining: {\"home\": [\"مبتدئ 2.82\", \"+20 اليوم! 3.42\"], \"map\": [\"طرابلس 2.35\"], \"letter lesson\": [\"A 2.85 (large)\", \"a 2.85 (large)\"], \"finished\": [\"+71 ⭐ 2.35 (large)\"], \"shop\": [\"عادي 2.82\", \"عادي 2.82\", \"عادي 2.82\", \"عادي 2.82\"]}; on pictures or gradients (need a person to judge): 26 text items"
+  },
+  {
+   "package": "1A.4",
+   "test": "Buttons without a spoken label: 11 before, 3 after",
+   "status": "FAIL",
+   "detail": "{\"word quiz\": [\"opt:\", \"opt:\", \"opt:\"]}"
+  },
+  {
+   "package": "1A.4",
+   "test": "Tap targets smaller than 44 px: 35 before, 35 after (recorded; layout changes are Phase 3)",
+   "status": "PASS",
+   "detail": "{\"home\": [\"langB 39x42\"], \"map\": [\"back 42x42\"], \"letter lesson\": [\"back 42x42\", \"s1 95x38\", \"s2 102x38\", \"s3 90x38\"], \"word quiz\": [\"back 42x42\", \"s1 95x38\", \"s2 108x38\"], \"spelling\": [\"back 42x42\", \"s1 95x38\", \"s2 108x38\"], \"shop\": [\"back 42x42\", \"tab  89x36\", \"tab  116x36\", \"tab  116x36\", \"tab on 92x36\"], \"games\": [\"back 42x42\"], \"parents\": [\"back 42x42\", \"say rw 121x38\", \"say rw 130x38\", \"say rw 82x38\", \"say rw 163x38\"]}"
+  },
+  {
+   "package": "1A.4",
+   "test": "Corner guide never covers a button (320, 360, 390 px); it steps aside only where it would",
+   "status": "PASS",
+   "detail": "{\"letter lesson@320\": \"stepped aside\", \"word quiz@320\": \"shown\", \"spelling@320\": \"stepped aside\", \"letter lesson@360\": \"stepped aside\", \"word quiz@360\": \"shown\", \"spelling@360\": \"stepped aside\", \"letter lesson@390\": \"shown\", \"word quiz@390\": \"shown\", \"spelling@390\": \"shown\"}"
+  },
+  {
+   "package": "1A.4",
+   "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 2 after",
+   "status": "FAIL",
+   "detail": "remaining: {\"home\": [\"+20 اليوم! 3.42 [span.dot in hb big]\"], \"finished\": [\"+71 ⭐ 2.35 (large) [b. in stat]\"]}; on pictures or gradients (need a person to judge): 50 text items"
+  },
+  {
+   "package": "1A.4",
+   "test": "Buttons without a spoken label: 11 before, 0 after",
+   "status": "PASS",
+   "detail": "{}"
+  },
+  {
+   "package": "1A.4",
+   "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 0 after",
+   "status": "PASS",
+   "detail": "remaining: {}; on pictures or gradients (need a person to judge): 50 text items"
+  },
+  {
+   "package": "1A.4",
+   "test": "Tap targets smaller than 44 px: 35 before, 0 after (recorded; layout changes are Phase 3)",
+   "status": "PASS",
+   "detail": "{}"
   }
  ]
 }

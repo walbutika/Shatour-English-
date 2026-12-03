@@ -350,7 +350,77 @@ async def a3(b):
     lic = all(os.path.exists(os.path.join(ROOT, 'fonts', f)) for f in ['OFL-Fredoka.txt', 'OFL-Tajawal.txt', 'README.md'])
     rec(P, 'Font licence notices are shipped with the fonts', lic, 'fonts/OFL-Fredoka.txt, fonts/OFL-Tajawal.txt, fonts/README.md')
 
-PKG = {'a1': a1, 'a2': a2, 'a3': a3}
+# ============================================================ 1A.4 level bar and essential accessibility
+SCAN = """()=>{const lum=c=>{const m=c.match(/[\\d.]+/g);if(!m)return null;const v=m.slice(0,3).map(x=>{x=x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return {L:.2126*v[0]+.7152*v[1]+.0722*v[2],a:m[3]===undefined?1:+m[3]}};
+  const out={fail:[],review:0,checked:0,unlabelled:[],small:[]};
+  const rgb=c=>{const m=c.match(/[\\d.]+/g);return m?{r:+m[0],g:+m[1],b:+m[2],a:m[3]===undefined?1:+m[3]}:null};
+  const bgOf=el=>{const layers=[];for(let e=el;e;e=e.parentElement){const cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage!=='none')return 'image';const c=rgb(cs.backgroundColor);if(c&&c.a>0){layers.push(c);if(c.a>.99)break}}
+    let base={r:123,g:75,b:214};for(let i=layers.length-1;i>=0;i--){const c=layers[i];base={r:c.r*c.a+base.r*(1-c.a),g:c.g*c.a+base.g*(1-c.a),b:c.b*c.a+base.b*(1-c.a)}}return lum(`rgb(${base.r},${base.g},${base.b})`)};
+  const vis=e=>{const r=e.getBoundingClientRect();const cs=getComputedStyle(e);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&+cs.opacity>.3&&r.bottom>0&&r.top<innerHeight};
+  document.querySelectorAll('#app *,.modal *').forEach(e=>{if(!vis(e))return;const own=[...e.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent.trim()).join(' ');
+    if(own&&/[A-Za-z\u0600-\u06FF0-9]/.test(own)){const cs=getComputedStyle(e);const fg=lum(cs.color);const bg=bgOf(e);if(bg==='image'){out.review++;return}out.checked++;
+      const r=(Math.max(fg.L,bg.L)+.05)/(Math.min(fg.L,bg.L)+.05);const px=parseFloat(cs.fontSize),wt=+cs.fontWeight;const big=px>=24||(px>=18.66&&wt>=700);
+      if(r<(big?3:4.5))out.fail.push(own.slice(0,24)+' '+r.toFixed(2)+(big?' (large)':'')+' ['+e.tagName.toLowerCase()+'.'+e.className+' in '+e.parentElement.className+']')}});
+  document.querySelectorAll('#app button,#app a.btn,.modal button').forEach(b=>{if(!vis(b))return;const name=b.getAttribute('aria-label')||b.innerText.trim();if(!/[A-Za-z\u0600-\u06FF0-9]/.test(name))out.unlabelled.push((b.id||b.className||'?')+':'+b.innerText.trim().slice(0,4));
+    const r=b.getBoundingClientRect();if(r.width<44||r.height<44)out.small.push((b.id||b.className)+' '+Math.round(r.width)+'x'+Math.round(r.height))});
+  return out}"""
+A4SCREENS = {'home': "QA.fresh('boy');home()", 'map': "QA.fresh('boy');map()", 'letter lesson': "QA.fresh('boy');lesson(TOPICS.findIndex(t=>t.id==='abc'),0)",
+  'word quiz': "QA.fresh('boy');lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.i=LS.q.findIndex(q=>q.k==='pic');step()",
+  'spelling': "QA.fresh('boy');lesson(TOPICS.findIndex(t=>t.id==='food'),1);LS.i=LS.q.findIndex(q=>q.k==='spell');step()",
+  'finished': "QA.fresh('boy');lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.earned=26;finishLesson()", 'shop': "QA.fresh('boy');S.pts=500;shop('top')",
+  'games': "QA.fresh('boy');games()", 'parents': "QA.fresh('boy');if(window.gPass)gPass();dash()"}
+
+def baseline_dir(commit='1012531'):
+    import subprocess
+    d = tempfile.mkdtemp()
+    for f in ['index.html', 'rig.js', 'skel.js', 'moves.css']:
+        open(os.path.join(d, f), 'wb').write(subprocess.check_output(['git', 'show', f'{commit}:{f}'], cwd=ROOT))
+    return d
+
+async def scan_all(b, url, w=390, h=844):
+    pg = await page(b, url=url, w=w, h=h); res = {}
+    for k, js in A4SCREENS.items():
+        await pg.evaluate("()=>document.querySelectorAll('.modal').forEach(m=>m.remove())"); await pg.evaluate(f"()=>{{{js}}}"); await pg.wait_for_timeout(500)
+        res[k] = await pg.evaluate(SCAN)
+    await pg._c.close(); return res
+
+async def a4(b):
+    P = '1A.4'
+    pg = await page(b)
+    r = await pg.evaluate("""()=>{const out={checked:0,premature100:[],over100:[],wrongStart:[]};for(let n=1;n<=30;n++){const lo=lvlStart(n),hi=lvlNext(n);
+       for(const t of [lo,lo+1,Math.floor((lo+hi)/2),hi-1,hi]){out.checked++;const lv=lvlOf(t),pc=(t-lvlStart(lv))/(lvlNext(lv)-lvlStart(lv))*100;
+         if(pc>100)out.over100.push([t,lv,Math.round(pc)]);else if(pc>=100)out.premature100.push([t,lv]);if(t===hi&&lv!==n+1)out.wrongStart.push(t);if(t===lo&&pc!==0)out.wrongStart.push(t)}}
+       S.total=359;document.getElementById('app').innerHTML=topbar(0);const bar=parseFloat(document.querySelector('.lvbar i').style.width);
+       const old=t=>{let n=1;while(60*n*(n+1)<=t)n++;return n};let same=true;for(let t=0;t<60000;t+=7)if(old(t)!==lvlOf(t))same=false;return Object.assign(out,{bar359:bar,thresholdsUnchanged:same})}""")
+    rec(P, f"Level bar at every level boundary 1-30 ({r['checked']} points): never over 100%, never full before the level is reached", not r['over100'] and not r['premature100'] and not r['wrongStart'], f"over 100%: {len(r['over100'])}, premature 100%: {len(r['premature100'])}, wrong start: {r['wrongStart'][:3]}; on screen at 359 stars: {r['bar359']:.0f}% (was 249%)")
+    rec(P, 'Level numbers are unchanged for every star total (0-60,000 checked)', r['thresholdsUnchanged'], 'lvlOf formula untouched; only the bar was corrected')
+    vp = await pg.evaluate("()=>document.querySelector('meta[name=viewport]').content")
+    rec(P, 'Pinch-zoom is allowed', 'user-scalable=no' not in vp and 'maximum-scale' not in vp, vp)
+    await pg._c.close()
+    bd = baseline_dir()
+    before = await scan_all(b, 'file://' + bd + '/index.html'); after = await scan_all(b, URL)
+    fb = sum(len(v['fail']) for v in before.values()); fa = sum(len(v['fail']) for v in after.values())
+    detail = {k: after[k]['fail'][:4] for k in after if after[k]['fail']}
+    rec(P, f'Text contrast on plain backgrounds, 9 screens: {fb} failures before, {fa} after', fa == 0, f"remaining: {json.dumps(detail, ensure_ascii=False)}; on pictures or gradients (need a person to judge): {sum(v['review'] for v in after.values())} text items")
+    ub = sum(len(v['unlabelled']) for v in before.values()); ua = sum(len(v['unlabelled']) for v in after.values())
+    rec(P, f'Buttons without a spoken label: {ub} before, {ua} after', ua == 0, json.dumps({k: v['unlabelled'] for k, v in after.items() if v['unlabelled']}))
+    sb = sum(len(v['small']) for v in before.values()); sa = sum(len(v['small']) for v in after.values())
+    rec(P, f'Tap targets smaller than 44 px: {sb} before, {sa} after ', sa == 0, json.dumps({k: v['small'][:5] for k, v in after.items() if v['small']}))
+    # the corner guide never covers a button on a small phone, and still shows where it fits
+    cov = {}
+    for (w, h) in [(320, 568), (360, 640), (390, 844)]:
+        pg = await page(b, w=w, h=h)
+        for k in ['letter lesson', 'word quiz', 'spelling']:
+            await pg.evaluate(f"()=>{{{A4SCREENS[k]}}}"); await pg.wait_for_timeout(600)
+            cov[f'{k}@{w}'] = await pg.evaluate("""()=>{const m=document.querySelector('.mini');if(!m)return 'no guide';const shown=getComputedStyle(m).visibility!=='hidden';const r=m.getBoundingClientRect();
+              const hit=[...document.querySelectorAll('#app button,#app .tile,#app .opt')].filter(b=>{const q=b.getBoundingClientRect();return q.width>0&&q.right>r.left+4&&q.left<r.right-4&&q.bottom>r.top+4&&q.top<r.bottom-4}).length;return shown?(hit?'COVERS '+hit:'shown'):'stepped aside'}""")
+        await pg._c.close()
+    bad = {k: v for k, v in cov.items() if str(v).startswith('COVERS')}
+    shown = sum(1 for v in cov.values() if v == 'shown')
+    rec(P, 'Corner guide never covers a button (320, 360, 390 px); it steps aside only where it would', not bad and shown >= 3, json.dumps(cov))
+    shutil.rmtree(bd)
+
+PKG = {'a1': a1, 'a2': a2, 'a3': a3, 'a4': a4}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
