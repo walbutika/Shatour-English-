@@ -1,5 +1,5 @@
 ok [startup] Game boots with no JavaScript errors
-ok [startup] Startup size and memory (measured) -- index.html 7.4 MB, 284 embedded pictures, JS heap 22 MB, local load 1.3s (local disk, no network)
+ok [startup] Startup size and memory (measured) -- index.html 7.4 MB, 284 embedded pictures, JS heap 22 MB, local load 1.4s (local disk, no network)
 ok [lessons] Every lesson can be generated and completed with all-correct answers (59 lessons)
 ok [lessons] No JavaScript errors while playing every lesson
 ok [answers] Wrong answer is counted and the word comes back later in the lesson -- wrong run: mistakes=1, questions=14 vs perfect 13
