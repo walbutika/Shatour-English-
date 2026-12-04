@@ -383,21 +383,33 @@ function loadState(){let txt=null,raw,from='new';
  const ver=isObj(raw)?(nOK(raw.sv,0,99)||(raw.v2?2:1)):0;
  const r=normState(raw);if(r.rep.length&&txt!=null)keepRecovery(txt,'repaired: '+r.rep.join(', '));
  LOADINFO={from,rep:r.rep,ver};return r.s}
-let S=loadState();
+let LASTSAVED=null;let S=loadState();LASTSAVED=LOADINFO.from==='main'||LOADINFO.from==='lastgood'?{total:S.total,pts:S.pts,t:Date.now()}:null;
 if(!S.v2){S.v2=1;if(S.st.speedy&&!S.st.pstreak)S.st.speedy=0;if(S.goal&&S.goal.target)S.goal.target=Math.round(S.goal.target/2);}
 if(S.st.freeze==null)S.st.freeze=1;S.sv=SV;
 /* Saving. A failed save keeps the progress in memory, warns, and retries; nothing already stored is overwritten with less. */
 let SAVEFAIL=0,saveRT=null,lastGoodAt=0;
 function saveRaw(){S.ts=Date.now();const j=JSON.stringify(S);localStorage.setItem(SK,j);return j}
 function save(){let j;try{j=saveRaw()}catch(e){j=null}
- if(j){if(SAVEFAIL){SAVEFAIL=0;saveWarn(false)}try{sessionStorage.removeItem(SK_PEND)}catch(e){}
+ if(j){LASTSAVED={total:S.total,pts:S.pts,t:Date.now()};if(SAVEFAIL){SAVEFAIL=0;saveWarn(false)}try{sessionStorage.removeItem(SK_PEND)}catch(e){}
   if(Date.now()-lastGoodAt>20000){try{localStorage.setItem(SK_LAST,j);lastGoodAt=Date.now()}catch(e){}}return true}
  SAVEFAIL++;try{sessionStorage.setItem(SK_PEND,JSON.stringify(S))}catch(e){}saveWarn(true);clearTimeout(saveRT);saveRT=setTimeout(save,Math.min(30000,3000*SAVEFAIL));return false}
-function saveWarn(on){let b=document.getElementById('saveWarn');if(!on){if(b)b.remove();return}if(b||!document.body)return;
- b=document.createElement('div');b.id='saveWarn';b.setAttribute('role','alert');
- b.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#fff3cd;color:#5a3a00;border:3px solid #e0a800;border-radius:16px;padding:10px 12px;font:700 15px Tajawal,Fredoka,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center';
- b.innerHTML=`<span style="font-size:26px">⚠️</span><span style="flex:1">${S.lang==='en'?'Your progress could not be saved — the phone storage may be full. Don\'t close the game. We will keep trying.':'ما قدرناش نحفظو تقدّمك — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وبنعاودو نحاولو.'}</span><button id="saveTry" style="font:inherit;border:0;border-radius:12px;padding:8px 10px;background:#e0a800;color:#2b1a00;min-height:44px">${S.lang==='en'?'Try again':'عاود'}</button>`;
- document.body.append(b);b.querySelector('#saveTry').onclick=()=>save()}
+/* What the child sees when saving fails: what IS safely saved, what is NOT saved yet, and a parent-only
+   emergency backup of everything in memory. Known limit: if storage stays unavailable and the game is closed
+   without an emergency backup, the unsaved part is lost — the phone gives the game nowhere else to keep it. */
+function saveWarn(on){let b=document.getElementById('saveWarn');if(!on){if(b)b.remove();return}if(!document.body)return;
+ if(!b){b=document.createElement('div');b.id='saveWarn';b.setAttribute('role','alert');
+  b.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#fff3cd;color:#5a3a00;border:3px solid #e0a800;border-radius:16px;padding:10px 12px;font:700 15px Tajawal,Fredoka,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25)';document.body.append(b)}
+ const E=S.lang==='en',ls=LASTSAVED,sv=ls?ls.total:null,pend=ls?Math.max(0,S.total-ls.total):S.total,tm=ls?new Date(ls.t).toLocaleTimeString(E?'en-GB':'ar-LY',{hour:'2-digit',minute:'2-digit'}):'';
+ b.innerHTML=`<div style="display:flex;gap:8px;align-items:center"><span style="font-size:26px">⚠️</span><span style="flex:1">${E?'Progress could not be saved — the phone storage may be full. Don\'t close the game; we keep trying.':'ما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.'}</span></div>
+ <div id="swSaved" style="font-size:14px;margin:6px 0 2px">✅ ${E?'Safely saved':'محفوظ'}: ${sv==null?(E?'nothing yet':'حتى شي'):`⭐ ${sv} (${tm})`}</div>
+ <div id="swPend" style="font-size:14px">⏳ ${E?'Not saved yet':'مش محفوظ لتوّا'}: ⭐ +${pend}</div>
+ <div style="display:flex;gap:8px;margin-top:8px"><button id="saveTry" style="flex:1;font:inherit;border:0;border-radius:12px;padding:8px 10px;background:#e0a800;color:#2b1a00;min-height:44px">${E?'Try again':'عاود'}</button><button id="saveEm" style="flex:1;font:inherit;border:0;border-radius:12px;padding:8px 10px;background:#5a2a82;color:#fff;min-height:44px">🆘 ${E?'Emergency backup (parents)':'نسخة طوارئ (للوالدين)'}</button></div>`;
+ b.querySelector('#saveTry').onclick=()=>save();b.querySelector('#saveEm').onclick=()=>emergencyBackup()}
+function emergencyBackup(){parentGate('backup',()=>{const code=bkMake(),d=document.createElement('div');d.className='modal gateUse';d.id='emB';
+ d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">🆘 ${tx('نسخة طوارئ','Emergency backup')}</h2><div style="font-size:15px;color:#2b1d3a">${tx(`فيها كل التقدّم اللي في اللعبة توّا (⭐ ${S.total})، حتى اللي ما تحفظش. انسخوها وحطّوها في مكان آمن، ورجّعوها من «عندي نسخة احتياطية».`,`It has all progress in the game right now (⭐ ${S.total}), including what was not saved. Copy it somewhere safe and restore it with "I have a backup".`)}</div>
+ <textarea class="inp" id="emT" rows="4" dir="ltr" readonly style="margin-top:8px;font-size:12px">${code}</textarea>
+ <div class="row2" style="margin-top:8px"><button class="btn gr" id="emC">📋 ${tx('انسخ','Copy')}</button><button class="btn gy" id="emX">${tx('سكّر','Close')}</button></div></div>`;
+ document.body.append(d);d.querySelector('#emX').onclick=()=>d.remove();d.querySelector('#emC').onclick=()=>{const t=d.querySelector('#emT');t.select();try{navigator.clipboard.writeText(code)}catch(e){try{document.execCommand('copy')}catch(e2){}}}})}
 addEventListener('pagehide',()=>save());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 
 /* ================= LANGUAGE ================= */
@@ -1085,8 +1097,8 @@ function playMove(el,move,L){if(!el)return;clearTimeout(moveT);const a=auraOf(L)
 let bubT;function bubble(id,txt,talk=true){const b=$('#'+id+'Bub');if(!b)return;b.innerHTML=txt;b.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>b.classList.remove('on'),3800);if(talk)speakLine(txt)}
 
 /* ================= TOP BAR ================= */
-function topbar(back,lang){const lv=lvlOf(S.total),st=lvlStart(lv),nx=lvlNext(lv),pc=(S.total-st)/(nx-st)*100;
- return`<div class="tb">${back?`<button class="x" id="back">${AR()?'→':'←'}</button>`:''}<div class="chip">⭐ <b id="ptsN">${S.pts.toLocaleString('en')}</b></div><div class="chip lv"><div style="font-size:13px;white-space:nowrap">${tx('المستوى','Level')} <b>${lv}</b></div><div class="lvbar"><i style="width:${pc}%"></i></div></div><div class="chip">🔥 <b>${S.st.streak}</b></div>${lang?`<button class="x" id="langB" style="font-size:14px;width:auto;padding:0 10px">${AR()?'EN':'عربي'}</button>`:''}</div>`}
+function topbar(back,lang){const lv=lvlOf(S.total),st=lvlStart(lv),nx=lvlNext(lv),pc=Math.max(0,Math.min(99,Math.floor((S.total-st)/(nx-st)*100))); /* whole percent, never shows full before the level is reached */
+ return`<div class="tb">${back?`<button class="x" id="back">${AR()?'→':'←'}</button>`:''}<div class="chip">⭐ <b id="ptsN">${S.pts.toLocaleString('en')}</b></div><div class="chip lv"><div style="font-size:13px;white-space:nowrap">${tx('المستوى','Level')} <b>${lv}</b></div><div class="lvbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="${tx(`المستوى ${lv}: ${S.total-st} من ${nx-st} نجمة`,`Level ${lv}: ${S.total-st} of ${nx-st} stars`)}"><i style="width:${pc}%"></i></div></div><div class="chip">🔥 <b>${S.st.streak}</b></div>${lang?`<button class="x" id="langB" style="font-size:14px;width:auto;padding:0 10px">${AR()?'EN':'عربي'}</button>`:''}</div>`}
 
 /* ================= ONBOARDING ================= */
 function onboard(){
@@ -1404,18 +1416,20 @@ function shareCard(badgeId){parentGate('share',async()=>{let withName=false;cons
    Once open, it stays open only while an adult keeps using it: 2 minutes idle or leaving the parents area locks it. */
 const GK='shatour-gate',GATE_IDLE=120000,EXT_OK=/^https:\/\/(wa\.me|api\.whatsapp\.com|(www\.|m\.)?facebook\.com|m\.me)\//;
 let GATE_UNTIL=0,GATE_ACT=0,GMEM={};
-function gGet(){let o={};try{o=JSON.parse(localStorage.getItem(GK))||{}}catch(e){}if(!isObj(o))o={};return{n:Math.max(nOK(o.n,0,1e6)||0,GMEM.n||0),until:Math.max(nOK(o.until,0,1e14)||0,GMEM.until||0)}}
-function gPut(o){GMEM=o;try{localStorage.setItem(GK,JSON.stringify(o))}catch(e){}}
+/* the lock is kept in three places (storage, this tab, memory) and the strictest one wins, so a storage failure cannot unlock it */
+function gGet(){const rd=st=>{try{const o=JSON.parse(st.getItem(GK));return isObj(o)?o:{}}catch(e){return{}}};const a=rd(localStorage),b=rd(sessionStorage);
+ return{n:Math.max(nOK(a.n,0,1e6)||0,nOK(b.n,0,1e6)||0,GMEM.n||0),until:Math.max(nOK(a.until,0,1e14)||0,nOK(b.until,0,1e14)||0,GMEM.until||0)}}
+function gPut(o){GMEM=o;const j=JSON.stringify(o);try{localStorage.setItem(GK,j)}catch(e){}try{sessionStorage.setItem(GK,j)}catch(e){}}
 const gLockLeft=()=>Math.max(0,gGet().until-Date.now());
 function gFail(){const o=gGet();o.n++;if(o.n>=5)o.until=Date.now()+Math.min(3600e3,60e3*Math.pow(2,o.n-5));gPut(o)}
-function gPass(){gPut({n:0,until:0});GATE_ACT=Date.now();GATE_UNTIL=GATE_ACT+GATE_IDLE}
+function gPass(){GMEM={};gPut({n:0,until:0});GATE_ACT=Date.now();GATE_UNTIL=GATE_ACT+GATE_IDLE}
 const gateOpen=()=>GATE_UNTIL>Date.now()&&Date.now()-GATE_ACT<GATE_IDLE;
 function gateLock(){GATE_UNTIL=0}
 addEventListener('pointerdown',()=>{if(gateOpen()){GATE_ACT=Date.now();GATE_UNTIL=GATE_ACT+GATE_IDLE}},true);
 setInterval(()=>{if(GATE_UNTIL&&!gateOpen()){GATE_UNTIL=0;if(document.getElementById('cpin')||document.querySelector('.gateUse')){document.querySelectorAll('.modal').forEach(m=>m.remove());home()}}},3000);
 const AR_N=['','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','احداش','اثناش','ثلطاش','أربعطاش','خمسطاش','سطاش','سبعطاش','ثمنطاش','تسعطاش'];
 const EN_N=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
-const WHY={parents:['صفحة الوالدين','Parents page'],share:['مشاركة كرت الطفل','Sharing your child\'s card'],whatsapp:['إرسال رسالة على واتساب','Sending a WhatsApp message'],link:['فتح رابط برّا اللعبة','Opening a link outside the game'],family:['إعدادات العيلة','Family settings'],pin:['تغيير الرقم السري','Changing the PIN']};
+const WHY={parents:['صفحة الوالدين','Parents page'],share:['مشاركة كرت الطفل','Sharing your child\'s card'],whatsapp:['إرسال رسالة على واتساب','Sending a WhatsApp message'],link:['فتح رابط برّا اللعبة','Opening a link outside the game'],family:['إعدادات العيلة','Family settings'],pin:['تغيير الرقم السري','Changing the PIN'],backup:['نسخة احتياطية للتقدّم','Backing up progress']};
 /* parentGate(why, onPass): runs onPass only after an adult passes. */
 function parentGate(why,onPass){if(gateOpen()){GATE_ACT=Date.now();return onPass()}
  const w=WHY[why]||WHY.parents;document.querySelectorAll('.modal.gate').forEach(m=>m.remove());
@@ -1436,7 +1450,7 @@ function parentGate(why,onPass){if(gateOpen()){GATE_ACT=Date.now();return onPass
   d.querySelector('#gX').onclick=close;
   if(lock){setTimeout(()=>{if(d.isConnected)draw()},1000);return}
   const fg=d.querySelector('#gForgot');if(fg)fg.onclick=()=>{mode='adult';need=2;recov=true;entry='';msg=tx('باش تغيّروا الرقم السري جاوبوا على سؤالين','Answer two questions to set a new PIN');newQ();draw()};
-  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';
+  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(gLockLeft()){entry='';return draw()}
    if(k==='⌫'){entry=entry.slice(0,-1);return draw()}
    if(mode==='pin'){if(entry.length<4)entry+=k;if(entry.length<4)return draw();
     if(entry===S.pin){close();gPass();return onPass()}gFail();entry='';msg=tx('الرقم غلط','Wrong PIN');return draw()}
@@ -1465,6 +1479,17 @@ function extPreview(title,text,onSend){const d=document.createElement('div');d.c
  d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${title}</h2><div dir="auto" style="white-space:pre-wrap;text-align:start;background:#f4eeff;border-radius:14px;padding:10px;max-height:46vh;overflow:auto;font-size:15px;color:#2b1d3a">${esc(text)}</div>
  <div class="row2" style="margin-top:10px"><button class="btn gr" id="epGo">${tx('ابعث','Send')}</button><button class="btn gy" id="epX">${tx('إلغاء','Cancel')}</button></div></div>`;
  document.body.append(d);d.querySelector('#epX').onclick=()=>d.remove();d.querySelector('#epGo').onclick=()=>{d.remove();onSend()}}
+/* Pronunciation is separate from the rest of the game working offline: words are spoken by the phone's own voice.
+   This says honestly whether this phone has an English voice that works without the internet.
+   (Recorded pronunciation audio bundled in the game remains a release requirement — Phase 2.) */
+function audioStatus(){try{if(!('speechSynthesis' in window))return 'none';const v=speechSynthesis.getVoices();if(!v.length)return 'unknown';const en=v.filter(x=>/^en/i.test(x.lang));if(!en.length)return 'noEnglish';return en.some(x=>x.localService)?'offline':'online'}catch(e){return 'none'}}
+function audioLine(){return{offline:tx('النطق: صوت إنجليزي في التلفون يخدم بدون نت ✅','Pronunciation: this phone has an English voice that works offline ✅'),online:tx('النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️','Pronunciation: this phone\'s English voice needs the internet ⚠️'),noEnglish:tx('النطق: ما فيش صوت إنجليزي في هذا التلفون ❌ (نزّلوه من إعدادات التلفون: تحويل النص إلى كلام)','Pronunciation: no English voice on this phone ❌ (add one in the phone\'s text-to-speech settings)'),none:tx('النطق: التلفون ما يدعمش الصوت ❌','Pronunciation: this phone cannot speak words ❌'),unknown:tx('النطق: الأصوات لسّا ما ظهرتش — جرّبوا درس وبعدين ارجعوا','Pronunciation: voices not listed yet — play a lesson and look again')}[audioStatus()]}
+/* readable names for repaired parts of a save */
+const REPN={lessons:['الدروس','lessons'],owned:['الحاجات المشرية','bought items'],badges:['الأوسمة','badges'],pts:['النجوم','stars'],total:['مجموع النجوم','total stars'],look:['اللبسة','outfit'],mast:['حفظ الكلمات','word memory'],weak:['كلمات المراجعة','review words'],st:['الإحصائيات','statistics'],log:['سجل الأيام','daily log'],goal:['الهدف الأسبوعي','weekly goal'],name:['الاسم','name'],fam:['ربط العيلة','family link']};
+const repName=k=>{const b=String(k).split(/[. (]/)[0];return REPN[b]?tx(REPN[b][0],REPN[b][1]):k};
+/* R2: ask the browser to keep the game's storage; show the parent whether it agreed. Backups stay the real safety net. */
+async function storageLine(){try{if(!(navigator.storage&&navigator.storage.persisted))return tx('حماية التخزين: هذا المتصفح ما يدعمهاش — اعملوا نسخة احتياطية','Storage protection: not supported here — keep a backup');
+ let p=await navigator.storage.persisted();if(!p&&navigator.storage.persist)p=await navigator.storage.persist();return p?tx('حماية التخزين: شغّالة ✅ (برّا هذا، النسخة الاحتياطية هي الأمان)','Storage protection: on ✅ (a backup is still the real safety net)'):tx('حماية التخزين: المتصفح ما وافقش — اعملوا نسخة احتياطية بشكل دوري','Storage protection: not granted by the browser — make regular backups')}catch(e){return tx('حماية التخزين: مش معروفة','Storage protection: unknown')}}
 /* the child's name is left out of anything shared unless a parent turns it on */
 const kidName=()=>S.shareName&&S.name?S.name:tx('بطلنا الصغير','our little learner');
 /* ================= FAMILY LINKS ARE UNTRUSTED (N6) =================
@@ -1520,6 +1545,7 @@ function dash(focusGoal){
  <div class="card" style="margin-bottom:10px"><b>💾 ${tx('نسخة احتياطية','Backup')}</b><div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('كل تقدّم الطفل محفوظ في هذا التلفون بس. احفظوا نسخة عندكم — لو تمسح اللعبة أو تبدّلوا التلفون، ترجعوه كله.','All progress is saved only on this phone. Keep a copy — if the game is cleared or you change phones, you can bring it all back.')}${S.bkAt?`<br>✅ ${tx('آخر نسخة:','Last backup:')} ${new Date(S.bkAt).toLocaleDateString(AR()?'ar-LY':'en-GB')}`:''}</div>
  <div class="row2"><button class="btn gr" id="bkWa" style="font-size:16px">📲 ${tx('ابعثها لروحي','Send to me')}</button><button class="btn wh" id="bkCp" style="font-size:16px">📋 ${tx('انسخ','Copy')}</button></div><button class="btn gy" id="bkIn" style="margin-top:8px;font-size:16px">♻️ ${tx('رجّع من نسخة','Restore a backup')}</button></div>
  <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="micT" ${S.noMic?'':'checked'} style="width:24px;height:24px"><span>🗣️ ${tx('تمارين النطق (يسمع الكلمة ويعاودها)','Speaking practice (listen and repeat)')}<br><small style="color:#5f4f73">${tx('اللعبة ما تسجّلش صوت الطفل وما تستعملش المايك','The game never records your child\'s voice and never uses the microphone')}</small></span></label>
+ <div class="card" id="devSt" style="margin-bottom:10px;font-size:15px;line-height:1.7"><div id="auSt">🔊 ${audioLine()}</div><div id="stP">💾 ${tx('حماية التخزين: نتأكدو…','Storage protection: checking…')}</div></div>
  <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="shN" ${S.shareName?'checked':''} style="width:24px;height:24px"><span>🪪 ${tx('حط اسم الطفل في التقارير والكروت اللي تتبعث','Include the child\'s name in reports and cards that are sent')}</span></label>
  <a href="privacy.html" target="_blank" rel="noopener" style="display:block;text-align:center;color:#fff;opacity:.85;margin:0 0 10px;font-size:14px">🔒 ${tx('سياسة الخصوصية','Privacy policy')}</a>
  <button class="btn wh" id="lng" style="margin-bottom:10px;font-size:16px">🌐 ${tx('غيّر لغة التطبيق إلى English','Switch app to Arabic (عربي)')}</button>
@@ -1533,7 +1559,7 @@ function dash(focusGoal){
   queueModal(()=>`<div style="font-size:60px">🎯</div><h2 style="color:#5a2a82;margin:4px 0">${tx('تم حفظ الهدف!','Goal saved!')}</h2><div style="font-size:18px">${tx(`${tgt} ⭐ في الأسبوع`,`${tgt} ⭐ per week`)}${S.goal.reward?`<br>🎁 ${esc(S.goal.reward)}`:''}</div><div style="color:#5f4f73;margin-top:8px">${tx(`${nm} بيشوف الهدف في الصفحة الرئيسية. لما يوصل، التطبيق بيحتفل معاه 🎉`,`${nm} will see the goal on the home screen and celebrate when it's reached 🎉`)}</div>`,tx('تمام','OK'));window.onModalsDone=()=>dash()};
  const rep=AR()?`⭐ شطور إنجليزي — ${kidName()}\n📅 هذا الأسبوع:\n• النجوم: ${wk}\n• الدروس: ${les}\n• الوقت: ${mins} دقيقة\n🏆 المستوى ${lvlOf(S.total)} · 🔥 ${S.st.streak} أيام ورا بعض · 🏅 ${Object.keys(S.badges).length} وسام\n✅ الإجابات الصح: ${acc}%\n${weak.length?'🧠 يراجع: '+weak.map(w=>w[0]).join('، '):'👍 مافيش كلمات صعبة'}\n${S.goal.target?`🎯 الهدف: ${wk}/${S.goal.target} ⭐${S.goal.reward?' ← '+S.goal.reward:''}`:''}`
   :`⭐ Shatour English — ${kidName()}\n📅 This week:\n• Stars: ${wk}\n• Lessons: ${les}\n• Time: ${mins} min\n🏆 Level ${lvlOf(S.total)} · 🔥 ${S.st.streak} day streak · 🏅 ${Object.keys(S.badges).length} badges\n✅ Accuracy: ${acc}%\n${weak.length?'🧠 Practise: '+weak.map(w=>w[0]).join(', '):'👍 No weak words'}\n${S.goal.target?`🎯 Goal: ${wk}/${S.goal.target} ⭐${S.goal.reward?' → '+S.goal.reward:''}`:''}`;
- $('#wa').href='#';$('#wa').onclick=e=>{e.preventDefault();waOpen('',rep)};$('#shN').onchange=e=>{S.shareName=e.target.checked;save()};
+ $('#wa').href='#';$('#wa').onclick=e=>{e.preventDefault();waOpen('',rep)};$('#shN').onchange=e=>{S.shareName=e.target.checked;save()};storageLine().then(t=>{const el=$('#stP');if(el)el.textContent='💾 '+t});
  $$('.wkS').forEach(b=>b.onclick=()=>speak(b.dataset.w,.7));$('#micT').onchange=e=>{S.noMic=!e.target.checked;save()};bkBind();
  $('#lng').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();dash()};famBind();lgBind();
  $('#cpin').onclick=()=>pinSetup(()=>dash());
@@ -1936,7 +1962,8 @@ function bkRestore(){const d=document.createElement('div');d.className='modal';
  <div class="row2"><button class="btn gr" id="bkGo">${tx('رجّع ✅','Restore ✅')}</button><button class="btn gy" id="bkX">${tx('سكّر','Close')}</button></div></div>`;document.body.append(d);
  d.querySelector('#bkX').onclick=()=>d.remove();
  d.querySelector('#bkGo').onclick=()=>{const r=bkRead(d.querySelector('#bkT').value),el=d.querySelector('#bkR');if(r.err){el.style.color='#b3261e';el.textContent=r.err;return}
-  const o=r.o;el.style.color='#5a2a82';el.innerHTML=`${tx('هذي نسخة','Backup of')} <b>${esc(o.name||'')}</b> · ⭐ ${o.total||0}<br>${tx('التقدّم اللي في هذا التلفون بيتبدّل بيها. متأكدين؟','The progress on this phone will be replaced. Are you sure?')}`;
+  const o=r.o,rep=r.rep||[],bt=o.bk&&o.bk.t?new Date(o.bk.t).toLocaleDateString(AR()?'ar-LY':'en-GB'):tx('مش معروف','unknown');el.style.color='#2b1d3a';
+  el.innerHTML=`<div id="bkPrev" style="background:#f4eeff;border-radius:14px;padding:10px;text-align:start;font-weight:600;font-size:15px">${tx('نسخة','Backup of')} <b>${esc(o.name||'')}</b> · ${tx('تاريخها','made on')} ${bt}<br>⭐ ${o.total||0} · ${tx('المستوى','Level')} ${lvlOf(o.total||0)} · 📚 ${Object.keys(o.lessons||{}).length} ${tx('دروس','lessons')} · 👕 ${Object.keys(o.owned||{}).length} ${tx('حاجات','items')} · 🏅 ${Object.keys(o.badges||{}).length} ${tx('أوسمة','badges')}</div>${rep.length?`<div id="bkRep" style="color:#b3261e;margin-top:6px">⚠️ ${tx('أجزاء خربانة في النسخة وبترجع للبداية','Damaged parts that will be reset')}: ${esc(rep.map(repName).join(AR()?'، ':', '))}</div>`:''}<div style="margin-top:6px;color:#5a2a82">${tx('التقدّم اللي في هذا التلفون بيتبدّل بيها (وبنحتفظو بنسخة منه). متأكدين؟','The progress on this phone will be replaced (a copy of it is kept). Are you sure?')}</div>`;
   const b=d.querySelector('#bkGo');b.textContent=tx('ايه، رجّع','Yes, restore');b.onclick=()=>{const fam=S.fam,pin=S.pin;try{keepRecovery(localStorage.getItem(SK),'before restoring a backup')}catch(e){}S=o;S.sv=SV;delete S.bk;if(fam&&!S.fam)S.fam=fam;S.pin=pin||'';S.bkAt=Date.now();if(!save()){el.style.color='#b3261e';el.textContent=tx('ما قدرناش نحفظو — ذاكرة التلفون مليانة','Could not save — the phone storage is full');return}d.remove();sWin();setTimeout(()=>location.reload(),300)}}}
 
 /* ================= ESSENTIAL ACCESSIBILITY (Phase 1A.4) =================

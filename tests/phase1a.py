@@ -279,7 +279,7 @@ async def a2(b):
       for(const [k,c] of Object.entries(cases)){const o=parseFam(c);let r=null;if(o&&!famSensitive(o))r=famApply(o);out[k]={parsed:!!o,ok:r&&r.ok}}
       out.goals=S.fam.g.map(g=>g.id);out.xss=!!window.__x;return out}""")
     ok = r['goodGoal'] == {'parsed': True, 'ok': True} and not r['replay']['ok'] and not r['wrongFamily']['ok'] and all(not r[k]['parsed'] for k in ['numberIsScript', 'textHasTags', 'unknownType', 'protoKey', 'huge', 'notJson', 'deep']) and r['goals'] == ['gx'] and not r['xss']
-    rec('1A.2/N6', 'Family messages are checked: only well-formed, genuine, unused messages from this family change anything', ok, json.dumps(r))
+    rec('1A.2/N6', 'Family messages are checked: only well-formed, unused messages carrying this family\'s check code change anything (the check code proves the sender had the family invite, not who they are)', ok, json.dumps(r))
     # sensitive: removing a person or changing where reports go needs a grown-up
     await pg.evaluate("""()=>{const F=S.fam;F.m.x1={mid:'x1',n:'Aunt',ph:'0910000000',v:1};save();const p={t:'v',f:F.id,m:'a',id:'r1',who:'x1',ts:Date.now()};window.__code='SH1.'+b64e({p,s:sign(F.k,p)});
       const p2={t:'w',f:F.id,m:'a',id:'r2',ts:Date.now(),ro:{aph:'0999999999',m:[],rev:[]}};window.__code2='SH1.'+b64e({p:p2,s:sign(F.k,p2)});gateLock();famInbox(window.__code)}""")
@@ -585,7 +585,113 @@ async def a6(b):
     real = sum(len(v['real']) for v in out.values())
     rec(P, 'E3 follow-up at 320 px: off-screen items explained (sideways-scrolling rows or clipped decoration) vs real overflow', real == 0, json.dumps(out) + ' — screenshots tests/evidence/e3_*_320.png for a person to confirm')
 
-PKG = {'a1': a1, 'a2': a2, 'a3': a3, 'a4': a4, 'a5': a5, 'a6': a6}
+# ============================================================ 1A final corrections (review of 4 Dec)
+FAILCTX = "(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(window.name==='FAIL'&&this===localStorage)throw new DOMException('full','QuotaExceededError');return o.call(this,k,v)}})()"
+
+async def a7(b):
+    P = '1A-fix'
+    # 1. save failure: saved vs not saved, parent emergency backup that restores elsewhere
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(FAILCTX)
+    pg = await page(b, ctx=ctx)
+    saved_total = await pg.evaluate("()=>{QA.fresh('boy');S.pin='4821';addPts(120);save();home();return S.total}")
+    await pg.evaluate("()=>{window.name='FAIL';addPts(35)}")
+    ban = await pg.evaluate("()=>({saved:(document.getElementById('swSaved')||{}).innerText,pend:(document.getElementById('swPend')||{}).innerText,em:!!document.getElementById('saveEm')})")
+    await pg.click('#saveEm'); gate = await pg.evaluate("()=>!!document.querySelector('.modal.gate')")
+    for ch in '4821': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    code = await pg.evaluate("()=>document.getElementById('emT').value")
+    await ctx.close()
+    pb = await page(b); await pb.evaluate("()=>onboard()"); await pb.click('#obBk'); await pb.fill('#bkT', code); await pb.click('#bkGo'); await pb.wait_for_timeout(200)
+    prev = await pb.evaluate("()=>(document.getElementById('bkPrev')||{}).innerText||''")
+    await pb.click('#bkGo'); await pb.wait_for_timeout(2500); tot = await pb.evaluate("()=>S.total")
+    rec(P, 'Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone', str(saved_total) in (ban['saved'] or '') and '+35' in (ban['pend'] or '') and gate and tot >= saved_total + 35, f"banner: {ban['saved']!r} / {ban['pend']!r}; PIN asked: {gate}; restored total on new phone: {tot}; preview: {prev[:90]!r}")
+    await pb._c.close()
+    # 2. parent gate: recovery cannot get round a lock; lock survives storage failure; first-time routes
+    pg = await page(b)
+    await pg.evaluate("()=>{QA.fresh('boy');S.pin='4821';save();localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};gateLock();parent()}")
+    for t in range(5):
+        for ch in '1111': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    r1 = await pg.evaluate("()=>({lock:!!document.getElementById('gLock'),forgot:!!document.getElementById('gForgot'),keys:document.querySelectorAll('.modal.gate [data-k]').length})")
+    await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
+    r2 = await pg.evaluate("()=>({lock:!!document.getElementById('gLock'),forgot:!!document.getElementById('gForgot')})")
+    rec(P, 'While locked there is no "Forgot PIN" and no keypad, and reopening the gate stays locked', r1 == {'lock': True, 'forgot': False, 'keys': 0} and r2 == {'lock': True, 'forgot': False}, f'{r1} {r2}')
+    await pg.evaluate("()=>{localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
+    await pg.click('#gForgot')
+    for t in range(5):
+        for ch in '1': await pg.click(f'.modal.gate [data-k="{ch}"]')
+        if await pg.evaluate("()=>!!document.querySelector('.modal.gate [data-k=ok]')"): await pg.click('.modal.gate [data-k="ok"]')
+    r3 = await pg.evaluate("()=>({lock:!!document.getElementById('gLock'),left:Math.round(gLockLeft()/1000)})")
+    await reload(pg); await pg.evaluate("()=>parent()"); r4 = await pg.evaluate("()=>({lock:!!document.getElementById('gLock'),pin:S.pin})")
+    rec(P, 'Wrong answers in "Forgot PIN" count towards the lock-out; the lock survives a restart and the PIN is unchanged', r3['lock'] and r4 == {'lock': True, 'pin': '4821'}, f'{r3} after restart {r4}')
+    await pg._c.close()
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(FAILCTX)
+    pg = await page(b, ctx=ctx)
+    await pg.evaluate("()=>{QA.fresh('boy');S.pin='4821';save();window.name='FAIL';parent()}")
+    for t in range(5):
+        for ch in '1111': await pg.click(f'.modal.gate [data-k="{ch}"]')
+    await reload(pg); await pg.evaluate("()=>parent()")
+    r5 = await pg.evaluate("()=>({lock:!!document.getElementById('gLock'),storedInMainStorage:!!localStorage.getItem(GK)})")
+    rec(P, 'Lock-out holds when the phone storage is failing (kept for the session as well)', r5['lock'] and not r5['storedInMainStorage'], json.dumps(r5) + ' — limit: with all storage failing AND the game fully closed, the lock count restarts')
+    await ctx.close()
+    pg = await page(b); routes = {'parents button': ("document.getElementById('hParent').click()", True), 'tutorial goal button': ("tutorial(false);let i=0;while(!document.getElementById('setG')&&i++<12){const n=document.getElementById('nxt');if(n)n.click()}document.getElementById('setG').click()", True),
+        'direct call to parents page': ("dash()", True), 'home share card': ("document.getElementById('hShare').click()", False), 'send report': ("document.getElementById('hRep').click();const m=document.querySelector('.modal [data-m]');m&&m.click()", False),
+        'new phone: I am a parent': ("onboard();document.getElementById('obPar').click()", False), 'emergency backup': ("emergencyBackup()", False)}
+    res = {}
+    for name, (js, needPin) in routes.items():
+        await pg.evaluate("()=>{QA.fresh('boy');S.pin='';S.fam={k:'k'.repeat(32),id:'f',an:'Mum',ar:'',aph:'0912345678',ap:false,m:{},rev:{},g:[],seen:{}};save();localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());home()}")
+        await pg.evaluate(f"()=>{{{js}}}"); await pg.wait_for_timeout(300)
+        q = await pg.evaluate("()=>{const g=document.getElementById('gQ');return g?g.innerText:null}")
+        if not q: res[name] = 'no adult question'; continue
+        ans = await pg.evaluate("()=>{const w=document.getElementById('gQ').innerText;const a=AR_N.findIndex((x,i)=>i>=12&&w.includes(x)),b=AR_N.findIndex((x,i)=>i>=3&&i<=9&&w.includes(' '+x+'؟'));return a*b}")
+        for ch in str(ans): await pg.click(f'.modal.gate [data-k="{ch}"]')
+        await pg.click('.modal.gate [data-k="ok"]'); await pg.wait_for_timeout(300)
+        setup = await pg.evaluate("()=>!!document.querySelector('.modal.gateUse .pad3')")
+        res[name] = 'adult question' + (' -> must choose a PIN' if setup else ' -> continues') + ('' if setup == needPin else ' (UNEXPECTED)')
+    rec(P, f'Every first-time route ({len(res)}) asks the adult question; the parents routes then require a PIN', all('UNEXPECTED' not in v and v.startswith('adult') for v in res.values()), json.dumps(res, ensure_ascii=False))
+    # 3. level bar as drawn on screen
+    r = await pg.evaluate("""()=>{const bad=[];let n=0;for(let L=1;L<=30;L++){const lo=lvlStart(L),hi=lvlNext(L);for(const t of [lo,lo+1,Math.floor((lo+hi)/2),hi-1,hi]){n++;S.total=t;
+        document.getElementById('app').innerHTML=topbar(0);const bar=document.querySelector('.lvbar'),w=parseFloat(bar.querySelector('i').style.width),v=+bar.getAttribute('aria-valuenow'),lv=lvlOf(t);
+        if(w>=100||w<0||v!==w||(t===hi&&lv!==L+1)||(t===lo&&w!==0))bad.push([t,lv,w,v])}}S.total=359;document.getElementById('app').innerHTML=topbar(0);
+        return {n,bad:bad.slice(0,5),at359:document.querySelector('.lvbar i').style.width,label:document.querySelector('.lvbar').getAttribute('aria-label')}}""")
+    rec(P, f"Level bar as drawn on screen, {r['n']} boundary points: never full or over 100% before the next level", not r['bad'] and r['at359'] == '99%', f"at 359 stars the bar is {r['at359']} ({r['label']}); problems: {r['bad']}")
+    await pg._c.close()
+    # 4. off-screen elements on every screen, after really reaching it
+    pg = await page(b, w=320, h=640); out = {}
+    scr = {'home': ("QA.fresh('boy');home()", '#hParent'), 'map': ("map()", '.tc'), 'lesson': ("lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.i=1;step()", '#lsE'), 'shop': ("S.pts=500;shop('top')", '.tab'),
+           'parents': ("gPass();dash()", '#cpin'), 'finished': ("lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.earned=26;finishLesson()", '#again')}
+    for name, (js, mark) in scr.items():
+        await pg.evaluate("()=>document.querySelectorAll('.modal').forEach(m=>m.remove())"); await pg.evaluate(f"()=>{{{js}}}"); await pg.wait_for_timeout(600)
+        out[name] = await pg.evaluate("""(mark)=>{const W=document.documentElement.clientWidth;const r={reached:!!document.querySelector(mark),inScrollRow:0,clipped:0,real:[]};
+          document.querySelectorAll('#app *').forEach(e=>{const q=e.getBoundingClientRect();if(!(q.width>0&&(q.right>W+1||q.left<-1)))return;
+            let a=e.parentElement,why='';while(a&&a.id!=='app'){const cs=getComputedStyle(a);if(/(auto|scroll)/.test(cs.overflowX)){why='scroll';break}if(cs.overflowX==='hidden'||cs.overflow==='hidden'){why='clip';break}a=a.parentElement}
+            if(why==='scroll')r.inScrollRow++;else if(why==='clip')r.clipped++;else r.real.push(e.tagName+'.'+(e.className||'')+':'+(e.innerText||'').slice(0,12))});return r}""", mark)
+        await pg.screenshot(path=os.path.join(ROOT, 'tests', 'evidence', f'overflow_{name}_320.png'))
+    await pg._c.close()
+    rec(P, 'At 320 px every screen was really reached (parents through the gate), and no item spills off-screen except inside sideways-scrolling rows or clipped pictures', all(v['reached'] and not v['real'] for v in out.values()), json.dumps(out, ensure_ascii=False)[:900])
+    # 5. pronunciation, separate from the game working offline
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await page(b, ctx=ctx)
+    real = await pg.evaluate("()=>new Promise(r=>{const v=speechSynthesis.getVoices();if(v.length)return r(v.map(x=>[x.name,x.lang,x.localService]));speechSynthesis.onvoiceschanged=()=>r(speechSynthesis.getVoices().map(x=>[x.name,x.lang,x.localService]));setTimeout(()=>r([]),3000)})")
+    await ctx.set_offline(True)
+    st = {}
+    for name, voices in {'offline': [['Local EN', 'en-US', True], ['Net EN', 'en-US', False]], 'online': [['Net EN', 'en-US', False]], 'noEnglish': [['Arabic', 'ar-SA', True]]}.items():
+        st[name] = await pg.evaluate("""(vs)=>{speechSynthesis.getVoices=()=>vs.map(([name,lang,localService])=>({name,lang,localService,voiceURI:name,default:false}));pickVoice();
+           QA.fresh('boy');gPass();dash();return {status:audioStatus(),line:document.getElementById('auSt').innerText,chosen:VOICE&&VOICE.name}}""", voices)
+    ok5 = st['offline']['status'] == 'offline' and st['offline']['chosen'] == 'Local EN' and st['online']['status'] == 'online' and st['noEnglish']['status'] == 'noEnglish'
+    rec(P, 'Pronunciation is reported separately from the game working offline: the parents page shows whether this phone has an offline English voice, and an on-device voice is chosen first', ok5, json.dumps(st, ensure_ascii=False)[:700])
+    rec(P, 'Real English audio in airplane mode', 'NOT YET TESTABLE', f'this headless browser has {len(real)} speech voices ({real[:3]}), so no sound can be produced here; must be heard on real phones (device script), and bundled recorded audio is a release requirement')
+    await ctx.close()
+    # 6. backup preview shows the repaired parts before anything is replaced
+    pg = await page(b)
+    await pg.evaluate("()=>{QA.fresh('girl');S.name='Mona';S.total=900;S.pts=500;save()}")
+    code = await pg.evaluate("()=>{const o=JSON.parse(JSON.stringify(S));o.lessons='broken';o.owned=[3];o.bk={t:Date.UTC(2026,11,1)};const d=b64e(o);return 'SHB1.'+d+'.'+SHA.hmac(BKK,d).slice(0,10)}")
+    await pg.evaluate("()=>{QA.fresh('boy');S.total=50;save();gPass();bkRestore()}"); await pg.fill('#bkT', code); await pg.click('#bkGo'); await pg.wait_for_timeout(200)
+    pv = await pg.evaluate("()=>({prev:(document.getElementById('bkPrev')||{}).innerText,rep:(document.getElementById('bkRep')||{}).innerText,total:S.total})")
+    rec(P, 'Before restoring, the backup is previewed in full, with its damaged parts listed; nothing changes until "Yes, restore"', pv['prev'] and 'Mona' in pv['prev'] and '900' in pv['prev'] and pv['rep'] and 'الدروس' in pv['rep'] and pv['total'] == 50, json.dumps(pv, ensure_ascii=False))
+    # 7. R2: storage protection asked for and shown to the parent
+    sl = await pg.evaluate("async()=>{let asked=0;const o=navigator.storage.persist;navigator.storage.persist=async()=>{asked++;return false};navigator.storage.persisted=async()=>false;gPass();dash();await new Promise(r=>setTimeout(r,300));return {asked,line:document.getElementById('stP').innerText}}")
+    rec(P, 'R2: the game asks the browser to protect its storage and tells the parent the answer; backups remain the safety net', sl['asked'] >= 1 and 'backup' in sl['line'].lower() or 'نسخة' in sl['line'], json.dumps(sl, ensure_ascii=False))
+    await pg._c.close()
+
+PKG = {'a1': a1, 'a2': a2, 'a3': a3, 'a4': a4, 'a5': a5, 'a6': a6, 'a7': a7}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()

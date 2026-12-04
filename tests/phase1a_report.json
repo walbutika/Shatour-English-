@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 02:37",
+ "when": "2026-12-04 16:15",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -360,6 +360,72 @@
    "test": "E3 follow-up at 320 px: off-screen items explained (sideways-scrolling rows or clipped decoration) vs real overflow",
    "status": "PASS",
    "detail": "{\"map\": {\"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"shop\": {\"inScrollRow\": 12, \"clipped\": 224, \"real\": []}} — screenshots tests/evidence/e3_*_320.png for a person to confirm"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
+   "status": "PASS",
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (04:14 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 4\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+  },
+  {
+   "package": "1A-fix",
+   "test": "While locked there is no \"Forgot PIN\" and no keypad, and reopening the gate stays locked",
+   "status": "PASS",
+   "detail": "{'lock': True, 'forgot': False, 'keys': 0} {'lock': True, 'forgot': False}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Wrong answers in \"Forgot PIN\" count towards the lock-out; the lock survives a restart and the PIN is unchanged",
+   "status": "PASS",
+   "detail": "{'lock': True, 'left': 60} after restart {'lock': True, 'pin': '4821'}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Lock-out holds when the phone storage is failing (kept for the session as well)",
+   "status": "PASS",
+   "detail": "{\"lock\": true, \"storedInMainStorage\": false} — limit: with all storage failing AND the game fully closed, the lock count restarts"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Every first-time route (7) asks the adult question; the parents routes then require a PIN",
+   "status": "PASS",
+   "detail": "{\"parents button\": \"adult question -> must choose a PIN\", \"tutorial goal button\": \"adult question -> must choose a PIN\", \"direct call to parents page\": \"adult question -> must choose a PIN\", \"home share card\": \"adult question -> continues\", \"send report\": \"adult question -> continues\", \"new phone: I am a parent\": \"adult question -> continues\", \"emergency backup\": \"adult question -> continues\"}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Level bar as drawn on screen, 150 boundary points: never full or over 100% before the next level",
+   "status": "PASS",
+   "detail": "at 359 stars the bar is 99% (المستوى 2: 239 من 240 نجمة); problems: []"
+  },
+  {
+   "package": "1A-fix",
+   "test": "At 320 px every screen was really reached (parents through the gate), and no item spills off-screen except inside sideways-scrolling rows or clipped pictures",
+   "status": "PASS",
+   "detail": "{\"home\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"map\": {\"reached\": true, \"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"lesson\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"shop\": {\"reached\": true, \"inScrollRow\": 12, \"clipped\": 224, \"real\": []}, \"parents\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"finished\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Pronunciation is reported separately from the game working offline: the parents page shows whether this phone has an offline English voice, and an on-device voice is chosen first",
+   "status": "PASS",
+   "detail": "{\"offline\": {\"status\": \"offline\", \"line\": \"🔊 النطق: صوت إنجليزي في التلفون يخدم بدون نت ✅\", \"chosen\": \"Local EN\"}, \"online\": {\"status\": \"online\", \"line\": \"🔊 النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️\", \"chosen\": \"Net EN\"}, \"noEnglish\": {\"status\": \"noEnglish\", \"line\": \"🔊 النطق: ما فيش صوت إنجليزي في هذا التلفون ❌ (نزّلوه من إعدادات التلفون: تحويل النص إلى كلام)\", \"chosen\": null}}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Real English audio in airplane mode",
+   "status": "NOT YET TESTABLE",
+   "detail": "this headless browser has 0 speech voices ([]), so no sound can be produced here; must be heard on real phones (device script), and bundled recorded audio is a release requirement"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Before restoring, the backup is previewed in full, with its damaged parts listed; nothing changes until \"Yes, restore\"",
+   "status": "PASS",
+   "detail": "{\"prev\": \"نسخة Mona · تاريخها 1‏/12‏/2026\\n⭐ 900 · المستوى 4 · 📚 0 دروس · 👕 0 حاجات · 🏅 0 أوسمة\", \"rep\": \"⚠️ أجزاء خربانة في النسخة وبترجع للبداية: الحاجات المشرية، الدروس\", \"total\": 50}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "R2: the game asks the browser to protect its storage and tells the parent the answer; backups remain the safety net",
+   "status": "PASS",
+   "detail": "{\"asked\": 1, \"line\": \"💾 حماية التخزين: المتصفح ما وافقش — اعملوا نسخة احتياطية بشكل دوري\"}"
   }
  ]
 }

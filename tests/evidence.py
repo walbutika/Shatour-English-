@@ -65,14 +65,14 @@ async def e2(b):
 
 async def e3(b):
     pg = await game(b, 320, 640)
-    scr = {'home': "QA.fresh('boy');home()", 'map': "map()", 'lesson': "lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.i=1;step()", 'shop': "shop('top')", 'parents': "dash()", 'finished': "lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.earned=26;finishLesson()"}
+    scr = {'home': "QA.fresh('boy');home()", 'map': "map()", 'lesson': "lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.i=1;step()", 'shop': "shop('top')", 'parents': "if(window.gPass)gPass();dash()", 'finished': "lesson(TOPICS.findIndex(t=>t.id==='food'),0);LS.earned=26;finishLesson()"}
     res = {}
     for k, js in scr.items():
         await pg.evaluate("()=>document.querySelectorAll('.modal').forEach(m=>m.remove())"); await pg.evaluate(f"()=>{{{js}}}"); await pg.wait_for_timeout(500)
         res[k] = await pg.evaluate("""()=>{const W=document.documentElement.clientWidth;const over=[...document.querySelectorAll('#app *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>W+1||r.left<-1)}).length;return {pageWiderThanScreen:document.documentElement.scrollWidth>W,elementsOutside:over}}""")
     zoom = await pg.evaluate("()=>document.querySelector('meta[name=viewport]').content")
     bad = {k: v for k, v in res.items() if v['pageWiderThanScreen'] or v['elementsOutside']}
-    rec('E3', 'At 320 px width (= 400% zoom of 1280 / large text) every screen fits without sideways scrolling', 'PASS' if not bad else 'CONFIRMED PROBLEM', {'screens': res, 'viewport': zoom, 'note': 'pinch-zoom itself is disabled by the viewport tag'})
+    rec('E3', 'At 320 px width (= 400% zoom of 1280 / large text) every screen fits without sideways scrolling', 'PASS' if not bad else 'CONFIRMED PROBLEM', {'screens': res, 'viewport': zoom, 'note': 'pinch-zoom is ' + ('OFF (user-scalable=no in the viewport tag)' if 'user-scalable=no' in zoom else 'allowed by the viewport tag')})
     await pg._c.close()
 
 async def e4(b):
