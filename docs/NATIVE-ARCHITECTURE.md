@@ -50,6 +50,8 @@ These keys are protected: the save, its last-good copy, its recovery copies, the
 
 ## Audio (one interface)
 
+> **Changed 4 Dec 2026:** built-in recorded audio is now the primary and required source; phone text-to-speech is only a silent-safe fallback for anything not yet recorded. See `docs/AUDIO-PLAN.md`. The text below describes the fallback layer.
+
 `AUDIO.say(text, {rate, slow, lang, onStart})` returns a promise that resolves when the speech ends. It resolves with `{ok, how}`, plus `{interrupted}` or `{error}` when relevant. `AUDIO.stop()`, `AUDIO.busy()`, `AUDIO.ok()` and `AUDIO.status()` complete the interface.
 
 The first source that can play wins:

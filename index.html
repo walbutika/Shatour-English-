@@ -461,15 +461,23 @@ const sWin=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.22,'triangle',
    AUDIO.say(text,{rate,lang,slow,onStart}) -> Promise<{ok,how,interrupted?,error?}>, resolved when speech ends
    AUDIO.stop()  AUDIO.busy()  AUDIO.ok()  AUDIO.status()
    Order of sources, first that can play wins:
-     1. a bundled recording (assets/audio/, listed in AUDIO.clips; normal and slow versions) — the release solution (Phase 2)
-     2. the phone's own text-to-speech inside the Android/iOS app (Capacitor plugin), ONLY with an installed offline voice
-     3. the browser's speech synthesis (web version), on-device voices first
-   A new say() interrupts the one playing; the interrupted promise resolves with {interrupted:true}.
-   This temporary speech is not the final educational audio: correct phonemes need recordings. */
+     1. bundled recordings shipped inside the game (assets/audio/manifest.json) — THE way the game speaks.
+        Every word, letter name, letter sound, sentence and conversation line has a normal and a slow clip.
+        Nothing to install, no phone settings, no internet, no microphone.
+     2. only for something not recorded yet: the phone's offline voice (app) or the browser's voice (web).
+        If neither exists the game stays silent for that line and never asks the family to change settings.
+   say(text,{ids}) plays a list of clip ids in order (e.g. "A says /æ/ /æ/ apple" = l_a, p_says, ph_a, ph_a, w_apple);
+   without ids the text is looked up among the recorded words and sentences.
+   Packs: each pack is one voice ("en" = the English teacher voice; later "ar-shatour", "ar-shatoura", "ar-guide" for
+   friendly Libyan Arabic character lines). Clips name their pack; Arabic lines are looked up by their Arabic text.
+   A new say() interrupts the one playing; the interrupted promise resolves with {interrupted:true}. */
 const IS_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 let VOICE=null,VOICE_AR=null;
-const AUDIO={clips:{},cur:null,seq:0,native:null,nVoice:-1,nVoiceAr:-1,nState:'unknown',el:null,
+const AUDIO={clips:{},packs:{},byText:{},cur:null,seq:0,native:null,nVoice:-1,nVoiceAr:-1,nState:'unknown',el:null,
  key:t=>String(t).toLowerCase().replace(/[^a-z0-9' ]/g,'').trim().replace(/\s+/g,'_'),
+ has(ids){return !!ids&&ids.length>0&&ids.every(i=>this.clips[i])},
+ find(text,lang){const t=this.byText[lang||'en'];return t&&t[lang==='ar'?String(text).replace(/[^\u0600-\u06FF0-9 ]/g,'').trim():aSlug(text)]},
+ url(id,slow){const c=this.clips[id],p=this.packs[c.p]||{};return (p.dir||'assets/audio/')+id+(slow&&c.s!==0?'.slow':'')+'.m4a'},
  ok(){if(Object.keys(this.clips).length)return true;if(IS_NATIVE)return this.nState==='offline';try{return !!window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}},
  status(){if(IS_NATIVE)return this.nState;try{if(!('speechSynthesis' in window))return 'none';const v=speechSynthesis.getVoices();if(!v.length)return 'unknown';const en=v.filter(x=>/^en/i.test(x.lang));if(!en.length)return 'noEnglish';return en.some(x=>x.localService)?'offline':'online'}catch(e){return 'none'}},
  busy(){if(this.cur)return true;if(!IS_NATIVE){try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){}}return false},
@@ -478,9 +486,12 @@ const AUDIO={clips:{},cur:null,seq:0,native:null,nVoice:-1,nVoiceAr:-1,nState:'u
  say(text,o={}){const lang=o.lang||'en',rate=o.rate||(o.slow?.55:.85);this.stop();const id=++this.seq;
   return new Promise(res=>{let fin=false;const cur={id,how:'',done:r=>{if(fin)return;fin=true;if(this.cur&&this.cur.id===id)this.cur=null;res(r)}};this.cur=cur;
    const started=()=>{try{o.onStart&&o.onStart()}catch(e){}};
-   const clip=lang==='en'&&this.clips[this.key(text)];
-   if(clip&&(o.slow?clip.s||clip.n:clip.n)){cur.how='clip';try{const a=this.el||(this.el=new Audio());a.src=o.slow&&clip.s?clip.s:clip.n;a.playbackRate=o.slow&&!clip.s?.75:1;
-     a.onplay=started;a.onended=()=>cur.done({ok:true,how:'clip'});a.onerror=()=>cur.done({ok:false,how:'clip',error:'clip failed'});const p=a.play();if(p&&p.catch)p.catch(e=>cur.done({ok:false,how:'clip',error:String(e)}))}catch(e){cur.done({ok:false,how:'clip',error:String(e)})}return}
+   let ids=this.has(o.ids)?o.ids:null;if(!ids){const f=this.find(text,lang);if(f)ids=[f]}
+   if(ids){cur.how='clip';let k=0,first=true;const a=this.el||(this.el=new Audio());
+    const next=()=>{if(!this.cur||this.cur.id!==id)return;if(k>=ids.length)return cur.done({ok:true,how:'clip'});
+     try{a.onplay=()=>{if(first){first=false;started()}};a.onended=()=>{k++;if(k<ids.length)setTimeout(next,220);else next()};a.onerror=()=>cur.done({ok:false,how:'clip',error:'clip failed: '+ids[k]});
+      a.src=this.url(ids[k],o.slow);a.playbackRate=1;const p=a.play();if(p&&p.catch)p.catch(e=>cur.done({ok:false,how:'clip',error:String(e)}))}catch(e){cur.done({ok:false,how:'clip',error:String(e)})}};
+    next();return}
    if(IS_NATIVE){cur.how='native';const v=lang==='ar'?this.nVoiceAr:this.nVoice;
     if(!this.native||v<0)return cur.done({ok:false,how:'native',error:'no offline '+(lang==='ar'?'Arabic':'English')+' voice on this phone'});
     started();this.native.speak({text:String(text),lang:lang==='ar'?'ar':'en-US',rate:Math.max(.3,rate*(o.slow?1:1.05)),pitch:lang==='ar'?1:1.12,volume:1,voice:v,queueStrategy:0})
@@ -497,21 +508,25 @@ const AUDIO={clips:{},cur:null,seq:0,native:null,nVoice:-1,nVoiceAr:-1,nState:'u
  async nativeInit(){if(!IS_NATIVE)return;try{this.native=window.Capacitor.registerPlugin('TextToSpeech');const r=await this.native.getSupportedVoices();const vs=(r&&r.voices)||[];
    const pick=re=>{let best=-1;vs.forEach((v,i)=>{if(v.localService&&re.test(v.lang||'')){if(best<0||(/en-US/i.test(v.lang)&&!/en-US/i.test(vs[best].lang)))best=i}});return best};
    this.nVoice=pick(/^en/i);this.nVoiceAr=pick(/^ar/i);this.nState=this.nVoice>=0?'offline':(vs.some(v=>/^en/i.test(v.lang||''))?'online':'noEnglish')}catch(e){this.nState='none'}},
- /* Phase 2: recordings listed in assets/audio/manifest.json as {"word":{"n":"assets/audio/word.m4a","s":"assets/audio/word.slow.m4a"}} */
- async clipsInit(){try{const r=await fetch('assets/audio/manifest.json');if(r.ok){const m=await r.json();if(m&&typeof m==='object')this.clips=m}}catch(e){}}};
+ /* assets/audio/manifest.json: {"v":2,"packs":{"en":{"lang":"en","dir":"assets/audio/en/",...}},
+    "clips":{"w_cat":{"p":"en","k":"word","t":"cat"},"ph_b":{"p":"en","k":"sound","s":0}}}  ("s":0 = no separate slow file) */
+ async clipsInit(){try{const r=await fetch('assets/audio/manifest.json');if(!r.ok)return;const m=await r.json();if(!m||m.v!==2||!isObj(m.clips))return;
+   this.packs=isObj(m.packs)?m.packs:{};const bt={};Object.entries(m.clips).forEach(([id,c])=>{if(!isObj(c)||!this.packs[c.p])return;
+    if(c.t&&c.k!=='letter'&&c.k!=='sound'){const lang=this.packs[c.p].lang||'en',t=bt[lang]=bt[lang]||{};const key=lang==='ar'?String(c.t).replace(/[^\u0600-\u06FF0-9 ]/g,'').trim():aSlug(c.t);if(!t[key])t[key]=id}});
+   this.clips=Object.fromEntries(Object.entries(m.clips).filter(([,c])=>isObj(c)&&this.packs[c.p]));this.byText=bt}catch(e){}}};
 /* voices that run on the device (localService) are preferred, so words are spoken without the internet */
 function pickVoice(){try{const all=speechSynthesis.getVoices(),loc=all.filter(x=>x.localService);const en=v=>v.find(x=>/en[-_]US/i.test(x.lang)&&/samantha|google us|female|aria|jenny/i.test(x.name))||v.find(x=>/en[-_](US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;
  VOICE=en(loc)||en(all);VOICE_AR=loc.find(x=>/^ar/i.test(x.lang))||all.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
 if(!IS_NATIVE){try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
 AUDIO.nativeInit();AUDIO.clipsInit();
 /* the game's existing calls keep working: speak(text, rate, lang) */
-function speak(t,rate=.85,lang='en'){AUDIO.say(t,{rate,lang});}
+function speak(t,rate=.85,lang='en',ids){AUDIO.say(t,{rate,lang,ids,slow:rate<=.5});}
 
 /* can this screen speak? (some in-app viewers, e.g. Android WebView, have no voice engine) */
 function speechOK(){return AUDIO.ok()}
-function noVoiceMsg(){return`<div class="card" id="nvMsg" style="margin:10px 0;border:3px solid #ff7a8a;font-size:15px;line-height:1.6">🔇 <b>${tx('نطق الكلمات ما يخدمش في هذي الشاشة','Word sounds don\'t work on this screen')}</b><br>${IS_NATIVE?tx('ما فيش صوت إنجليزي يخدم بدون نت في هذا التلفون. نزّلوه من إعدادات التلفون: تحويل النص إلى كلام ← حمّل اللغة الإنجليزية.','This phone has no English voice that works offline. Add one in the phone settings: Text-to-speech → download English.'):tx('افتحوا اللعبة من المتصفح (Safari في الآيفون أو Chrome في الأندرويد) باش تسمعوا الكلمات.','Open the game in a browser (Safari on iPhone or Chrome on Android) to hear the words.')}</div>`}
+function noVoiceMsg(){return`<div class="card" id="nvMsg" style="margin:10px 0;border:3px solid #ff7a8a;font-size:15px;line-height:1.6">🔇 <b>${tx('نطق الكلمات ما يخدمش في هذي الشاشة','Word sounds don\'t work on this screen')}</b><br>${IS_NATIVE?tx('الأصوات ما تحمّلتش في هذي النسخة. حدّثوا اللعبة، وإذا تمّت المشكلة كلّمونا.','The sounds did not load in this version. Update the game; if it continues, contact us.'):tx('افتحوا اللعبة من المتصفح (Safari في الآيفون أو Chrome في الأندرويد) باش تسمعوا الكلمات.','Open the game in a browser (Safari on iPhone or Chrome on Android) to hear the words.')}</div>`}
 /* guide lines: Arabic voice only if the phone has one */
-function speakLine(t){const clean=String(t).replace(/<[^>]+>/g,'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu,'');if(AR()){if(IS_NATIVE?AUDIO.nVoiceAr>=0:VOICE_AR)speak(clean,.95,'ar')}else speak(clean,.9)}
+function speakLine(t){const clean=String(t).replace(/<[^>]+>/g,'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu,'');if(AR()){if(AUDIO.find(clean,'ar')||(IS_NATIVE?AUDIO.nVoiceAr>=0:VOICE_AR))speak(clean,.95,'ar')}else speak(clean,.9)}
 /* phones need one tap before sound can play */
 let unlocked=false;function unlockAudio(){if(unlocked)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}}
 addEventListener('touchend',unlockAudio,{passive:true});addEventListener('click',unlockAudio);
@@ -937,6 +952,9 @@ const startsWith=w=>w.ex[0]===w.en;
 const hiL=w=>{const i=Math.max(0,w.ex.indexOf(w.en));return`${w.ex.slice(0,i)}<b style="color:#e2561f">${w.ex[i]}</b>${w.ex.slice(i+1)}`};
 const PHD=l=>({c:'k',q:'kw',x:'ks'})[l]||l;
 const sayPh=w=>`${PH[w.en]}... ${PH[w.en]}... ${w.ex}`;
+/* clip ids for the bundled recordings (same names as tools/audio_list.py) */
+const aSlug=t=>String(t).toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const idL=w=>['l_'+w.en],idPh=w=>['ph_'+w.en,'ph_'+w.en,'w_'+aSlug(w.ex)],idW=t=>['w_'+aSlug(t)];
 const MP={p:[['pen'],['pencil'],['pilot'],['police'],['pizza','🍕','بيتزا'],['panda','🐼','باندا']],b:[['bag'],['banana'],['bird'],['book'],['bread'],['baby'],['ball','⚽','كورة'],['bus','🚌','باص']],
  f:[['fish'],['foot'],['father'],['farmer'],['fox','🦊','ثعلب'],['fire','🔥','نار']],v:[['van','🚐','فان'],['violin','🎻','كمنجة'],['volcano','🌋','بركان']]};
 function mpWord(l){const [en,e,ar]=pick(MP[l]);const A=allWords();return A[en]||{en,e,ar}}
@@ -1000,11 +1018,11 @@ function sentPool(w,n=2){const T=TOPICS.find(t=>t.id===w.t);return shuffle(T.w.f
 // extra question kinds
 const XK={
  aL(q){const w=q.w;xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('حرف جديد! ✨','New letter! ✨')}</div><div class="bigL" dir="ltr">${w.e}<span>${w.en}</span></div><div class="a" style="font-size:20px">${tx('اسمه','Its name:')} <b>${w.ar}</b> · ${tx('صوته','Its sound:')} <b dir="ltr">/${PHD(w.en)}/</b></div><div style="font-size:60px;margin:6px 0">${XP(w)}</div><div class="w" dir="ltr" style="font-size:34px">${hiL(w)}</div><div class="row2" style="justify-content:center;margin:8px 0 12px"><button class="say" id="s1">🔊 ${tx('الاسم','Name')}</button><button class="say" id="s2">🔉 ${tx('الصوت','Sound')}</button><button class="say" id="s3">${w.xe} ${w.ex}</button></div><button class="btn pu" id="nx">${tx('فهمته! ✔','Got it! ✔')}</button></div>`);
-  const say=()=>speak(`${w.e} says ${PH[w.en]}... ${PH[w.en]}... ${w.ex}.`,.65);$('#s1').onclick=()=>speak(sayL(w),.7);$('#s2').onclick=()=>speak(sayPh(w),.6);$('#s3').onclick=()=>speak(w.ex,.7);setTimeout(say,300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قول الحرف معاي! 🗣️','Say the letter with me! 🗣️')),900)},
+  const say=()=>speak(`${w.e} says ${PH[w.en]}... ${PH[w.en]}... ${w.ex}.`,.65,'en',['l_'+w.en,'p_says','ph_'+w.en,'ph_'+w.en,...idW(w.ex)]);$('#s1').onclick=()=>speak(sayL(w),.7,'en',idL(w));$('#s2').onclick=()=>speak(sayPh(w),.6,'en',idPh(w));$('#s3').onclick=()=>speak(w.ex,.7);setTimeout(say,300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قول الحرف معاي! 🗣️','Say the letter with me! 🗣️')),900)},
  aS(q){const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="qt">${tx('اسمع واختار الحرف 👂','Listen and choose the letter 👂')}</div><button class="bigsay" id="s1">🔊</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
-  const say=()=>speak(sayL(w),.6);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(sayL(w),.6))},
+  const say=()=>speak(sayL(w),.6,'en',idL(w));$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(sayL(w),.6,'en',idL(w)))},
  aF(q){if(!startsWith(q.w))return XK.aS(q);const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="emo">${XP(w)}</div><div class="qt">${tx('الصورة هذي تبدا بأي حرف؟','This picture starts with which letter?')}</div><button class="say" id="s1" style="display:block;margin:0 auto 12px">🔊 ${tx('اسمع','Listen')}</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
-  const say=()=>speak(w.ex,.7);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(`${sayL(w)} ${w.ex}`,.7))},
+  const say=()=>speak(w.ex,.7);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(`${sayL(w)} ${w.ex}`,.7,'en',[...idL(w),...idW(w.ex)]))},
  sI(q){const w=q.w,s=sentOf(w);xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('جملة جديدة! 💬','New sentence! 💬')}</div><div class="emo" style="font-size:${s.e.length>4?44:96}px">${SP(w)}</div><div class="w" dir="ltr" style="font-size:30px">${hiSent(s.en,w.en)}</div><div class="a">${s.ar}</div><div class="row2" style="justify-content:center;margin:6px 0 12px"><button class="say" id="s1">🔊 ${tx('اسمع','Listen')}</button><button class="say" id="s2">🐢 ${tx('بالشوية','Slow')}</button></div><button class="btn pu" id="nx">${tx('فهمتها! ✔','Got it! ✔')}</button></div>`);
   $('#s1').onclick=()=>speak(s.en,.8);$('#s2').onclick=()=>speak(s.en,.45);setTimeout(()=>speak(s.en,.8),300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قولها معاي! 🗣️','Say it with me! 🗣️')),900)},
  sl(q){const w=q.w,s=sentOf(w),o=shuffle([w,...sentPool(w)]);xRender(`<div class="qt">${tx('اسمع الجملة واختار الصورة 👂','Listen and choose the picture 👂')}</div><button class="bigsay" id="s1">🔊</button><button class="say" id="s2" style="display:block;margin:0 auto 12px">🐢 ${tx('بالشوية','Slow')}</button><div class="opts pics">${o.map(x=>{const e=sentOf(x).e;return`<button class="opt" data-a="${x.en}" style="${e.length>4?'font-size:22px;line-height:1.1':''}">${SP(x)}</button>`}).join('')}</div>`);
@@ -1020,11 +1038,11 @@ const XK={
   tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;t.classList.add('used');picked.push(t);sTap(picked.length);speak(t.textContent,.85);draw();if(picked.length===words.length)setTimeout(check,350)});
   $('#clr').onclick=()=>{picked.forEach(t=>t.classList.remove('used'));picked=[];draw()};
   $('#hint').onclick=()=>{q.helped=1;let k=0;while(k<picked.length&&picked[k].textContent===words[k])k++;picked.slice(k).forEach(t=>t.classList.remove('used'));picked=picked.slice(0,k);const t=tiles.find(t=>!t.classList.contains('used')&&t.textContent===words[k]);if(t){t.classList.add('used');picked.push(t);speak(words[k],.85)}draw();if(picked.length===words.length)setTimeout(check,350)}},aP(q){const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="qt">${tx('اسمع الصوت واختار الحرف 🔉','Listen to the sound and choose the letter 🔉')}</div><button class="bigsay" id="s1">🔉</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
-  const say=()=>speak(`${PH[w.en]}... ${PH[w.en]}`,.55);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(sayPh(w),.6))},
+  const say=()=>speak(`${PH[w.en]}... ${PH[w.en]}`,.55,'en',['ph_'+w.en,'ph_'+w.en]);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(sayPh(w),.6,'en',idPh(w)))},
  mpI(q){const A=ABC.w.find(x=>x.en===q.a),B=ABC.w.find(x=>x.en===q.b),wa=mpWord(q.a),wb=mpWord(q.b);
   xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('انتبه للفرق! 👂','Hear the difference! 👂')}</div><div class="mpI"><button class="mpC" id="pa"><b dir="ltr">${ltr(A)}</b><span class="mpw">${WP(wa)}</span><small dir="ltr">${wa.en}</small></button><button class="mpC" id="pb2"><b dir="ltr">${ltr(B)}</b><span class="mpw">${WP(wb)}</span><small dir="ltr">${wb.en}</small></button></div>
   <div class="a" style="font-size:16px;margin:6px 0 10px">${q.a==='p'?tx('<b>p</b>: نفخة هوا من الشفايف، بدون صوت من الحلق · <b>b</b>: الشفايف مسكّرة وفيه صوت','<b>p</b>: a puff of air, no voice · <b>b</b>: lips together, with voice'):tx('<b>f</b>: السنون على الشفة، هوا بس · <b>v</b>: نفس الحركة بس فيه صوت يزنّ','<b>f</b>: teeth on lip, just air · <b>v</b>: same, but buzzing with voice')}</div><button class="btn pu" id="nx">${tx('فهمت! ✔','Got it! ✔')}</button></div>`);
-  $('#pa').onclick=()=>speak(`${PH[q.a]}... ${wa.en}`,.6);$('#pb2').onclick=()=>speak(`${PH[q.b]}... ${wb.en}`,.6);setTimeout(()=>speak(`${PH[q.a]}, ${wa.en}. ${PH[q.b]}, ${wb.en}.`,.6),300);$('#nx').onclick=()=>{LS.i++;step()}},
+  $('#pa').onclick=()=>speak(`${PH[q.a]}... ${wa.en}`,.6,'en',['ph_'+q.a,...idW(wa.en)]);$('#pb2').onclick=()=>speak(`${PH[q.b]}... ${wb.en}`,.6,'en',['ph_'+q.b,...idW(wb.en)]);setTimeout(()=>speak(`${PH[q.a]}, ${wa.en}. ${PH[q.b]}, ${wb.en}.`,.6,'en',['ph_'+q.a,...idW(wa.en),'ph_'+q.b,...idW(wb.en)]),300);$('#nx').onclick=()=>{LS.i++;step()}},
  mp(q){const w=q.w,[a,b]=q.pair.split(''),L=x=>ABC.w.find(z=>z.en===x);xRender(`<div class="qt">${tx('الكلمة تبدا بأي صوت؟ 👂','Which sound does it start with? 👂')}</div><button class="bigsay" id="s1">🔊</button><div class="opts pics" dir="ltr" style="grid-template-columns:1fr 1fr">${[a,b].map(x=>`<button class="opt lopt" data-a="${x}">${ltr(L(x))}</button>`).join('')}</div><div id="mpR" style="text-align:center;min-height:110px"></div>`);
   const say=()=>speak(w.en,.6);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,q.l,()=>{$('#mpR').innerHTML=`<div class="mpw" style="display:inline-block">${WP(w)}</div><div dir="ltr" style="font-size:26px;font-weight:700"><b style="color:#e2561f">${w.en[0]}</b>${w.en.slice(1)}</div>`;speak(w.en,.6)})},
  cI(q){const c=q.c;xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('محادثة! 💬','Conversation! 💬')}</div><div class="emo">${CP(c)}</div>
@@ -1413,10 +1431,10 @@ function step(){
  if(q.k==='spell'){const tiles=$$('.tiles .tile'),slot=$('#slot');let picked=[];const want=w.en.split('');
   const draw=()=>{slot.innerHTML=picked.map((t,k)=>`<button class="tile" data-k="${k}">${t.textContent}</button>`).join('');slot.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{picked.splice(+b.dataset.k,1)[0].classList.remove('used');draw()})};
   const check=()=>{const ok=picked.map(t=>t.textContent).join('')===w.en;tiles.forEach(t=>t.onclick=null);$('#clr').disabled=$('#hint').disabled=true;slot.classList.add(ok?'ok':'bad');if(ok)S.st.spell++;speak(w.en,.8);if(!ok)$('#feed').innerHTML=`✍️ <b>${en(w.en)}</b>`;answer(ok,q)};
-  tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;t.classList.add('used');picked.push(t);sTap(picked.length);speak(t.textContent,.9);draw();if(picked.length===want.length)setTimeout(check,350)});
+  tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;t.classList.add('used');picked.push(t);sTap(picked.length);speak(t.textContent,.9,'en',['l_'+t.textContent.toLowerCase()]);draw();if(picked.length===want.length)setTimeout(check,350)});
   $('#clr').onclick=()=>{picked.forEach(t=>t.classList.remove('used'));picked=[];draw()};
-  $('#hint').onclick=()=>{q.helped=1;let k=0;while(k<picked.length&&picked[k].textContent===want[k])k++;picked.slice(k).forEach(t=>t.classList.remove('used'));picked=picked.slice(0,k);const t=tiles.find(t=>!t.classList.contains('used')&&t.textContent===want[k]);if(t){t.classList.add('used');picked.push(t);speak(want[k],.9)}draw();if(picked.length===want.length)setTimeout(check,350)}}
- if(q.k==='match'){let sel=null,left=q.ws.length,mis=0;$$('.mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;speak(q.abc?(b.dataset.s==='e'?b.dataset.x:b.dataset.m.toUpperCase()+'.'):b.dataset.m,.8);
+  $('#hint').onclick=()=>{q.helped=1;let k=0;while(k<picked.length&&picked[k].textContent===want[k])k++;picked.slice(k).forEach(t=>t.classList.remove('used'));picked=picked.slice(0,k);const t=tiles.find(t=>!t.classList.contains('used')&&t.textContent===want[k]);if(t){t.classList.add('used');picked.push(t);speak(want[k],.9,'en',['l_'+want[k].toLowerCase()])}draw();if(picked.length===want.length)setTimeout(check,350)}}
+ if(q.k==='match'){let sel=null,left=q.ws.length,mis=0;$$('.mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;speak(q.abc?(b.dataset.s==='e'?b.dataset.x:b.dataset.m.toUpperCase()+'.'):b.dataset.m,.8,'en',q.abc?(b.dataset.s==='e'?idW(b.dataset.x):['l_'+b.dataset.m]):null);
   if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');sTap();return}
   sel.classList.remove('sel');if(sel.dataset.m===b.dataset.m){[sel,b].forEach(x=>x.classList.add('done'));sGood();left--;if(left===0){S.st.match++;answer(mis===0,q,true)}}
   else{mis++;LS.mistakes++;[sel,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),400)});sBad()}sel=null})}
@@ -1578,7 +1596,7 @@ function extPreview(title,text,onSend){const d=document.createElement('div');d.c
    This says honestly whether this phone has an English voice that works without the internet.
    (Recorded pronunciation audio bundled in the game remains a release requirement — Phase 2.) */
 function audioStatus(){return AUDIO.status()}
-function audioLine(){return{offline:tx('النطق: صوت إنجليزي في التلفون يخدم بدون نت ✅','Pronunciation: this phone has an English voice that works offline ✅'),online:tx('النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️','Pronunciation: this phone\'s English voice needs the internet ⚠️'),noEnglish:tx('النطق: ما فيش صوت إنجليزي في هذا التلفون ❌ (نزّلوه من إعدادات التلفون: تحويل النص إلى كلام)','Pronunciation: no English voice on this phone ❌ (add one in the phone\'s text-to-speech settings)'),none:tx('النطق: التلفون ما يدعمش الصوت ❌','Pronunciation: this phone cannot speak words ❌'),unknown:tx('النطق: الأصوات لسّا ما ظهرتش — جرّبوا درس وبعدين ارجعوا','Pronunciation: voices not listed yet — play a lesson and look again')}[audioStatus()]}
+function audioLine(){if(Object.keys(AUDIO.clips).length)return tx('النطق: صوت مسجّل داخل اللعبة، يخدم بدون نت ✅','Pronunciation: recorded voice built into the game, works offline ✅');return{offline:tx('النطق: صوت إنجليزي في التلفون يخدم بدون نت ✅','Pronunciation: this phone has an English voice that works offline ✅'),online:tx('النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️','Pronunciation: this phone\'s English voice needs the internet ⚠️'),noEnglish:tx('النطق: ما فيش صوت إنجليزي في هذا التلفون ❌ (نزّلوه من إعدادات التلفون: تحويل النص إلى كلام)','Pronunciation: no English voice on this phone ❌ (add one in the phone\'s text-to-speech settings)'),none:tx('النطق: التلفون ما يدعمش الصوت ❌','Pronunciation: this phone cannot speak words ❌'),unknown:tx('النطق: الأصوات لسّا ما ظهرتش — جرّبوا درس وبعدين ارجعوا','Pronunciation: voices not listed yet — play a lesson and look again')}[audioStatus()]}
 /* readable names for repaired parts of a save */
 const REPN={lessons:['الدروس','lessons'],owned:['الحاجات المشرية','bought items'],badges:['الأوسمة','badges'],pts:['النجوم','stars'],total:['مجموع النجوم','total stars'],look:['اللبسة','outfit'],mast:['حفظ الكلمات','word memory'],weak:['كلمات المراجعة','review words'],st:['الإحصائيات','statistics'],log:['سجل الأيام','daily log'],goal:['الهدف الأسبوعي','weekly goal'],name:['الاسم','name'],fam:['ربط العيلة','family link']};
 const repName=k=>{const b=String(k).split(/[. (]/)[0];return REPN[b]?tx(REPN[b][0],REPN[b][1]):k};

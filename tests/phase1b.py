@@ -246,13 +246,62 @@ async def b2(b):
     shutil.rmtree(www, ignore_errors=True)
     rec(P, 'Real Android device: install, airplane-mode first launch, startup time, save and update', 'NOT YET TESTABLE', 'needs the APK from GitHub Actions on the Samsung S25 Ultra (device script); everything above is a simulation in desktop Chromium')
 
+# ============================================================ built-in recorded audio (brought forward from Phase 2)
+def audio_manifest():
+    sc = json.load(open(os.path.join(ROOT, 'audio', 'script.json')))['clips']
+    clips = {c['id']: {'p': 'en', 'k': c['kind'], 't': c['text']} for c in sc}
+    clips['ar_badge'] = {'p': 'ar-guide', 'k': 'line', 't': 'وسام جديد!'}
+    return {'v': 2, 'packs': {'en': {'lang': 'en', 'dir': 'assets/audio/en/'}, 'ar-guide': {'lang': 'ar', 'speaker': 'guide', 'dir': 'assets/audio/ar/guide/'}}, 'clips': clips}
+
+async def audio_page(b, voices):
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(NATIVE_MOCK)
+    await ctx.add_init_script("""(()=>{window.__played=[];const p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__played.push(this.src.replace(/^.*assets\\/audio\\//,''));return p.call(this)}})()""")
+    man = json.dumps(audio_manifest()); clip = base64.b64decode(wav_b64(120).split(',')[1])
+    async def route(r):
+        u = r.request.url
+        if u.endswith('assets/audio/manifest.json'): await r.fulfill(status=200, content_type='application/json', body=man)
+        else: await r.fulfill(status=200, content_type='audio/wav', body=clip)
+    await ctx.route('**/assets/audio/**', route)
+    return await app_page(b, voices, ctx=ctx)
+
+async def b3(b):
+    P = '1B-audio'
+    pg = await audio_page(b, [])          # an app on a phone with NO text-to-speech voice at all
+    await pg.wait_for_function("()=>Object.keys(AUDIO.clips).length>300", timeout=10000)
+    # 1. everything the 59 lessons can say has a recording
+    cov = await pg.evaluate("""()=>{const miss=[],chk=(what,ids,text)=>{if(ids?!AUDIO.has(ids):!AUDIO.find(text,'en'))miss.push(what)};let n=0;
+      ABC.w.forEach(w=>{n+=4;chk('letter '+w.en,['l_'+w.en,'p_says','ph_'+w.en,...idW(w.ex)]);chk('letter '+w.en+' name',idL(w));chk('sound '+w.en,idPh(w));chk('spell '+w.en,['l_'+w.en])});
+      Object.values(MP).forEach(ws=>ws.forEach(([en])=>{n++;chk('pair word '+en,idW(en))}));
+      TOPICS.forEach(t=>{if(t.abc)return;t.w.forEach(w=>{n++;chk('word '+w.en,null,w.en);const s=sentOf(w);if(s){n++;chk('sentence '+s.en,null,s.en);s.en.split(/\\s+/).forEach(tok=>{n++;chk('tile '+tok,null,tok)})}})});
+      ['boy','girl'].forEach(g=>{S.g=g;CONV.forEach(c=>{n+=2;chk('question '+c.q,null,c.q);chk('answer '+cA(c),null,cA(c))})});
+      return {n,miss:miss.slice(0,20),missing:miss.length}}""")
+    rec(P, f"Every word, letter name, letter sound, sentence, tile and conversation line in the 59 lessons has a built-in recording ({cov['n']} checked)", cov['missing'] == 0, json.dumps(cov))
+    # 2. a lesson on a phone with no voice: recordings play, no warning, no phone text-to-speech
+    await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true;save();window.__calls=[];window.__played=[];lesson(0,0)}"); await pg.wait_for_timeout(2500)
+    st = await pg.evaluate("()=>({warn:!!document.getElementById('nvMsg'),played:window.__played.slice(),tts:window.__calls.filter(c=>c[0]==='speak').length,how:AUDIO.status()})")
+    rec(P, 'Phone with no text-to-speech voice: the letter lesson speaks from built-in recordings, shows no "change your settings" message, never uses phone speech', not st['warn'] and st['played'][:5] == ['en/l_a.m4a', 'en/p_says.m4a', 'en/ph_a.m4a', 'en/ph_a.m4a', 'en/w_apple.m4a'] and st['tts'] == 0, json.dumps(st))
+    # 3. slow button plays the slow recording
+    await pg.evaluate("()=>{window.__played=[];const w=TOPICS.find(t=>t.id==='animals').w[0];return AUDIO.say(sentOf(w).en,{rate:.45,slow:true})}")
+    await pg.wait_for_timeout(400); sl = await pg.evaluate("()=>window.__played")
+    rec(P, 'The slow button plays the slow recording of the same sentence', sl == ['en/s_it_is_a_cat.slow.m4a'], json.dumps(sl))
+    # 4. Arabic character voice packs plug in the same way
+    await pg.evaluate("()=>{window.__played=[];S.lang='ar';speakLine('وسام جديد! 🏅')}"); await pg.wait_for_timeout(400)
+    ar = await pg.evaluate("()=>window.__played")
+    rec(P, 'A Libyan Arabic voice pack plugs in through the same manifest (test line played from the "ar-guide" pack)', ar == ['ar/guide/ar_badge.m4a'], json.dumps(ar))
+    # 5. parents page reports the built-in voice
+    await pg.evaluate("()=>{S.pin='';gateLock();}")
+    line = await pg.evaluate("()=>audioLine()")
+    rec(P, 'Parents page says pronunciation comes from the recorded voice built into the game', 'recorded' in line or 'مسجّل' in line, line)
+    rec(P, 'No microphone is used', await pg.evaluate("()=>window.__mic") == 0)
+    await pg._c.close()
+
 async def seed_and_restart(pg, app_copy, web_copy):
     """restart the app with given copies in the app store and in the web view store (set before the game starts)"""
     await pg.evaluate("([a,w])=>{save=()=>true;sessionStorage.setItem('__seed',JSON.stringify({a,w}))}", [app_copy, web_copy])
     await pg.reload(); await pg.wait_for_function("typeof S!=='undefined'&&document.getElementById('app').innerText.length>10", timeout=30000); await pg.wait_for_timeout(800)
     await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")
 
-PKG = {'b1': b1, 'b2': b2}
+PKG = {'b1': b1, 'b2': b2, 'b3': b3}
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
     async with async_playwright() as p:

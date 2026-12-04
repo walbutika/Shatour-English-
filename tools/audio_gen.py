@@ -14,6 +14,10 @@ import numpy as np, soundfile as sf
 from kokoro import KPipeline
 
 SR = 24000
+try:
+    import imageio_ffmpeg; FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+except Exception:
+    FFMPEG = 'ffmpeg'
 NORMAL, SLOW = 0.92, 0.72
 
 def main():
@@ -37,7 +41,7 @@ def main():
                 wav = os.path.join(tempfile.gettempdir(), 'x.wav'); sf.write(wav, audio, SR)
                 dst = os.path.join(out, v, it['id'] + tag + '.m4a')
                 # trim silence at both ends, even out loudness, short fades, mono AAC 48 kbit/s
-                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af',
+                subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', wav, '-af',
                     'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,'
                     'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse,'
                     'loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:d=0.01,apad=pad_dur=0.05',

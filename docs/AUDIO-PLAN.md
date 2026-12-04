@@ -1,0 +1,84 @@
+# Built-in pronunciation audio (moved from Phase 2 into Phase 1B)
+
+**Decision (4 Dec 2026, after the Samsung S25 Ultra test):** the phone's text-to-speech could not be made to
+work even on a high-end phone by a technical user. Families cannot be expected to configure voices. Shatour
+therefore ships its own recorded English voice inside the game. Temporary native text-to-speech is no longer
+the plan; it remains only as a silent-safe fallback for lines not yet recorded.
+
+## Requirements
+- All English the 59 lessons say is bundled in the game: words, letter names, letter sounds, sentences,
+  sentence tiles, conversations (both "Shatour" and "Shatoura" versions).
+- Normal and slow version of every clip.
+- One consistent, clear, friendly voice.
+- Isolated letter sounds must be educationally accurate (checked by an English teacher).
+- No installed phone voice, no voice-pack download, no settings, no internet, no microphone, no cloud speech
+  processing during play.
+- Designed to add friendly Libyan Arabic character voices and instructions later.
+
+## 1. What has to be recorded (`tools/audio_list.py` → `audio/script.json`, `audio/script.csv`)
+The list is read from the running game, so it cannot drift from the lessons.
+
+| Kind | Unique clips | Examples |
+|---|---|---|
+| Letter names | 26 | A, B … Z |
+| Letter sounds | 26 | /æ/ /b/ /k/ … with the IPA target in the sheet |
+| Words (lesson words, example words, sound-pair words, sentence tiles) | 169 | cat, grandmother, thirteen, Wednesday, it, is, my |
+| Phrase | 1 | "says" (for "A says /æ/ /æ/ apple") |
+| Sentences and conversation lines | 114 | It is a cat. · I want to be a police officer. · My name is Shatoura. |
+| **Total** | **336 clips × 2 speeds = 672 files** | 754 mentions before removing repeats |
+
+Composite lines are played as a sequence of clips, so they need no extra recordings
+("A says /æ/ /æ/ apple" = `l_a` + `p_says` + `ph_a` + `ph_a` + `w_apple`).
+
+Estimated size: about 5 MB for all 672 files (mono AAC, 48 kbit/s). This is bundled in the app and cached by
+the web version for offline use; it is not loaded before the first screen.
+
+`audio/script.csv` has empty "teacher OK?" and "teacher note" columns for the pronunciation review.
+
+## 2. Voice options and rights
+
+| Option | Rights for a free commercial-quality game | Cost | Notes |
+|---|---|---|---|
+| **Kokoro-82M (recommended to try first)** | Open model, Apache-2.0 licence: may be used commercially; trained only on permissively licensed or public-domain audio (per its model card) | £0. Runs on GitHub's free runners for Shatour's public repository; uses no Actions storage | 1 American voice of very high quality (af_heart); several British voices; phonemes can be given directly, which matters for letter sounds |
+| ElevenLabs | Paid plans include a commercial licence; the free plan cannot be used commercially and content made outside a paid subscription can never be used commercially | Paid subscription needed | Very natural voices; would need your approval for the cost |
+| Professional voice actor or teacher recording | Rights by contract | Fee per session | Best for the 26 isolated letter sounds if the AI sounds are not accurate enough |
+
+No paid service is used without your approval.
+
+**Accent.** The lessons already use British words and spelling ("Colours", "trousers") and Libyan schools mostly
+teach British English, so the sample includes two British voices next to the best American one. The choice
+also decides small things like "zed" or "zee" for Z.
+
+## 3. The sample for approval (`audio/sample.json`, workflow `audio-sample`)
+30 representative items in 3 candidate voices (af_heart American, bf_emma and bf_isabella British),
+normal and slow:
+- letter names A, C, H, W, Z (the tricky ones)
+- letter sounds a, b, c, m, s, t, o, x (b, t, c are the hardest: they must not become "buh", "tuh")
+- words cat, apple, grandmother, firefighter, thirteen, Wednesday, umbrella, yo-yo, "says"
+- sentences and conversation lines, including "My name is Shatoura" with the name's Libyan pronunciation
+
+Nothing else is generated until you choose a voice and approve the sample.
+
+## 4. After approval
+1. Generate all 672 files in the chosen voice (same workflow, full list).
+2. Teacher review (your sister) using `audio/script.csv`; re-make or hand-record any clip she marks.
+   Letter sounds that the AI cannot make accurately are recorded by a person.
+3. Bundle in `assets/audio/en/` with `assets/audio/manifest.json`; the offline copy (service worker) and the app
+   include them automatically.
+4. Automated check: every line the 59 lessons can say has a recording (test `1B-audio`, currently 739 checks).
+
+## 5. How the game plays audio (`AUDIO` in index.html)
+`assets/audio/manifest.json` (version 2):
+```json
+{"v":2,
+ "packs":{"en":{"lang":"en","dir":"assets/audio/en/","voice":"…","licence":"…"},
+          "ar-shatour":{"lang":"ar","speaker":"shatour","dir":"assets/audio/ar/shatour/"}},
+ "clips":{"w_cat":{"p":"en","k":"word","t":"cat"},
+          "s_it_is_a_cat":{"p":"en","k":"sentence","t":"It is a cat."}}}
+```
+Each clip has `<id>.m4a` and `<id>.slow.m4a` in its pack's folder. The game looks clips up by id (letters and
+sounds) or by their text (words and sentences). Arabic packs work the same way, looked up by the Arabic text of
+a guide line, so Shatour, Shatoura and a narrator can each have their own Libyan Arabic voice later.
+
+If a line has no recording, the game uses the phone or browser voice if one happens to exist; otherwise it is
+silent. It never asks the family to change phone settings.

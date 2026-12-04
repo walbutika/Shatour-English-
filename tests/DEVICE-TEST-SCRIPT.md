@@ -17,15 +17,15 @@ Open the test link in the phone's own browser (Chrome on Android, Safari on iPho
 |---|---|---|
 | A1 | Open the game from the home-screen icon. Time it from the tap until the first screen, 3 times. | Write down all 3 times. |
 | A2 | Choose Shatour, type a name, finish the tutorial. | Arabic and English text look right, with no square boxes in place of letters. |
-| A3 | Parents page (it asks an adult question first, then a PIN). Read the 🔊 and 💾 lines. | Write down exactly what the 🔊 (pronunciation) and 💾 (storage protection) lines say. |
+| A3 | Parents page. With no PIN yet it asks you to choose a 4-digit PIN (twice) — no maths question. Read the 🔊 and 💾 lines. | Write down exactly what the 🔊 (pronunciation) and 💾 (storage protection) lines say. |
 | A4 | **Offline audio:** turn on airplane mode, close the game fully, reopen it and start a lesson. Tap 🔊 on several words and the letter sounds. | The game opens and plays. Write down whether you **hear English words**. If the 🔊 line said "needs the internet" or "no English voice", silence is expected here; still write it down. |
 | A5 | On a "say it out loud" question, tap the button, say the word, then tap "Yes". | No microphone permission is ever asked. |
 | A6 | Start a lesson. After 3 questions, close the app fully and reopen it. | It offers "Continue where I stopped" at the same question with the same stars. |
 | A7 | During a lesson, take a phone call or lock the screen for 1 minute, then come back. | Nothing is lost. |
 | A8 | **Sharing restrictions:** as the child, tap the home Share button, then "send my report", then the share button on a badge. | Each one asks for the PIN first. Nothing opens without it. |
 | A9 | Enter the PIN on the Share button. | A preview appears with **no name** on the card. Tick "show name" and the name appears. "Share" opens the phone's share menu. |
-| A10 | **PIN lock:** tap Parents and enter a wrong PIN 5 times. Close and reopen the app, then tap Parents again. | It is locked for about 1 minute, still locked after reopening, and "Forgot PIN" does not show while locked. |
-| A11 | **PIN recovery:** after the lock ends, tap "Forgot PIN" and answer the two adult questions. Choose a new PIN. | The new PIN works. Stars, lessons and outfit are unchanged. |
+| A10 | **PIN lock:** tap Parents and enter a wrong PIN 5 times. Close and reopen the app, then tap Parents again. | It is locked for about 1 minute (a further wrong PIN: 5 minutes), still locked after reopening, and "Forgot PIN" does not show while locked. |
+| A11 | **PIN recovery:** after the lock ends, tap "Forgot PIN" → "I need a new PIN". Come back after 30 minutes, tap "Forgot PIN" → "Choose a new PIN". | Before 30 minutes no new PIN can be chosen. After it, the new PIN works. Stars, lessons and outfit are unchanged. |
 | A12 | **Backup portability:** Parents → backup → Copy. On the **other** phone, open the game fresh → "I have a backup" → paste. | A preview shows the name, stars, level, lessons, items and badges before anything changes. After "Yes, restore", everything is there and no PIN is carried over. |
 | A13 | Pinch the screen with two fingers. Then set the phone's text size to the largest and reopen the game. | Zoom works. Write down any screen where something important is cut off. |
 | A14 | Turn on "Reduce motion" and open the game. | Known open issue (Phase 3). Just note how it looks. |
@@ -38,7 +38,7 @@ Install the app as described in `docs/INSTALL-ANDROID-APK.md`. Write down the ve
 | # | Do this | Expected |
 |---|---|---|
 | B1 | **Airplane-mode first launch (mandatory):** after installing, turn on airplane mode **before opening the app for the first time**. Open it, choose a character and name, then play a full lesson, open the shop and closet, and open the parents page. | Everything works, including pictures, fonts and the outfit, with no internet at any point. |
-| B2 | Still offline, check the 🔊 line on the parents page and tap 🔊 in a lesson. | Write down the 🔊 line and whether English is heard. If the phone has no offline English voice, the app says so and is silent; it must not crash. |
+| B2 | Still offline, **without changing any phone setting**, play a letter lesson and a sentence lesson; tap 🔊 and the slow 🐢 button. Check the 🔊 line on the parents page. | English is heard every time from the game's own recorded voice (normal and slow), with no message about phone voices. The 🔊 line says the recorded voice is built into the game. *(Needs the full recorded collection; until then this step is not run.)* |
 | B3 | **Cold start:** fully close the app (swipe it away from recent apps), then open it. Time it 5 times. **Warm start:** press Home, then reopen from recent apps, 5 times. | Write down all 10 times. Target on this phone: 1–2 s cold. |
 | B4 | Start a lesson, answer 3 questions, then swipe the app away. Reopen it. | It offers "Continue where I stopped" at the same question with the same stars. |
 | B5 | During a lesson press Android **Back**: first with a window open (for example the share preview), then in the lesson, then on home. | Back closes the window, then leaves the lesson, then sends the app to the background (no crash, no lost progress). |

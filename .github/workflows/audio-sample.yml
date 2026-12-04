@@ -21,9 +21,9 @@ jobs:
         with: { python-version: '3.11.9' }
       - name: Install the open voice model (Kokoro-82M, Apache-2.0) and tools
         run: |
-          sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg
-          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
-          pip install kokoro==0.9.4 soundfile==0.12.1 'misaki[en]==0.9.4'
+          # no apt: the Ubuntu mirror took 24 minutes for ffmpeg; a pinned static ffmpeg comes from pip instead
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          pip install kokoro==0.9.4 soundfile==0.12.1 'misaki[en]==0.9.4' transformers==4.51.3 imageio-ffmpeg==0.6.0
       - name: Generate the sample in three candidate voices
         run: python tools/audio_gen.py audio/sample.json out af_heart bf_emma bf_isabella
       - name: Publish to the audio-sample branch
