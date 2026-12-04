@@ -2,6 +2,8 @@
 # Runs on pushes to the phase1b development branch (and by hand from the Actions tab).
 # 1) regression tests on the shared game files, 2) builds an installable debug APK from those same files,
 # 3) uploads it as an artifact. It never deploys the website and never publishes to Google Play.
+# Storage rules (Dec 2026): tests run on every push but upload nothing unless they fail; the APK is built ONLY
+# when the commit message contains [apk] (a milestone); every artifact is kept 2 days.
 name: Android development build
 
 on:
@@ -58,7 +60,7 @@ jobs:
             echo "::error title=Test failures in $f::${msg:-see log}"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: failure()
         with:
           name: test-results
           path: |
@@ -66,11 +68,13 @@ jobs:
             run_tests.log
             tests/phase1a_report.json
             tests/report.json
-          retention-days: 14
+          retention-days: 2
 
   android:
     name: Build development APK
     needs: test
+    # only at milestones: put [apk] in the commit message
+    if: contains(github.event.head_commit.message, '[apk]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -134,9 +138,10 @@ jobs:
         with:
           name: shatour-dev-apk-${{ steps.v.outputs.short }}
           path: ${{ steps.apk.outputs.file }}
-          retention-days: 30
+          compression-level: 0   # the APK is already compressed
+          retention-days: 2
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: failure()
         with:
           name: build-logs-${{ steps.v.outputs.short }}
           path: |
@@ -144,7 +149,7 @@ jobs:
             cap.log
             gradle.log
             package-lock.json
-          retention-days: 14
+          retention-days: 2
       - name: Report failure details
         if: failure()
         run: |
