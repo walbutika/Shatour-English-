@@ -3,7 +3,7 @@
 # 1) regression tests on the shared game files, 2) builds an installable debug APK from those same files,
 # 3) uploads it as an artifact. It never deploys the website and never publishes to Google Play.
 # Storage rules (Dec 2026): tests run on every push but upload nothing unless they fail; the APK is built ONLY
-# when the commit message contains [apk] (a milestone); every artifact is kept 2 days.
+# when the commit message starts with [apk] (a milestone); every artifact is kept 2 days.
 name: Android development build
 
 on:
@@ -73,8 +73,8 @@ jobs:
   android:
     name: Build development APK
     needs: test
-    # only at milestones: put [apk] in the commit message
-    if: contains(github.event.head_commit.message, '[apk]')
+    # only at milestones: the commit message must START with [apk]
+    if: startsWith(github.event.head_commit.message, '[apk]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

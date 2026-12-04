@@ -18,7 +18,7 @@ Nothing has been deleted; that waits for approval.
 ## New rules in the workflow
 
 - Tests run on every push to `phase1b`, but upload nothing unless they fail.
-- **An APK is built only at a milestone**: a commit whose message contains `[apk]`.
+- **An APK is built only at a milestone**: a commit whose message starts with `[apk]`.
 - Every artifact is kept **2 days**. Download a milestone APK within 2 days; it can always be rebuilt from its commit.
 - No screenshots, game files or build folders are uploaded. Only the APK, plus logs when something fails.
 
