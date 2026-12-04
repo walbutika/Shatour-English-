@@ -1,22 +1,22 @@
-[E1] CONFIRMED Saving while storage is full: progress is lost with no warning
-      {"inMemory": 1004, "onDisk": 50, "warningShown": false, "warningText": ""}
-[E2a] CONFIRMED Child can open the phone share menu from home with no parent gate
-      {"homeButtons": ["langB", "boxB", "hLearn", "hShop", "hGames", "hStyle", "hBadge", "hShare", "hHelp", "hParent", "hInbox", "hRep"], "shareSheetOpenedWithoutPin": true, "sharedText": "(image)", "whatsappOpenedWithoutPin": ["https://wa.me/218911111111?text=%E2%AD%9"]}
-[E2b] CONFIRMED Child can open WhatsApp with a progress report from home with no parent gate
-      {"opened": ["https://wa.me/218911111111?text=%E2%AD%9"]}
-[E2c] CONFIRMED The first person to open the parents page sets the PIN (no adult check)
-      {"pinSetByWhoeverOpensFirst": true, "parentPageOpen": true}
+[E1] NOT SEEN  Saving while storage is full: progress is lost with no warning
+      {"inMemory": 1004, "onDisk": 50, "warningShown": true, "warningText": "⚠️\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدي"}
+[E2a] NOT SEEN  Child can open the phone share menu from home with no parent gate
+      {"homeButtons": ["langB", "boxB", "hLearn", "hShop", "hGames", "hStyle", "hBadge", "hShare", "hHelp", "hParent", "hInbox", "hRep"], "shareSheetOpenedWithoutPin": false, "sharedText": null, "whatsappOpenedWithoutPin": []}
+[E2b] NOT SEEN  Child can open WhatsApp with a progress report from home with no parent gate
+      {"opened": []}
+[E2c] NOT SEEN  The first person to open the parents page sets the PIN (no adult check)
+      {"pinSetByWhoeverOpensFirst": false, "parentPageOpen": false}
 [E3] CONFIRMED PROBLEM At 320 px width (= 400% zoom of 1280 / large text) every screen fits without sideways scrolling
       {"screens": {"home": {"pageWiderThanScreen": false, "elementsOutside": 0}, "map": {"pageWiderThanScreen": false, "elementsOutside": 37}, "lesson": {"pageWiderThanScreen": false, "elementsOutside": 0}, "shop": {"pageWiderThanScreen": false, "elementsOutside": 236}, "parents": {"pageWiderThanScreen": false, "elementsOutside": 0}, "finished": {"pageWiderThanScreen": false, "elementsOutside": 0}}, "vi
-[E4] CONFIRMED Closing the game mid-lesson: stars kept, lesson position lost (restarts from the start)
-      {"before": {"step": 6, "of": 13, "pts": 0}, "after": {"screen": "⭐\n0\nالمستوى 1\n🔥\n0\nEN\nTest\nمبتدئ\nيلا Tes", "pts": 0, "lessonResumable": false}}
+[E4] NOT SEEN  Closing the game mid-lesson: stars kept, lesson position lost (restarts from the start)
+      {"before": {"step": 6, "of": 13, "pts": 0}, "after": {"screen": "⭐\n0\nالمستوى 1\n🔥\n0\nEN\nTest\nمبتدئ\nيلا Tes", "pts": 0, "lessonResumable": true}}
 [E8] CONFIRMED Phone setting "reduce motion" is ignored (a dance plays the same with it on)
       {"no-preference": {"asked": false, "runningAnimations": 5, "reducedMotionCssRules": 0}, "reduce": {"asked": true, "runningAnimations": 5, "reducedMotionCssRules": 0}}
-[E9] CONFIRMED Level number and level progress bar use different formulas (bar goes past 100%)
-      {"boundariesChecked": 90, "outOfRange": 87, "examples": [{"stars": 60, "level": 1, "barPct": 100}, {"stars": 60, "level": 1, "barPct": 100}, {"stars": 180, "level": 2, "barPct": 100}, {"stars": 180, "level": 2, "barPct": 100}], "formulas": ["t=>{let n=1;while(60*n*(n+1)<=t)n++;return n}", "n=>30*(n-1)*n", "n=>30*n*(n+1)"]}
+[E9] PASS      Level number and level progress bar use different formulas (bar goes past 100%)
+      {"boundariesChecked": 90, "outOfRange": 0, "examples": [], "formulas": ["t=>{let n=1;while(60*n*(n+1)<=t)n++;return n}", "n=>60*(n-1)*n", "n=>60*n*(n+1)"]}
 [E6] MEASURED  JavaScript memory over 8 lessons in a row (MB after each, after garbage collection)
       {"heapMB": [18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4], "growthMB": 0.0, "note": "picture (bitmap) memory is not visible to this measure; needs a real device"}
-[E7] CONFIRMED Update published without changing the cache version: new page loads with OLD helper files
-      {"after reload 1, 2": [{"html": "NEW", "skel": "old"}, {"html": "NEW", "skel": "old"}], "why": "sw.js serves the page network-first but helper files cache-first"}
+[E7] DIFFERENT Update published without changing the cache version: new page loads with OLD helper files
+      {"after reload 1, 2": [{"html": "old", "skel": "old"}, {"html": "old", "skel": "old"}], "why": "sw.js serves the page network-first but helper files cache-first"}
 [E5] MEASURED  Startup breakdown (python http.server, no compression; milliseconds from navigation start)
-      {"index.html_bytes": 7776387, "gzip_level6_bytes_estimate": 5710952, "gzip_saving_pct": 27, "runs": [{"setting": "desktop CPU, no throttle", "firstUsableScreen_s": 0.8, "transferKB": 7594, "responseEnd": 77, "domInteractive": 668, "domContentLoaded": 669, "load": 669}, {"setting": "CPU x6, 4G (4 Mbit/s down, 60 ms)", "firstUsableScreen_s": 18.5, "transferKB": 7594, "responseEnd": 15867, "domIntera
+      {"index.html_bytes": 7810690, "gzip_level6_bytes_estimate": 5723447, "gzip_saving_pct": 27, "runs": [{"setting": "desktop CPU, no throttle", "firstUsableScreen_s": 0.6, "transferKB": 7628, "responseEnd": 72, "domInteractive": 494, "domContentLoaded": 494, "load": 532}, {"setting": "CPU x6, 4G (4 Mbit/s down, 60 ms)", "firstUsableScreen_s": 18.2, "transferKB": 7628, "responseEnd": 15955, "domIntera

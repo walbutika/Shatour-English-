@@ -215,19 +215,19 @@ async def a2(b):
     n = await pg.evaluate("()=>document.querySelectorAll('.modal.gate').length")
     rec(P, 'Tapping a locked button 6 times quickly opens one gate, not six', n == 1, f'gates open: {n}')
     # lock-out
-    await pg.evaluate("()=>{gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());localStorage.removeItem(GK);GMEM={};parent()}")
+    await pg.evaluate("()=>{gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};parent()}")
     for t in range(5):
         for ch in '1111': await pg.click(f'.modal.gate [data-k="{ch}"]')
     lk = await pg.evaluate("()=>({locked:!!document.getElementById('gLock'),keys:document.querySelectorAll('.modal.gate [data-k]').length,left:Math.round(gLockLeft()/1000)})")
     await reload(pg); await pg.evaluate("()=>parent()")
     lk2 = await pg.evaluate("()=>({locked:!!document.getElementById('gLock'),left:Math.round(gLockLeft()/1000)})")
-    await pg.evaluate("()=>{const o=JSON.parse(localStorage.getItem(GK));o.until=Date.now()-1;localStorage.setItem(GK,JSON.stringify(o));GMEM={};document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
+    await pg.evaluate("()=>{const o=JSON.parse(localStorage.getItem(GK));o.until=Date.now()-1;localStorage.setItem(GK,JSON.stringify(o));sessionStorage.setItem(GK,JSON.stringify(o));GMEM={};document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
     await pg.wait_for_timeout(200)
     for ch in '1111': await pg.click(f'.modal.gate [data-k="{ch}"]')
     lk3 = await pg.evaluate("()=>({locked:!!document.getElementById('gLock'),left:Math.round(gLockLeft()/1000)})")
     rec(P, '5 wrong PINs lock the gate for 1 minute; the lock survives closing the game; the next wrong try locks for 2 minutes', lk['locked'] and lk['keys'] == 0 and 55 <= lk['left'] <= 60 and lk2['locked'] and lk3['locked'] and 110 <= lk3['left'] <= 120, f'{lk} after reload {lk2} next {lk3}')
     # no PIN yet: adult question, then a PIN must be chosen
-    await pg.evaluate("()=>{localStorage.removeItem(GK);GMEM={};QA.fresh('boy');S.pin='';save();gateLock();parent()}")
+    await pg.evaluate("()=>{localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};QA.fresh('boy');S.pin='';save();gateLock();parent()}")
     q = await pg.evaluate("()=>document.getElementById('gQ').innerText")
     ans = await pg.evaluate("()=>{const w=document.getElementById('gQ').innerText;const a=AR_N.findIndex((x,i)=>i>=12&&w.includes(x)),b=AR_N.findIndex((x,i)=>i>=3&&i<=9&&w.includes(' '+x+'؟'));return a*b}")
     for ch in str(ans): await pg.click(f'.modal.gate [data-k="{ch}"]')

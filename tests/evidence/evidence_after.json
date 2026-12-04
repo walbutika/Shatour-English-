@@ -1,8 +1,19 @@
 {
- "when": "2026-12-04 02:27",
+ "when": "2026-12-04 16:36",
  "browser": "Chromium 158.0.8127.88 headless",
  "seed": 12345,
  "results": [
+  {
+   "id": "E1",
+   "check": "Saving while storage is full: progress is lost with no warning",
+   "status": "NOT SEEN",
+   "data": {
+    "inMemory": 1004,
+    "onDisk": 50,
+    "warningShown": true,
+    "warningText": "⚠️\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدي"
+   }
+  },
   {
    "id": "E2a",
    "check": "Child can open the phone share menu from home with no parent gate",
@@ -68,15 +79,15 @@
      },
      "parents": {
       "pageWiderThanScreen": false,
-      "elementsOutside": 236
+      "elementsOutside": 0
      },
      "finished": {
       "pageWiderThanScreen": false,
-      "elementsOutside": 13
+      "elementsOutside": 0
      }
     },
     "viewport": "width=device-width,initial-scale=1,viewport-fit=cover",
-    "note": "pinch-zoom itself is disabled by the viewport tag"
+    "note": "pinch-zoom is allowed by the viewport tag"
    }
   },
   {
@@ -170,52 +181,40 @@
    "check": "Startup breakdown (python http.server, no compression; milliseconds from navigation start)",
    "status": "MEASURED",
    "data": {
-    "index.html_bytes": 7802367,
-    "gzip_level6_bytes_estimate": 5720119,
+    "index.html_bytes": 7810690,
+    "gzip_level6_bytes_estimate": 5723447,
     "gzip_saving_pct": 27,
     "runs": [
      {
       "setting": "desktop CPU, no throttle",
-      "firstUsableScreen_s": 0.8,
-      "transferKB": 7620,
-      "responseEnd": 158,
-      "domInteractive": 605,
-      "domContentLoaded": 606,
-      "load": 681
+      "firstUsableScreen_s": 0.6,
+      "transferKB": 7628,
+      "responseEnd": 72,
+      "domInteractive": 494,
+      "domContentLoaded": 494,
+      "load": 532
      },
      {
       "setting": "CPU x6, 4G (4 Mbit/s down, 60 ms)",
-      "firstUsableScreen_s": 18.3,
-      "transferKB": 7620,
-      "responseEnd": 15926,
-      "domInteractive": 18105,
-      "domContentLoaded": 18107,
-      "load": 18173
+      "firstUsableScreen_s": 18.2,
+      "transferKB": 7628,
+      "responseEnd": 15955,
+      "domInteractive": 18050,
+      "domContentLoaded": 18050,
+      "load": 18115
      },
      {
       "setting": "CPU x6, slow 3G (0.4 Mbit/s, 400 ms)",
-      "firstUsableScreen_s": 164.7,
-      "transferKB": 7620,
-      "responseEnd": 158785,
-      "domInteractive": 161537,
-      "domContentLoaded": 161537,
-      "load": 164510
+      "firstUsableScreen_s": 163.7,
+      "transferKB": 7628,
+      "responseEnd": 158965,
+      "domInteractive": 161300,
+      "domContentLoaded": 161306,
+      "load": 163581
      }
     ],
     "settings": "Chromium headless, viewport 390x844, cache disabled, CDP CPU throttling and network emulation as named; GitHub Pages compression not measurable from this sandbox"
    }
-  },
-  {
-   "id": "E1",
-   "check": "Saving while storage is full: progress is lost with no warning",
-   "status": "NOT SEEN",
-   "data": {
-    "inMemory": 1004,
-    "onDisk": 50,
-    "warningShown": true,
-    "warningText": "⚠️\nما قدرناش نحفظو تقدّمك — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وبنعاود"
-   }
   }
- ],
- "note": "E1 re-run after its warning check was widened to include the new #saveWarn banner (the original check only looked for modals and toasts)"
+ ]
 }
