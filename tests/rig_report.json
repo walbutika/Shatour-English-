@@ -1,0 +1,1888 @@
+[
+ {
+  "g": "boy",
+  "top": "tee_blue",
+  "side": "L",
+  "shoulder": [
+   180.8,
+   431.1
+  ],
+  "elbow": [
+   154.2,
+   487.5
+  ],
+  "wrist": [
+   126.9,
+   543.8
+  ],
+  "upper": 62.3,
+  "fore": 62.6,
+  "rElbow": 22.5,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_blue",
+  "side": "R",
+  "shoulder": [
+   314.2,
+   431.1
+  ],
+  "elbow": [
+   340.9,
+   488.3
+  ],
+  "wrist": [
+   368.5,
+   545.5
+  ],
+  "upper": 63.1,
+  "fore": 63.5,
+  "rElbow": 23,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_white",
+  "side": "L",
+  "shoulder": [
+   180.8,
+   431.1
+  ],
+  "elbow": [
+   154.2,
+   487.5
+  ],
+  "wrist": [
+   126.9,
+   543.8
+  ],
+  "upper": 62.3,
+  "fore": 62.6,
+  "rElbow": 22.5,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_white",
+  "side": "R",
+  "shoulder": [
+   314.2,
+   431.1
+  ],
+  "elbow": [
+   340.9,
+   488.3
+  ],
+  "wrist": [
+   368.5,
+   545.5
+  ],
+  "upper": 63.1,
+  "fore": 63.5,
+  "rElbow": 23,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_red",
+  "side": "L",
+  "shoulder": [
+   180.8,
+   431.1
+  ],
+  "elbow": [
+   154.2,
+   487.5
+  ],
+  "wrist": [
+   126.9,
+   543.8
+  ],
+  "upper": 62.3,
+  "fore": 62.6,
+  "rElbow": 22.5,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_red",
+  "side": "R",
+  "shoulder": [
+   314.2,
+   431.1
+  ],
+  "elbow": [
+   340.9,
+   488.3
+  ],
+  "wrist": [
+   368.5,
+   545.5
+  ],
+  "upper": 63.1,
+  "fore": 63.5,
+  "rElbow": 23,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_green",
+  "side": "L",
+  "shoulder": [
+   180.8,
+   431.1
+  ],
+  "elbow": [
+   154.2,
+   487.5
+  ],
+  "wrist": [
+   126.9,
+   543.8
+  ],
+  "upper": 62.3,
+  "fore": 62.6,
+  "rElbow": 22.5,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_green",
+  "side": "R",
+  "shoulder": [
+   314.2,
+   431.1
+  ],
+  "elbow": [
+   340.9,
+   488.3
+  ],
+  "wrist": [
+   368.5,
+   545.5
+  ],
+  "upper": 63.1,
+  "fore": 63.5,
+  "rElbow": 23,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_yellow",
+  "side": "L",
+  "shoulder": [
+   180.8,
+   431.1
+  ],
+  "elbow": [
+   154.2,
+   487.5
+  ],
+  "wrist": [
+   126.9,
+   543.8
+  ],
+  "upper": 62.3,
+  "fore": 62.6,
+  "rElbow": 22.5,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_yellow",
+  "side": "R",
+  "shoulder": [
+   314.2,
+   431.1
+  ],
+  "elbow": [
+   340.9,
+   488.3
+  ],
+  "wrist": [
+   368.5,
+   545.5
+  ],
+  "upper": 63.1,
+  "fore": 63.5,
+  "rElbow": 23,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_black",
+  "side": "L",
+  "shoulder": [
+   180.8,
+   431.1
+  ],
+  "elbow": [
+   154.2,
+   487.5
+  ],
+  "wrist": [
+   126.9,
+   543.8
+  ],
+  "upper": 62.3,
+  "fore": 62.6,
+  "rElbow": 22.5,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "tee_black",
+  "side": "R",
+  "shoulder": [
+   314.2,
+   431.1
+  ],
+  "elbow": [
+   340.9,
+   488.3
+  ],
+  "wrist": [
+   368.5,
+   545.5
+  ],
+  "upper": 63.1,
+  "fore": 63.5,
+  "rElbow": 23,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "striped",
+  "side": "L",
+  "shoulder": [
+   171.8,
+   427.6
+  ],
+  "elbow": [
+   146.5,
+   479.8
+  ],
+  "wrist": [
+   120.8,
+   531.9
+  ],
+  "upper": 58,
+  "fore": 58.1,
+  "rElbow": 23.8,
+  "rWrist": 18.8,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0.5
+ },
+ {
+  "g": "boy",
+  "top": "striped",
+  "side": "R",
+  "shoulder": [
+   322.6,
+   427.6
+  ],
+  "elbow": [
+   348.8,
+   481.6
+  ],
+  "wrist": [
+   374.9,
+   535.7
+  ],
+  "upper": 60.1,
+  "fore": 60,
+  "rElbow": 23,
+  "rWrist": 18.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "hoodie_grey",
+  "side": "L",
+  "shoulder": [
+   177.8,
+   425.8
+  ],
+  "elbow": [
+   152.4,
+   488.5
+  ],
+  "wrist": [
+   126.9,
+   551.1
+  ],
+  "upper": 67.6,
+  "fore": 67.6,
+  "rElbow": 24.1,
+  "rWrist": 18.1,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 1.7
+ },
+ {
+  "g": "boy",
+  "top": "hoodie_grey",
+  "side": "R",
+  "shoulder": [
+   316.1,
+   425.8
+  ],
+  "elbow": [
+   338.1,
+   487.4
+  ],
+  "wrist": [
+   365.4,
+   548.9
+  ],
+  "upper": 65.4,
+  "fore": 67.3,
+  "rElbow": 24.7,
+  "rWrist": 18.7,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0.1
+ },
+ {
+  "g": "boy",
+  "top": "hoodie_purple",
+  "side": "L",
+  "shoulder": [
+   180.1,
+   426.5
+  ],
+  "elbow": [
+   156.7,
+   489.8
+  ],
+  "wrist": [
+   129.3,
+   553
+  ],
+  "upper": 67.5,
+  "fore": 68.9,
+  "rElbow": 24.8,
+  "rWrist": 18.4,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "hoodie_purple",
+  "side": "R",
+  "shoulder": [
+   313.8,
+   426.5
+  ],
+  "elbow": [
+   335.6,
+   488.8
+  ],
+  "wrist": [
+   362.9,
+   551
+  ],
+  "upper": 65.9,
+  "fore": 68,
+  "rElbow": 25.2,
+  "rWrist": 18.8,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "jersey",
+  "side": "L",
+  "shoulder": [
+   172.6,
+   425
+  ],
+  "elbow": [
+   152.1,
+   480.4
+  ],
+  "wrist": [
+   125.4,
+   535.8
+  ],
+  "upper": 59.1,
+  "fore": 61.5,
+  "rElbow": 25.2,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 1.5
+ },
+ {
+  "g": "boy",
+  "top": "jersey",
+  "side": "R",
+  "shoulder": [
+   320.2,
+   425
+  ],
+  "elbow": [
+   339.6,
+   479.5
+  ],
+  "wrist": [
+   365.2,
+   534
+  ],
+  "upper": 57.9,
+  "fore": 60.2,
+  "rElbow": 25.4,
+  "rWrist": 19,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 2.1
+ },
+ {
+  "g": "boy",
+  "top": "denim",
+  "side": "L",
+  "shoulder": [
+   182.8,
+   428.4
+  ],
+  "elbow": [
+   154.5,
+   493.6
+  ],
+  "wrist": [
+   121.6,
+   558.8
+  ],
+  "upper": 71.1,
+  "fore": 73,
+  "rElbow": 24.1,
+  "rWrist": 19.6,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "denim",
+  "side": "R",
+  "shoulder": [
+   311.6,
+   428.4
+  ],
+  "elbow": [
+   336.8,
+   494.3
+  ],
+  "wrist": [
+   369.2,
+   560.1
+  ],
+  "upper": 70.5,
+  "fore": 73.4,
+  "rElbow": 24.7,
+  "rWrist": 20.6,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "libya",
+  "side": "L",
+  "shoulder": [
+   174.6,
+   425.1
+  ],
+  "elbow": [
+   153.3,
+   479.9
+  ],
+  "wrist": [
+   125.4,
+   534.6
+  ],
+  "upper": 58.8,
+  "fore": 61.4,
+  "rElbow": 25,
+  "rWrist": 19.2,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 1.8
+ },
+ {
+  "g": "boy",
+  "top": "libya",
+  "side": "R",
+  "shoulder": [
+   319.3,
+   425.1
+  ],
+  "elbow": [
+   340.7,
+   481.1
+  ],
+  "wrist": [
+   369.2,
+   537
+  ],
+  "upper": 59.9,
+  "fore": 62.8,
+  "rElbow": 25.4,
+  "rWrist": 18.7,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 3.7
+ },
+ {
+  "g": "boy",
+  "top": "jird",
+  "side": "L",
+  "shoulder": [
+   148.8,
+   432.6
+  ],
+  "elbow": [
+   123.7,
+   489.9
+  ],
+  "wrist": [
+   101.3,
+   547.1
+  ],
+  "upper": 62.5,
+  "fore": 61.5,
+  "rElbow": 21.9,
+  "rWrist": 20.5,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 61.5
+ },
+ {
+  "g": "boy",
+  "top": "jird",
+  "side": "R",
+  "shoulder": [
+   335.2,
+   432.6
+  ],
+  "elbow": [
+   362.3,
+   493.1
+  ],
+  "wrist": [
+   378.1,
+   553.5
+  ],
+  "upper": 66.3,
+  "fore": 62.5,
+  "rElbow": 23.7,
+  "rWrist": 19.8,
+  "line": 4,
+  "fails": [
+   "A2 new line inside elbow -150\u00b0: +1.5%",
+   "A2 new line inside elbow -120\u00b0: +1.5%",
+   "A2 new line inside elbow -90\u00b0: +1.3%",
+   "A2 new line inside elbow 150\u00b0: +1.3%"
+  ],
+  "darkFabric": 62.8
+ },
+ {
+  "g": "boy",
+  "top": "leather",
+  "side": "L",
+  "shoulder": [
+   167.1,
+   420.4
+  ],
+  "elbow": [
+   141.3,
+   482.3
+  ],
+  "wrist": [
+   117.9,
+   544.2
+  ],
+  "upper": 67.1,
+  "fore": 66.2,
+  "rElbow": 24.3,
+  "rWrist": 20.6,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 64.7
+ },
+ {
+  "g": "boy",
+  "top": "leather",
+  "side": "R",
+  "shoulder": [
+   330.1,
+   420.4
+  ],
+  "elbow": [
+   355.6,
+   482.3
+  ],
+  "wrist": [
+   379.2,
+   544.2
+  ],
+  "upper": 66.9,
+  "fore": 66.2,
+  "rElbow": 23.8,
+  "rWrist": 20.6,
+  "line": 4,
+  "fails": [
+   "A2 new line inside elbow -90\u00b0: +1.8%",
+   "A2 new line inside elbow -60\u00b0: +1.2%"
+  ],
+  "darkFabric": 48.7
+ },
+ {
+  "g": "boy",
+  "top": "jalabiya",
+  "side": "L",
+  "shoulder": [
+   175,
+   432.9
+  ],
+  "elbow": [
+   150,
+   501.4
+  ],
+  "wrist": [
+   121.7,
+   570
+  ],
+  "upper": 73,
+  "fore": 74.1,
+  "rElbow": 25.4,
+  "rWrist": 20.3,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "jalabiya",
+  "side": "R",
+  "shoulder": [
+   318.4,
+   432.9
+  ],
+  "elbow": [
+   342.3,
+   503.3
+  ],
+  "wrist": [
+   370.8,
+   573.6
+  ],
+  "upper": 74.3,
+  "fore": 75.9,
+  "rElbow": 26,
+  "rWrist": 21.8,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "farmla",
+  "side": "L",
+  "shoulder": [
+   176.1,
+   423.8
+  ],
+  "elbow": [
+   151.3,
+   488
+  ],
+  "wrist": [
+   125.7,
+   552.1
+  ],
+  "upper": 68.8,
+  "fore": 69,
+  "rElbow": 24.6,
+  "rWrist": 17.2,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0.1
+ },
+ {
+  "g": "boy",
+  "top": "farmla",
+  "side": "R",
+  "shoulder": [
+   318.9,
+   423.8
+  ],
+  "elbow": [
+   340,
+   487.6
+  ],
+  "wrist": [
+   365.4,
+   551.3
+  ],
+  "upper": 67.2,
+  "fore": 68.6,
+  "rElbow": 25.1,
+  "rWrist": 18.1,
+  "line": 3,
+  "fails": [],
+  "darkFabric": 1.2
+ },
+ {
+  "g": "boy",
+  "top": "hero",
+  "side": "L",
+  "shoulder": [
+   175.1,
+   429.3
+  ],
+  "elbow": [
+   143.7,
+   491
+  ],
+  "wrist": [
+   112.7,
+   552.6
+  ],
+  "upper": 69.2,
+  "fore": 69,
+  "rElbow": 23.2,
+  "rWrist": 19.2,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "hero",
+  "side": "R",
+  "shoulder": [
+   319.9,
+   429.3
+  ],
+  "elbow": [
+   350.8,
+   491.1
+  ],
+  "wrist": [
+   382.4,
+   553
+  ],
+  "upper": 69.2,
+  "fore": 69.4,
+  "rElbow": 24.1,
+  "rWrist": 19.2,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "astro",
+  "side": "L",
+  "shoulder": [
+   178.9,
+   423.2
+  ],
+  "elbow": [
+   154.4,
+   487.4
+  ],
+  "wrist": [
+   124.6,
+   551.5
+  ],
+  "upper": 68.7,
+  "fore": 70.8,
+  "rElbow": 25.8,
+  "rWrist": 18.6,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "astro",
+  "side": "R",
+  "shoulder": [
+   316.6,
+   423.2
+  ],
+  "elbow": [
+   340.8,
+   485.8
+  ],
+  "wrist": [
+   369.9,
+   548.3
+  ],
+  "upper": 67.1,
+  "fore": 69,
+  "rElbow": 25.8,
+  "rWrist": 19.5,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "goldsuit",
+  "side": "L",
+  "shoulder": [
+   180.1,
+   428.4
+  ],
+  "elbow": [
+   154.3,
+   490.6
+  ],
+  "wrist": [
+   124.4,
+   552.9
+  ],
+  "upper": 67.4,
+  "fore": 69,
+  "rElbow": 24.3,
+  "rWrist": 19.4,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "boy",
+  "top": "goldsuit",
+  "side": "R",
+  "shoulder": [
+   312.7,
+   428.4
+  ],
+  "elbow": [
+   338,
+   490.9
+  ],
+  "wrist": [
+   368.2,
+   553.4
+  ],
+  "upper": 67.4,
+  "fore": 69.4,
+  "rElbow": 24.3,
+  "rWrist": 19.8,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_pink",
+  "side": "L",
+  "shoulder": [
+   176,
+   428.8
+  ],
+  "elbow": [
+   153.9,
+   481.8
+  ],
+  "wrist": [
+   128.6,
+   534.8
+  ],
+  "upper": 57.4,
+  "fore": 58.7,
+  "rElbow": 22.6,
+  "rWrist": 19.4,
+  "line": 6,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_pink",
+  "side": "R",
+  "shoulder": [
+   314.6,
+   428.8
+  ],
+  "elbow": [
+   334.7,
+   482.6
+  ],
+  "wrist": [
+   360.3,
+   536.5
+  ],
+  "upper": 57.5,
+  "fore": 59.7,
+  "rElbow": 23.5,
+  "rWrist": 19.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_white",
+  "side": "L",
+  "shoulder": [
+   179,
+   432.8
+  ],
+  "elbow": [
+   152.5,
+   489.6
+  ],
+  "wrist": [
+   124.8,
+   546.3
+  ],
+  "upper": 62.6,
+  "fore": 63.2,
+  "rElbow": 22.9,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_white",
+  "side": "R",
+  "shoulder": [
+   314.9,
+   432.8
+  ],
+  "elbow": [
+   340.6,
+   488.9
+  ],
+  "wrist": [
+   367.8,
+   545
+  ],
+  "upper": 61.7,
+  "fore": 62.4,
+  "rElbow": 22.5,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_red",
+  "side": "L",
+  "shoulder": [
+   179,
+   432.8
+  ],
+  "elbow": [
+   152.5,
+   489.6
+  ],
+  "wrist": [
+   124.8,
+   546.3
+  ],
+  "upper": 62.6,
+  "fore": 63.2,
+  "rElbow": 22.9,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_red",
+  "side": "R",
+  "shoulder": [
+   314.9,
+   432.8
+  ],
+  "elbow": [
+   340.6,
+   488.9
+  ],
+  "wrist": [
+   367.8,
+   545
+  ],
+  "upper": 61.7,
+  "fore": 62.4,
+  "rElbow": 22.5,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_green",
+  "side": "L",
+  "shoulder": [
+   179,
+   432.8
+  ],
+  "elbow": [
+   152.5,
+   489.6
+  ],
+  "wrist": [
+   124.8,
+   546.3
+  ],
+  "upper": 62.6,
+  "fore": 63.2,
+  "rElbow": 22.9,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_green",
+  "side": "R",
+  "shoulder": [
+   314.9,
+   432.8
+  ],
+  "elbow": [
+   340.6,
+   488.9
+  ],
+  "wrist": [
+   367.8,
+   545
+  ],
+  "upper": 61.7,
+  "fore": 62.4,
+  "rElbow": 22.5,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_yellow",
+  "side": "L",
+  "shoulder": [
+   179,
+   432.8
+  ],
+  "elbow": [
+   152.5,
+   489.6
+  ],
+  "wrist": [
+   124.8,
+   546.3
+  ],
+  "upper": 62.6,
+  "fore": 63.2,
+  "rElbow": 22.9,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_yellow",
+  "side": "R",
+  "shoulder": [
+   314.9,
+   432.8
+  ],
+  "elbow": [
+   340.6,
+   488.9
+  ],
+  "wrist": [
+   367.8,
+   545
+  ],
+  "upper": 61.7,
+  "fore": 62.4,
+  "rElbow": 22.5,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_black",
+  "side": "L",
+  "shoulder": [
+   179,
+   432.8
+  ],
+  "elbow": [
+   152.5,
+   489.6
+  ],
+  "wrist": [
+   124.8,
+   546.3
+  ],
+  "upper": 62.6,
+  "fore": 63.2,
+  "rElbow": 22.9,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "tee_black",
+  "side": "R",
+  "shoulder": [
+   314.9,
+   432.8
+  ],
+  "elbow": [
+   340.6,
+   488.9
+  ],
+  "wrist": [
+   367.8,
+   545
+  ],
+  "upper": 61.7,
+  "fore": 62.4,
+  "rElbow": 22.5,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "striped",
+  "side": "L",
+  "shoulder": [
+   171.4,
+   429.7
+  ],
+  "elbow": [
+   146.1,
+   484
+  ],
+  "wrist": [
+   119.6,
+   538.3
+  ],
+  "upper": 59.9,
+  "fore": 60.4,
+  "rElbow": 22,
+  "rWrist": 18.4,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0.1
+ },
+ {
+  "g": "girl",
+  "top": "striped",
+  "side": "R",
+  "shoulder": [
+   323,
+   429.7
+  ],
+  "elbow": [
+   348.5,
+   482.1
+  ],
+  "wrist": [
+   373.7,
+   534.5
+  ],
+  "upper": 58.3,
+  "fore": 58.1,
+  "rElbow": 23.4,
+  "rWrist": 18.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0.3
+ },
+ {
+  "g": "girl",
+  "top": "dress_pink",
+  "side": "L",
+  "shoulder": [
+   183.9,
+   435.7
+  ],
+  "elbow": [
+   162.3,
+   487.9
+  ],
+  "wrist": [
+   133.8,
+   540
+  ],
+  "upper": 56.4,
+  "fore": 59.4,
+  "rElbow": 20.6,
+  "rWrist": 16.7,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "dress_pink",
+  "side": "R",
+  "shoulder": [
+   312.8,
+   435.7
+  ],
+  "elbow": [
+   331.4,
+   485.9
+  ],
+  "wrist": [
+   358.7,
+   536.2
+  ],
+  "upper": 53.6,
+  "fore": 57.2,
+  "rElbow": 22,
+  "rWrist": 17.6,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "hoodie_grey",
+  "side": "L",
+  "shoulder": [
+   176.7,
+   427.4
+  ],
+  "elbow": [
+   151.2,
+   491
+  ],
+  "wrist": [
+   125.3,
+   554.7
+  ],
+  "upper": 68.6,
+  "fore": 68.7,
+  "rElbow": 24.5,
+  "rWrist": 18.1,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 1.4
+ },
+ {
+  "g": "girl",
+  "top": "hoodie_grey",
+  "side": "R",
+  "shoulder": [
+   316.6,
+   427.4
+  ],
+  "elbow": [
+   339.2,
+   489.9
+  ],
+  "wrist": [
+   367.3,
+   552.3
+  ],
+  "upper": 66.4,
+  "fore": 68.5,
+  "rElbow": 24.6,
+  "rWrist": 19.2,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "hoodie_purple",
+  "side": "L",
+  "shoulder": [
+   179,
+   428.2
+  ],
+  "elbow": [
+   156,
+   491.4
+  ],
+  "wrist": [
+   129,
+   554.7
+  ],
+  "upper": 67.3,
+  "fore": 68.7,
+  "rElbow": 24.8,
+  "rWrist": 18.4,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "hoodie_purple",
+  "side": "R",
+  "shoulder": [
+   313.8,
+   428.2
+  ],
+  "elbow": [
+   335.4,
+   491.4
+  ],
+  "wrist": [
+   362.7,
+   554.7
+  ],
+  "upper": 66.8,
+  "fore": 68.9,
+  "rElbow": 25.2,
+  "rWrist": 18.8,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "jersey",
+  "side": "L",
+  "shoulder": [
+   171.6,
+   426.6
+  ],
+  "elbow": [
+   152.1,
+   482.1
+  ],
+  "wrist": [
+   125.7,
+   537.6
+  ],
+  "upper": 58.8,
+  "fore": 61.4,
+  "rElbow": 25.3,
+  "rWrist": 19,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 1.3
+ },
+ {
+  "g": "girl",
+  "top": "jersey",
+  "side": "R",
+  "shoulder": [
+   320.6,
+   426.6
+  ],
+  "elbow": [
+   340.7,
+   483
+  ],
+  "wrist": [
+   367,
+   539.3
+  ],
+  "upper": 59.8,
+  "fore": 62.2,
+  "rElbow": 25.4,
+  "rWrist": 19,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 1.6
+ },
+ {
+  "g": "girl",
+  "top": "denim",
+  "side": "L",
+  "shoulder": [
+   181.7,
+   430.1
+  ],
+  "elbow": [
+   153.4,
+   496.3
+  ],
+  "wrist": [
+   120.2,
+   562.5
+  ],
+  "upper": 72,
+  "fore": 74.1,
+  "rElbow": 24.1,
+  "rWrist": 19.7,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "denim",
+  "side": "R",
+  "shoulder": [
+   311.6,
+   430.1
+  ],
+  "elbow": [
+   336.4,
+   497
+  ],
+  "wrist": [
+   368.9,
+   563.8
+  ],
+  "upper": 71.3,
+  "fore": 74.3,
+  "rElbow": 24.7,
+  "rWrist": 20.7,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "dress_party",
+  "side": "L",
+  "shoulder": [
+   184.8,
+   435
+  ],
+  "elbow": [
+   165.1,
+   486.1
+  ],
+  "wrist": [
+   135.5,
+   537.1
+  ],
+  "upper": 54.7,
+  "fore": 59,
+  "rElbow": 22.1,
+  "rWrist": 17.3,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "dress_party",
+  "side": "R",
+  "shoulder": [
+   310.2,
+   435
+  ],
+  "elbow": [
+   328.2,
+   486.6
+  ],
+  "wrist": [
+   356.9,
+   538.3
+  ],
+  "upper": 54.7,
+  "fore": 59.1,
+  "rElbow": 21.9,
+  "rWrist": 17.5,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "libya",
+  "side": "L",
+  "shoulder": [
+   173.5,
+   426.7
+  ],
+  "elbow": [
+   151.4,
+   483.9
+  ],
+  "wrist": [
+   122.8,
+   541.2
+  ],
+  "upper": 61.4,
+  "fore": 64,
+  "rElbow": 24.6,
+  "rWrist": 18.8,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 2.3
+ },
+ {
+  "g": "girl",
+  "top": "libya",
+  "side": "R",
+  "shoulder": [
+   319.8,
+   426.7
+  ],
+  "elbow": [
+   340.3,
+   481.5
+  ],
+  "wrist": [
+   368.1,
+   536.4
+  ],
+  "upper": 58.6,
+  "fore": 61.5,
+  "rElbow": 25.9,
+  "rWrist": 19.2,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 3.9
+ },
+ {
+  "g": "girl",
+  "top": "leather",
+  "side": "L",
+  "shoulder": [
+   165.4,
+   422.1
+  ],
+  "elbow": [
+   139.8,
+   485
+  ],
+  "wrist": [
+   116.2,
+   547.8
+  ],
+  "upper": 67.9,
+  "fore": 67.2,
+  "rElbow": 24.3,
+  "rWrist": 20.6,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 64.1
+ },
+ {
+  "g": "girl",
+  "top": "leather",
+  "side": "R",
+  "shoulder": [
+   330.7,
+   422.1
+  ],
+  "elbow": [
+   356.5,
+   484.9
+  ],
+  "wrist": [
+   380.5,
+   547.6
+  ],
+  "upper": 67.8,
+  "fore": 67.2,
+  "rElbow": 24.3,
+  "rWrist": 20.6,
+  "line": 4,
+  "fails": [
+   "A2 new line inside elbow -150\u00b0: +1.1%",
+   "A2 new line inside elbow -120\u00b0: +1.2%",
+   "A2 new line inside elbow -90\u00b0: +1.9%",
+   "A2 new line inside elbow -60\u00b0: +1.4%",
+   "A2 new line inside elbow 150\u00b0: +1.1%"
+  ],
+  "darkFabric": 53.6
+ },
+ {
+  "g": "girl",
+  "top": "eid_dress",
+  "side": "L",
+  "shoulder": [
+   185.6,
+   433.4
+  ],
+  "elbow": [
+   162.7,
+   500.1
+  ],
+  "wrist": [
+   138.2,
+   566.8
+  ],
+  "upper": 70.5,
+  "fore": 71,
+  "rElbow": 24.9,
+  "rWrist": 21.6,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "eid_dress",
+  "side": "R",
+  "shoulder": [
+   307.8,
+   433.4
+  ],
+  "elbow": [
+   330.8,
+   498.4
+  ],
+  "wrist": [
+   357.3,
+   563.5
+  ],
+  "upper": 69,
+  "fore": 70.3,
+  "rElbow": 25.5,
+  "rWrist": 23.1,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "kaftan",
+  "side": "L",
+  "shoulder": [
+   187.5,
+   433.5
+  ],
+  "elbow": [
+   164.2,
+   498.9
+  ],
+  "wrist": [
+   139.2,
+   564.4
+  ],
+  "upper": 69.5,
+  "fore": 70.1,
+  "rElbow": 25.7,
+  "rWrist": 22.9,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "kaftan",
+  "side": "R",
+  "shoulder": [
+   306.4,
+   433.5
+  ],
+  "elbow": [
+   328.4,
+   498.8
+  ],
+  "wrist": [
+   354.2,
+   564.1
+  ],
+  "upper": 68.9,
+  "fore": 70.2,
+  "rElbow": 25.6,
+  "rWrist": 23.7,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "hero",
+  "side": "L",
+  "shoulder": [
+   173.8,
+   431
+  ],
+  "elbow": [
+   142.2,
+   493.5
+  ],
+  "wrist": [
+   110.6,
+   556
+  ],
+  "upper": 70.1,
+  "fore": 70,
+  "rElbow": 23.6,
+  "rWrist": 19.6,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "hero",
+  "side": "R",
+  "shoulder": [
+   322.3,
+   431
+  ],
+  "elbow": [
+   353.5,
+   493.3
+  ],
+  "wrist": [
+   385.3,
+   555.5
+  ],
+  "upper": 69.6,
+  "fore": 69.9,
+  "rElbow": 24,
+  "rWrist": 19.6,
+  "line": 5,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "astro",
+  "side": "L",
+  "shoulder": [
+   178.4,
+   424.9
+  ],
+  "elbow": [
+   153.5,
+   490
+  ],
+  "wrist": [
+   123.4,
+   555.2
+  ],
+  "upper": 69.7,
+  "fore": 71.8,
+  "rElbow": 25.9,
+  "rWrist": 18.6,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "astro",
+  "side": "R",
+  "shoulder": [
+   317.7,
+   424.9
+  ],
+  "elbow": [
+   342.1,
+   487.8
+  ],
+  "wrist": [
+   371.7,
+   550.6
+  ],
+  "upper": 67.4,
+  "fore": 69.5,
+  "rElbow": 26.2,
+  "rWrist": 20.4,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "goldsuit",
+  "side": "L",
+  "shoulder": [
+   179.7,
+   430
+  ],
+  "elbow": [
+   153.7,
+   493.9
+  ],
+  "wrist": [
+   123.5,
+   557.7
+  ],
+  "upper": 68.9,
+  "fore": 70.6,
+  "rElbow": 24,
+  "rWrist": 19.4,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ },
+ {
+  "g": "girl",
+  "top": "goldsuit",
+  "side": "R",
+  "shoulder": [
+   313.6,
+   430
+  ],
+  "elbow": [
+   339.3,
+   492.7
+  ],
+  "wrist": [
+   370,
+   555.4
+  ],
+  "upper": 67.8,
+  "fore": 69.8,
+  "rElbow": 24.7,
+  "rWrist": 20.2,
+  "line": 4,
+  "fails": [],
+  "darkFabric": 0
+ }
+]

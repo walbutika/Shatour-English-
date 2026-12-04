@@ -1,0 +1,221 @@
+{
+ "when": "2026-12-04 02:27",
+ "browser": "Chromium 158.0.8127.88 headless",
+ "seed": 12345,
+ "results": [
+  {
+   "id": "E2a",
+   "check": "Child can open the phone share menu from home with no parent gate",
+   "status": "NOT SEEN",
+   "data": {
+    "homeButtons": [
+     "langB",
+     "boxB",
+     "hLearn",
+     "hShop",
+     "hGames",
+     "hStyle",
+     "hBadge",
+     "hShare",
+     "hHelp",
+     "hParent",
+     "hInbox",
+     "hRep"
+    ],
+    "shareSheetOpenedWithoutPin": false,
+    "sharedText": null,
+    "whatsappOpenedWithoutPin": []
+   }
+  },
+  {
+   "id": "E2b",
+   "check": "Child can open WhatsApp with a progress report from home with no parent gate",
+   "status": "NOT SEEN",
+   "data": {
+    "opened": []
+   }
+  },
+  {
+   "id": "E2c",
+   "check": "The first person to open the parents page sets the PIN (no adult check)",
+   "status": "NOT SEEN",
+   "data": {
+    "pinSetByWhoeverOpensFirst": false,
+    "parentPageOpen": false
+   }
+  },
+  {
+   "id": "E3",
+   "check": "At 320 px width (= 400% zoom of 1280 / large text) every screen fits without sideways scrolling",
+   "status": "CONFIRMED PROBLEM",
+   "data": {
+    "screens": {
+     "home": {
+      "pageWiderThanScreen": false,
+      "elementsOutside": 0
+     },
+     "map": {
+      "pageWiderThanScreen": false,
+      "elementsOutside": 37
+     },
+     "lesson": {
+      "pageWiderThanScreen": false,
+      "elementsOutside": 0
+     },
+     "shop": {
+      "pageWiderThanScreen": false,
+      "elementsOutside": 236
+     },
+     "parents": {
+      "pageWiderThanScreen": false,
+      "elementsOutside": 236
+     },
+     "finished": {
+      "pageWiderThanScreen": false,
+      "elementsOutside": 13
+     }
+    },
+    "viewport": "width=device-width,initial-scale=1,viewport-fit=cover",
+    "note": "pinch-zoom itself is disabled by the viewport tag"
+   }
+  },
+  {
+   "id": "E4",
+   "check": "Closing the game mid-lesson: stars kept, lesson position lost (restarts from the start)",
+   "status": "NOT SEEN",
+   "data": {
+    "before": {
+     "step": 6,
+     "of": 13,
+     "pts": 0
+    },
+    "after": {
+     "screen": "⭐\n0\nالمستوى 1\n🔥\n0\nEN\nTest\nمبتدئ\nيلا Tes",
+     "pts": 0,
+     "lessonResumable": true
+    }
+   }
+  },
+  {
+   "id": "E8",
+   "check": "Phone setting \"reduce motion\" is ignored (a dance plays the same with it on)",
+   "status": "CONFIRMED",
+   "data": {
+    "no-preference": {
+     "asked": false,
+     "runningAnimations": 5,
+     "reducedMotionCssRules": 0
+    },
+    "reduce": {
+     "asked": true,
+     "runningAnimations": 5,
+     "reducedMotionCssRules": 0
+    }
+   }
+  },
+  {
+   "id": "E9",
+   "check": "Level number and level progress bar use different formulas (bar goes past 100%)",
+   "status": "PASS",
+   "data": {
+    "boundariesChecked": 90,
+    "outOfRange": 0,
+    "examples": [],
+    "formulas": [
+     "t=>{let n=1;while(60*n*(n+1)<=t)n++;return n}",
+     "n=>60*(n-1)*n",
+     "n=>60*n*(n+1)"
+    ]
+   }
+  },
+  {
+   "id": "E6",
+   "check": "JavaScript memory over 8 lessons in a row (MB after each, after garbage collection)",
+   "status": "MEASURED",
+   "data": {
+    "heapMB": [
+     18.4,
+     18.4,
+     18.4,
+     18.4,
+     18.4,
+     18.4,
+     18.4,
+     18.4
+    ],
+    "growthMB": 0.0,
+    "note": "picture (bitmap) memory is not visible to this measure; needs a real device"
+   }
+  },
+  {
+   "id": "E7",
+   "check": "Update published without changing the cache version: new page loads with OLD helper files",
+   "status": "DIFFERENT",
+   "data": {
+    "after reload 1, 2": [
+     {
+      "html": "old",
+      "skel": "old"
+     },
+     {
+      "html": "old",
+      "skel": "old"
+     }
+    ],
+    "why": "sw.js serves the page network-first but helper files cache-first"
+   }
+  },
+  {
+   "id": "E5",
+   "check": "Startup breakdown (python http.server, no compression; milliseconds from navigation start)",
+   "status": "MEASURED",
+   "data": {
+    "index.html_bytes": 7802367,
+    "gzip_level6_bytes_estimate": 5720119,
+    "gzip_saving_pct": 27,
+    "runs": [
+     {
+      "setting": "desktop CPU, no throttle",
+      "firstUsableScreen_s": 0.8,
+      "transferKB": 7620,
+      "responseEnd": 158,
+      "domInteractive": 605,
+      "domContentLoaded": 606,
+      "load": 681
+     },
+     {
+      "setting": "CPU x6, 4G (4 Mbit/s down, 60 ms)",
+      "firstUsableScreen_s": 18.3,
+      "transferKB": 7620,
+      "responseEnd": 15926,
+      "domInteractive": 18105,
+      "domContentLoaded": 18107,
+      "load": 18173
+     },
+     {
+      "setting": "CPU x6, slow 3G (0.4 Mbit/s, 400 ms)",
+      "firstUsableScreen_s": 164.7,
+      "transferKB": 7620,
+      "responseEnd": 158785,
+      "domInteractive": 161537,
+      "domContentLoaded": 161537,
+      "load": 164510
+     }
+    ],
+    "settings": "Chromium headless, viewport 390x844, cache disabled, CDP CPU throttling and network emulation as named; GitHub Pages compression not measurable from this sandbox"
+   }
+  },
+  {
+   "id": "E1",
+   "check": "Saving while storage is full: progress is lost with no warning",
+   "status": "NOT SEEN",
+   "data": {
+    "inMemory": 1004,
+    "onDisk": 50,
+    "warningShown": true,
+    "warningText": "⚠️\nما قدرناش نحفظو تقدّمك — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وبنعاود"
+   }
+  }
+ ],
+ "note": "E1 re-run after its warning check was widened to include the new #saveWarn banner (the original check only looked for modals and toasts)"
+}
