@@ -1,0 +1,333 @@
+{
+ "label": "before-1b",
+ "when": "2026-12-04 17:29",
+ "runs_each": 10,
+ "machine": "2 CPU, 8 GB",
+ "index_html_bytes": 7810690,
+ "startup": {
+  "on-device files (store-app-like) | CPU 1x | cold": {
+   "median_s": 0.65,
+   "p90_s": 0.71,
+   "worst_s": 0.73,
+   "runs": [
+    0.62,
+    0.73,
+    0.62,
+    0.71,
+    0.53,
+    0.6,
+    0.65,
+    0.66,
+    0.68,
+    0.64
+   ],
+   "js_heap_mb": 22.0,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 1x | warm": {
+   "median_s": 0.52,
+   "p90_s": 0.57,
+   "worst_s": 0.59,
+   "runs": [
+    0.53,
+    0.57,
+    0.47,
+    0.59,
+    0.53,
+    0.55,
+    0.52,
+    0.49,
+    0.46,
+    0.52
+   ],
+   "js_heap_mb": 25.0,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 4x | cold": {
+   "median_s": 2.27,
+   "p90_s": 2.49,
+   "worst_s": 2.62,
+   "runs": [
+    2.07,
+    2.21,
+    2.13,
+    2.34,
+    2.49,
+    2.04,
+    2.47,
+    2.26,
+    2.62,
+    2.28
+   ],
+   "js_heap_mb": 22.0,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 4x | warm": {
+   "median_s": 1.75,
+   "p90_s": 1.95,
+   "worst_s": 2.0,
+   "runs": [
+    1.79,
+    1.65,
+    1.65,
+    2.0,
+    1.72,
+    1.95,
+    1.77,
+    1.63,
+    1.76,
+    1.74
+   ],
+   "js_heap_mb": 25.0,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 6x | cold": {
+   "median_s": 3.29,
+   "p90_s": 3.46,
+   "worst_s": 3.54,
+   "runs": [
+    3.46,
+    3.28,
+    3.4,
+    3.3,
+    3.54,
+    3.23,
+    3.18,
+    3.26,
+    3.09,
+    3.3
+   ],
+   "js_heap_mb": 22.0,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 6x | warm": {
+   "median_s": 2.57,
+   "p90_s": 2.71,
+   "worst_s": 2.98,
+   "runs": [
+    2.5,
+    2.45,
+    2.69,
+    2.68,
+    2.31,
+    2.98,
+    2.65,
+    2.4,
+    2.45,
+    2.71
+   ],
+   "js_heap_mb": 25.0,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | cold": {
+   "median_s": 16.61,
+   "p90_s": 16.64,
+   "worst_s": 16.73,
+   "runs": [
+    16.73,
+    16.61,
+    16.63,
+    16.58,
+    16.58,
+    16.64,
+    16.63,
+    16.59,
+    16.61,
+    16.61
+   ],
+   "js_heap_mb": 21.0,
+   "bytes_loaded_by_first_screen_kb": 7898.0
+  },
+  "web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | warm": {
+   "median_s": 16.11,
+   "p90_s": 16.16,
+   "worst_s": 16.21,
+   "runs": [
+    16.16,
+    16.07,
+    16.11,
+    16.05,
+    16.12,
+    16.1,
+    16.06,
+    16.21,
+    16.16,
+    16.12
+   ],
+   "js_heap_mb": 18.0,
+   "bytes_loaded_by_first_screen_kb": 7898.0
+  },
+  "web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | cold": {
+   "median_s": 18.52,
+   "p90_s": 18.98,
+   "worst_s": 19.29,
+   "runs": [
+    18.57,
+    18.45,
+    18.98,
+    18.08,
+    18.51,
+    18.52,
+    18.47,
+    18.59,
+    18.18,
+    19.29
+   ],
+   "js_heap_mb": 21.0,
+   "bytes_loaded_by_first_screen_kb": 7898.0
+  },
+  "web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | warm": {
+   "median_s": 17.61,
+   "p90_s": 18.02,
+   "worst_s": 18.15,
+   "runs": [
+    17.84,
+    17.51,
+    18.02,
+    17.59,
+    17.56,
+    17.56,
+    18.15,
+    17.64,
+    17.72,
+    17.52
+   ],
+   "js_heap_mb": 18.0,
+   "bytes_loaded_by_first_screen_kb": 7898.0
+  }
+ },
+ "note": "desktop Chromium with DevTools CPU slowdown; an estimate, not a phone measurement",
+ "browser": "Chromium 158.0.8127.88",
+ "decoded_outfit_parts_at_first_screen_mb_est": 35.2,
+ "memory_after_start": {
+  "js_heap_mb": 22,
+  "browser_rss_mb": 1185,
+  "decoded_images_mb_est": 38.1
+ },
+ "sustained_20_lessons": {
+  "per_lesson": [
+   {
+    "s": 4.2,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1335,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.6,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1339,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.6,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1337,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.7,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1345,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 4.4,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1347,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 2.7,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1353,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.0,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1353,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 2.4,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1357,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 2.4,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1362,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.2,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1366,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.4,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1371,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.3,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1372,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.4,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1383,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.8,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1382,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 4.4,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1391,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.4,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1387,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.3,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1388,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.9,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1388,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 4.5,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1396,
+    "decoded_images_mb_est": 98.1
+   },
+   {
+    "s": 3.3,
+    "js_heap_mb": 22,
+    "browser_rss_mb": 1394,
+    "decoded_images_mb_est": 98.1
+   }
+  ],
+  "js_heap_growth_mb": 0,
+  "rss_growth_mb": 59
+ }
+}
