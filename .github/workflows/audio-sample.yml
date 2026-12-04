@@ -1,4 +1,5 @@
-# Makes the pronunciation SAMPLE for approval (not the whole collection).
+# Makes pronunciation audio: audio/sample.json (the approved sample) and audio/full.json (the whole collection,
+# in the approved voice). Voice 1 (af_heart) was chosen on 4 Dec 2026.
 # Shatour's repository is public, so this runs on GitHub's free runners and uses no Actions storage:
 # no artifact is uploaded. The clips are pushed to the separate branch "audio-sample", replaced each run
 # (an orphan branch, so old samples don't pile up in the history). Nothing is deployed or merged.
@@ -7,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [phase1b]
-    paths: ['audio/sample.json', 'tools/audio_gen.py', '.github/workflows/audio-sample.yml']
+    paths: ['audio/full.json', 'audio/sample.json', 'tools/audio_gen.py', '.github/workflows/audio-sample.yml']
 permissions:
   contents: write        # only to push the audio-sample branch
 concurrency: { group: audio-sample, cancel-in-progress: true }
@@ -24,12 +25,12 @@ jobs:
           # no apt: the Ubuntu mirror took 24 minutes for ffmpeg; a pinned static ffmpeg comes from pip instead
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
           pip install kokoro==0.9.4 soundfile==0.12.1 'misaki[en]==0.9.4' transformers==4.51.3 imageio-ffmpeg==0.6.0
-      - name: Generate the sample in three candidate voices
-        run: python tools/audio_gen.py audio/sample.json out af_heart bf_emma bf_isabella
+      - name: Generate the whole collection in the chosen voice (af_heart)
+        run: python tools/audio_gen.py audio/full.json out af_heart
       - name: Publish to the audio-sample branch
         run: |
-          cp audio/sample.json out/
+          cp audio/full.json out/
           echo "${GITHUB_SHA}" > out/SOURCE_COMMIT
           cd out && git init -q -b audio-sample && git add -A
-          git -c user.name='shatour-bot' -c user.email='actions@users.noreply.github.com' commit -qm "Pronunciation sample from ${GITHUB_SHA::7}"
+          git -c user.name='shatour-bot' -c user.email='actions@users.noreply.github.com' commit -qm "Pronunciation collection from ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" audio-sample

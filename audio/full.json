@@ -1,0 +1,1926 @@
+{
+"items": [
+{
+"id": "l_a",
+"kind": "letter",
+"say": "ay"
+},
+{
+"id": "l_a__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈA"
+}
+},
+{
+"id": "l_b",
+"kind": "letter",
+"say": "bee"
+},
+{
+"id": "l_b__ipa",
+"kind": "letter",
+"ipa": {
+"a": "bˈi"
+}
+},
+{
+"id": "l_c",
+"kind": "letter",
+"say": "see"
+},
+{
+"id": "l_c__ipa",
+"kind": "letter",
+"ipa": {
+"a": "sˈi"
+}
+},
+{
+"id": "l_d",
+"kind": "letter",
+"say": "dee"
+},
+{
+"id": "l_d__ipa",
+"kind": "letter",
+"ipa": {
+"a": "dˈi"
+}
+},
+{
+"id": "l_e",
+"kind": "letter",
+"say": "ee"
+},
+{
+"id": "l_e__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈi"
+}
+},
+{
+"id": "l_f",
+"kind": "letter",
+"say": "eff"
+},
+{
+"id": "l_f__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈɛf"
+}
+},
+{
+"id": "l_g",
+"kind": "letter",
+"say": "gee"
+},
+{
+"id": "l_g__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ʤˈi"
+}
+},
+{
+"id": "l_h",
+"kind": "letter",
+"say": "aitch"
+},
+{
+"id": "l_h__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈAʧ"
+}
+},
+{
+"id": "l_i",
+"kind": "letter",
+"say": "eye"
+},
+{
+"id": "l_i__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈI"
+}
+},
+{
+"id": "l_j",
+"kind": "letter",
+"say": "jay"
+},
+{
+"id": "l_j__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ʤˈA"
+}
+},
+{
+"id": "l_k",
+"kind": "letter",
+"say": "kay"
+},
+{
+"id": "l_k__ipa",
+"kind": "letter",
+"ipa": {
+"a": "kˈA"
+}
+},
+{
+"id": "l_l",
+"kind": "letter",
+"say": "el"
+},
+{
+"id": "l_l__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈɛl"
+}
+},
+{
+"id": "l_m",
+"kind": "letter",
+"say": "em"
+},
+{
+"id": "l_m__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈɛm"
+}
+},
+{
+"id": "l_n",
+"kind": "letter",
+"say": "en"
+},
+{
+"id": "l_n__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈɛn"
+}
+},
+{
+"id": "l_o",
+"kind": "letter",
+"say": "oh"
+},
+{
+"id": "l_o__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈO"
+}
+},
+{
+"id": "l_p",
+"kind": "letter",
+"say": "pee"
+},
+{
+"id": "l_p__ipa",
+"kind": "letter",
+"ipa": {
+"a": "pˈi"
+}
+},
+{
+"id": "l_q",
+"kind": "letter",
+"say": "cue"
+},
+{
+"id": "l_q__ipa",
+"kind": "letter",
+"ipa": {
+"a": "kjˈu"
+}
+},
+{
+"id": "l_r",
+"kind": "letter",
+"say": "ar"
+},
+{
+"id": "l_r__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈɑɹ"
+}
+},
+{
+"id": "l_s",
+"kind": "letter",
+"say": "ess"
+},
+{
+"id": "l_s__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈɛs"
+}
+},
+{
+"id": "l_t",
+"kind": "letter",
+"say": "tee"
+},
+{
+"id": "l_t__ipa",
+"kind": "letter",
+"ipa": {
+"a": "tˈi"
+}
+},
+{
+"id": "l_u",
+"kind": "letter",
+"say": "you"
+},
+{
+"id": "l_u__ipa",
+"kind": "letter",
+"ipa": {
+"a": "jˈu"
+}
+},
+{
+"id": "l_v",
+"kind": "letter",
+"say": "vee"
+},
+{
+"id": "l_v__ipa",
+"kind": "letter",
+"ipa": {
+"a": "vˈi"
+}
+},
+{
+"id": "l_w",
+"kind": "letter",
+"say": "double you"
+},
+{
+"id": "l_w__ipa",
+"kind": "letter",
+"ipa": {
+"a": "dˈʌbəljˌu"
+}
+},
+{
+"id": "l_x",
+"kind": "letter",
+"say": "ex"
+},
+{
+"id": "l_x__ipa",
+"kind": "letter",
+"ipa": {
+"a": "ˈɛks"
+}
+},
+{
+"id": "l_y",
+"kind": "letter",
+"say": "why"
+},
+{
+"id": "l_y__ipa",
+"kind": "letter",
+"ipa": {
+"a": "wˈI"
+}
+},
+{
+"id": "l_z",
+"kind": "letter",
+"say": "zee"
+},
+{
+"id": "l_z__ipa",
+"kind": "letter",
+"ipa": {
+"a": "zˈi"
+}
+},
+{
+"id": "ph_a",
+"kind": "sound",
+"ipa": {
+"a": "æ"
+}
+},
+{
+"id": "ph_b",
+"kind": "sound",
+"ipa": {
+"a": "b"
+},
+"stop": 1
+},
+{
+"id": "ph_c",
+"kind": "sound",
+"ipa": {
+"a": "k"
+},
+"stop": 1
+},
+{
+"id": "ph_d",
+"kind": "sound",
+"ipa": {
+"a": "d"
+},
+"stop": 1
+},
+{
+"id": "ph_e",
+"kind": "sound",
+"ipa": {
+"a": "ɛ"
+}
+},
+{
+"id": "ph_f",
+"kind": "sound",
+"ipa": {
+"a": "f"
+}
+},
+{
+"id": "ph_g",
+"kind": "sound",
+"ipa": {
+"a": "ɡ"
+},
+"stop": 1
+},
+{
+"id": "ph_h",
+"kind": "sound",
+"ipa": {
+"a": "h"
+}
+},
+{
+"id": "ph_i",
+"kind": "sound",
+"ipa": {
+"a": "ɪ"
+}
+},
+{
+"id": "ph_j",
+"kind": "sound",
+"ipa": {
+"a": "ʤ"
+}
+},
+{
+"id": "ph_k",
+"kind": "sound",
+"ipa": {
+"a": "k"
+},
+"stop": 1
+},
+{
+"id": "ph_l",
+"kind": "sound",
+"ipa": {
+"a": "l"
+}
+},
+{
+"id": "ph_m",
+"kind": "sound",
+"ipa": {
+"a": "m"
+}
+},
+{
+"id": "ph_n",
+"kind": "sound",
+"ipa": {
+"a": "n"
+}
+},
+{
+"id": "ph_o",
+"kind": "sound",
+"ipa": {
+"a": "ɑ"
+}
+},
+{
+"id": "ph_p",
+"kind": "sound",
+"ipa": {
+"a": "p"
+},
+"stop": 1
+},
+{
+"id": "ph_q",
+"kind": "sound",
+"ipa": {
+"a": "kw"
+},
+"stop": 1
+},
+{
+"id": "ph_r",
+"kind": "sound",
+"ipa": {
+"a": "ɹ"
+}
+},
+{
+"id": "ph_s",
+"kind": "sound",
+"ipa": {
+"a": "s"
+}
+},
+{
+"id": "ph_t",
+"kind": "sound",
+"ipa": {
+"a": "t"
+},
+"stop": 1
+},
+{
+"id": "ph_u",
+"kind": "sound",
+"ipa": {
+"a": "ʌ"
+}
+},
+{
+"id": "ph_v",
+"kind": "sound",
+"ipa": {
+"a": "v"
+}
+},
+{
+"id": "ph_w",
+"kind": "sound",
+"ipa": {
+"a": "w"
+}
+},
+{
+"id": "ph_x",
+"kind": "sound",
+"ipa": {
+"a": "ks"
+}
+},
+{
+"id": "ph_y",
+"kind": "sound",
+"ipa": {
+"a": "j"
+}
+},
+{
+"id": "ph_z",
+"kind": "sound",
+"ipa": {
+"a": "z"
+}
+},
+{
+"id": "w_a",
+"kind": "word",
+"say": "a"
+},
+{
+"id": "w_am",
+"kind": "word",
+"say": "am"
+},
+{
+"id": "w_an",
+"kind": "word",
+"say": "an"
+},
+{
+"id": "w_apple",
+"kind": "word",
+"say": "apple"
+},
+{
+"id": "w_apples",
+"kind": "word",
+"say": "apples"
+},
+{
+"id": "w_baby",
+"kind": "word",
+"say": "baby"
+},
+{
+"id": "w_bag",
+"kind": "word",
+"say": "bag"
+},
+{
+"id": "w_ball",
+"kind": "word",
+"say": "ball"
+},
+{
+"id": "w_banana",
+"kind": "word",
+"say": "banana"
+},
+{
+"id": "w_bananas",
+"kind": "word",
+"say": "bananas"
+},
+{
+"id": "w_be",
+"kind": "word",
+"say": "be"
+},
+{
+"id": "w_bird",
+"kind": "word",
+"say": "bird"
+},
+{
+"id": "w_black",
+"kind": "word",
+"say": "black"
+},
+{
+"id": "w_blue",
+"kind": "word",
+"say": "blue"
+},
+{
+"id": "w_book",
+"kind": "word",
+"say": "book"
+},
+{
+"id": "w_bread",
+"kind": "word",
+"say": "bread"
+},
+{
+"id": "w_brother",
+"kind": "word",
+"say": "brother"
+},
+{
+"id": "w_bus",
+"kind": "word",
+"say": "bus"
+},
+{
+"id": "w_bye",
+"kind": "word",
+"say": "bye"
+},
+{
+"id": "w_cake",
+"kind": "word",
+"say": "cake"
+},
+{
+"id": "w_camel",
+"kind": "word",
+"say": "camel"
+},
+{
+"id": "w_can",
+"kind": "word",
+"say": "can"
+},
+{
+"id": "w_cap",
+"kind": "word",
+"say": "cap"
+},
+{
+"id": "w_cat",
+"kind": "word",
+"say": "cat"
+},
+{
+"id": "w_chair",
+"kind": "word",
+"say": "chair"
+},
+{
+"id": "w_cloudy",
+"kind": "word",
+"say": "cloudy"
+},
+{
+"id": "w_cold",
+"kind": "word",
+"say": "cold"
+},
+{
+"id": "w_cook",
+"kind": "word",
+"say": "cook"
+},
+{
+"id": "w_count",
+"kind": "word",
+"say": "count"
+},
+{
+"id": "w_cow",
+"kind": "word",
+"say": "cow"
+},
+{
+"id": "w_days",
+"kind": "word",
+"say": "days"
+},
+{
+"id": "w_do",
+"kind": "word",
+"say": "do"
+},
+{
+"id": "w_doctor",
+"kind": "word",
+"say": "doctor"
+},
+{
+"id": "w_dog",
+"kind": "word",
+"say": "dog"
+},
+{
+"id": "w_dress",
+"kind": "word",
+"say": "dress"
+},
+{
+"id": "w_drink",
+"kind": "word",
+"say": "drink"
+},
+{
+"id": "w_driver",
+"kind": "word",
+"say": "driver"
+},
+{
+"id": "w_ear",
+"kind": "word",
+"say": "ear"
+},
+{
+"id": "w_eat",
+"kind": "word",
+"say": "eat"
+},
+{
+"id": "w_egg",
+"kind": "word",
+"say": "egg"
+},
+{
+"id": "w_eight",
+"kind": "word",
+"say": "eight"
+},
+{
+"id": "w_eleven",
+"kind": "word",
+"say": "eleven"
+},
+{
+"id": "w_eye",
+"kind": "word",
+"say": "eye"
+},
+{
+"id": "w_family",
+"kind": "word",
+"say": "family"
+},
+{
+"id": "w_farmer",
+"kind": "word",
+"say": "farmer"
+},
+{
+"id": "w_father",
+"kind": "word",
+"say": "father"
+},
+{
+"id": "w_fifteen",
+"kind": "word",
+"say": "fifteen"
+},
+{
+"id": "w_fine",
+"kind": "word",
+"say": "fine"
+},
+{
+"id": "w_fire",
+"kind": "word",
+"say": "fire"
+},
+{
+"id": "w_firefighter",
+"kind": "word",
+"say": "firefighter"
+},
+{
+"id": "w_fish",
+"kind": "word",
+"say": "fish"
+},
+{
+"id": "w_five",
+"kind": "word",
+"say": "five"
+},
+{
+"id": "w_foot",
+"kind": "word",
+"say": "foot"
+},
+{
+"id": "w_four",
+"kind": "word",
+"say": "four"
+},
+{
+"id": "w_fourteen",
+"kind": "word",
+"say": "fourteen"
+},
+{
+"id": "w_fox",
+"kind": "word",
+"say": "fox"
+},
+{
+"id": "w_friday",
+"kind": "word",
+"say": "Friday"
+},
+{
+"id": "w_from",
+"kind": "word",
+"say": "from"
+},
+{
+"id": "w_goat",
+"kind": "word",
+"say": "goat"
+},
+{
+"id": "w_good",
+"kind": "word",
+"say": "good"
+},
+{
+"id": "w_good_morning",
+"kind": "word",
+"say": "good morning"
+},
+{
+"id": "w_good_night",
+"kind": "word",
+"say": "good night"
+},
+{
+"id": "w_goodbye",
+"kind": "word",
+"say": "goodbye"
+},
+{
+"id": "w_grandfather",
+"kind": "word",
+"say": "grandfather"
+},
+{
+"id": "w_grandmother",
+"kind": "word",
+"say": "grandmother"
+},
+{
+"id": "w_green",
+"kind": "word",
+"say": "green"
+},
+{
+"id": "w_hair",
+"kind": "word",
+"say": "hair"
+},
+{
+"id": "w_hand",
+"kind": "word",
+"say": "hand"
+},
+{
+"id": "w_happy",
+"kind": "word",
+"say": "happy"
+},
+{
+"id": "w_has",
+"kind": "word",
+"say": "has"
+},
+{
+"id": "w_hat",
+"kind": "word",
+"say": "hat"
+},
+{
+"id": "w_hello",
+"kind": "word",
+"say": "hello"
+},
+{
+"id": "w_horse",
+"kind": "word",
+"say": "horse"
+},
+{
+"id": "w_hot",
+"kind": "word",
+"say": "hot"
+},
+{
+"id": "w_i",
+"kind": "word",
+"say": "I"
+},
+{
+"id": "w_im",
+"kind": "word",
+"say": "I'm"
+},
+{
+"id": "w_insect",
+"kind": "word",
+"say": "insect"
+},
+{
+"id": "w_is",
+"kind": "word",
+"say": "is"
+},
+{
+"id": "w_it",
+"kind": "word",
+"say": "it"
+},
+{
+"id": "w_jacket",
+"kind": "word",
+"say": "jacket"
+},
+{
+"id": "w_juice",
+"kind": "word",
+"say": "juice"
+},
+{
+"id": "w_kite",
+"kind": "word",
+"say": "kite"
+},
+{
+"id": "w_libya",
+"kind": "word",
+"say": "Libya"
+},
+{
+"id": "w_like",
+"kind": "word",
+"say": "like"
+},
+{
+"id": "w_lion",
+"kind": "word",
+"say": "lion"
+},
+{
+"id": "w_milk",
+"kind": "word",
+"say": "milk"
+},
+{
+"id": "w_monday",
+"kind": "word",
+"say": "Monday"
+},
+{
+"id": "w_moon",
+"kind": "word",
+"say": "moon"
+},
+{
+"id": "w_mother",
+"kind": "word",
+"say": "mother"
+},
+{
+"id": "w_mouth",
+"kind": "word",
+"say": "mouth"
+},
+{
+"id": "w_my",
+"kind": "word",
+"say": "my"
+},
+{
+"id": "w_name",
+"kind": "word",
+"say": "name"
+},
+{
+"id": "w_night",
+"kind": "word",
+"say": "night"
+},
+{
+"id": "w_nine",
+"kind": "word",
+"say": "nine"
+},
+{
+"id": "w_no",
+"kind": "word",
+"say": "no"
+},
+{
+"id": "w_nose",
+"kind": "word",
+"say": "nose"
+},
+{
+"id": "w_nurse",
+"kind": "word",
+"say": "nurse"
+},
+{
+"id": "w_octopus",
+"kind": "word",
+"say": "octopus"
+},
+{
+"id": "w_officer",
+"kind": "word",
+"say": "officer"
+},
+{
+"id": "w_one",
+"kind": "word",
+"say": "one"
+},
+{
+"id": "w_orange",
+"kind": "word",
+"say": "orange"
+},
+{
+"id": "w_panda",
+"kind": "word",
+"say": "panda"
+},
+{
+"id": "w_pen",
+"kind": "word",
+"say": "pen"
+},
+{
+"id": "w_pencil",
+"kind": "word",
+"say": "pencil"
+},
+{
+"id": "w_pilot",
+"kind": "word",
+"say": "pilot"
+},
+{
+"id": "w_pizza",
+"kind": "word",
+"say": "pizza"
+},
+{
+"id": "w_police",
+"kind": "word",
+"say": "police"
+},
+{
+"id": "w_purple",
+"kind": "word",
+"say": "purple"
+},
+{
+"id": "w_queen",
+"kind": "word",
+"say": "queen"
+},
+{
+"id": "w_rabbit",
+"kind": "word",
+"say": "rabbit"
+},
+{
+"id": "w_rainy",
+"kind": "word",
+"say": "rainy"
+},
+{
+"id": "w_red",
+"kind": "word",
+"say": "red"
+},
+{
+"id": "w_rice",
+"kind": "word",
+"say": "rice"
+},
+{
+"id": "w_ruler",
+"kind": "word",
+"say": "ruler"
+},
+{
+"id": "w_sad",
+"kind": "word",
+"say": "sad"
+},
+{
+"id": "w_saturday",
+"kind": "word",
+"say": "Saturday"
+},
+{
+"id": "w_scarf",
+"kind": "word",
+"say": "scarf"
+},
+{
+"id": "w_school",
+"kind": "word",
+"say": "school"
+},
+{
+"id": "w_see",
+"kind": "word",
+"say": "see"
+},
+{
+"id": "w_seven",
+"kind": "word",
+"say": "seven"
+},
+{
+"id": "w_shatour",
+"kind": "word",
+"say": "[Shatour](/ʃətˈʊɹ/)"
+},
+{
+"id": "w_shatoura",
+"kind": "word",
+"say": "[Shatoura](/ʃətˈuɹə/)"
+},
+{
+"id": "w_shirt",
+"kind": "word",
+"say": "shirt"
+},
+{
+"id": "w_shoes",
+"kind": "word",
+"say": "shoes"
+},
+{
+"id": "w_sister",
+"kind": "word",
+"say": "sister"
+},
+{
+"id": "w_six",
+"kind": "word",
+"say": "six"
+},
+{
+"id": "w_socks",
+"kind": "word",
+"say": "socks"
+},
+{
+"id": "w_sorry",
+"kind": "word",
+"say": "sorry"
+},
+{
+"id": "w_star",
+"kind": "word",
+"say": "star"
+},
+{
+"id": "w_stars",
+"kind": "word",
+"say": "stars"
+},
+{
+"id": "w_sun",
+"kind": "word",
+"say": "sun"
+},
+{
+"id": "w_sunday",
+"kind": "word",
+"say": "Sunday"
+},
+{
+"id": "w_sunny",
+"kind": "word",
+"say": "sunny"
+},
+{
+"id": "w_teacher",
+"kind": "word",
+"say": "teacher"
+},
+{
+"id": "w_ten",
+"kind": "word",
+"say": "ten"
+},
+{
+"id": "w_thank",
+"kind": "word",
+"say": "thank"
+},
+{
+"id": "w_thank_you",
+"kind": "word",
+"say": "thank you"
+},
+{
+"id": "w_thirteen",
+"kind": "word",
+"say": "thirteen"
+},
+{
+"id": "w_this",
+"kind": "word",
+"say": "this"
+},
+{
+"id": "w_three",
+"kind": "word",
+"say": "three"
+},
+{
+"id": "w_thursday",
+"kind": "word",
+"say": "Thursday"
+},
+{
+"id": "w_to",
+"kind": "word",
+"say": "to"
+},
+{
+"id": "w_today",
+"kind": "word",
+"say": "today"
+},
+{
+"id": "w_tooth",
+"kind": "word",
+"say": "tooth"
+},
+{
+"id": "w_tree",
+"kind": "word",
+"say": "tree"
+},
+{
+"id": "w_trousers",
+"kind": "word",
+"say": "trousers"
+},
+{
+"id": "w_tuesday",
+"kind": "word",
+"say": "Tuesday"
+},
+{
+"id": "w_twelve",
+"kind": "word",
+"say": "twelve"
+},
+{
+"id": "w_twenty",
+"kind": "word",
+"say": "twenty"
+},
+{
+"id": "w_two",
+"kind": "word",
+"say": "two"
+},
+{
+"id": "w_umbrella",
+"kind": "word",
+"say": "umbrella"
+},
+{
+"id": "w_van",
+"kind": "word",
+"say": "van"
+},
+{
+"id": "w_violin",
+"kind": "word",
+"say": "violin"
+},
+{
+"id": "w_volcano",
+"kind": "word",
+"say": "volcano"
+},
+{
+"id": "w_want",
+"kind": "word",
+"say": "want"
+},
+{
+"id": "w_watch",
+"kind": "word",
+"say": "watch"
+},
+{
+"id": "w_water",
+"kind": "word",
+"say": "water"
+},
+{
+"id": "w_wear",
+"kind": "word",
+"say": "wear"
+},
+{
+"id": "w_wednesday",
+"kind": "word",
+"say": "Wednesday"
+},
+{
+"id": "w_week",
+"kind": "word",
+"say": "week"
+},
+{
+"id": "w_welcome",
+"kind": "word",
+"say": "welcome"
+},
+{
+"id": "w_white",
+"kind": "word",
+"say": "white"
+},
+{
+"id": "w_windy",
+"kind": "word",
+"say": "windy"
+},
+{
+"id": "w_yellow",
+"kind": "word",
+"say": "yellow"
+},
+{
+"id": "w_yes",
+"kind": "word",
+"say": "yes"
+},
+{
+"id": "w_yo_yo",
+"kind": "word",
+"say": "yo-yo"
+},
+{
+"id": "w_you",
+"kind": "word",
+"say": "you"
+},
+{
+"id": "w_youre",
+"kind": "word",
+"say": "you're"
+},
+{
+"id": "w_zebra",
+"kind": "word",
+"say": "zebra"
+},
+{
+"id": "p_says",
+"kind": "phrase",
+"say": "says"
+},
+{
+"id": "s_a_week_has_seven_days",
+"kind": "sentence",
+"say": "A week has seven days."
+},
+{
+"id": "s_bye_see_you",
+"kind": "sentence",
+"say": "Bye! See you!"
+},
+{
+"id": "s_do_you_like_apples",
+"kind": "sentence",
+"say": "Do you like apples?"
+},
+{
+"id": "s_good_night",
+"kind": "sentence",
+"say": "Good night!"
+},
+{
+"id": "s_goodbye",
+"kind": "sentence",
+"say": "Goodbye!"
+},
+{
+"id": "s_hello_how_are_you",
+"kind": "sentence",
+"say": "Hello! How are you?"
+},
+{
+"id": "s_hi_im_shatour",
+"kind": "sentence",
+"say": "Hi! I'm [Shatour](/ʃətˈʊɹ/)!"
+},
+{
+"id": "s_hi_im_shatoura",
+"kind": "sentence",
+"say": "Hi! I'm [Shatoura](/ʃətˈuɹə/)!"
+},
+{
+"id": "s_how_old_are_you",
+"kind": "sentence",
+"say": "How old are you?"
+},
+{
+"id": "s_i_am_cold",
+"kind": "sentence",
+"say": "I am cold."
+},
+{
+"id": "s_i_am_happy",
+"kind": "sentence",
+"say": "I am happy."
+},
+{
+"id": "s_i_am_hot",
+"kind": "sentence",
+"say": "I am hot."
+},
+{
+"id": "s_i_am_sad",
+"kind": "sentence",
+"say": "I am sad."
+},
+{
+"id": "s_i_can_count_to_eleven",
+"kind": "sentence",
+"say": "I can count to eleven."
+},
+{
+"id": "s_i_can_count_to_fifteen",
+"kind": "sentence",
+"say": "I can count to fifteen."
+},
+{
+"id": "s_i_can_count_to_fourteen",
+"kind": "sentence",
+"say": "I can count to fourteen."
+},
+{
+"id": "s_i_can_count_to_nine",
+"kind": "sentence",
+"say": "I can count to nine."
+},
+{
+"id": "s_i_can_count_to_ten",
+"kind": "sentence",
+"say": "I can count to ten."
+},
+{
+"id": "s_i_can_count_to_thirteen",
+"kind": "sentence",
+"say": "I can count to thirteen."
+},
+{
+"id": "s_i_can_count_to_twelve",
+"kind": "sentence",
+"say": "I can count to twelve."
+},
+{
+"id": "s_i_can_count_to_twenty",
+"kind": "sentence",
+"say": "I can count to twenty."
+},
+{
+"id": "s_i_drink_milk",
+"kind": "sentence",
+"say": "I drink milk."
+},
+{
+"id": "s_i_drink_water",
+"kind": "sentence",
+"say": "I drink water."
+},
+{
+"id": "s_i_eat_an_egg",
+"kind": "sentence",
+"say": "I eat an egg."
+},
+{
+"id": "s_i_eat_bread",
+"kind": "sentence",
+"say": "I eat bread."
+},
+{
+"id": "s_i_eat_rice",
+"kind": "sentence",
+"say": "I eat rice."
+},
+{
+"id": "s_i_like_apples",
+"kind": "sentence",
+"say": "I like apples."
+},
+{
+"id": "s_i_like_bananas",
+"kind": "sentence",
+"say": "I like bananas."
+},
+{
+"id": "s_i_like_cake",
+"kind": "sentence",
+"say": "I like cake."
+},
+{
+"id": "s_i_see_eight_stars",
+"kind": "sentence",
+"say": "I see eight stars."
+},
+{
+"id": "s_i_see_five_stars",
+"kind": "sentence",
+"say": "I see five stars."
+},
+{
+"id": "s_i_see_four_stars",
+"kind": "sentence",
+"say": "I see four stars."
+},
+{
+"id": "s_i_see_one_star",
+"kind": "sentence",
+"say": "I see one star."
+},
+{
+"id": "s_i_see_seven_stars",
+"kind": "sentence",
+"say": "I see seven stars."
+},
+{
+"id": "s_i_see_six_stars",
+"kind": "sentence",
+"say": "I see six stars."
+},
+{
+"id": "s_i_see_three_stars",
+"kind": "sentence",
+"say": "I see three stars."
+},
+{
+"id": "s_i_see_two_stars",
+"kind": "sentence",
+"say": "I see two stars."
+},
+{
+"id": "s_i_want_to_be_a_cook",
+"kind": "sentence",
+"say": "I want to be a cook."
+},
+{
+"id": "s_i_want_to_be_a_doctor",
+"kind": "sentence",
+"say": "I want to be a doctor."
+},
+{
+"id": "s_i_want_to_be_a_driver",
+"kind": "sentence",
+"say": "I want to be a driver."
+},
+{
+"id": "s_i_want_to_be_a_farmer",
+"kind": "sentence",
+"say": "I want to be a farmer."
+},
+{
+"id": "s_i_want_to_be_a_firefighter",
+"kind": "sentence",
+"say": "I want to be a firefighter."
+},
+{
+"id": "s_i_want_to_be_a_nurse",
+"kind": "sentence",
+"say": "I want to be a nurse."
+},
+{
+"id": "s_i_want_to_be_a_pilot",
+"kind": "sentence",
+"say": "I want to be a pilot."
+},
+{
+"id": "s_i_want_to_be_a_police_officer",
+"kind": "sentence",
+"say": "I want to be a police officer."
+},
+{
+"id": "s_i_wear_a_cap",
+"kind": "sentence",
+"say": "I wear a cap."
+},
+{
+"id": "s_i_wear_a_dress",
+"kind": "sentence",
+"say": "I wear a dress."
+},
+{
+"id": "s_i_wear_a_jacket",
+"kind": "sentence",
+"say": "I wear a jacket."
+},
+{
+"id": "s_i_wear_a_scarf",
+"kind": "sentence",
+"say": "I wear a scarf."
+},
+{
+"id": "s_i_wear_a_shirt",
+"kind": "sentence",
+"say": "I wear a shirt."
+},
+{
+"id": "s_i_wear_my_shoes",
+"kind": "sentence",
+"say": "I wear my shoes."
+},
+{
+"id": "s_i_wear_my_socks",
+"kind": "sentence",
+"say": "I wear my socks."
+},
+{
+"id": "s_i_wear_my_trousers",
+"kind": "sentence",
+"say": "I wear my trousers."
+},
+{
+"id": "s_im_fine_thank_you",
+"kind": "sentence",
+"say": "I'm fine, thank you."
+},
+{
+"id": "s_im_from_libya",
+"kind": "sentence",
+"say": "I'm from Libya."
+},
+{
+"id": "s_im_six",
+"kind": "sentence",
+"say": "I'm six."
+},
+{
+"id": "s_it_is_a_bird",
+"kind": "sentence",
+"say": "It is a bird."
+},
+{
+"id": "s_it_is_a_camel",
+"kind": "sentence",
+"say": "It is a camel."
+},
+{
+"id": "s_it_is_a_cat",
+"kind": "sentence",
+"say": "It is a cat."
+},
+{
+"id": "s_it_is_a_cow",
+"kind": "sentence",
+"say": "It is a cow."
+},
+{
+"id": "s_it_is_a_dog",
+"kind": "sentence",
+"say": "It is a dog."
+},
+{
+"id": "s_it_is_a_fish",
+"kind": "sentence",
+"say": "It is a fish."
+},
+{
+"id": "s_it_is_a_horse",
+"kind": "sentence",
+"say": "It is a horse."
+},
+{
+"id": "s_it_is_a_lion",
+"kind": "sentence",
+"say": "It is a lion."
+},
+{
+"id": "s_it_is_black",
+"kind": "sentence",
+"say": "It is black."
+},
+{
+"id": "s_it_is_blue",
+"kind": "sentence",
+"say": "It is blue."
+},
+{
+"id": "s_it_is_cloudy",
+"kind": "sentence",
+"say": "It is cloudy."
+},
+{
+"id": "s_it_is_green",
+"kind": "sentence",
+"say": "It is green."
+},
+{
+"id": "s_it_is_orange",
+"kind": "sentence",
+"say": "It is orange."
+},
+{
+"id": "s_it_is_purple",
+"kind": "sentence",
+"say": "It is purple."
+},
+{
+"id": "s_it_is_rainy",
+"kind": "sentence",
+"say": "It is rainy."
+},
+{
+"id": "s_it_is_red",
+"kind": "sentence",
+"say": "It is red."
+},
+{
+"id": "s_it_is_sunny",
+"kind": "sentence",
+"say": "It is sunny."
+},
+{
+"id": "s_it_is_white",
+"kind": "sentence",
+"say": "It is white."
+},
+{
+"id": "s_it_is_windy",
+"kind": "sentence",
+"say": "It is windy."
+},
+{
+"id": "s_it_is_yellow",
+"kind": "sentence",
+"say": "It is yellow."
+},
+{
+"id": "s_my_name_is_shatour",
+"kind": "sentence",
+"say": "My name is [Shatour](/ʃətˈʊɹ/)."
+},
+{
+"id": "s_my_name_is_shatoura",
+"kind": "sentence",
+"say": "My name is [Shatoura](/ʃətˈuɹə/)."
+},
+{
+"id": "s_thank_you",
+"kind": "sentence",
+"say": "Thank you!"
+},
+{
+"id": "s_this_is_a_book",
+"kind": "sentence",
+"say": "This is a book."
+},
+{
+"id": "s_this_is_a_chair",
+"kind": "sentence",
+"say": "This is a chair."
+},
+{
+"id": "s_this_is_a_pen",
+"kind": "sentence",
+"say": "This is a pen."
+},
+{
+"id": "s_this_is_a_pencil",
+"kind": "sentence",
+"say": "This is a pencil."
+},
+{
+"id": "s_this_is_a_ruler",
+"kind": "sentence",
+"say": "This is a ruler."
+},
+{
+"id": "s_this_is_my_baby",
+"kind": "sentence",
+"say": "This is my baby."
+},
+{
+"id": "s_this_is_my_bag",
+"kind": "sentence",
+"say": "This is my bag."
+},
+{
+"id": "s_this_is_my_brother",
+"kind": "sentence",
+"say": "This is my brother."
+},
+{
+"id": "s_this_is_my_ear",
+"kind": "sentence",
+"say": "This is my ear."
+},
+{
+"id": "s_this_is_my_eye",
+"kind": "sentence",
+"say": "This is my eye."
+},
+{
+"id": "s_this_is_my_family",
+"kind": "sentence",
+"say": "This is my family."
+},
+{
+"id": "s_this_is_my_father",
+"kind": "sentence",
+"say": "This is my father."
+},
+{
+"id": "s_this_is_my_foot",
+"kind": "sentence",
+"say": "This is my foot."
+},
+{
+"id": "s_this_is_my_grandfather",
+"kind": "sentence",
+"say": "This is my grandfather."
+},
+{
+"id": "s_this_is_my_grandmother",
+"kind": "sentence",
+"say": "This is my grandmother."
+},
+{
+"id": "s_this_is_my_hair",
+"kind": "sentence",
+"say": "This is my hair."
+},
+{
+"id": "s_this_is_my_hand",
+"kind": "sentence",
+"say": "This is my hand."
+},
+{
+"id": "s_this_is_my_mother",
+"kind": "sentence",
+"say": "This is my mother."
+},
+{
+"id": "s_this_is_my_mouth",
+"kind": "sentence",
+"say": "This is my mouth."
+},
+{
+"id": "s_this_is_my_nose",
+"kind": "sentence",
+"say": "This is my nose."
+},
+{
+"id": "s_this_is_my_school",
+"kind": "sentence",
+"say": "This is my school."
+},
+{
+"id": "s_this_is_my_sister",
+"kind": "sentence",
+"say": "This is my sister."
+},
+{
+"id": "s_this_is_my_teacher",
+"kind": "sentence",
+"say": "This is my teacher."
+},
+{
+"id": "s_this_is_my_tooth",
+"kind": "sentence",
+"say": "This is my tooth."
+},
+{
+"id": "s_today_is_friday",
+"kind": "sentence",
+"say": "Today is Friday."
+},
+{
+"id": "s_today_is_monday",
+"kind": "sentence",
+"say": "Today is Monday."
+},
+{
+"id": "s_today_is_saturday",
+"kind": "sentence",
+"say": "Today is Saturday."
+},
+{
+"id": "s_today_is_sunday",
+"kind": "sentence",
+"say": "Today is Sunday."
+},
+{
+"id": "s_today_is_thursday",
+"kind": "sentence",
+"say": "Today is Thursday."
+},
+{
+"id": "s_today_is_tuesday",
+"kind": "sentence",
+"say": "Today is Tuesday."
+},
+{
+"id": "s_today_is_wednesday",
+"kind": "sentence",
+"say": "Today is Wednesday."
+},
+{
+"id": "s_whats_your_name",
+"kind": "sentence",
+"say": "What's your name?"
+},
+{
+"id": "s_where_are_you_from",
+"kind": "sentence",
+"say": "Where are you from?"
+},
+{
+"id": "s_yes_i_do",
+"kind": "sentence",
+"say": "Yes, I do."
+},
+{
+"id": "s_youre_welcome",
+"kind": "sentence",
+"say": "You're welcome."
+}
+]
+}
