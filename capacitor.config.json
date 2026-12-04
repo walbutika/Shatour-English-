@@ -1,0 +1,9 @@
+{
+  "appId": "ly.jawna.shatour.dev",
+  "appName": "Shatour Dev",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false
+  }
+}

@@ -1,0 +1,7 @@
+# native build outputs (generated in CI from the shared game files)
+node_modules/
+www/
+android/
+ios/
+*.keystore
+*.jks

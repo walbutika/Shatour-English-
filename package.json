@@ -1,0 +1,20 @@
+{
+  "name": "shatour-english",
+  "private": true,
+  "description": "Shatour English (JAWNA Studios). One game codebase for the website and the Android/iOS apps.",
+  "scripts": {
+    "www": "python3 tools/build_www.py",
+    "android:setup": "python3 tools/android_setup.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/share": "8.0.3",
+    "@capacitor-community/text-to-speech": "8.0.2"
+  },
+  "engines": { "node": ">=22.0.0" }
+}
