@@ -225,18 +225,15 @@ async def a2(b):
     await pg.wait_for_timeout(200)
     for ch in '1111': await pg.click(f'.modal.gate [data-k="{ch}"]')
     lk3 = await pg.evaluate("()=>({locked:!!document.getElementById('gLock'),left:Math.round(gLockLeft()/1000)})")
-    rec(P, '5 wrong PINs lock the gate for 1 minute; the lock survives closing the game; the next wrong try locks for 2 minutes', lk['locked'] and lk['keys'] == 0 and 55 <= lk['left'] <= 60 and lk2['locked'] and lk3['locked'] and 110 <= lk3['left'] <= 120, f'{lk} after reload {lk2} next {lk3}')
-    # no PIN yet: adult question, then a PIN must be chosen
+    rec(P, '5 wrong PINs: wait 1 minute; the wait survives closing the game; each further wrong PIN: wait 5 minutes', lk['locked'] and lk['keys'] == 0 and 55 <= lk['left'] <= 60 and lk2['locked'] and lk3['locked'] and 290 <= lk3['left'] <= 300, f'{lk} after reload {lk2} next {lk3}')
+    # no PIN yet: no question at all; a grown-up chooses a PIN (explained), then the page opens
     await pg.evaluate("()=>{localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};QA.fresh('boy');S.pin='';save();gateLock();parent()}")
-    q = await pg.evaluate("()=>document.getElementById('gQ').innerText")
-    ans = await pg.evaluate("()=>{const w=document.getElementById('gQ').innerText;const a=AR_N.findIndex((x,i)=>i>=12&&w.includes(x)),b=AR_N.findIndex((x,i)=>i>=3&&i<=9&&w.includes(' '+x+'؟'));return a*b}")
-    for ch in str(ans): await pg.click(f'.modal.gate [data-k="{ch}"]')
-    await pg.click('.modal.gate [data-k="ok"]'); await pg.wait_for_timeout(200)
+    q = await pg.evaluate("()=>({maths:!!document.getElementById('gQ'),info:(document.getElementById('psInfo')||{}).innerText||''})")
     setup = await pg.evaluate("()=>!!document.querySelector('.modal.gateUse .pad3')")
     for ch in '13571357': await pg.click(f'.modal.gateUse [data-k="{ch}"]')
     await pg.wait_for_timeout(300)
     done = await pg.evaluate("()=>({pin:S.pin,dash:!!document.getElementById('cpin')})")
-    rec(P, 'First visit with no PIN: an adult question, then a PIN must be chosen before the parents page opens', setup and done == {'pin': '1357', 'dash': True}, f'question: {q!r}; {done}')
+    rec(P, 'First visit with no PIN: no maths question; a grown-up chooses a 4-digit PIN (with an explanation), then the parents page opens', setup and not q['maths'] and len(q['info']) > 40 and done == {'pin': '1357', 'dash': True}, f"explanation: {q['info'][:90]!r}; {done}")
     # re-lock on leaving, and after 2 minutes idle
     await pg.evaluate("()=>{home();dash()}"); left = await pg.evaluate("()=>({gate:!!document.querySelector('.modal.gate'),dash:!!document.getElementById('cpin')})")
     await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove())}")
@@ -247,17 +244,20 @@ async def a2(b):
     await pg.evaluate("()=>{GATE_ACT=Date.now()-121000}"); await pg.wait_for_timeout(3500)
     idle = await pg.evaluate("()=>({dash:!!document.getElementById('cpin'),open:gateOpen()})")
     rec(P, 'Leaving the parents page locks it again; 2 minutes idle closes it', not left['dash'] and not idle['dash'] and not idle['open'], f'after home: {left}; after idle: {idle}')
-    # PIN recovery keeps progress
-    await pg.evaluate("()=>{S.pts=777;S.lessons.food0=3;save();gateLock();parent()}")
-    await pg.click('#gForgot')
-    for _ in range(2):
-        ans = await pg.evaluate("()=>{const w=document.getElementById('gQ').innerText;const a=AR_N.findIndex((x,i)=>i>=12&&w.includes(x)),b=AR_N.findIndex((x,i)=>i>=3&&i<=9&&w.includes(' '+x+'؟'));return a*b}")
-        for ch in str(ans): await pg.click(f'.modal.gate [data-k="{ch}"]')
-        await pg.click('.modal.gate [data-k="ok"]'); await pg.wait_for_timeout(150)
+    # PIN recovery: ask, wait, choose a new PIN; progress untouched; the old PIN still works until a new one is set
+    await pg.evaluate("()=>{S.pts=777;S.lessons.food0=3;save();gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
+    await pg.click('#gForgot'); await pg.click('#gRq')
+    early = await pg.evaluate("()=>({newBtn:!!document.getElementById('gNew'),left:Math.round(gResetLeft()/60000)})")
+    await pg.evaluate("()=>{const o=gGet();o.rr=Date.now()-RESET_WAIT-1000;gPut(o);document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
+    await pg.click('#gForgot'); await pg.click('#gNew')
+    await pg.click('.modal.gateUse #psX')
+    kept = await pg.evaluate("()=>S.pin")
+    await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
+    await pg.click('#gForgot'); await pg.click('#gNew')
     for ch in '24682468': await pg.click(f'.modal.gateUse [data-k="{ch}"]')
     await pg.wait_for_timeout(300)
-    rc = await pg.evaluate("()=>({pin:S.pin,pts:S.pts,les:S.lessons.food0,dash:!!document.getElementById('cpin')})")
-    rec(P, 'Forgot PIN: two adult questions, a new PIN, progress untouched', rc == {'pin': '2468', 'pts': 777, 'les': 3, 'dash': True}, json.dumps(rc))
+    rc = await pg.evaluate("()=>({pin:S.pin,pts:S.pts,les:S.lessons.food0,dash:!!document.getElementById('cpin'),rr:gGet().rr})")
+    rec(P, 'Forgot PIN: a grown-up asks for a new PIN, can choose it 30 minutes later; backing out keeps the old PIN; progress untouched', not early['newBtn'] and 29 <= early['left'] <= 30 and kept == '1357' and rc == {'pin': '2468', 'pts': 777, 'les': 3, 'dash': True, 'rr': 0}, f'just asked: {early}; after backing out PIN is {kept}; {json.dumps(rc)}')
     await pg._c.close()
 
     # ---------- N6 untrusted family links
@@ -615,13 +615,10 @@ async def a7(b):
     r2 = await pg.evaluate("()=>({lock:!!document.getElementById('gLock'),forgot:!!document.getElementById('gForgot')})")
     rec(P, 'While locked there is no "Forgot PIN" and no keypad, and reopening the gate stays locked', r1 == {'lock': True, 'forgot': False, 'keys': 0} and r2 == {'lock': True, 'forgot': False}, f'{r1} {r2}')
     await pg.evaluate("()=>{localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};document.querySelectorAll('.modal').forEach(m=>m.remove());parent()}")
-    await pg.click('#gForgot')
-    for t in range(5):
-        for ch in '1': await pg.click(f'.modal.gate [data-k="{ch}"]')
-        if await pg.evaluate("()=>!!document.querySelector('.modal.gate [data-k=ok]')"): await pg.click('.modal.gate [data-k="ok"]')
-    r3 = await pg.evaluate("()=>({lock:!!document.getElementById('gLock'),left:Math.round(gLockLeft()/1000)})")
-    await reload(pg); await pg.evaluate("()=>parent()"); r4 = await pg.evaluate("()=>({lock:!!document.getElementById('gLock'),pin:S.pin})")
-    rec(P, 'Wrong answers in "Forgot PIN" count towards the lock-out; the lock survives a restart and the PIN is unchanged', r3['lock'] and r4 == {'lock': True, 'pin': '4821'}, f'{r3} after restart {r4}')
+    await pg.click('#gForgot'); await pg.click('#gRq')
+    await reload(pg); await pg.evaluate("()=>parent()"); await pg.click('#gForgot')
+    r4 = await pg.evaluate("()=>({newBtn:!!document.getElementById('gNew'),waitMin:Math.round(gResetLeft()/60000),pin:S.pin,canSkip:(pinSetup(()=>{},'pin',true),!!document.querySelector('.modal.pinS'))})")
+    rec(P, 'A new-PIN request cannot be finished early, even after closing the game; the PIN stays the same meanwhile', r4 == {'newBtn': False, 'waitMin': 30, 'pin': '4821', 'canSkip': False} or (not r4['newBtn'] and r4['pin'] == '4821' and not r4['canSkip']), json.dumps(r4))
     await pg._c.close()
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(FAILCTX)
     pg = await page(b, ctx=ctx)
@@ -639,14 +636,13 @@ async def a7(b):
     for name, (js, needPin) in routes.items():
         await pg.evaluate("()=>{QA.fresh('boy');S.pin='';S.fam={k:'k'.repeat(32),id:'f',an:'Mum',ar:'',aph:'0912345678',ap:false,m:{},rev:{},g:[],seen:{}};save();localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};gateLock();document.querySelectorAll('.modal').forEach(m=>m.remove());home()}")
         await pg.evaluate(f"()=>{{{js}}}"); await pg.wait_for_timeout(300)
-        q = await pg.evaluate("()=>{const g=document.getElementById('gQ');return g?g.innerText:null}")
-        if not q: res[name] = 'no adult question'; continue
-        ans = await pg.evaluate("()=>{const w=document.getElementById('gQ').innerText;const a=AR_N.findIndex((x,i)=>i>=12&&w.includes(x)),b=AR_N.findIndex((x,i)=>i>=3&&i<=9&&w.includes(' '+x+'؟'));return a*b}")
-        for ch in str(ans): await pg.click(f'.modal.gate [data-k="{ch}"]')
-        await pg.click('.modal.gate [data-k="ok"]'); await pg.wait_for_timeout(300)
-        setup = await pg.evaluate("()=>!!document.querySelector('.modal.gateUse .pad3')")
-        res[name] = 'adult question' + (' -> must choose a PIN' if setup else ' -> continues') + ('' if setup == needPin else ' (UNEXPECTED)')
-    rec(P, f'Every first-time route ({len(res)}) asks the adult question; the parents routes then require a PIN', all('UNEXPECTED' not in v and v.startswith('adult') for v in res.values()), json.dumps(res, ensure_ascii=False))
+        st = await pg.evaluate("()=>({setup:!!document.querySelector('.modal.pinS .pad3'),maths:!!document.getElementById('gQ'),leaked:!!document.querySelector('.modal.gateUse:not(.pinS)')||!!document.getElementById('cpin')})")
+        if not st['setup'] or st['maths'] or st['leaked']: res[name] = 'UNEXPECTED ' + json.dumps(st); continue
+        for ch in '86428642': await pg.click(f'.modal.pinS [data-k="{ch}"]')
+        await pg.wait_for_timeout(300)
+        after = await pg.evaluate("()=>({pin:S.pin,next:!!document.querySelector('.modal.gateUse:not(.pinS)')||!!document.getElementById('cpin')||!!document.getElementById('emB')||!!document.getElementById('sA')})")
+        res[name] = 'choose a PIN first -> ' + ('continues' if after['next'] and after['pin'] == '8642' else 'UNEXPECTED ' + json.dumps(after))
+    rec(P, f'With no PIN, every protected route ({len(res)}) first asks a grown-up to choose a PIN; nothing opens before that; no maths', all('UNEXPECTED' not in v for v in res.values()), json.dumps(res, ensure_ascii=False))
     # 3. level bar as drawn on screen
     r = await pg.evaluate("""()=>{const bad=[];let n=0;for(let L=1;L<=30;L++){const lo=lvlStart(L),hi=lvlNext(L);for(const t of [lo,lo+1,Math.floor((lo+hi)/2),hi-1,hi]){n++;S.total=t;
         document.getElementById('app').innerHTML=topbar(0);const bar=document.querySelector('.lvbar'),w=parseFloat(bar.querySelector('i').style.width),v=+bar.getAttribute('aria-valuenow'),lv=lvlOf(t);

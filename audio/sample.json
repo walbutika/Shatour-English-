@@ -1,0 +1,177 @@
+{
+ "items": [
+  {
+   "id": "l_a",
+   "kind": "letter",
+   "say": "ay"
+  },
+  {
+   "id": "l_c",
+   "kind": "letter",
+   "say": "see"
+  },
+  {
+   "id": "l_h",
+   "kind": "letter",
+   "say": "aitch"
+  },
+  {
+   "id": "l_w",
+   "kind": "letter",
+   "say": "double you"
+  },
+  {
+   "id": "l_z",
+   "kind": "letter",
+   "say": {
+    "a": "zee",
+    "b": "zed"
+   }
+  },
+  {
+   "id": "ph_a",
+   "kind": "sound",
+   "ipa": {
+    "a": "æ"
+   }
+  },
+  {
+   "id": "ph_b",
+   "kind": "sound",
+   "ipa": {
+    "a": "b"
+   },
+   "stop": 1
+  },
+  {
+   "id": "ph_c",
+   "kind": "sound",
+   "ipa": {
+    "a": "k"
+   },
+   "stop": 1
+  },
+  {
+   "id": "ph_m",
+   "kind": "sound",
+   "ipa": {
+    "a": "m"
+   }
+  },
+  {
+   "id": "ph_s",
+   "kind": "sound",
+   "ipa": {
+    "a": "s"
+   }
+  },
+  {
+   "id": "ph_t",
+   "kind": "sound",
+   "ipa": {
+    "a": "t"
+   },
+   "stop": 1
+  },
+  {
+   "id": "ph_o",
+   "kind": "sound",
+   "ipa": {
+    "a": "ɑ",
+    "b": "ɒ"
+   }
+  },
+  {
+   "id": "ph_x",
+   "kind": "sound",
+   "ipa": {
+    "a": "ks"
+   }
+  },
+  {
+   "id": "w_cat",
+   "kind": "word",
+   "say": "cat"
+  },
+  {
+   "id": "w_apple",
+   "kind": "word",
+   "say": "apple"
+  },
+  {
+   "id": "w_grandmother",
+   "kind": "word",
+   "say": "grandmother"
+  },
+  {
+   "id": "w_firefighter",
+   "kind": "word",
+   "say": "firefighter"
+  },
+  {
+   "id": "w_thirteen",
+   "kind": "word",
+   "say": "thirteen"
+  },
+  {
+   "id": "w_Wednesday",
+   "kind": "word",
+   "say": "Wednesday"
+  },
+  {
+   "id": "w_umbrella",
+   "kind": "word",
+   "say": "umbrella"
+  },
+  {
+   "id": "w_yo_yo",
+   "kind": "word",
+   "say": "yo-yo"
+  },
+  {
+   "id": "p_says",
+   "kind": "phrase",
+   "say": "says"
+  },
+  {
+   "id": "s_it_is_a_cat",
+   "kind": "sentence",
+   "say": "It is a cat."
+  },
+  {
+   "id": "s_i_want_to_be_a_police_officer",
+   "kind": "sentence",
+   "say": "I want to be a police officer."
+  },
+  {
+   "id": "s_today_is_wednesday",
+   "kind": "sentence",
+   "say": "Today is Wednesday."
+  },
+  {
+   "id": "s_i_wear_my_trousers",
+   "kind": "sentence",
+   "say": "I wear my trousers."
+  },
+  {
+   "id": "s_hello_how_are_you",
+   "kind": "sentence",
+   "say": "Hello! How are you?"
+  },
+  {
+   "id": "s_im_fine_thank_you",
+   "kind": "sentence",
+   "say": "I'm fine, thank you."
+  },
+  {
+   "id": "s_my_name_is_shatoura",
+   "kind": "sentence",
+   "say": "My name is [Shatoura](/ʃətˈuɹə/)."
+  },
+  {
+   "id": "s_im_from_libya",
+   "kind": "sentence",
+   "say": "I'm from Libya."
+  }
+ ]
+}

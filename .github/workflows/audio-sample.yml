@@ -1,0 +1,35 @@
+# Makes the pronunciation SAMPLE for approval (not the whole collection).
+# Shatour's repository is public, so this runs on GitHub's free runners and uses no Actions storage:
+# no artifact is uploaded. The clips are pushed to the separate branch "audio-sample", replaced each run
+# (an orphan branch, so old samples don't pile up in the history). Nothing is deployed or merged.
+name: audio-sample
+on:
+  workflow_dispatch:
+  push:
+    branches: [phase1b]
+    paths: ['audio/sample.json', 'tools/audio_gen.py', '.github/workflows/audio-sample.yml']
+permissions:
+  contents: write        # only to push the audio-sample branch
+concurrency: { group: audio-sample, cancel-in-progress: true }
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.11.9' }
+      - name: Install the open voice model (Kokoro-82M, Apache-2.0) and tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          pip install kokoro==0.9.4 soundfile==0.12.1 'misaki[en]==0.9.4'
+      - name: Generate the sample in three candidate voices
+        run: python tools/audio_gen.py audio/sample.json out af_heart bf_emma bf_isabella
+      - name: Publish to the audio-sample branch
+        run: |
+          cp audio/sample.json out/
+          echo "${GITHUB_SHA}" > out/SOURCE_COMMIT
+          cd out && git init -q -b audio-sample && git add -A
+          git -c user.name='shatour-bot' -c user.email='actions@users.noreply.github.com' commit -qm "Pronunciation sample from ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" audio-sample

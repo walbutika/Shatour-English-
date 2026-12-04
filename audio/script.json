@@ -1,0 +1,2963 @@
+{
+ "summary": {
+  "lessons": 59,
+  "mentions_before_dedup": 754,
+  "unique_clips": 336,
+  "by_kind": {
+   "letter": 26,
+   "sound": 26,
+   "word": 169,
+   "phrase": 1,
+   "sentence": 114
+  },
+  "speeds": [
+   "normal",
+   "slow"
+  ],
+  "files_needed": 672
+ },
+ "clips": [
+  {
+   "id": "l_a",
+   "kind": "letter",
+   "text": "A",
+   "where": [
+    "Letters"
+   ],
+   "letter": "a"
+  },
+  {
+   "id": "l_b",
+   "kind": "letter",
+   "text": "B",
+   "where": [
+    "Letters"
+   ],
+   "letter": "b"
+  },
+  {
+   "id": "l_c",
+   "kind": "letter",
+   "text": "C",
+   "where": [
+    "Letters"
+   ],
+   "letter": "c"
+  },
+  {
+   "id": "l_d",
+   "kind": "letter",
+   "text": "D",
+   "where": [
+    "Letters"
+   ],
+   "letter": "d"
+  },
+  {
+   "id": "l_e",
+   "kind": "letter",
+   "text": "E",
+   "where": [
+    "Letters"
+   ],
+   "letter": "e"
+  },
+  {
+   "id": "l_f",
+   "kind": "letter",
+   "text": "F",
+   "where": [
+    "Letters"
+   ],
+   "letter": "f"
+  },
+  {
+   "id": "l_g",
+   "kind": "letter",
+   "text": "G",
+   "where": [
+    "Letters"
+   ],
+   "letter": "g"
+  },
+  {
+   "id": "l_h",
+   "kind": "letter",
+   "text": "H",
+   "where": [
+    "Letters"
+   ],
+   "letter": "h"
+  },
+  {
+   "id": "l_i",
+   "kind": "letter",
+   "text": "I",
+   "where": [
+    "Letters"
+   ],
+   "letter": "i"
+  },
+  {
+   "id": "l_j",
+   "kind": "letter",
+   "text": "J",
+   "where": [
+    "Letters"
+   ],
+   "letter": "j"
+  },
+  {
+   "id": "l_k",
+   "kind": "letter",
+   "text": "K",
+   "where": [
+    "Letters"
+   ],
+   "letter": "k"
+  },
+  {
+   "id": "l_l",
+   "kind": "letter",
+   "text": "L",
+   "where": [
+    "Letters"
+   ],
+   "letter": "l"
+  },
+  {
+   "id": "l_m",
+   "kind": "letter",
+   "text": "M",
+   "where": [
+    "Letters"
+   ],
+   "letter": "m"
+  },
+  {
+   "id": "l_n",
+   "kind": "letter",
+   "text": "N",
+   "where": [
+    "Letters"
+   ],
+   "letter": "n"
+  },
+  {
+   "id": "l_o",
+   "kind": "letter",
+   "text": "O",
+   "where": [
+    "Letters"
+   ],
+   "letter": "o"
+  },
+  {
+   "id": "l_p",
+   "kind": "letter",
+   "text": "P",
+   "where": [
+    "Letters"
+   ],
+   "letter": "p"
+  },
+  {
+   "id": "l_q",
+   "kind": "letter",
+   "text": "Q",
+   "where": [
+    "Letters"
+   ],
+   "letter": "q"
+  },
+  {
+   "id": "l_r",
+   "kind": "letter",
+   "text": "R",
+   "where": [
+    "Letters"
+   ],
+   "letter": "r"
+  },
+  {
+   "id": "l_s",
+   "kind": "letter",
+   "text": "S",
+   "where": [
+    "Letters"
+   ],
+   "letter": "s"
+  },
+  {
+   "id": "l_t",
+   "kind": "letter",
+   "text": "T",
+   "where": [
+    "Letters"
+   ],
+   "letter": "t"
+  },
+  {
+   "id": "l_u",
+   "kind": "letter",
+   "text": "U",
+   "where": [
+    "Letters"
+   ],
+   "letter": "u"
+  },
+  {
+   "id": "l_v",
+   "kind": "letter",
+   "text": "V",
+   "where": [
+    "Letters"
+   ],
+   "letter": "v"
+  },
+  {
+   "id": "l_w",
+   "kind": "letter",
+   "text": "W",
+   "where": [
+    "Letters"
+   ],
+   "letter": "w"
+  },
+  {
+   "id": "l_x",
+   "kind": "letter",
+   "text": "X",
+   "where": [
+    "Letters"
+   ],
+   "letter": "x"
+  },
+  {
+   "id": "l_y",
+   "kind": "letter",
+   "text": "Y",
+   "where": [
+    "Letters"
+   ],
+   "letter": "y"
+  },
+  {
+   "id": "l_z",
+   "kind": "letter",
+   "text": "Z",
+   "where": [
+    "Letters"
+   ],
+   "letter": "z"
+  },
+  {
+   "id": "ph_a",
+   "kind": "sound",
+   "text": "a",
+   "where": [
+    "Letters"
+   ],
+   "letter": "a",
+   "ipa": "æ",
+   "old": "ah"
+  },
+  {
+   "id": "ph_b",
+   "kind": "sound",
+   "text": "b",
+   "where": [
+    "Letters"
+   ],
+   "letter": "b",
+   "ipa": "b",
+   "old": "buh"
+  },
+  {
+   "id": "ph_c",
+   "kind": "sound",
+   "text": "c",
+   "where": [
+    "Letters"
+   ],
+   "letter": "c",
+   "ipa": "k",
+   "old": "kuh"
+  },
+  {
+   "id": "ph_d",
+   "kind": "sound",
+   "text": "d",
+   "where": [
+    "Letters"
+   ],
+   "letter": "d",
+   "ipa": "d",
+   "old": "duh"
+  },
+  {
+   "id": "ph_e",
+   "kind": "sound",
+   "text": "e",
+   "where": [
+    "Letters"
+   ],
+   "letter": "e",
+   "ipa": "ɛ",
+   "old": "eh"
+  },
+  {
+   "id": "ph_f",
+   "kind": "sound",
+   "text": "f",
+   "where": [
+    "Letters"
+   ],
+   "letter": "f",
+   "ipa": "f",
+   "old": "fuh"
+  },
+  {
+   "id": "ph_g",
+   "kind": "sound",
+   "text": "g",
+   "where": [
+    "Letters"
+   ],
+   "letter": "g",
+   "ipa": "ɡ",
+   "old": "guh"
+  },
+  {
+   "id": "ph_h",
+   "kind": "sound",
+   "text": "h",
+   "where": [
+    "Letters"
+   ],
+   "letter": "h",
+   "ipa": "h",
+   "old": "huh"
+  },
+  {
+   "id": "ph_i",
+   "kind": "sound",
+   "text": "i",
+   "where": [
+    "Letters"
+   ],
+   "letter": "i",
+   "ipa": "ɪ",
+   "old": "ih"
+  },
+  {
+   "id": "ph_j",
+   "kind": "sound",
+   "text": "j",
+   "where": [
+    "Letters"
+   ],
+   "letter": "j",
+   "ipa": "dʒ",
+   "old": "juh"
+  },
+  {
+   "id": "ph_k",
+   "kind": "sound",
+   "text": "k",
+   "where": [
+    "Letters"
+   ],
+   "letter": "k",
+   "ipa": "k",
+   "old": "kuh"
+  },
+  {
+   "id": "ph_l",
+   "kind": "sound",
+   "text": "l",
+   "where": [
+    "Letters"
+   ],
+   "letter": "l",
+   "ipa": "l",
+   "old": "luh"
+  },
+  {
+   "id": "ph_m",
+   "kind": "sound",
+   "text": "m",
+   "where": [
+    "Letters"
+   ],
+   "letter": "m",
+   "ipa": "m",
+   "old": "muh"
+  },
+  {
+   "id": "ph_n",
+   "kind": "sound",
+   "text": "n",
+   "where": [
+    "Letters"
+   ],
+   "letter": "n",
+   "ipa": "n",
+   "old": "nuh"
+  },
+  {
+   "id": "ph_o",
+   "kind": "sound",
+   "text": "o",
+   "where": [
+    "Letters"
+   ],
+   "letter": "o",
+   "ipa": "ɒ",
+   "old": "aw"
+  },
+  {
+   "id": "ph_p",
+   "kind": "sound",
+   "text": "p",
+   "where": [
+    "Letters"
+   ],
+   "letter": "p",
+   "ipa": "p",
+   "old": "puh"
+  },
+  {
+   "id": "ph_q",
+   "kind": "sound",
+   "text": "q",
+   "where": [
+    "Letters"
+   ],
+   "letter": "q",
+   "ipa": "kw",
+   "old": "kwuh"
+  },
+  {
+   "id": "ph_r",
+   "kind": "sound",
+   "text": "r",
+   "where": [
+    "Letters"
+   ],
+   "letter": "r",
+   "ipa": "r",
+   "old": "ruh"
+  },
+  {
+   "id": "ph_s",
+   "kind": "sound",
+   "text": "s",
+   "where": [
+    "Letters"
+   ],
+   "letter": "s",
+   "ipa": "s",
+   "old": "suh"
+  },
+  {
+   "id": "ph_t",
+   "kind": "sound",
+   "text": "t",
+   "where": [
+    "Letters"
+   ],
+   "letter": "t",
+   "ipa": "t",
+   "old": "tuh"
+  },
+  {
+   "id": "ph_u",
+   "kind": "sound",
+   "text": "u",
+   "where": [
+    "Letters"
+   ],
+   "letter": "u",
+   "ipa": "ʌ",
+   "old": "uh"
+  },
+  {
+   "id": "ph_v",
+   "kind": "sound",
+   "text": "v",
+   "where": [
+    "Letters"
+   ],
+   "letter": "v",
+   "ipa": "v",
+   "old": "vuh"
+  },
+  {
+   "id": "ph_w",
+   "kind": "sound",
+   "text": "w",
+   "where": [
+    "Letters"
+   ],
+   "letter": "w",
+   "ipa": "w",
+   "old": "wuh"
+  },
+  {
+   "id": "ph_x",
+   "kind": "sound",
+   "text": "x",
+   "where": [
+    "Letters"
+   ],
+   "letter": "x",
+   "ipa": "ks",
+   "old": "eks"
+  },
+  {
+   "id": "ph_y",
+   "kind": "sound",
+   "text": "y",
+   "where": [
+    "Letters"
+   ],
+   "letter": "y",
+   "ipa": "j",
+   "old": "yuh"
+  },
+  {
+   "id": "ph_z",
+   "kind": "sound",
+   "text": "z",
+   "where": [
+    "Letters"
+   ],
+   "letter": "z",
+   "ipa": "z",
+   "old": "zuh"
+  },
+  {
+   "id": "w_a",
+   "kind": "word",
+   "text": "a",
+   "where": [
+    "Animals sentence tiles",
+    "School sentence tiles",
+    "Jobs sentence tiles",
+    "Days of the week sentence tiles",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_am",
+   "kind": "word",
+   "text": "am",
+   "where": [
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_an",
+   "kind": "word",
+   "text": "an",
+   "where": [
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_apple",
+   "kind": "word",
+   "text": "apple",
+   "where": [
+    "Letters (example word)",
+    "Food"
+   ]
+  },
+  {
+   "id": "w_apples",
+   "kind": "word",
+   "text": "apples",
+   "where": [
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_baby",
+   "kind": "word",
+   "text": "baby",
+   "where": [
+    "Letters (sound pairs b)",
+    "Family",
+    "Family sentence tiles"
+   ]
+  },
+  {
+   "id": "w_bag",
+   "kind": "word",
+   "text": "bag",
+   "where": [
+    "Letters (sound pairs b)",
+    "School",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_ball",
+   "kind": "word",
+   "text": "ball",
+   "where": [
+    "Letters (example word)",
+    "Letters (sound pairs b)"
+   ]
+  },
+  {
+   "id": "w_banana",
+   "kind": "word",
+   "text": "banana",
+   "where": [
+    "Letters (sound pairs b)",
+    "Food"
+   ]
+  },
+  {
+   "id": "w_bananas",
+   "kind": "word",
+   "text": "bananas",
+   "where": [
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_be",
+   "kind": "word",
+   "text": "be",
+   "where": [
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_bird",
+   "kind": "word",
+   "text": "bird",
+   "where": [
+    "Letters (sound pairs b)",
+    "Animals",
+    "Animals sentence tiles"
+   ]
+  },
+  {
+   "id": "w_black",
+   "kind": "word",
+   "text": "black",
+   "where": [
+    "Colours",
+    "Colours sentence tiles"
+   ]
+  },
+  {
+   "id": "w_blue",
+   "kind": "word",
+   "text": "blue",
+   "where": [
+    "Colours",
+    "Colours sentence tiles"
+   ]
+  },
+  {
+   "id": "w_book",
+   "kind": "word",
+   "text": "book",
+   "where": [
+    "Letters (sound pairs b)",
+    "School",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_bread",
+   "kind": "word",
+   "text": "bread",
+   "where": [
+    "Letters (sound pairs b)",
+    "Food",
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_brother",
+   "kind": "word",
+   "text": "brother",
+   "where": [
+    "Family",
+    "Family sentence tiles"
+   ]
+  },
+  {
+   "id": "w_bus",
+   "kind": "word",
+   "text": "bus",
+   "where": [
+    "Letters (sound pairs b)"
+   ]
+  },
+  {
+   "id": "w_bye",
+   "kind": "word",
+   "text": "bye",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_cake",
+   "kind": "word",
+   "text": "cake",
+   "where": [
+    "Food",
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_camel",
+   "kind": "word",
+   "text": "camel",
+   "where": [
+    "Animals",
+    "Animals sentence tiles"
+   ]
+  },
+  {
+   "id": "w_can",
+   "kind": "word",
+   "text": "can",
+   "where": [
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_cap",
+   "kind": "word",
+   "text": "cap",
+   "where": [
+    "Clothes",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_cat",
+   "kind": "word",
+   "text": "cat",
+   "where": [
+    "Letters (example word)",
+    "Animals",
+    "Animals sentence tiles"
+   ]
+  },
+  {
+   "id": "w_chair",
+   "kind": "word",
+   "text": "chair",
+   "where": [
+    "School",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_cloudy",
+   "kind": "word",
+   "text": "cloudy",
+   "where": [
+    "Weather & feelings",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_cold",
+   "kind": "word",
+   "text": "cold",
+   "where": [
+    "Weather & feelings",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_cook",
+   "kind": "word",
+   "text": "cook",
+   "where": [
+    "Jobs",
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_count",
+   "kind": "word",
+   "text": "count",
+   "where": [
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_cow",
+   "kind": "word",
+   "text": "cow",
+   "where": [
+    "Animals",
+    "Animals sentence tiles"
+   ]
+  },
+  {
+   "id": "w_days",
+   "kind": "word",
+   "text": "days",
+   "where": [
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_do",
+   "kind": "word",
+   "text": "do",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_doctor",
+   "kind": "word",
+   "text": "doctor",
+   "where": [
+    "Jobs",
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_dog",
+   "kind": "word",
+   "text": "dog",
+   "where": [
+    "Letters (example word)",
+    "Animals",
+    "Animals sentence tiles"
+   ]
+  },
+  {
+   "id": "w_dress",
+   "kind": "word",
+   "text": "dress",
+   "where": [
+    "Clothes",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_drink",
+   "kind": "word",
+   "text": "drink",
+   "where": [
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_driver",
+   "kind": "word",
+   "text": "driver",
+   "where": [
+    "Jobs",
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_ear",
+   "kind": "word",
+   "text": "ear",
+   "where": [
+    "My body",
+    "My body sentence tiles"
+   ]
+  },
+  {
+   "id": "w_eat",
+   "kind": "word",
+   "text": "eat",
+   "where": [
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_egg",
+   "kind": "word",
+   "text": "egg",
+   "where": [
+    "Letters (example word)",
+    "Food",
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_eight",
+   "kind": "word",
+   "text": "eight",
+   "where": [
+    "Numbers",
+    "Numbers sentence tiles"
+   ]
+  },
+  {
+   "id": "w_eleven",
+   "kind": "word",
+   "text": "eleven",
+   "where": [
+    "Numbers 9–20",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_eye",
+   "kind": "word",
+   "text": "eye",
+   "where": [
+    "My body",
+    "My body sentence tiles"
+   ]
+  },
+  {
+   "id": "w_family",
+   "kind": "word",
+   "text": "family",
+   "where": [
+    "Family",
+    "Family sentence tiles"
+   ]
+  },
+  {
+   "id": "w_farmer",
+   "kind": "word",
+   "text": "farmer",
+   "where": [
+    "Letters (sound pairs f)",
+    "Jobs",
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_father",
+   "kind": "word",
+   "text": "father",
+   "where": [
+    "Letters (sound pairs f)",
+    "Family",
+    "Family sentence tiles"
+   ]
+  },
+  {
+   "id": "w_fifteen",
+   "kind": "word",
+   "text": "fifteen",
+   "where": [
+    "Numbers 9–20",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_fine",
+   "kind": "word",
+   "text": "fine",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_fire",
+   "kind": "word",
+   "text": "fire",
+   "where": [
+    "Letters (sound pairs f)"
+   ]
+  },
+  {
+   "id": "w_firefighter",
+   "kind": "word",
+   "text": "firefighter",
+   "where": [
+    "Jobs",
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_fish",
+   "kind": "word",
+   "text": "fish",
+   "where": [
+    "Letters (example word)",
+    "Letters (sound pairs f)",
+    "Animals",
+    "Animals sentence tiles"
+   ]
+  },
+  {
+   "id": "w_five",
+   "kind": "word",
+   "text": "five",
+   "where": [
+    "Numbers",
+    "Numbers sentence tiles"
+   ]
+  },
+  {
+   "id": "w_foot",
+   "kind": "word",
+   "text": "foot",
+   "where": [
+    "Letters (sound pairs f)",
+    "My body",
+    "My body sentence tiles"
+   ]
+  },
+  {
+   "id": "w_four",
+   "kind": "word",
+   "text": "four",
+   "where": [
+    "Numbers",
+    "Numbers sentence tiles"
+   ]
+  },
+  {
+   "id": "w_fourteen",
+   "kind": "word",
+   "text": "fourteen",
+   "where": [
+    "Numbers 9–20",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_fox",
+   "kind": "word",
+   "text": "fox",
+   "where": [
+    "Letters (example word)",
+    "Letters (sound pairs f)"
+   ]
+  },
+  {
+   "id": "w_friday",
+   "kind": "word",
+   "text": "friday",
+   "where": [
+    "Days of the week",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_from",
+   "kind": "word",
+   "text": "from",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_goat",
+   "kind": "word",
+   "text": "goat",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_good",
+   "kind": "word",
+   "text": "good",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_good_morning",
+   "kind": "word",
+   "text": "good morning",
+   "where": [
+    "Greetings"
+   ]
+  },
+  {
+   "id": "w_good_night",
+   "kind": "word",
+   "text": "good night",
+   "where": [
+    "Greetings"
+   ]
+  },
+  {
+   "id": "w_goodbye",
+   "kind": "word",
+   "text": "goodbye",
+   "where": [
+    "Greetings"
+   ]
+  },
+  {
+   "id": "w_grandfather",
+   "kind": "word",
+   "text": "grandfather",
+   "where": [
+    "Family",
+    "Family sentence tiles"
+   ]
+  },
+  {
+   "id": "w_grandmother",
+   "kind": "word",
+   "text": "grandmother",
+   "where": [
+    "Family",
+    "Family sentence tiles"
+   ]
+  },
+  {
+   "id": "w_green",
+   "kind": "word",
+   "text": "green",
+   "where": [
+    "Colours",
+    "Colours sentence tiles"
+   ]
+  },
+  {
+   "id": "w_hair",
+   "kind": "word",
+   "text": "hair",
+   "where": [
+    "My body",
+    "My body sentence tiles"
+   ]
+  },
+  {
+   "id": "w_hand",
+   "kind": "word",
+   "text": "hand",
+   "where": [
+    "My body",
+    "My body sentence tiles"
+   ]
+  },
+  {
+   "id": "w_happy",
+   "kind": "word",
+   "text": "happy",
+   "where": [
+    "Weather & feelings",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_has",
+   "kind": "word",
+   "text": "has",
+   "where": [
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_hat",
+   "kind": "word",
+   "text": "hat",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_hello",
+   "kind": "word",
+   "text": "hello",
+   "where": [
+    "Greetings"
+   ]
+  },
+  {
+   "id": "w_horse",
+   "kind": "word",
+   "text": "horse",
+   "where": [
+    "Animals",
+    "Animals sentence tiles"
+   ]
+  },
+  {
+   "id": "w_hot",
+   "kind": "word",
+   "text": "hot",
+   "where": [
+    "Weather & feelings",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_i",
+   "kind": "word",
+   "text": "I",
+   "where": [
+    "Numbers sentence tiles",
+    "Food sentence tiles",
+    "Jobs sentence tiles",
+    "Numbers 9–20 sentence tiles",
+    "Clothes sentence tiles",
+    "Weather & feelings sentence tiles",
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_im",
+   "kind": "word",
+   "text": "i'm",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_insect",
+   "kind": "word",
+   "text": "insect",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_is",
+   "kind": "word",
+   "text": "is",
+   "where": [
+    "Animals sentence tiles",
+    "Colours sentence tiles",
+    "Family sentence tiles",
+    "My body sentence tiles",
+    "School sentence tiles",
+    "Days of the week sentence tiles",
+    "Weather & feelings sentence tiles",
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_it",
+   "kind": "word",
+   "text": "it",
+   "where": [
+    "Animals sentence tiles",
+    "Colours sentence tiles",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_jacket",
+   "kind": "word",
+   "text": "jacket",
+   "where": [
+    "Clothes",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_juice",
+   "kind": "word",
+   "text": "juice",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_kite",
+   "kind": "word",
+   "text": "kite",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_libya",
+   "kind": "word",
+   "text": "libya",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_like",
+   "kind": "word",
+   "text": "like",
+   "where": [
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_lion",
+   "kind": "word",
+   "text": "lion",
+   "where": [
+    "Letters (example word)",
+    "Animals",
+    "Animals sentence tiles"
+   ]
+  },
+  {
+   "id": "w_milk",
+   "kind": "word",
+   "text": "milk",
+   "where": [
+    "Food",
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_monday",
+   "kind": "word",
+   "text": "monday",
+   "where": [
+    "Days of the week",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_moon",
+   "kind": "word",
+   "text": "moon",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_mother",
+   "kind": "word",
+   "text": "mother",
+   "where": [
+    "Family",
+    "Family sentence tiles"
+   ]
+  },
+  {
+   "id": "w_mouth",
+   "kind": "word",
+   "text": "mouth",
+   "where": [
+    "My body",
+    "My body sentence tiles"
+   ]
+  },
+  {
+   "id": "w_my",
+   "kind": "word",
+   "text": "my",
+   "where": [
+    "Family sentence tiles",
+    "My body sentence tiles",
+    "School sentence tiles",
+    "Clothes sentence tiles",
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_name",
+   "kind": "word",
+   "text": "name",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_night",
+   "kind": "word",
+   "text": "night",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_nine",
+   "kind": "word",
+   "text": "nine",
+   "where": [
+    "Numbers 9–20",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_no",
+   "kind": "word",
+   "text": "no",
+   "where": [
+    "Greetings"
+   ]
+  },
+  {
+   "id": "w_nose",
+   "kind": "word",
+   "text": "nose",
+   "where": [
+    "Letters (example word)",
+    "My body",
+    "My body sentence tiles"
+   ]
+  },
+  {
+   "id": "w_nurse",
+   "kind": "word",
+   "text": "nurse",
+   "where": [
+    "Jobs",
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_octopus",
+   "kind": "word",
+   "text": "octopus",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_officer",
+   "kind": "word",
+   "text": "officer",
+   "where": [
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_one",
+   "kind": "word",
+   "text": "one",
+   "where": [
+    "Numbers",
+    "Numbers sentence tiles"
+   ]
+  },
+  {
+   "id": "w_orange",
+   "kind": "word",
+   "text": "orange",
+   "where": [
+    "Colours",
+    "Colours sentence tiles"
+   ]
+  },
+  {
+   "id": "w_panda",
+   "kind": "word",
+   "text": "panda",
+   "where": [
+    "Letters (sound pairs p)"
+   ]
+  },
+  {
+   "id": "w_pen",
+   "kind": "word",
+   "text": "pen",
+   "where": [
+    "Letters (sound pairs p)",
+    "School",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_pencil",
+   "kind": "word",
+   "text": "pencil",
+   "where": [
+    "Letters (sound pairs p)",
+    "School",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_pilot",
+   "kind": "word",
+   "text": "pilot",
+   "where": [
+    "Letters (sound pairs p)",
+    "Jobs",
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_pizza",
+   "kind": "word",
+   "text": "pizza",
+   "where": [
+    "Letters (example word)",
+    "Letters (sound pairs p)"
+   ]
+  },
+  {
+   "id": "w_police",
+   "kind": "word",
+   "text": "police",
+   "where": [
+    "Letters (sound pairs p)",
+    "Jobs",
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_purple",
+   "kind": "word",
+   "text": "purple",
+   "where": [
+    "Colours",
+    "Colours sentence tiles"
+   ]
+  },
+  {
+   "id": "w_queen",
+   "kind": "word",
+   "text": "queen",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_rabbit",
+   "kind": "word",
+   "text": "rabbit",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_rainy",
+   "kind": "word",
+   "text": "rainy",
+   "where": [
+    "Weather & feelings",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_red",
+   "kind": "word",
+   "text": "red",
+   "where": [
+    "Colours",
+    "Colours sentence tiles"
+   ]
+  },
+  {
+   "id": "w_rice",
+   "kind": "word",
+   "text": "rice",
+   "where": [
+    "Food",
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_ruler",
+   "kind": "word",
+   "text": "ruler",
+   "where": [
+    "School",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_sad",
+   "kind": "word",
+   "text": "sad",
+   "where": [
+    "Weather & feelings",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_saturday",
+   "kind": "word",
+   "text": "saturday",
+   "where": [
+    "Days of the week",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_scarf",
+   "kind": "word",
+   "text": "scarf",
+   "where": [
+    "Clothes",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_school",
+   "kind": "word",
+   "text": "school",
+   "where": [
+    "School",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_see",
+   "kind": "word",
+   "text": "see",
+   "where": [
+    "Numbers sentence tiles",
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_seven",
+   "kind": "word",
+   "text": "seven",
+   "where": [
+    "Numbers",
+    "Numbers sentence tiles",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_shatour",
+   "kind": "word",
+   "text": "shatour",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_shatoura",
+   "kind": "word",
+   "text": "shatoura",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_shirt",
+   "kind": "word",
+   "text": "shirt",
+   "where": [
+    "Clothes",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_shoes",
+   "kind": "word",
+   "text": "shoes",
+   "where": [
+    "Clothes",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_sister",
+   "kind": "word",
+   "text": "sister",
+   "where": [
+    "Family",
+    "Family sentence tiles"
+   ]
+  },
+  {
+   "id": "w_six",
+   "kind": "word",
+   "text": "six",
+   "where": [
+    "Numbers",
+    "Numbers sentence tiles",
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_socks",
+   "kind": "word",
+   "text": "socks",
+   "where": [
+    "Clothes",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_sorry",
+   "kind": "word",
+   "text": "sorry",
+   "where": [
+    "Greetings"
+   ]
+  },
+  {
+   "id": "w_star",
+   "kind": "word",
+   "text": "star",
+   "where": [
+    "Numbers sentence tiles"
+   ]
+  },
+  {
+   "id": "w_stars",
+   "kind": "word",
+   "text": "stars",
+   "where": [
+    "Numbers sentence tiles"
+   ]
+  },
+  {
+   "id": "w_sun",
+   "kind": "word",
+   "text": "sun",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_sunday",
+   "kind": "word",
+   "text": "sunday",
+   "where": [
+    "Days of the week",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_sunny",
+   "kind": "word",
+   "text": "sunny",
+   "where": [
+    "Weather & feelings",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_teacher",
+   "kind": "word",
+   "text": "teacher",
+   "where": [
+    "School",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_ten",
+   "kind": "word",
+   "text": "ten",
+   "where": [
+    "Numbers 9–20",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_thank",
+   "kind": "word",
+   "text": "thank",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_thank_you",
+   "kind": "word",
+   "text": "thank you",
+   "where": [
+    "Greetings"
+   ]
+  },
+  {
+   "id": "w_thirteen",
+   "kind": "word",
+   "text": "thirteen",
+   "where": [
+    "Numbers 9–20",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_this",
+   "kind": "word",
+   "text": "this",
+   "where": [
+    "Family sentence tiles",
+    "My body sentence tiles",
+    "School sentence tiles"
+   ]
+  },
+  {
+   "id": "w_three",
+   "kind": "word",
+   "text": "three",
+   "where": [
+    "Numbers",
+    "Numbers sentence tiles"
+   ]
+  },
+  {
+   "id": "w_thursday",
+   "kind": "word",
+   "text": "thursday",
+   "where": [
+    "Days of the week",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_to",
+   "kind": "word",
+   "text": "to",
+   "where": [
+    "Jobs sentence tiles",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_today",
+   "kind": "word",
+   "text": "today",
+   "where": [
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_tooth",
+   "kind": "word",
+   "text": "tooth",
+   "where": [
+    "My body",
+    "My body sentence tiles"
+   ]
+  },
+  {
+   "id": "w_tree",
+   "kind": "word",
+   "text": "tree",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_trousers",
+   "kind": "word",
+   "text": "trousers",
+   "where": [
+    "Clothes",
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_tuesday",
+   "kind": "word",
+   "text": "tuesday",
+   "where": [
+    "Days of the week",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_twelve",
+   "kind": "word",
+   "text": "twelve",
+   "where": [
+    "Numbers 9–20",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_twenty",
+   "kind": "word",
+   "text": "twenty",
+   "where": [
+    "Numbers 9–20",
+    "Numbers 9–20 sentence tiles"
+   ]
+  },
+  {
+   "id": "w_two",
+   "kind": "word",
+   "text": "two",
+   "where": [
+    "Numbers",
+    "Numbers sentence tiles"
+   ]
+  },
+  {
+   "id": "w_umbrella",
+   "kind": "word",
+   "text": "umbrella",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_van",
+   "kind": "word",
+   "text": "van",
+   "where": [
+    "Letters (example word)",
+    "Letters (sound pairs v)"
+   ]
+  },
+  {
+   "id": "w_violin",
+   "kind": "word",
+   "text": "violin",
+   "where": [
+    "Letters (sound pairs v)"
+   ]
+  },
+  {
+   "id": "w_volcano",
+   "kind": "word",
+   "text": "volcano",
+   "where": [
+    "Letters (sound pairs v)"
+   ]
+  },
+  {
+   "id": "w_want",
+   "kind": "word",
+   "text": "want",
+   "where": [
+    "Jobs sentence tiles"
+   ]
+  },
+  {
+   "id": "w_watch",
+   "kind": "word",
+   "text": "watch",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_water",
+   "kind": "word",
+   "text": "water",
+   "where": [
+    "Food",
+    "Food sentence tiles"
+   ]
+  },
+  {
+   "id": "w_wear",
+   "kind": "word",
+   "text": "wear",
+   "where": [
+    "Clothes sentence tiles"
+   ]
+  },
+  {
+   "id": "w_wednesday",
+   "kind": "word",
+   "text": "wednesday",
+   "where": [
+    "Days of the week",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_week",
+   "kind": "word",
+   "text": "week",
+   "where": [
+    "Days of the week",
+    "Days of the week sentence tiles"
+   ]
+  },
+  {
+   "id": "w_welcome",
+   "kind": "word",
+   "text": "welcome",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_white",
+   "kind": "word",
+   "text": "white",
+   "where": [
+    "Colours",
+    "Colours sentence tiles"
+   ]
+  },
+  {
+   "id": "w_windy",
+   "kind": "word",
+   "text": "windy",
+   "where": [
+    "Weather & feelings",
+    "Weather & feelings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_yellow",
+   "kind": "word",
+   "text": "yellow",
+   "where": [
+    "Colours",
+    "Colours sentence tiles"
+   ]
+  },
+  {
+   "id": "w_yes",
+   "kind": "word",
+   "text": "yes",
+   "where": [
+    "Greetings",
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_yo_yo",
+   "kind": "word",
+   "text": "yo-yo",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "w_you",
+   "kind": "word",
+   "text": "you",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_youre",
+   "kind": "word",
+   "text": "you're",
+   "where": [
+    "Greetings sentence tiles"
+   ]
+  },
+  {
+   "id": "w_zebra",
+   "kind": "word",
+   "text": "zebra",
+   "where": [
+    "Letters (example word)"
+   ]
+  },
+  {
+   "id": "p_says",
+   "kind": "phrase",
+   "text": "says",
+   "where": [
+    "Letters (\"A says /æ/\")"
+   ]
+  },
+  {
+   "id": "s_a_week_has_seven_days",
+   "kind": "sentence",
+   "text": "A week has seven days.",
+   "where": [
+    "Days of the week sentences"
+   ]
+  },
+  {
+   "id": "s_bye_see_you",
+   "kind": "sentence",
+   "text": "Bye! See you!",
+   "where": [
+    "Greetings conversation (answer)"
+   ]
+  },
+  {
+   "id": "s_do_you_like_apples",
+   "kind": "sentence",
+   "text": "Do you like apples?",
+   "where": [
+    "Greetings conversation (question)"
+   ]
+  },
+  {
+   "id": "s_good_night",
+   "kind": "sentence",
+   "text": "Good night!",
+   "where": [
+    "Greetings conversation (question)",
+    "Greetings conversation (answer)"
+   ]
+  },
+  {
+   "id": "s_goodbye",
+   "kind": "sentence",
+   "text": "Goodbye!",
+   "where": [
+    "Greetings conversation (question)"
+   ]
+  },
+  {
+   "id": "s_hello_how_are_you",
+   "kind": "sentence",
+   "text": "Hello! How are you?",
+   "where": [
+    "Greetings conversation (question)"
+   ]
+  },
+  {
+   "id": "s_hi_im_shatour",
+   "kind": "sentence",
+   "text": "Hi! I'm Shatour!",
+   "where": [
+    "Avatar hello"
+   ]
+  },
+  {
+   "id": "s_hi_im_shatoura",
+   "kind": "sentence",
+   "text": "Hi! I'm Shatoura!",
+   "where": [
+    "Avatar hello"
+   ]
+  },
+  {
+   "id": "s_how_old_are_you",
+   "kind": "sentence",
+   "text": "How old are you?",
+   "where": [
+    "Greetings conversation (question)"
+   ]
+  },
+  {
+   "id": "s_i_am_cold",
+   "kind": "sentence",
+   "text": "I am cold.",
+   "where": [
+    "Weather & feelings sentences"
+   ]
+  },
+  {
+   "id": "s_i_am_happy",
+   "kind": "sentence",
+   "text": "I am happy.",
+   "where": [
+    "Weather & feelings sentences"
+   ]
+  },
+  {
+   "id": "s_i_am_hot",
+   "kind": "sentence",
+   "text": "I am hot.",
+   "where": [
+    "Weather & feelings sentences"
+   ]
+  },
+  {
+   "id": "s_i_am_sad",
+   "kind": "sentence",
+   "text": "I am sad.",
+   "where": [
+    "Weather & feelings sentences"
+   ]
+  },
+  {
+   "id": "s_i_can_count_to_eleven",
+   "kind": "sentence",
+   "text": "I can count to eleven.",
+   "where": [
+    "Numbers 9–20 sentences"
+   ]
+  },
+  {
+   "id": "s_i_can_count_to_fifteen",
+   "kind": "sentence",
+   "text": "I can count to fifteen.",
+   "where": [
+    "Numbers 9–20 sentences"
+   ]
+  },
+  {
+   "id": "s_i_can_count_to_fourteen",
+   "kind": "sentence",
+   "text": "I can count to fourteen.",
+   "where": [
+    "Numbers 9–20 sentences"
+   ]
+  },
+  {
+   "id": "s_i_can_count_to_nine",
+   "kind": "sentence",
+   "text": "I can count to nine.",
+   "where": [
+    "Numbers 9–20 sentences"
+   ]
+  },
+  {
+   "id": "s_i_can_count_to_ten",
+   "kind": "sentence",
+   "text": "I can count to ten.",
+   "where": [
+    "Numbers 9–20 sentences"
+   ]
+  },
+  {
+   "id": "s_i_can_count_to_thirteen",
+   "kind": "sentence",
+   "text": "I can count to thirteen.",
+   "where": [
+    "Numbers 9–20 sentences"
+   ]
+  },
+  {
+   "id": "s_i_can_count_to_twelve",
+   "kind": "sentence",
+   "text": "I can count to twelve.",
+   "where": [
+    "Numbers 9–20 sentences"
+   ]
+  },
+  {
+   "id": "s_i_can_count_to_twenty",
+   "kind": "sentence",
+   "text": "I can count to twenty.",
+   "where": [
+    "Numbers 9–20 sentences"
+   ]
+  },
+  {
+   "id": "s_i_drink_milk",
+   "kind": "sentence",
+   "text": "I drink milk.",
+   "where": [
+    "Food sentences"
+   ]
+  },
+  {
+   "id": "s_i_drink_water",
+   "kind": "sentence",
+   "text": "I drink water.",
+   "where": [
+    "Food sentences"
+   ]
+  },
+  {
+   "id": "s_i_eat_an_egg",
+   "kind": "sentence",
+   "text": "I eat an egg.",
+   "where": [
+    "Food sentences"
+   ]
+  },
+  {
+   "id": "s_i_eat_bread",
+   "kind": "sentence",
+   "text": "I eat bread.",
+   "where": [
+    "Food sentences"
+   ]
+  },
+  {
+   "id": "s_i_eat_rice",
+   "kind": "sentence",
+   "text": "I eat rice.",
+   "where": [
+    "Food sentences"
+   ]
+  },
+  {
+   "id": "s_i_like_apples",
+   "kind": "sentence",
+   "text": "I like apples.",
+   "where": [
+    "Food sentences"
+   ]
+  },
+  {
+   "id": "s_i_like_bananas",
+   "kind": "sentence",
+   "text": "I like bananas.",
+   "where": [
+    "Food sentences"
+   ]
+  },
+  {
+   "id": "s_i_like_cake",
+   "kind": "sentence",
+   "text": "I like cake.",
+   "where": [
+    "Food sentences"
+   ]
+  },
+  {
+   "id": "s_i_see_eight_stars",
+   "kind": "sentence",
+   "text": "I see eight stars.",
+   "where": [
+    "Numbers sentences"
+   ]
+  },
+  {
+   "id": "s_i_see_five_stars",
+   "kind": "sentence",
+   "text": "I see five stars.",
+   "where": [
+    "Numbers sentences"
+   ]
+  },
+  {
+   "id": "s_i_see_four_stars",
+   "kind": "sentence",
+   "text": "I see four stars.",
+   "where": [
+    "Numbers sentences"
+   ]
+  },
+  {
+   "id": "s_i_see_one_star",
+   "kind": "sentence",
+   "text": "I see one star.",
+   "where": [
+    "Numbers sentences"
+   ]
+  },
+  {
+   "id": "s_i_see_seven_stars",
+   "kind": "sentence",
+   "text": "I see seven stars.",
+   "where": [
+    "Numbers sentences"
+   ]
+  },
+  {
+   "id": "s_i_see_six_stars",
+   "kind": "sentence",
+   "text": "I see six stars.",
+   "where": [
+    "Numbers sentences"
+   ]
+  },
+  {
+   "id": "s_i_see_three_stars",
+   "kind": "sentence",
+   "text": "I see three stars.",
+   "where": [
+    "Numbers sentences"
+   ]
+  },
+  {
+   "id": "s_i_see_two_stars",
+   "kind": "sentence",
+   "text": "I see two stars.",
+   "where": [
+    "Numbers sentences"
+   ]
+  },
+  {
+   "id": "s_i_want_to_be_a_cook",
+   "kind": "sentence",
+   "text": "I want to be a cook.",
+   "where": [
+    "Jobs sentences"
+   ]
+  },
+  {
+   "id": "s_i_want_to_be_a_doctor",
+   "kind": "sentence",
+   "text": "I want to be a doctor.",
+   "where": [
+    "Jobs sentences"
+   ]
+  },
+  {
+   "id": "s_i_want_to_be_a_driver",
+   "kind": "sentence",
+   "text": "I want to be a driver.",
+   "where": [
+    "Jobs sentences"
+   ]
+  },
+  {
+   "id": "s_i_want_to_be_a_farmer",
+   "kind": "sentence",
+   "text": "I want to be a farmer.",
+   "where": [
+    "Jobs sentences"
+   ]
+  },
+  {
+   "id": "s_i_want_to_be_a_firefighter",
+   "kind": "sentence",
+   "text": "I want to be a firefighter.",
+   "where": [
+    "Jobs sentences"
+   ]
+  },
+  {
+   "id": "s_i_want_to_be_a_nurse",
+   "kind": "sentence",
+   "text": "I want to be a nurse.",
+   "where": [
+    "Jobs sentences"
+   ]
+  },
+  {
+   "id": "s_i_want_to_be_a_pilot",
+   "kind": "sentence",
+   "text": "I want to be a pilot.",
+   "where": [
+    "Jobs sentences"
+   ]
+  },
+  {
+   "id": "s_i_want_to_be_a_police_officer",
+   "kind": "sentence",
+   "text": "I want to be a police officer.",
+   "where": [
+    "Jobs sentences"
+   ]
+  },
+  {
+   "id": "s_i_wear_a_cap",
+   "kind": "sentence",
+   "text": "I wear a cap.",
+   "where": [
+    "Clothes sentences"
+   ]
+  },
+  {
+   "id": "s_i_wear_a_dress",
+   "kind": "sentence",
+   "text": "I wear a dress.",
+   "where": [
+    "Clothes sentences"
+   ]
+  },
+  {
+   "id": "s_i_wear_a_jacket",
+   "kind": "sentence",
+   "text": "I wear a jacket.",
+   "where": [
+    "Clothes sentences"
+   ]
+  },
+  {
+   "id": "s_i_wear_a_scarf",
+   "kind": "sentence",
+   "text": "I wear a scarf.",
+   "where": [
+    "Clothes sentences"
+   ]
+  },
+  {
+   "id": "s_i_wear_a_shirt",
+   "kind": "sentence",
+   "text": "I wear a shirt.",
+   "where": [
+    "Clothes sentences"
+   ]
+  },
+  {
+   "id": "s_i_wear_my_shoes",
+   "kind": "sentence",
+   "text": "I wear my shoes.",
+   "where": [
+    "Clothes sentences"
+   ]
+  },
+  {
+   "id": "s_i_wear_my_socks",
+   "kind": "sentence",
+   "text": "I wear my socks.",
+   "where": [
+    "Clothes sentences"
+   ]
+  },
+  {
+   "id": "s_i_wear_my_trousers",
+   "kind": "sentence",
+   "text": "I wear my trousers.",
+   "where": [
+    "Clothes sentences"
+   ]
+  },
+  {
+   "id": "s_im_fine_thank_you",
+   "kind": "sentence",
+   "text": "I'm fine, thank you.",
+   "where": [
+    "Greetings conversation (answer)"
+   ]
+  },
+  {
+   "id": "s_im_from_libya",
+   "kind": "sentence",
+   "text": "I'm from Libya.",
+   "where": [
+    "Greetings conversation (answer)"
+   ]
+  },
+  {
+   "id": "s_im_six",
+   "kind": "sentence",
+   "text": "I'm six.",
+   "where": [
+    "Greetings conversation (answer)"
+   ]
+  },
+  {
+   "id": "s_it_is_a_bird",
+   "kind": "sentence",
+   "text": "It is a bird.",
+   "where": [
+    "Animals sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_a_camel",
+   "kind": "sentence",
+   "text": "It is a camel.",
+   "where": [
+    "Animals sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_a_cat",
+   "kind": "sentence",
+   "text": "It is a cat.",
+   "where": [
+    "Animals sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_a_cow",
+   "kind": "sentence",
+   "text": "It is a cow.",
+   "where": [
+    "Animals sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_a_dog",
+   "kind": "sentence",
+   "text": "It is a dog.",
+   "where": [
+    "Animals sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_a_fish",
+   "kind": "sentence",
+   "text": "It is a fish.",
+   "where": [
+    "Animals sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_a_horse",
+   "kind": "sentence",
+   "text": "It is a horse.",
+   "where": [
+    "Animals sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_a_lion",
+   "kind": "sentence",
+   "text": "It is a lion.",
+   "where": [
+    "Animals sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_black",
+   "kind": "sentence",
+   "text": "It is black.",
+   "where": [
+    "Colours sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_blue",
+   "kind": "sentence",
+   "text": "It is blue.",
+   "where": [
+    "Colours sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_cloudy",
+   "kind": "sentence",
+   "text": "It is cloudy.",
+   "where": [
+    "Weather & feelings sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_green",
+   "kind": "sentence",
+   "text": "It is green.",
+   "where": [
+    "Colours sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_orange",
+   "kind": "sentence",
+   "text": "It is orange.",
+   "where": [
+    "Colours sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_purple",
+   "kind": "sentence",
+   "text": "It is purple.",
+   "where": [
+    "Colours sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_rainy",
+   "kind": "sentence",
+   "text": "It is rainy.",
+   "where": [
+    "Weather & feelings sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_red",
+   "kind": "sentence",
+   "text": "It is red.",
+   "where": [
+    "Colours sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_sunny",
+   "kind": "sentence",
+   "text": "It is sunny.",
+   "where": [
+    "Weather & feelings sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_white",
+   "kind": "sentence",
+   "text": "It is white.",
+   "where": [
+    "Colours sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_windy",
+   "kind": "sentence",
+   "text": "It is windy.",
+   "where": [
+    "Weather & feelings sentences"
+   ]
+  },
+  {
+   "id": "s_it_is_yellow",
+   "kind": "sentence",
+   "text": "It is yellow.",
+   "where": [
+    "Colours sentences"
+   ]
+  },
+  {
+   "id": "s_my_name_is_shatour",
+   "kind": "sentence",
+   "text": "My name is Shatour.",
+   "where": [
+    "Greetings conversation (answer)"
+   ]
+  },
+  {
+   "id": "s_my_name_is_shatoura",
+   "kind": "sentence",
+   "text": "My name is Shatoura.",
+   "where": [
+    "Greetings conversation (answer)"
+   ]
+  },
+  {
+   "id": "s_thank_you",
+   "kind": "sentence",
+   "text": "Thank you!",
+   "where": [
+    "Greetings conversation (question)"
+   ]
+  },
+  {
+   "id": "s_this_is_a_book",
+   "kind": "sentence",
+   "text": "This is a book.",
+   "where": [
+    "School sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_a_chair",
+   "kind": "sentence",
+   "text": "This is a chair.",
+   "where": [
+    "School sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_a_pen",
+   "kind": "sentence",
+   "text": "This is a pen.",
+   "where": [
+    "School sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_a_pencil",
+   "kind": "sentence",
+   "text": "This is a pencil.",
+   "where": [
+    "School sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_a_ruler",
+   "kind": "sentence",
+   "text": "This is a ruler.",
+   "where": [
+    "School sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_baby",
+   "kind": "sentence",
+   "text": "This is my baby.",
+   "where": [
+    "Family sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_bag",
+   "kind": "sentence",
+   "text": "This is my bag.",
+   "where": [
+    "School sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_brother",
+   "kind": "sentence",
+   "text": "This is my brother.",
+   "where": [
+    "Family sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_ear",
+   "kind": "sentence",
+   "text": "This is my ear.",
+   "where": [
+    "My body sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_eye",
+   "kind": "sentence",
+   "text": "This is my eye.",
+   "where": [
+    "My body sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_family",
+   "kind": "sentence",
+   "text": "This is my family.",
+   "where": [
+    "Family sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_father",
+   "kind": "sentence",
+   "text": "This is my father.",
+   "where": [
+    "Family sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_foot",
+   "kind": "sentence",
+   "text": "This is my foot.",
+   "where": [
+    "My body sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_grandfather",
+   "kind": "sentence",
+   "text": "This is my grandfather.",
+   "where": [
+    "Family sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_grandmother",
+   "kind": "sentence",
+   "text": "This is my grandmother.",
+   "where": [
+    "Family sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_hair",
+   "kind": "sentence",
+   "text": "This is my hair.",
+   "where": [
+    "My body sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_hand",
+   "kind": "sentence",
+   "text": "This is my hand.",
+   "where": [
+    "My body sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_mother",
+   "kind": "sentence",
+   "text": "This is my mother.",
+   "where": [
+    "Family sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_mouth",
+   "kind": "sentence",
+   "text": "This is my mouth.",
+   "where": [
+    "My body sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_nose",
+   "kind": "sentence",
+   "text": "This is my nose.",
+   "where": [
+    "My body sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_school",
+   "kind": "sentence",
+   "text": "This is my school.",
+   "where": [
+    "School sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_sister",
+   "kind": "sentence",
+   "text": "This is my sister.",
+   "where": [
+    "Family sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_teacher",
+   "kind": "sentence",
+   "text": "This is my teacher.",
+   "where": [
+    "School sentences"
+   ]
+  },
+  {
+   "id": "s_this_is_my_tooth",
+   "kind": "sentence",
+   "text": "This is my tooth.",
+   "where": [
+    "My body sentences"
+   ]
+  },
+  {
+   "id": "s_today_is_friday",
+   "kind": "sentence",
+   "text": "Today is Friday.",
+   "where": [
+    "Days of the week sentences"
+   ]
+  },
+  {
+   "id": "s_today_is_monday",
+   "kind": "sentence",
+   "text": "Today is Monday.",
+   "where": [
+    "Days of the week sentences"
+   ]
+  },
+  {
+   "id": "s_today_is_saturday",
+   "kind": "sentence",
+   "text": "Today is Saturday.",
+   "where": [
+    "Days of the week sentences"
+   ]
+  },
+  {
+   "id": "s_today_is_sunday",
+   "kind": "sentence",
+   "text": "Today is Sunday.",
+   "where": [
+    "Days of the week sentences"
+   ]
+  },
+  {
+   "id": "s_today_is_thursday",
+   "kind": "sentence",
+   "text": "Today is Thursday.",
+   "where": [
+    "Days of the week sentences"
+   ]
+  },
+  {
+   "id": "s_today_is_tuesday",
+   "kind": "sentence",
+   "text": "Today is Tuesday.",
+   "where": [
+    "Days of the week sentences"
+   ]
+  },
+  {
+   "id": "s_today_is_wednesday",
+   "kind": "sentence",
+   "text": "Today is Wednesday.",
+   "where": [
+    "Days of the week sentences"
+   ]
+  },
+  {
+   "id": "s_whats_your_name",
+   "kind": "sentence",
+   "text": "What's your name?",
+   "where": [
+    "Greetings conversation (question)"
+   ]
+  },
+  {
+   "id": "s_where_are_you_from",
+   "kind": "sentence",
+   "text": "Where are you from?",
+   "where": [
+    "Greetings conversation (question)"
+   ]
+  },
+  {
+   "id": "s_yes_i_do",
+   "kind": "sentence",
+   "text": "Yes, I do.",
+   "where": [
+    "Greetings conversation (answer)"
+   ]
+  },
+  {
+   "id": "s_youre_welcome",
+   "kind": "sentence",
+   "text": "You're welcome.",
+   "where": [
+    "Greetings conversation (answer)"
+   ]
+  }
+ ]
+}
