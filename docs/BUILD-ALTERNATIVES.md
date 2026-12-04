@@ -8,6 +8,7 @@ Artifacts in this repository on 4 Dec 2026:
 
 | Artifact | Size | Expires | Safe to delete? |
 | --- | --- | --- | --- |
+| shatour-dev-apk-6dd4018 | 11.3 MB | 6 Dec 2026 (2-day rule) | Expires by itself. An unplanned build: my commit mentioned the APK marker mid-message, and the trigger is now stricter |
 | shatour-dev-apk-96105ef | 10.9 MB | 3 Jan 2027 | Yes: superseded by 3e8577f, and signed with a one-off key |
 | shatour-dev-apk-3e8577f | 10.9 MB | 3 Jan 2027 | Yes, after a new milestone APK signed with the shared key exists |
 | build-logs-96105ef, build-logs-3e8577f | 15 KB each | 18 Dec 2026 | Yes: the builds succeeded |
