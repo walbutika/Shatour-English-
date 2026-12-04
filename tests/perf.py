@@ -10,7 +10,7 @@ What is measured (headless Chromium on this machine; NOT a phone — phones must
   each at CPU slowdown 1x, 4x, 6x; file:// (= what a store app does, all files on the device)
   and over http on simulated 4G (= the web version)
   memory      : JS heap and the whole browser's resident memory (all its processes) after start
-  sustained   : 20 lessons in a row; time per lesson and memory after each
+  sustained   : one lesson from each topic in a row (14 lessons); time per lesson and memory after each
 Reported as median, P90 and worst of RUNS runs.
 """
 import asyncio, os, json, time, statistics, functools, threading, http.server, socketserver

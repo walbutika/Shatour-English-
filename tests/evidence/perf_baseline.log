@@ -1,0 +1,11 @@
+on-device files (store-app-like) | CPU 1x | cold 0.58 0.63 0.67
+on-device files (store-app-like) | CPU 1x | warm 0.5 0.53 0.53
+on-device files (store-app-like) | CPU 4x | cold 2.17 2.4 2.48
+on-device files (store-app-like) | CPU 4x | warm 1.79 1.87 1.88
+on-device files (store-app-like) | CPU 6x | cold 3.19 3.4 3.65
+on-device files (store-app-like) | CPU 6x | warm 2.51 2.63 2.64
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | cold 16.61 16.62 16.62
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | warm 16.06 16.08 16.08
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | cold 18.47 18.55 18.55
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | warm 17.53 17.73 17.73
+memory {'js_heap_mb': 22, 'browser_rss_mb': 1158} sustained growth 0 39
