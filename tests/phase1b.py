@@ -120,6 +120,17 @@ async def b1(b):
     rec(P, 'Web, offline after the first full visit: every picture, font and screen is available', not off['bad'] and off['ok'] == len(json.load(open(os.path.join(ROOT, 'assets', 'manifest.json')))) and off['fonts'] and off['app'] > 20 and not les,
         f"{off['ok']} pictures served from the offline copy; failures {off['bad']}; lesson/background pictures that failed: {les[:5]}")
     await ctx.close(); srv.shutdown()
+    # R1: browsers without CSS :has() (older Android web views, iOS before 15.4) still show exactly one set of arms in a dance
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page(); await pg.goto(URL); await pg.wait_for_timeout(1200)
+    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")
+    r1 = await pg.evaluate("""async()=>{QA.fresh('boy');home();for(const sh of document.styleSheets){try{[...sh.cssRules].forEach((r,i)=>{if(r.cssText.includes(':has('))sh.deleteRule(i)})}catch(e){}}
+        const left=[...document.styleSheets].some(sh=>{try{return [...sh.cssRules].some(r=>r.cssText.includes(':has('))}catch(e){return false}});
+        const el=document.querySelector('.stage .av,.av');playMove(el,'floss',S.look);await new Promise(r=>setTimeout(r,400));
+        const arms=[...document.querySelectorAll('[class*="mv-"] .armL,[class*="mv-"] .armR')];
+        const shown=arms.map(a=>[...a.children].filter(c=>!c.classList.contains('sk')&&getComputedStyle(c).visibility!=='hidden'&&getComputedStyle(c).display!=='none').length);
+        return {hasRulesLeft:left,arms:arms.length,withLimbEngine:arms.filter(a=>a.classList.contains('hassk')).length,oldArmPartsStillVisible:shown.reduce((x,y)=>x+y,0),oldHandPictures:document.querySelectorAll('img.hn').length}}""")
+    rec(P, 'Without CSS :has() support a dance still shows one set of arms (fallback rule), and the old hidden hand pictures are gone', not r1['hasRulesLeft'] and r1['arms'] >= 2 and r1['withLimbEngine'] == r1['arms'] and r1['oldArmPartsStillVisible'] == 0 and r1['oldHandPictures'] == 0, json.dumps(r1))
+    await ctx.close()
     rec(P, 'Picture formats: already compact WebP at sensible sizes; re-encoding was tested and rejected', 'PASS',
         're-encoding at WebP quality 85 made word pictures 4% and backgrounds 17% LARGER with visible loss (PSNR 34-39 dB), so the original files are kept byte-for-byte')
 

@@ -20,9 +20,10 @@ function armRig(cls,side,items,a,im,px,C){
  const thumbRot=side==='R'?G.dir-180:G.dir;
  const cap=G.wid,rr=G.wid*.5,J=`radial-gradient(ellipse ${(rr/C.w*100).toFixed(2)}% ${(rr/C.h*100).toFixed(2)}% at ${P(G.ex,G.ey)},#000 98%,transparent 100%)`,M=l=>{const v=J+','+l;return`-webkit-mask-image:${v};mask-image:${v};-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat`};
  const hp=skinCol(G.col);
- return`<div class="g ${cls}${hp?' hp':''}" style="transform-origin:${P(a[5],a[6])};${typeof skVars==='function'?skVars(side,a,items):''}"><i class="ecap" style="left:${px(G.ex-cap*.49,C.w,C.x)};top:${px(G.ey-cap*.49,C.h,C.y)};width:${(cap*.98/C.w*100).toFixed(3)}%;background:radial-gradient(circle closest-side,${G.col} 80%,#321423 82%,#321423 95%,transparent 100%)"></i>`+
+ const skh=typeof skHTML==='function'?skHTML(side,a,items,px,C):'';
+ return`<div class="g ${cls}${hp?' hp':''}${skh?' hassk':''}" style="transform-origin:${P(a[5],a[6])};${typeof skVars==='function'?skVars(side,a,items):''}"><i class="ecap" style="left:${px(G.ex-cap*.49,C.w,C.x)};top:${px(G.ey-cap*.49,C.h,C.y)};width:${(cap*.98/C.w*100).toFixed(3)}%;background:radial-gradient(circle closest-side,${G.col} 80%,#321423 82%,#321423 95%,transparent 100%)"></i>`+
   `<div class="g up" style="${M(`linear-gradient(#000 ${cE.toFixed(2)}%,transparent ${cE.toFixed(2)}%)`)}">${imgs}</div>`+
   `<div class="g fo" style="transform-origin:${P(G.ex,G.ey)}"><div class="g fa" style="${M(`linear-gradient(transparent ${cE.toFixed(2)}%,#000 ${cE.toFixed(2)}%)`)}">${imgs}</div><div class="g fw" style="${M(`linear-gradient(transparent ${cE.toFixed(2)}%,#000 ${cE.toFixed(2)}%,#000 ${(cW+1).toFixed(2)}%,transparent ${(cW+1).toFixed(2)}%)`)}">${imgs}</div>`+
-  hand('fist','hf',G.ang)+hand('thumb','ht',thumbRot,side==='R')+`</div>`+(typeof skHTML==='function'?skHTML(side,a,items,px,C):'')+`</div>`}
+  `</div>`+skh+`</div>`} /* Phase 1B: the old fist/thumb pictures (always hidden since the limb engine) are no longer added */
 const CLAPY=407.7;
-function clapImgs(px,C){return['l','r'].map(k=>`<img class="hn hc ${k}" src="${HANDS.clap.src}" alt="" style="left:${px(245.9-HANDS.clap.w/2,C.w,C.x)};top:${px(CLAPY,C.h,C.y)};width:${(HANDS.clap.w/C.w*100).toFixed(3)}%">`).join('')}
+function clapImgs(px,C){return''} /* Phase 1B: old clap pictures were always hidden; the limb engine draws the clap */

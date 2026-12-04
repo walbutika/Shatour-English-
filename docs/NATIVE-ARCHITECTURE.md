@@ -72,6 +72,11 @@ A new `say()` interrupts the one playing: the old promise resolves as interrupte
 - **Android back button.** It closes an open window first. In a lesson or screen it acts like the in-game back button. On the home screen it sends the app to the background.
 - **Pausing.** Home button, a phone call or the screen locking all save immediately (`App` pause event).
 
+## Old Android web views (R1)
+
+- `minWebViewVersion` is set to 88 in `capacitor.config.json`, so Capacitor refuses to run on older web views instead of showing a broken game. Android phones update their web view through Google Play, so this rarely applies.
+- The dance rule that hides the old arm pictures has a fallback that needs no CSS `:has()` (the `hassk` class). It is tested with every `:has()` rule removed.
+
 ## Permissions
 
 The development build requests **no runtime permissions**: no microphone, camera, location or contacts. The Capacitor template includes only `INTERNET`, which is a normal permission that is never shown to users. The game makes no network requests. Removing `INTERNET` entirely is a later step, tested on the phone first, because some web view versions behave differently without it. The build summary lists every permission in the APK.

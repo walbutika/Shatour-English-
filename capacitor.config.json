@@ -4,6 +4,7 @@
   "webDir": "www",
   "android": {
     "allowMixedContent": false,
-    "captureInput": false
+    "captureInput": false,
+    "minWebViewVersion": 88
   }
 }

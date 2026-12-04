@@ -100,6 +100,8 @@
 .skdbg .skm{display:block}.av .ms{background:#ff3030}.av .me{background:#ffe100}.av .mw{background:#00e5ff}
 /* thumbs-up: skeletal arm (left of screen) */
 [class*="mv-"] .sk{display:block}[class*="mv-"] .armL:has(>.sk)>:not(.sk),[class*="mv-"] .armR:has(>.sk)>:not(.sk){visibility:hidden}
+/* R1: the same rule without :has(), for older Android web views and iPhones before iOS 15.4 */
+[class*="mv-"] .armL.hassk>:not(.sk),[class*="mv-"] .armR.hassk>:not(.sk){visibility:hidden}
 .mv-thumbs .armL{animation:skThU 2s both}.mv-thumbs .armL .skf{animation:skThF 2s both}
 .mv-thumbs .armL .sko{animation:skThO 2s steps(1,end) both}.mv-thumbs .armL .skh-thumb{animation:skThT 2s steps(1,end) both}
 @keyframes skThO{0%{opacity:1}16%{opacity:0}80%{opacity:1}}@keyframes skThT{0%{opacity:0}16%{opacity:1}80%{opacity:0}}
