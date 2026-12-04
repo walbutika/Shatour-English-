@@ -59,6 +59,11 @@ normal and slow:
 
 Nothing else is generated until you choose a voice and approve the sample.
 
+## Decisions (4 Dec 2026)
+- Voice 1 (Kokoro af_heart, American English) chosen "for now". Z is therefore "zee".
+- The owner is not happy with the letters. All 336 clips are bundled in the game; the 52 letter clips (names and sounds) are marked as open and will be replaced. A second, phoneme-based version of the letter names was made for comparison (not in the game).
+- 30-minute PIN reset approved.
+
 ## 4. After approval
 1. Generate all 672 files in the chosen voice (same workflow, full list).
 2. Teacher review (your sister) using `audio/script.csv`; re-make or hand-record any clip she marks.
