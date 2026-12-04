@@ -31,12 +31,21 @@ Open the test link in the phone's own browser (Chrome on Android, Safari on iPho
 | A14 | Turn on "Reduce motion" and open the game. | Known open issue (Phase 3). Just note how it looks. |
 | A15 | Play for 20 minutes without closing the app: lessons, shop, games. | No reload, crash or slowdown. If the phone gets hot or slow, note the minute. |
 
-## Part B — native Android/iOS app (when a development build exists)
+## Part B — native Android app on the Samsung Galaxy S25 Ultra (development build, Phase 1B)
+
+Install the app as described in `docs/INSTALL-ANDROID-APK.md`. Write down the version shown at the bottom of the parents page.
 
 | # | Do this | Expected |
 |---|---|---|
-| B1 | **Airplane-mode first launch (mandatory release test):** install the app, turn on airplane mode **before opening it for the first time**, then open it. | It opens and the set-up, a full lesson, the shop and the parents page all work. Write down whether English words are heard. |
-| B2 | Time a cold start (app fully closed) 5 times and a warm start (from the background) 5 times. | Write down all 10 times. Targets: 1–2 s on a modern phone, under 5 s on a low-end phone. |
-| B3 | Repeat A6, A8–A12 inside the app. | Same results as in the browser. |
-| B4 | Update the app over an older install that already has progress. | All progress is kept. |
-| B5 | Check the app's permissions in the phone settings. | No microphone, location, contacts or other permissions. |
+| B1 | **Airplane-mode first launch (mandatory):** after installing, turn on airplane mode **before opening the app for the first time**. Open it, choose a character and name, then play a full lesson, open the shop and closet, and open the parents page. | Everything works, including pictures, fonts and the outfit, with no internet at any point. |
+| B2 | Still offline, check the 🔊 line on the parents page and tap 🔊 in a lesson. | Write down the 🔊 line and whether English is heard. If the phone has no offline English voice, the app says so and is silent; it must not crash. |
+| B3 | **Cold start:** fully close the app (swipe it away from recent apps), then open it. Time it 5 times. **Warm start:** press Home, then reopen from recent apps, 5 times. | Write down all 10 times. Target on this phone: 1–2 s cold. |
+| B4 | Start a lesson, answer 3 questions, then swipe the app away. Reopen it. | It offers "Continue where I stopped" at the same question with the same stars. |
+| B5 | During a lesson press Android **Back**: first with a window open (for example the share preview), then in the lesson, then on home. | Back closes the window, then leaves the lesson, then sends the app to the background (no crash, no lost progress). |
+| B6 | Parent gate inside the app: Share card, send report, PIN lock after 5 wrong PINs, then "Forgot PIN" once the lock ends. | The same results as A8–A11. Share opens Samsung's own share sheet with the card, with no name unless ticked. |
+| B7 | Parents page → backup → Copy. Paste the code into the **web** version in Chrome on the same phone ("I have a backup"). | The same progress appears there: backups move between the app and the website. |
+| B8 | **Update:** install the next test APK over this one (do not uninstall). | Progress, outfit and PIN are all still there. |
+| B9 | Phone **Settings → Apps → Shatour Dev → Permissions**. | No permissions are listed: no microphone, camera, location or contacts. |
+| B10 | Play for 20 minutes: lessons, shop, games. | No crash, reload or slowdown. Write down the minute if the phone gets hot. |
+
+**Not covered here:** low-end Android phones and iPhone. They are not available yet and stay open in the issue register. Results from this phone do not prove those.

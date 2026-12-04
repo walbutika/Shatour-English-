@@ -10,13 +10,18 @@ What is measured (headless Chromium on this machine; NOT a phone — phones must
   each at CPU slowdown 1x, 4x, 6x; file:// (= what a store app does, all files on the device)
   and over http on simulated 4G (= the web version)
   memory      : JS heap and the whole browser's resident memory (all its processes) after start
-  sustained   : one lesson from each topic in a row (14 lessons); time per lesson and memory after each
-Reported as median, P90 and worst of RUNS runs.
+  sustained   : 20 lessons in a row (the first 20 of the 59, in curriculum order); memory after each; time per lesson and memory after each
+Reported as median, P90 and worst of RUNS runs (the same RUNS for every case, before and after).
+Memory is reported three ways, none of which is phone memory:
+  js_heap_mb            JavaScript heap of the page
+  browser_rss_mb        resident memory of ALL browser processes added up (over-counts shared memory)
+  decoded_images_mb_est width x height x 4 bytes for every decoded outfit part and every picture on screen
 """
 import asyncio, os, json, time, statistics, functools, threading, http.server, socketserver
 import psutil
 from playwright.async_api import async_playwright
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get('PERF_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # PERF_ROOT: measure another copy of the game (e.g. the Phase 1A baseline)
+OUTDIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tests', 'evidence')
 RUNS = int(os.environ.get('RUNS', '10')); LABEL = os.environ.get('LABEL', 'baseline')
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 READY = "document.getElementById('app')&&document.getElementById('app').innerText.length>20"
@@ -49,34 +54,37 @@ async def one(b, url, cpu, net, warm):
     else: await pg.goto(url)
     await pg.wait_for_function(READY, timeout=300000); t = time.time() - t0
     heap = await pg.evaluate("()=>Math.round(performance.memory.usedJSHeapSize/1048576)")
-    await ctx.close(); return t, heap
+    kb = await pg.evaluate("()=>{const n=performance.getEntriesByType('navigation')[0];let b=n?n.encodedBodySize:0;performance.getEntriesByType('resource').forEach(r=>{b+=r.encodedBodySize||r.decodedBodySize||0});return Math.round(b/1024)}")
+    await ctx.close(); return t, heap, kb
 
 async def main():
     srv = serve(ROOT); http_url = f'http://127.0.0.1:{srv.server_address[1]}/index.html'; file_url = 'file://' + ROOT + '/index.html'
     out = {'label': LABEL, 'when': time.strftime('%Y-%m-%d %H:%M'), 'runs_each': RUNS, 'machine': f'{psutil.cpu_count()} CPU, {round(psutil.virtual_memory().total/2**30)} GB', 'index_html_bytes': os.path.getsize(os.path.join(ROOT, 'index.html')), 'startup': {}, 'note': 'desktop Chromium with DevTools CPU slowdown; an estimate, not a phone measurement'}
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CHROME)
+        b = await p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
         out['browser'] = 'Chromium ' + b.version
         cases = [('on-device files (store-app-like)', file_url, None)] + [('web over simulated 4G (4 Mbit/s, 60 ms)', http_url, (4e6 / 8, 2e6 / 8, 60))]
         for name, url, net in cases:
             for cpu in ([1, 4, 6] if net is None else [1, 6]):
                 for warm in (False, True):
-                    ts, heaps = [], []
-                    for _ in range(RUNS if net is None else max(3, RUNS // 3)):
-                        t, hp = await one(b, url, cpu, net, warm); ts.append(t); heaps.append(hp)
+                    ts, heaps, kbs = [], [], []
+                    for _ in range(RUNS):  # same number of runs for every case
+                        t, hp, kb = await one(b, url, cpu, net, warm); ts.append(t); heaps.append(hp); kbs.append(kb)
                     key = f"{name} | CPU {cpu}x | {'warm' if warm else 'cold'}"
-                    out['startup'][key] = dict(summary(ts), js_heap_mb=statistics.median(heaps)); print(key, out['startup'][key]['median_s'], out['startup'][key]['p90_s'], out['startup'][key]['worst_s'], flush=True)
+                    out['startup'][key] = dict(summary(ts), js_heap_mb=statistics.median(heaps), bytes_loaded_by_first_screen_kb=statistics.median(kbs) if net else None); print(key, out['startup'][key]['median_s'], out['startup'][key]['p90_s'], out['startup'][key]['worst_s'], flush=True)
         # memory after start and over 20 lessons
         ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page(); cdp = await ctx.new_cdp_session(pg)
         await pg.goto(file_url); await pg.wait_for_function(READY); await pg.wait_for_timeout(2000)
-        await pg.add_script_tag(path=os.path.join(ROOT, 'tests', 'helpers.js')); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,Math.min(m,200))}")
+        m_start_img = await pg.evaluate("()=>{let b=0;(typeof AIMG!=='undefined'?AIMG:[]).forEach(i=>{if(i)b+=i.naturalWidth*i.naturalHeight*4});return Math.round(b/1048576*10)/10}")
+        await pg.add_script_tag(path=os.path.join(ROOT, 'tests', 'helpers.js')); await pg.evaluate("()=>window.__artWarm"); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,Math.min(m,200))}")
         bpid = None
         for proc in psutil.process_iter(['name', 'cmdline']):
             try:
                 if proc.info['cmdline'] and CHROME in proc.info['cmdline'][0] and '--type=' not in ' '.join(proc.info['cmdline']): bpid = proc.pid
             except Exception: pass
-        m0 = {'js_heap_mb': await pg.evaluate("()=>Math.round(performance.memory.usedJSHeapSize/1048576)"), 'browser_rss_mb': browser_rss(bpid)}
-        topics = await pg.evaluate("()=>TOPICS.map((t,i)=>[i,t.seq[0]]).slice(0,20)")
+        IMGMEM = "()=>{let b=0;const seen=new Set();(typeof AIMG!=='undefined'?AIMG:[]).forEach(i=>{if(i&&!seen.has(i)){seen.add(i);b+=i.naturalWidth*i.naturalHeight*4}});document.querySelectorAll('img').forEach(i=>{if(i.complete&&!seen.has(i.src)){seen.add(i.src);b+=i.naturalWidth*i.naturalHeight*4}});return Math.round(b/1048576*10)/10}"
+        m0 = {'js_heap_mb': await pg.evaluate("()=>Math.round(performance.memory.usedJSHeapSize/1048576)"), 'browser_rss_mb': browser_rss(bpid), 'decoded_images_mb_est': await pg.evaluate(IMGMEM)}
+        topics = await pg.evaluate("()=>TOPICS.flatMap((t,i)=>t.seq.map(j=>[i,j])).slice(0,20)")
         lessons = []
         for ti, j in topics:
             await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true}"); t0 = time.time(); await pg.evaluate(f"()=>lesson({ti},{j})")
@@ -84,12 +92,13 @@ async def main():
                 if await pg.evaluate("()=>!!document.getElementById('again')"): break
                 await pg.evaluate("()=>QA.act(true)"); await pg.wait_for_timeout(60)
             await cdp.send('HeapProfiler.collectGarbage')
-            lessons.append({'s': round(time.time() - t0, 1), 'js_heap_mb': await pg.evaluate("()=>Math.round(performance.memory.usedJSHeapSize/1048576)"), 'browser_rss_mb': browser_rss(bpid)})
+            lessons.append({'s': round(time.time() - t0, 1), 'js_heap_mb': await pg.evaluate("()=>Math.round(performance.memory.usedJSHeapSize/1048576)"), 'browser_rss_mb': browser_rss(bpid), 'decoded_images_mb_est': await pg.evaluate(IMGMEM)})
             await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());home()}")
+        out['decoded_outfit_parts_at_first_screen_mb_est'] = m_start_img
         out['memory_after_start'] = m0; out['sustained_20_lessons'] = {'per_lesson': lessons, 'js_heap_growth_mb': lessons[-1]['js_heap_mb'] - lessons[0]['js_heap_mb'],
             'rss_growth_mb': (lessons[-1]['browser_rss_mb'] or 0) - (lessons[0]['browser_rss_mb'] or 0)}
-        print('memory', m0, 'sustained growth', out['sustained_20_lessons']['js_heap_growth_mb'], out['sustained_20_lessons']['rss_growth_mb'])
+        print('memory', m0, 'outfit parts decoded at first screen (MB est)', m_start_img, 'sustained growth', out['sustained_20_lessons']['js_heap_growth_mb'], out['sustained_20_lessons']['rss_growth_mb'])
         await ctx.close(); await b.close()
     srv.shutdown()
-    json.dump(out, open(os.path.join(ROOT, 'tests', 'evidence', f'perf_{LABEL}.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(OUTDIR, f'perf_{LABEL}.json'), 'w'), indent=1)
 asyncio.run(main())

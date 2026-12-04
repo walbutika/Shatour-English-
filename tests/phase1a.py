@@ -33,14 +33,14 @@ async def page(b, seed=12345, fast=True, url=URL, w=390, h=844, ctx=None, **ctxa
     pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(url); await pg.wait_for_function('typeof TOPICS!=="undefined"&&typeof S!=="undefined"', timeout=30000); await pg.wait_for_timeout(900)
-    await pg.add_script_tag(content=HELPERS)
+    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")
     await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
     pg._e = errs; pg._c = ctx
     return pg
 
 async def reload(pg):
     await pg.reload(); await pg.wait_for_function('typeof S!=="undefined"&&typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(1500)
-    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
+    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm"); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
 
 async def put_save(pg, raw, extra=''):
     """Write a raw save and reload, without the running page saving over it on the way out."""
@@ -696,7 +696,7 @@ PKG = {'a1': a1, 'a2': a2, 'a3': a3, 'a4': a4, 'a5': a5, 'a6': a6, 'a7': a7}
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CHROME)
+        b = await p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
         for k in only:
             try: await PKG[k](b)
             except Exception as ex:

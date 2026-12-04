@@ -29,11 +29,11 @@ async def main():
     url = 'file://' + tmp + '/index.html'
     out = os.path.join(ROOT, 'tests', 'fixtures'); os.makedirs(out, exist_ok=True)
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CHROME)
+        b = await p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
         async def fresh_page():
             ctx = await b.new_context(); await ctx.add_init_script(SEED); await ctx.add_init_script(FAST)
             pg = await ctx.new_page(); await pg.goto(url); await pg.wait_for_function('typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(1200)
-            await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
+            await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm"); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
             return ctx, pg
         saves = {}
         # 1. new player straight after choosing boy + name (real onboarding UI)

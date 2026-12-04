@@ -1,0 +1,42 @@
+{
+ "when": "2026-12-04 17:26",
+ "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
+ "results": [
+  {
+   "package": "1B.1",
+   "test": "All 434 pictures are separate files, byte-identical to the originals, and every reference in the game points at one",
+   "status": "PASS",
+   "detail": "index.html 0.32 MB (was 7.6 MB), embedded pictures left: 0, checksum mismatches: 0, missing references: []"
+  },
+  {
+   "package": "1B.1",
+   "test": "First screen decodes only the outfit being worn; the rest of that gender follows in the background; the other gender is never decoded",
+   "status": "PASS",
+   "detail": "at first screen: 16 of 284 outfit parts decoded; 4 s later: 138 (girl set ready: True, boy set started: False)"
+  },
+  {
+   "package": "1B.1",
+   "test": "Shop opened straight after start waits for the outfit pictures, then shows them",
+   "status": "PASS",
+   "detail": "{\"ready\": true, \"imgs\": 463}"
+  },
+  {
+   "package": "1B.1",
+   "test": "Web: data loaded before the first usable screen is at most 1.5 MB",
+   "status": "PASS",
+   "detail": "886 KB in 42 files (was 7,594 KB in one file)"
+  },
+  {
+   "package": "1B.1",
+   "test": "Web, offline after the first full visit: every picture, font and screen is available",
+   "status": "PASS",
+   "detail": "434 pictures served from the offline copy; failures []; lesson/background pictures that failed: []"
+  },
+  {
+   "package": "1B.1",
+   "test": "Picture formats: already compact WebP at sensible sizes; re-encoding was tested and rejected",
+   "status": "PASS",
+   "detail": "re-encoding at WebP quality 85 made word pictures 4% and backgrounds 17% LARGER with visible loss (PSNR 34-39 dB), so the original files are kept byte-for-byte"
+  }
+ ]
+}

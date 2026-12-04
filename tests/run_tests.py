@@ -31,7 +31,7 @@ async def page(b, viewport=(390, 844), fast=True, url=URL, speech=False):
     await pg.goto(url)
     await pg.wait_for_function('typeof TOPICS!=="undefined" && typeof ART!=="undefined"', timeout=30000)
     await pg.wait_for_timeout(800)
-    await pg.add_script_tag(content=HELPERS)
+    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")
     if not speech:  # silence the voice so lessons are not slowed by the speech engine
         await pg.evaluate("()=>{speak=()=>{};afterSpeech=(fn,min)=>setTimeout(fn,min)}")
     pg._errs = errs; pg._ctx = ctx; pg._load = time.time() - t0
@@ -286,7 +286,7 @@ async def main():
     only = sys.argv[1:]
     tests = [t_boot, t_curriculum, t_answers, t_rewards, t_shop, t_unlock, t_save, t_backup, t_daily, t_avatar, t_idle_arms, t_audio, t_pin, t_xss, t_offline]
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CHROME)
+        b = await p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
         for t in tests:
             if only and t.__name__ not in only: continue
             try: await t(b)

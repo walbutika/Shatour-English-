@@ -43,9 +43,9 @@ JS = r"""async()=>{
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'))
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--allow-file-access-from-files'])
         pg = await b.new_page(); await pg.goto(URL); await pg.wait_for_timeout(2500)
-        await pg.add_script_tag(content=HELPERS); await pg.wait_for_timeout(500)
+        await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm"); await pg.wait_for_timeout(500)
         r = await pg.evaluate(JS)
         await b.close()
     json.dump(r, open(os.path.join(ROOT, 'tests', 'rig_report.json'), 'w'), indent=1)

@@ -36,7 +36,7 @@ async def game(b, w=390, h=844, url=URL):
     ctx = await b.new_context(viewport={'width': w, 'height': h}); await ctx.add_init_script(SEEDJS)
     pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(url); await pg.wait_for_function('typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(1200)
-    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
+    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm"); await pg.evaluate("()=>{speak=()=>{};afterSpeech=(f,m)=>setTimeout(f,m)}")
     pg._e = errs; pg._c = ctx; return pg
 
 async def e1(b):
@@ -144,7 +144,7 @@ async def e8(b):
     out = {}
     for rm in ['no-preference', 'reduce']:
         ctx = await b.new_context(reduced_motion=rm, viewport={'width': 390, 'height': 844}); pg = await ctx.new_page(); await pg.goto(URL); await pg.wait_for_timeout(1500)
-        await pg.add_script_tag(content=HELPERS)
+        await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")
         out[rm] = await pg.evaluate("""async()=>{QA.fresh('boy');home();const el=document.querySelector('.avw');playMove(el,'floss',S.look);await new Promise(r=>setTimeout(r,400));
           const css=[...document.styleSheets].flatMap(x=>{try{return [...x.cssRules]}catch(e){return []}}).filter(r=>r.media&&/reduced-motion/.test(r.media.mediaText)).length;
           return {asked:matchMedia('(prefers-reduced-motion: reduce)').matches,runningAnimations:document.getAnimations().filter(a=>a.playState==='running').length,reducedMotionCssRules:css}}""")
@@ -162,7 +162,7 @@ async def e9(b):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CHROME)
+        b = await p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
         for t in [globals()[n] for n in os.environ.get('ONLY','e1 e2 e3 e4 e8 e9 e6 e7 e5').split()]:
             try: await t(b)
             except Exception as ex: rec(t.__name__.upper(), 'harness error', 'ERROR', str(ex)[:300])

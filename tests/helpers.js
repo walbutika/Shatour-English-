@@ -47,3 +47,5 @@ window.QA = {
   errors: [],
 };
 addEventListener('error', e => QA.errors.push(String(e.message)));
+/* Phase 1B.1: outfit pictures are decoded on demand; tests decode both genders up front so screens render at once */
+window.__artWarm = window.artAll ? Promise.all([artAll('boy'), artAll('girl')]) : Promise.resolve();
