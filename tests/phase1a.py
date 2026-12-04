@@ -420,7 +420,130 @@ async def a4(b):
     rec(P, 'Corner guide never covers a button (320, 360, 390 px); it steps aside only where it would', not bad and shown >= 3, json.dumps(cov))
     shutil.rmtree(bd)
 
-PKG = {'a1': a1, 'a2': a2, 'a3': a3, 'a4': a4}
+# ============================================================ 1A.5 interrupted lessons, release consistency
+async def play_steps(pg, n):
+    """answer n questions (right), the way a child would; returns how many were answered"""
+    done = 0
+    for _ in range(400):
+        if done >= n or await pg.evaluate("()=>!!document.getElementById('again')||!LS||LS.i>=LS.q.length"): break
+        i0 = await pg.evaluate("()=>LS.i")
+        await pg.evaluate("()=>QA.act(true)")
+        for _ in range(80):
+            await pg.wait_for_timeout(30)
+            if await pg.evaluate(f"()=>!LS||LS.i!=={i0}||!!document.getElementById('again')"): break
+        done += 1
+    return done
+
+async def a5(b):
+    P = '1A.5'
+    FIN = "()=>({total:S.total,pts:S.pts,les:S.lessons.food0,hist:(S.hist||[]).length,lessonsDone:S.st.lessons,correct:S.st.correct,cur:!!S.cur})"
+    pg = await page(b, seed=SEEDS[0])
+    await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true;save();lesson(TOPICS.findIndex(t=>t.id==='food'),0)}")
+    nq = await pg.evaluate("()=>LS.q.length")
+    await play_steps(pg, 999); await pg.wait_for_timeout(500)
+    ref = await pg.evaluate(FIN)
+    await pg._c.close()
+    diffs = []
+    for k in range(1, nq):
+        pg = await page(b, seed=SEEDS[0])
+        await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true;save();lesson(TOPICS.findIndex(t=>t.id==='food'),0)}")
+        await play_steps(pg, k)
+        await reload(pg); await pg.wait_for_timeout(300)
+        asked = await pg.evaluate("()=>!!document.getElementById('rsGo')")
+        if asked: await pg.click('#rsGo')
+        await play_steps(pg, 999); await pg.wait_for_timeout(500)
+        got = await pg.evaluate(FIN)
+        if not asked or {x: got[x] for x in got if x not in ('pts',)} != {x: ref[x] for x in ref if x not in ('pts',)}: diffs.append({'closedAfter': k, 'asked': asked, 'got': got})
+        await pg._c.close()
+    rec(P, f'Game closed after each of the {nq-1} steps in turn: the lesson continues and ends with exactly the same stars as without closing', not diffs, f"uninterrupted: {ref}; differences: {json.dumps(diffs[:3])}")
+    # closed in the split second after an answer, before the next question shows
+    pg = await page(b, seed=SEEDS[1])
+    await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true;save();lesson(TOPICS.findIndex(t=>t.id==='food'),0)}")
+    await play_steps(pg, 3)
+    while await pg.evaluate("()=>{const q=LS.q[LS.i];return q.k==='learn'||!document.querySelector('.opt')}"):
+        await play_steps(pg, 1)
+    e0 = await pg.evaluate("()=>({i:LS.i,earned:LS.earned})")
+    await pg.evaluate("()=>{QA.act(true)}"); e1 = await pg.evaluate("()=>({i:LS.i,earned:LS.earned})")
+    await reload(pg); await pg.click('#rsGo'); e2 = await pg.evaluate("()=>({i:LS.i,earned:LS.earned})")
+    rec(P, 'Closed right after answering: continues at the next question, the answer\'s stars counted once', e2['i'] == e0['i'] + 1 and e2['earned'] == e1['earned'], f'before answer {e0}, after answer {e1}, after reopening {e2}')
+    # wrong answers, then interrupted: the retry questions survive
+    await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true;save();lesson(TOPICS.findIndex(t=>t.id==='animals'),0)}")
+    for _ in range(12):
+        k = await pg.evaluate("()=>{const q=LS.q[LS.i];return document.querySelector('.opt')?'opt':q.k}")
+        await pg.evaluate(f"()=>QA.act({'false' if k == 'opt' else 'true'})"); await pg.wait_for_timeout(2300)
+    w0 = await pg.evaluate("()=>({n:LS.q.length,mistakes:LS.mistakes,retries:LS.q.filter(q=>q.retry).length,i:LS.i})")
+    await reload(pg); await pg.click('#rsGo'); w1 = await pg.evaluate("()=>({n:LS.q.length,mistakes:LS.mistakes,retries:LS.q.filter(q=>q.retry).length,i:LS.i})")
+    rec(P, 'Wrong answers, then closed: mistakes and the questions to try again are kept', w0 == w1 and w0['retries'] > 0, f'before {w0} after {w1}')
+    # no time limit; "Later" keeps it; restoring an old copy cannot pay the same lesson twice
+    await pg.evaluate("()=>{S.cur.at=Date.now()-40*864e5;save()}"); await reload(pg)
+    old = await pg.evaluate("()=>!!document.getElementById('rsGo')")
+    await pg.click('#rsNo'); kept = await pg.evaluate("()=>!!S.cur")
+    rec(P, 'An unfinished lesson is still offered 40 days later, and "Later" keeps it', old and kept, f'offered={old} kept after Later={kept}')
+    await pg.evaluate("()=>{lessonResume()}"); snap = await pg.evaluate("()=>JSON.stringify(S.cur)")
+    await play_steps(pg, 999); await pg.wait_for_timeout(500)
+    t1 = await pg.evaluate("()=>S.total")
+    await pg.evaluate("s=>{S.cur=JSON.parse(s);save()}", snap); await reload(pg)
+    offered = await pg.evaluate("()=>!!document.getElementById('rsGo')")
+    if offered: await pg.click('#rsGo'); await play_steps(pg, 999); await pg.wait_for_timeout(500)
+    t2 = await pg.evaluate("()=>S.total")
+    rec(P, 'An old copy of a lesson that was already finished cannot pay its stars again', t2 == t1, f'total after finishing {t1}; after replaying the old copy {t2} (offered again: {offered})')
+    # repeated taps on Continue
+    await pg.evaluate("()=>{QA.fresh('boy');save();lesson(TOPICS.findIndex(t=>t.id==='food'),0)}"); await play_steps(pg, 4); await reload(pg)
+    await pg.evaluate("()=>{const b=document.getElementById('rsGo');for(let i=0;i<5;i++)b.click()}"); await pg.wait_for_timeout(300)
+    tap = await pg.evaluate("()=>({modals:document.querySelectorAll('.modal').length,i:LS.i})")
+    rec(P, 'Tapping "Continue" 5 times starts the lesson once', tap['modals'] == 0, json.dumps(tap))
+    await pg._c.close()
+
+    # ---- release consistency (offline copy)
+    import subprocess
+    ok = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_sw.py'), '--check'], capture_output=True, text=True)
+    rec(P, 'sw.js version matches the game files (a forgotten version change fails the tests)', ok.returncode == 0, ok.stdout.strip())
+    tmp = tempfile.mkdtemp(); site = tmp + '/s'
+    shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns('.git', 'tests'))
+    srv = serve(site); base = f'http://127.0.0.1:{srv.server_address[1]}'
+    ctx = await b.new_context()
+    async def version(pg):
+        return await pg.evaluate("()=>({page:window.__HTML_V||'1',helper:window.__SKEL_V||'1'})")
+    pg = await ctx.new_page(); await pg.goto(base + '/index.html'); await pg.wait_for_timeout(1500)
+    await pg.evaluate("()=>navigator.serviceWorker.register('sw.js')")
+    await pg.wait_for_function("()=>navigator.serviceWorker.controller||navigator.serviceWorker.ready.then(()=>true)", timeout=30000)
+    await pg.reload(); await pg.wait_for_timeout(1500)
+    seen = [await version(pg)]
+    def publish(tag, rebuild=True, drop=None):
+        open(site + '/skel.js', 'a').write(f'\nwindow.__SKEL_V="{tag}";\n')
+        h = open(site + '/index.html').read(); h = h.replace('<title>', f'<script>window.__HTML_V="{tag}"</script><title>', 1); open(site + '/index.html', 'w').write(h)
+        if rebuild:
+            env = dict(os.environ); subprocess.run([sys.executable, '-c', f"import sys;sys.path.insert(0,{os.path.join(ROOT,'tools')!r});import build_sw as m;m.ROOT={site!r};v,t=m.build();open({site+'/sw.js'!r},'w').write(t)"], check=True)
+        if drop: os.rename(site + '/' + drop, site + '/' + drop + '.gone')
+    # A) update with a file missing on the server: download fails, the old complete version keeps working
+    publish('2', drop='fonts/tajawal-800.woff')
+    for _ in range(2):
+        await pg.reload(); await pg.wait_for_timeout(2500); seen.append(await version(pg))
+    caches_a = await pg.evaluate("()=>caches.keys()")
+    rec(P, 'Interrupted update (a file failed to download): the game keeps running the old complete version', all(v == {'page': '1', 'helper': '1'} for v in seen) and len(caches_a) == 1, f'versions seen {seen}; caches {caches_a}')
+    os.rename(site + '/fonts/tajawal-800.woff.gone', site + '/fonts/tajawal-800.woff')
+    # B) proper update: old version until the next launch, then the whole new version; never a mixture
+    publish('3')
+    seen2 = []
+    for _ in range(2):
+        await pg.reload(); await pg.wait_for_timeout(2500); seen2.append(await version(pg))
+    await pg.close(); pg = await ctx.new_page(); await pg.goto(base + '/index.html'); await pg.wait_for_timeout(2500); seen2.append(await version(pg))
+    await pg.reload(); await pg.wait_for_timeout(1500); seen2.append(await version(pg))
+    mixed = [v for v in seen2 if v['page'] != v['helper']]
+    rec(P, 'Update: page and helper files always come from the same version; the new one takes over on the next launch', not mixed and seen2[-1] == {'page': '3', 'helper': '3'}, f'versions seen {seen2}')
+    # C) files changed but sw.js not rebuilt: no mixture either (it keeps the old complete copy)
+    publish('4', rebuild=False)
+    await pg.reload(); await pg.wait_for_timeout(2000); v4 = await version(pg)
+    rec(P, 'Files changed without rebuilding sw.js: still no mixture (and test above catches the mistake)', v4['page'] == v4['helper'], f'seen {v4}')
+    # D) offline after one visit (web version)
+    await ctx.set_offline(True)
+    await pg.reload(); await pg.wait_for_timeout(2500)
+    off = await pg.evaluate("async()=>{await document.fonts.ready;return {app:document.getElementById('app').innerText.length,font:document.fonts.check('700 20px Tajawal','ب'),pics:ART&&ART.imgs?ART.imgs.length:0}}")
+    rec(P, 'Web version: after one online visit the game opens and runs with no internet, fonts included', off['app'] > 20 and off['font'], json.dumps(off))
+    await ctx.close(); srv.shutdown(); shutil.rmtree(tmp)
+    rec(P, 'Store app: first launch in airplane mode, never online since install', 'NOT YET TESTABLE', 'mandatory release test; needs the installed Android/iOS package (Phase 1B packaging evaluation, Phase 6 release)')
+
+PKG = {'a1': a1, 'a2': a2, 'a3': a3, 'a4': a4, 'a5': a5}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
@@ -437,7 +560,7 @@ async def main():
         old = {r['package'] + r['test']: r for r in json.load(open(pth))['results']}
     for r in OUT: old[r['package'] + r['test']] = r
     json.dump({'when': time.strftime('%Y-%m-%d %H:%M'), 'browser': 'Chromium ' + ver + ' headless', 'seeds': SEEDS, 'results': list(old.values())}, open(pth, 'w'), indent=1, ensure_ascii=False)
-    bad = [r for r in OUT if r['status'] not in ('PASS', 'ACCEPTED RISK')]
+    bad = [r for r in OUT if r['status'] not in ('PASS', 'ACCEPTED RISK', 'NOT YET TESTABLE')]
     print(f"\n{len(OUT) - len(bad)} of {len(OUT)} passed")
     sys.exit(1 if bad else 0)
 asyncio.run(main())

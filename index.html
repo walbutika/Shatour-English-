@@ -364,6 +364,8 @@ function normState(raw){const rep=[],D=JSON.parse(JSON.stringify(DEF));
  if(s.dq&&!(Array.isArray(s.dq.q)&&isObj(s.dq.c)))delete s.dq;
  ['bkAt','gift','v2'].forEach(k=>{if(s[k]!=null&&nOK(s[k],0,1e14)===undefined){delete s[k];rep.push(k)}});
  if(s.revDay!=null&&typeof s.revDay!=='string')delete s.revDay;
+ if(s.cur!=null&&!(isObj(s.cur)&&Array.isArray(s.cur.q)&&typeof s.cur.tid==='string'&&typeof s.cur.run==='string'&&nOK(s.cur.i,0,1e4)!==undefined)){delete s.cur;rep.push('cur')}
+ if(s.doneRuns!=null)s.doneRuns=Array.isArray(s.doneRuns)?s.doneRuns.filter(x=>typeof x==='string').slice(-30):[];
  if(s.fam!=null){const F=s.fam;if(!isObj(F)||typeof F.k!=='string'||typeof F.id!=='string')s.fam=fix('fam',null);
   else{['m','rev','seen'].forEach(k=>{if(!isObj(F[k]))F[k]=fix('fam.'+k,{})});if(!Array.isArray(F.g))F.g=fix('fam.g',[]);F.g=F.g.filter(g=>isObj(g)&&typeof g.id==='string')}}
  return{s,rep}}
@@ -1261,8 +1263,26 @@ function buildLesson(t,j){const q=buildLesson0(t,j);if(S.noMic||t.id==='abc'||t.
 function buildLesson0(t,j){if(t.id==='abc')return abcLesson(j);if(t.id==='hello')return greetLesson(j);if(t.id==='review')return reviewLesson();if(j===3)return sentLesson(t);const W=t.w,A=W.slice(0,4),Bw=W.slice(4,8);
  if(j<2){const g=j?Bw:A;return[{k:'learn',w:g[0]},{k:'learn',w:g[1]},{k:'pic',w:g[0]},{k:'learn',w:g[2]},{k:'word',w:g[1]},{k:'learn',w:g[3]},{k:'listen',w:g[2]},{k:'pic',w:g[3]},{k:'spell',w:g[0]},{k:'word',w:g[2]},{k:'match',ws:g},{k:'listen',w:g[1]},{k:'spell',w:g[3]}]}
  const s=shuffle(W);return[{k:'listen',w:s[0]},{k:'word',w:s[1]},{k:'spell',w:s[2]},{k:'pic',w:s[3]},{k:'match',ws:shuffle(W).slice(0,4)},{k:'listen',w:s[4]},{k:'spell',w:s[5]},{k:'word',w:s[6]},{k:'spell',w:s[7]},{k:'match',ws:shuffle(W).slice(0,4)},{k:'listen',w:s[1]},{k:'spell',w:s[0]}]}
-function lesson(ti,j){const t=ti==='review'?{id:'review',ic:'🔁',n:'Review',ar:'مراجعة',w:Object.values(allWords()).filter(w=>!w.L)}:TOPICS[ti];LS={t,j,q:buildLesson(t,j).map(x=>Object.assign({},x)),i:0,mistakes:0,earned:0,start:Date.now()};LS.total=LS.q.filter(x=>x.k!=='learn').length;LS.done=0;
- clearInterval(window.LT);window.LT=setInterval(()=>{if(!document.hidden)logDay('sec',1)},1000);step()}
+/* ================= INTERRUPTED LESSONS (Phase 1A.5) =================
+   The lesson in progress lives inside the save (S.cur), so it is written in the same step as the stars and
+   answers it belongs to. Closing the game, a phone call or a crash continues from the same question, with no
+   time limit. A finished lesson's run id is remembered, so its stars can never be paid twice. */
+const reviewTopic=()=>({id:'review',ic:'🔁',n:'Review',ar:'مراجعة',w:Object.values(allWords()).filter(w=>!w.L)});
+function lsSnap(i){if(!LS||!LS.q||!LS.run)return;S.cur={v:1,run:LS.run,tid:LS.t.id,ti:LS.t.id==='review'?'review':TOPICS.indexOf(LS.t),j:LS.j,q:LS.q,i:i==null?LS.i:i,mistakes:LS.mistakes,earned:LS.earned,total:LS.total,done:LS.done,spent:Date.now()-LS.start,at:Date.now()}}
+function lsTimer(){clearInterval(window.LT);window.LT=setInterval(()=>{if(!document.hidden)logDay('sec',1)},1000)}
+function lessonResume(){const c=S.cur;const t=c&&(c.ti==='review'?reviewTopic():TOPICS[c.ti]);
+ if(!c||!t||t.id!==c.tid||!Array.isArray(c.q)||!c.q.length||!(c.i>=0&&c.i<=c.q.length)||(S.doneRuns||[]).includes(c.run)){delete S.cur;save();return false}
+ LS={t,j:c.j,q:c.q,i:c.i,mistakes:c.mistakes|0,earned:c.earned|0,total:c.total||c.q.length,done:c.done|0,start:Date.now()-(c.spent||0),run:c.run};lsTimer();step();return true}
+function resumeAsk(onLater){const c=S.cur;if(!c)return false;const t=c.ti==='review'?reviewTopic():TOPICS[c.ti];if(!t)return false;
+ const d=document.createElement('div');d.className='modal';d.id='resumeM';
+ d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:46px">${t.ic||'📘'}</div><h2 style="color:#5a2a82;margin:4px 0">${tx('عندك درس ما كمّلتهوش','You have an unfinished lesson')}</h2>
+ <div style="font-size:17px;margin:6px 0 12px">${esc(topN(t))} · ${tx(`وصلت للسؤال ${Math.min(c.i+1,c.q.length)} من ${c.q.length}`,`You were on question ${Math.min(c.i+1,c.q.length)} of ${c.q.length}`)} · ⭐ ${c.earned|0}</div>
+ <button class="btn gr" id="rsGo">▶️ ${tx('كمّل من وين وقفت','Continue where I stopped')}</button><button class="btn gy" id="rsNo" style="margin-top:8px">${tx('بعدين','Later')}</button></div>`;
+ document.body.append(d);d.querySelector('#rsGo').onclick=()=>{d.remove();lessonResume()};d.querySelector('#rsNo').onclick=()=>{d.remove();onLater&&onLater()};return true}
+function lesson(ti,j,fresh){const t=ti==='review'?reviewTopic():TOPICS[ti];
+ if(!fresh&&S.cur&&S.cur.tid===t.id&&S.cur.j===j&&S.cur.i>0&&!(S.doneRuns||[]).includes(S.cur.run))return resumeAsk(()=>lesson(ti,j,true));
+ LS={t,j,q:buildLesson(t,j).map(x=>Object.assign({},x)),i:0,mistakes:0,earned:0,start:Date.now(),run:rndCode(8)};LS.total=LS.q.filter(x=>x.k!=='learn').length;LS.done=0;
+ lsSnap(0);save();lsTimer();step()}
 function endTimer(){clearInterval(window.LT);save()}
 const OK_LINES=()=>AR()?[`برافو ${batal()}!`,'عفيه عليك! 🎉','شطور! ⭐','واو، ذكي!','ممتاز!','صح عليك!','هايل!']:[`Bravo ${batal()}!`,'Super!','Yes! 🎉','Wow, so smart!','Perfect!','You got it!','Amazing!'];
 const BAD_LINES=()=>AR()?['ما عليش، تجيك مرة ثانية 💪','قريب!','شوف واسمع مزيان 👀','الغلطة تعلّمنا 💪']:['Oops! It will come back','Almost!','Look and listen 👀','Mistakes help us learn 💪'];
@@ -1273,6 +1293,7 @@ let mbT;function guideSay(t,move){const b=$('#mgB');if(b){b.textContent=t;b.clas
 function step(){
  window.scrollTo(0,0);
  if(LS.i>=LS.q.length)return finishLesson();
+ lsSnap();
  const q=LS.q[LS.i],w=q.w;let body='';if(XK[q.k])return XK[q.k](q);
  const sayBtns=`<div class="row2" style="justify-content:center;margin:6px 0 12px"><button class="say" id="s1">🔊 ${tx('اسمع','Listen')}</button><button class="say" id="s2">🐢 ${tx('بالشوية','Slow')}</button></div>`;
  if(q.k==='learn')body=`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('كلمة جديدة! ✨','New word! ✨')}</div><div class="emo">${WP(w)}</div><div class="w">${en(w.en)}</div><div class="a">${w.ar}</div>${sayBtns}<button class="btn pu" id="nx">${tx('فهمتها! ✔','Got it! ✔')}</button></div>`;
@@ -1308,13 +1329,15 @@ function answer(ok,q,matchDone){
  if(ok){dqInc('correct');if(q.k==='sb')dqInc('sent');if(q.k==='spell')dqInc('spell');if(['listen','sl','aS'].includes(q.k))dqInc('listen');const g=q.retry?0:q.helped?1:2;LS.earned+=g;S.st.correct++;sGood();popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
  else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
  else{LS.earned+=3;sGood()}
- $('#lsE').textContent=LS.earned;save();
+ lsSnap(LS.i+1);$('#lsE').textContent=LS.earned;save();
  afterSpeech(()=>{LS.i++;step()},ok?1100:1900);
 }
 /* wait until the phone has finished saying the word (max 6s) before moving on */
 function afterSpeech(fn,min){const t0=Date.now();const tick=()=>{let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if(Date.now()-t0<min||(busy&&Date.now()-t0<6000))return setTimeout(tick,120);setTimeout(fn,250)};setTimeout(tick,min)}
 function finishLesson(){
- window.__B={b:[]};endTimer();const t=LS.t,key=t.id+LS.j,secs=(Date.now()-LS.start)/1000,isRev=t.id==='review';
+ if(LS.run&&(S.doneRuns||[]).includes(LS.run)){delete S.cur;save();return home()}
+ if(LS.run)S.doneRuns=(S.doneRuns||[]).concat(LS.run).slice(-30);delete S.cur;
+ window.__B={b:[]};clearInterval(window.LT);const t=LS.t,key=t.id+LS.j,secs=(Date.now()-LS.start)/1000,isRev=t.id==='review';
  const stars=LS.mistakes===0?3:LS.mistakes<=2?2:1;
  S.hist=(S.hist||[]).concat([{t:Date.now(),k:key,s:stars}]).slice(-400);const wasDone=!isRev&&topicDone(t);if(!isRev)S.lessons[key]=Math.max(S.lessons[key]||0,stars);dqInc('lessons');if(stars===3)dqInc('perfect');if(isRev)dqInc('review');
  S.st.lessons++;if(stars===3){S.st.perfect++;if(S.st.lastStars===1)S.st.comeback++}S.st.lastStars=stars;
@@ -1322,7 +1345,7 @@ function finishLesson(){
  const d=today();let bonus=[[tx('📘 كمّلت الدرس','📘 Lesson done'),10]];
  if(S.st.last!==d){const sn=streakDay(d);if(sn)bonus.push([sn,0]);S.st.last=d;S.st.days++;S.st.best=Math.max(S.st.best,S.st.streak);bonus.push([tx('🌞 أول درس اليوم','🌞 First lesson today'),20]);if(S.st.streak%7===0)bonus.push([tx(`🔥 ${S.st.streak} أيام ورا بعض!`,`🔥 ${S.st.streak}-day streak!`),100])}
  logDay('les',1);if(!isRev&&!wasDone&&topicDone(t)){bonus.push([tx('🏙️ مدينة جديدة!','🏙️ New city!'),50]);arriveCity(TOPICS.indexOf(t))}if(isRev&&S.revDay!==d){S.revDay=d;bonus.push([tx('🔁 مراجعة اليوم','🔁 Daily review'),20])}if(stars===3)bonus.push([tx('💯 بدون ولا غلطة','💯 Perfect lesson'),15]);
- const tot=LS.earned+bonus.reduce((a,b)=>a+b[1],0);save();
+ const tot=LS.earned+bonus.reduce((a,b)=>a+b[1],0); /* one save below (addPts) writes the stars and the finished lesson together */
  const lv0=lvlOf(S.total);addPts(tot);checkBadges();const B=window.__B;window.__B=null;const bt=B.b.reduce((a,b)=>a+RAR[b.rar].pts,0);
  const cityHtml=B.city!=null?(()=>{const c=CITIES[TOPICS[B.city].id]||[],nx=TOPICS[B.city+1],n2=nx&&(CITIES[nx.id]||[nx.ar,nx.n]);return`<div class="rw-c">🏙️ ${tx(`خلّصت ${c[0]}!`,`You finished ${c[1]}!`)} ${n2?`<small>🚗 ${tx('الجاية:','Next:')} ${AR()?n2[0]:n2[1]}</small>`:''}</div>`})():'';
  const unl=B.lv?ITEMS.filter(x=>x.lvl>lv0&&x.lvl<=B.lv&&mine(x)):[];
@@ -1935,11 +1958,12 @@ if(!S.g||!S.name||!S.look)onboard();else{
  // remove items from the other gender if an old save has them on
  const D0=DEFLOOK(S.g);CATS_ALL.forEach(([k])=>{const x=ITEM[k+':'+S.look[k]];if(!x||!mine(x))S.look[k]=D0[k]});if(typeof S.look.skin!=='number')S.look.skin=D0.skin;S.look.g=S.g;
  Object.keys(D0).forEach(k=>{const x=ITEM[k+':'+S.look[k]];if(x&&!hasArt(x))S.look[k]=D0[k]});
- freeOwn();save();if(!S.tut)tutorial(true);else home()}
+ freeOwn();save();if(!S.tut)tutorial(true);else{home();if(S.cur&&S.cur.i>0)setTimeout(()=>{if(!document.querySelector('.modal'))resumeAsk()},700)}}
  /* ask the browser to keep our storage; nothing depends on it being granted */
  try{if(S.tut&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 });
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js')}</script>
+<script>/* offline copy: a new version is fetched in full in the background and used from the next launch (sw.js) */
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 </body>
 </html>

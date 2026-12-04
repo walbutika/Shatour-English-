@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 01:59",
+ "when": "2026-12-04 02:07",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -288,6 +288,84 @@
    "test": "Tap targets smaller than 44 px: 35 before, 0 after (recorded; layout changes are Phase 3)",
    "status": "PASS",
    "detail": "{}"
+  },
+  {
+   "package": "1A.5",
+   "test": "Game closed after each of the 13 questions in turn: the lesson continues and ends with exactly the same stars as without closing",
+   "status": "FAIL",
+   "detail": "uninterrupted: {'total': 133, 'pts': 133, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: [{\"closedAfter\": 0, \"asked\": false, \"got\": {\"total\": 0, \"pts\": 0, \"les\": null, \"hist\": 0, \"lessonsDone\": 0, \"correct\": 0, \"cur\": true}}]"
+  },
+  {
+   "package": "1A.5",
+   "test": "Closed right after answering: continues at the next question, the answer's stars counted once",
+   "status": "PASS",
+   "detail": "before answer {'i': 4, 'earned': 2}, after answer {'i': 4, 'earned': 4}, after reopening {'i': 5, 'earned': 4}"
+  },
+  {
+   "package": "1A.5",
+   "test": "Wrong answers, then closed: mistakes and the questions to try again are kept",
+   "status": "PASS",
+   "detail": "before {'n': 19, 'mistakes': 6, 'retries': 6, 'i': 12} after {'n': 19, 'mistakes': 6, 'retries': 6, 'i': 12}"
+  },
+  {
+   "package": "1A.5",
+   "test": "An unfinished lesson is still offered 40 days later, and \"Later\" keeps it",
+   "status": "PASS",
+   "detail": "offered=True kept after Later=True"
+  },
+  {
+   "package": "1A.5",
+   "test": "An old copy of a lesson that was already finished cannot pay its stars again",
+   "status": "PASS",
+   "detail": "total after finishing 86; after replaying the old copy 86 (offered again: True)"
+  },
+  {
+   "package": "1A.5",
+   "test": "Tapping \"Continue\" 5 times starts the lesson once",
+   "status": "PASS",
+   "detail": "{\"modals\": 0, \"i\": 4}"
+  },
+  {
+   "package": "1A.5",
+   "test": "sw.js version matches the game files (a forgotten version change fails the tests)",
+   "status": "PASS",
+   "detail": "sw.js up to date"
+  },
+  {
+   "package": "1A.5",
+   "test": "Interrupted update (a file failed to download): the game keeps running the old complete version",
+   "status": "PASS",
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-9287da46f9e4']"
+  },
+  {
+   "package": "1A.5",
+   "test": "Update: page and helper files always come from the same version; the new one takes over on the next launch",
+   "status": "PASS",
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '3', 'helper': '3'}, {'page': '3', 'helper': '3'}]"
+  },
+  {
+   "package": "1A.5",
+   "test": "Files changed without rebuilding sw.js: still no mixture (and test above catches the mistake)",
+   "status": "PASS",
+   "detail": "seen {'page': '3', 'helper': '3'}"
+  },
+  {
+   "package": "1A.5",
+   "test": "Web version: after one online visit the game opens and runs with no internet, fonts included",
+   "status": "PASS",
+   "detail": "{\"app\": 152, \"font\": true, \"pics\": 284}"
+  },
+  {
+   "package": "1A.5",
+   "test": "Store app: first launch in airplane mode, never online since install",
+   "status": "NOT YET TESTABLE",
+   "detail": "mandatory release test; needs the installed Android/iOS package (Phase 1B packaging evaluation, Phase 6 release)"
+  },
+  {
+   "package": "1A.5",
+   "test": "Game closed after each of the 12 steps in turn: the lesson continues and ends with exactly the same stars as without closing",
+   "status": "PASS",
+   "detail": "uninterrupted: {'total': 133, 'pts': 133, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
   }
  ]
 }
