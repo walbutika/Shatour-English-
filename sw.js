@@ -2,7 +2,7 @@
    One version = one complete set of files. A new version is downloaded in full in the background
    (if any file fails, nothing changes) and is used from the next launch. A page and its helper files
    always come from the same version, so old and new files are never mixed. */
-const V='541a9cf87075',C='shatour-'+V,F=["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "privacy.html", "moves.css", "rig.js", "skel.js", "hands/fist.webp", "hands/thumb.webp", "hands/clap.webp", "fonts/fredoka.woff", "fonts/tajawal-500.woff", "fonts/tajawal-700.woff", "fonts/tajawal-800.woff"];
+const V='8908e05f04a7',C='shatour-'+V,F=["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "privacy.html", "moves.css", "rig.js", "skel.js", "hands/fist.webp", "hands/thumb.webp", "hands/clap.webp", "fonts/fredoka-500.woff", "fonts/fredoka-600.woff", "fonts/fredoka-700.woff", "fonts/tajawal-500.woff", "fonts/tajawal-700.woff", "fonts/tajawal-800.woff"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).catch(err=>caches.delete(C).then(()=>{throw err})))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('shatour-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='activate-now')self.skipWaiting()});

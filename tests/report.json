@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 01:48",
+ "when": "2026-12-04 02:23",
  "browser": "Chromium 158.0.8127.88 headless (Linux)",
  "results": [
   {
@@ -12,7 +12,7 @@
    "category": "startup",
    "test": "Startup size and memory (measured)",
    "status": "PASS",
-   "detail": "index.html 7.4 MB, 284 embedded pictures, JS heap 18 MB, local load 1.4s (local disk, no network)"
+   "detail": "index.html 7.4 MB, 284 embedded pictures, JS heap 22 MB, local load 1.3s (local disk, no network)"
   },
   {
    "category": "lessons",
@@ -59,8 +59,8 @@
   {
    "category": "rewards",
    "test": "Level progress bar stays within 0-100%",
-   "status": "DEFECT",
-   "detail": "total->level,bar%: 0->L1,0%, 59->L1,98%, 60->L1,100%, 100->L1,167%, 119->L1,198%, 120->L2,50%, 300->L2,200%, 359->L2,249%, 360->L3,100%"
+   "status": "PASS",
+   "detail": "total->level,bar%: 0->L1,0%, 59->L1,49%, 60->L1,50%, 100->L1,83%, 119->L1,99%, 120->L2,0%, 300->L2,75%, 359->L2,100%, 360->L3,0%"
   },
   {
    "category": "shop",
@@ -125,8 +125,8 @@
   {
    "category": "save",
    "test": "Backup code cannot be forged (the signing key is inside the public game file)",
-   "status": "DEFECT",
-   "detail": "a hand-made backup with 999,999 stars was accepted"
+   "status": "ACCEPTED RISK",
+   "detail": "a hand-made backup with 999,999 stars was accepted; accepted risk D10a since Phase 1A (stars are cosmetic, no server)"
   },
   {
    "category": "daily",
@@ -174,13 +174,13 @@
    "category": "audio",
    "test": "Lesson waits for the spoken word to finish before moving on",
    "status": "PASS",
-   "detail": "moved on after 2794 ms with speech lasting 2500 ms"
+   "detail": "moved on after 2795 ms with speech lasting 2500 ms"
   },
   {
-   "category": "harness",
-   "test": "t_pin",
-   "status": "FAIL",
-   "detail": "test crashed: File \"/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call | raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None | playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'click') | at eval (eval at evaluate (:311:30), <anonymous>:2:179) | at UtilityScript.evaluate (<anonymous>:318:18) | at UtilityScript.<anonymous> (<anonymous>:1:44)"
+   "category": "privacy",
+   "test": "Parent PIN locks after repeated wrong guesses",
+   "status": "PASS",
+   "detail": "locked after 5 wrong tries"
   },
   {
    "category": "privacy",

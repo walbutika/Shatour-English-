@@ -543,7 +543,49 @@ async def a5(b):
     await ctx.close(); srv.shutdown(); shutil.rmtree(tmp)
     rec(P, 'Store app: first launch in airplane mode, never online since install', 'NOT YET TESTABLE', 'mandatory release test; needs the installed Android/iOS package (Phase 1B packaging evaluation, Phase 6 release)')
 
-PKG = {'a1': a1, 'a2': a2, 'a3': a3, 'a4': a4, 'a5': a5}
+# ============================================================ 1A.6 regression: every lesson, several seeds, speaking included
+async def a6(b):
+    P = '1A.6'
+    for seed in SEEDS:
+        pg = await page(b, seed=seed)
+        topics = await pg.evaluate("()=>TOPICS.map((t,i)=>[i,t.id,t.seq])")
+        fails = []; kinds = {}; n = 0
+        for ti, tid, seq in topics:
+            for j in seq:
+                await pg.evaluate("()=>{QA.fresh('boy');S.noMic=false;save()}")
+                await pg.evaluate(f"()=>lesson({ti},{j})")
+                ok = False
+                for _ in range(300):
+                    if await pg.evaluate("()=>!!document.getElementById('again')"): ok = True; break
+                    st = await pg.evaluate("()=>LS&&LS.q[LS.i]?{k:LS.q[LS.i].k,i:LS.i}:null")
+                    if not st: break
+                    kinds[st['k']] = kinds.get(st['k'], 0) + 1
+                    if st['k'] == 'say':
+                        await pg.click('#mic'); await pg.wait_for_selector('#yes', timeout=8000); await pg.click('#yes')
+                    else:
+                        r = await pg.evaluate("()=>QA.act(true)")
+                        if r.startswith('stuck') or r.startswith('no-option'): fails.append(f'{tid}{j}:{r}'); break
+                    for _ in range(80):
+                        await pg.wait_for_timeout(30)
+                        if await pg.evaluate(f"()=>!LS||LS.i!=={st['i']}||!!document.getElementById('again')"): break
+                n += 1
+                if not ok and not any(f.startswith(f'{tid}{j}:') for f in fails): fails.append(f'{tid}{j}: did not finish')
+        rec(P, f'All {n} lessons play to the end (seed {seed}, speaking practice on)', not fails and not pg._e, f"question types seen: {json.dumps(kinds)}; problems: {fails[:5]}; page errors: {pg._e[:2]}")
+        await pg._c.close()
+    # E3 follow-up: which off-screen items at 320 px are inside rows meant to scroll sideways
+    pg = await page(b, w=320, h=640); out = {}
+    for name, js in {'map': "QA.fresh('boy');map()", 'shop': "QA.fresh('boy');S.pts=500;shop('top')"}.items():
+        await pg.evaluate(f"()=>{{{js}}}"); await pg.wait_for_timeout(500)
+        out[name] = await pg.evaluate("""()=>{const W=document.documentElement.clientWidth;const r={inScrollRow:0,clipped:0,real:[]};
+          document.querySelectorAll('#app *').forEach(e=>{const q=e.getBoundingClientRect();if(!(q.width>0&&(q.right>W+1||q.left<-1)))return;
+            let a=e.parentElement,why='';while(a&&a.id!=='app'){const cs=getComputedStyle(a);if(/(auto|scroll)/.test(cs.overflowX)){why='scroll';break}if(cs.overflowX==='hidden'||cs.overflow==='hidden'){why='clip';break}a=a.parentElement}
+            if(why==='scroll')r.inScrollRow++;else if(why==='clip')r.clipped++;else r.real.push(e.tagName+'.'+e.className)});return r}""")
+        await pg.screenshot(path=os.path.join(ROOT, 'tests', 'evidence', f'e3_{name}_320.png'), full_page=False)
+    await pg._c.close()
+    real = sum(len(v['real']) for v in out.values())
+    rec(P, 'E3 follow-up at 320 px: off-screen items explained (sideways-scrolling rows or clipped decoration) vs real overflow', real == 0, json.dumps(out) + ' — screenshots tests/evidence/e3_*_320.png for a person to confirm')
+
+PKG = {'a1': a1, 'a2': a2, 'a3': a3, 'a4': a4, 'a5': a5, 'a6': a6}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()

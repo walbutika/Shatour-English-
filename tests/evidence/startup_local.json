@@ -1,0 +1,46 @@
+{
+ "browser": "Chromium 158.0.8127.88",
+ "how": "file:// load, no network, viewport 390x844, CPU slowed with DevTools; 3 runs each",
+ "index_html_bytes": 7802853,
+ "rows": [
+  {
+   "cpu_slowdown": 1,
+   "first_screen_s": [
+    0.65,
+    0.49,
+    0.46
+   ],
+   "median_s": 0.49,
+   "last_run_ms": {
+    "domInteractive": 396,
+    "load": 414
+   }
+  },
+  {
+   "cpu_slowdown": 4,
+   "first_screen_s": [
+    1.84,
+    2.35,
+    2.3
+   ],
+   "median_s": 2.3,
+   "last_run_ms": {
+    "domInteractive": 2171,
+    "load": 2182
+   }
+  },
+  {
+   "cpu_slowdown": 6,
+   "first_screen_s": [
+    3.5,
+    3.26,
+    3.02
+   ],
+   "median_s": 3.26,
+   "last_run_ms": {
+    "domInteractive": 2822,
+    "load": 2832
+   }
+  }
+ ]
+}

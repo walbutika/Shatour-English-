@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 02:07",
+ "when": "2026-12-04 02:37",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -203,7 +203,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "12 requests, all to the game itself; outside hosts: []"
+   "detail": "14 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -243,33 +243,9 @@
   },
   {
    "package": "1A.4",
-   "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 12 after",
-   "status": "FAIL",
-   "detail": "remaining: {\"home\": [\"مبتدئ 2.82\", \"+20 اليوم! 3.42\"], \"map\": [\"طرابلس 2.35\"], \"letter lesson\": [\"A 2.85 (large)\", \"a 2.85 (large)\"], \"finished\": [\"+71 ⭐ 2.35 (large)\"], \"shop\": [\"عادي 2.82\", \"عادي 2.82\", \"عادي 2.82\", \"عادي 2.82\"]}; on pictures or gradients (need a person to judge): 26 text items"
-  },
-  {
-   "package": "1A.4",
-   "test": "Buttons without a spoken label: 11 before, 3 after",
-   "status": "FAIL",
-   "detail": "{\"word quiz\": [\"opt:\", \"opt:\", \"opt:\"]}"
-  },
-  {
-   "package": "1A.4",
-   "test": "Tap targets smaller than 44 px: 35 before, 35 after (recorded; layout changes are Phase 3)",
+   "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 0 after",
    "status": "PASS",
-   "detail": "{\"home\": [\"langB 39x42\"], \"map\": [\"back 42x42\"], \"letter lesson\": [\"back 42x42\", \"s1 95x38\", \"s2 102x38\", \"s3 90x38\"], \"word quiz\": [\"back 42x42\", \"s1 95x38\", \"s2 108x38\"], \"spelling\": [\"back 42x42\", \"s1 95x38\", \"s2 108x38\"], \"shop\": [\"back 42x42\", \"tab  89x36\", \"tab  116x36\", \"tab  116x36\", \"tab on 92x36\"], \"games\": [\"back 42x42\"], \"parents\": [\"back 42x42\", \"say rw 121x38\", \"say rw 130x38\", \"say rw 82x38\", \"say rw 163x38\"]}"
-  },
-  {
-   "package": "1A.4",
-   "test": "Corner guide never covers a button (320, 360, 390 px); it steps aside only where it would",
-   "status": "PASS",
-   "detail": "{\"letter lesson@320\": \"stepped aside\", \"word quiz@320\": \"shown\", \"spelling@320\": \"stepped aside\", \"letter lesson@360\": \"stepped aside\", \"word quiz@360\": \"shown\", \"spelling@360\": \"stepped aside\", \"letter lesson@390\": \"shown\", \"word quiz@390\": \"shown\", \"spelling@390\": \"shown\"}"
-  },
-  {
-   "package": "1A.4",
-   "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 2 after",
-   "status": "FAIL",
-   "detail": "remaining: {\"home\": [\"+20 اليوم! 3.42 [span.dot in hb big]\"], \"finished\": [\"+71 ⭐ 2.35 (large) [b. in stat]\"]}; on pictures or gradients (need a person to judge): 50 text items"
+   "detail": "remaining: {}; on pictures or gradients (need a person to judge): 50 text items"
   },
   {
    "package": "1A.4",
@@ -279,21 +255,21 @@
   },
   {
    "package": "1A.4",
-   "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 0 after",
-   "status": "PASS",
-   "detail": "remaining: {}; on pictures or gradients (need a person to judge): 50 text items"
-  },
-  {
-   "package": "1A.4",
-   "test": "Tap targets smaller than 44 px: 35 before, 0 after (recorded; layout changes are Phase 3)",
+   "test": "Tap targets smaller than 44 px: 35 before, 0 after ",
    "status": "PASS",
    "detail": "{}"
   },
   {
+   "package": "1A.4",
+   "test": "Corner guide never covers a button (320, 360, 390 px); it steps aside only where it would",
+   "status": "PASS",
+   "detail": "{\"letter lesson@320\": \"stepped aside\", \"word quiz@320\": \"shown\", \"spelling@320\": \"stepped aside\", \"letter lesson@360\": \"stepped aside\", \"word quiz@360\": \"shown\", \"spelling@360\": \"stepped aside\", \"letter lesson@390\": \"shown\", \"word quiz@390\": \"shown\", \"spelling@390\": \"shown\"}"
+  },
+  {
    "package": "1A.5",
-   "test": "Game closed after each of the 13 questions in turn: the lesson continues and ends with exactly the same stars as without closing",
-   "status": "FAIL",
-   "detail": "uninterrupted: {'total': 133, 'pts': 133, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: [{\"closedAfter\": 0, \"asked\": false, \"got\": {\"total\": 0, \"pts\": 0, \"les\": null, \"hist\": 0, \"lessonsDone\": 0, \"correct\": 0, \"cur\": true}}]"
+   "test": "Game closed after each of the 12 steps in turn: the lesson continues and ends with exactly the same stars as without closing",
+   "status": "PASS",
+   "detail": "uninterrupted: {'total': 133, 'pts': 133, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
   },
   {
    "package": "1A.5",
@@ -335,7 +311,7 @@
    "package": "1A.5",
    "test": "Interrupted update (a file failed to download): the game keeps running the old complete version",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-9287da46f9e4']"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-8908e05f04a7']"
   },
   {
    "package": "1A.5",
@@ -362,10 +338,28 @@
    "detail": "mandatory release test; needs the installed Android/iOS package (Phase 1B packaging evaluation, Phase 6 release)"
   },
   {
-   "package": "1A.5",
-   "test": "Game closed after each of the 12 steps in turn: the lesson continues and ends with exactly the same stars as without closing",
+   "package": "1A.6",
+   "test": "All 59 lessons play to the end (seed 11, speaking practice on)",
    "status": "PASS",
-   "detail": "uninterrupted: {'total': 133, 'pts': 133, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
+   "detail": "question types seen: {\"aL\": 26, \"aS\": 32, \"aP\": 10, \"aF\": 30, \"match\": 57, \"mpI\": 2, \"mp\": 10, \"learn\": 104, \"say\": 52, \"pic\": 68, \"word\": 77, \"listen\": 90, \"cI\": 6, \"cv\": 12, \"sb\": 51, \"spell\": 96, \"sI\": 24, \"sl\": 36, \"sr\": 24}; problems: []; page errors: []"
+  },
+  {
+   "package": "1A.6",
+   "test": "All 59 lessons play to the end (seed 222, speaking practice on)",
+   "status": "PASS",
+   "detail": "question types seen: {\"aL\": 26, \"aS\": 32, \"aP\": 10, \"aF\": 30, \"match\": 57, \"mpI\": 2, \"mp\": 10, \"learn\": 104, \"pic\": 68, \"say\": 52, \"word\": 77, \"listen\": 90, \"cI\": 6, \"cv\": 12, \"sb\": 51, \"spell\": 96, \"sI\": 24, \"sl\": 36, \"sr\": 24}; problems: []; page errors: []"
+  },
+  {
+   "package": "1A.6",
+   "test": "All 59 lessons play to the end (seed 3333, speaking practice on)",
+   "status": "PASS",
+   "detail": "question types seen: {\"aL\": 26, \"aS\": 32, \"aP\": 10, \"aF\": 30, \"match\": 57, \"mpI\": 2, \"mp\": 10, \"learn\": 104, \"pic\": 68, \"say\": 52, \"word\": 77, \"listen\": 90, \"cI\": 6, \"cv\": 12, \"sb\": 51, \"spell\": 96, \"sI\": 24, \"sl\": 36, \"sr\": 24}; problems: []; page errors: []"
+  },
+  {
+   "package": "1A.6",
+   "test": "E3 follow-up at 320 px: off-screen items explained (sideways-scrolling rows or clipped decoration) vs real overflow",
+   "status": "PASS",
+   "detail": "{\"map\": {\"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"shop\": {\"inScrollRow\": 12, \"clipped\": 224, \"real\": []}} — screenshots tests/evidence/e3_*_320.png for a person to confirm"
   }
  ]
 }

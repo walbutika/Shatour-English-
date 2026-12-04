@@ -42,7 +42,7 @@ async def game(b, w=390, h=844, url=URL):
 async def e1(b):
     pg = await game(b)
     r = await pg.evaluate("""()=>{QA.fresh('boy');S.pts=50;save();const o=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('QuotaExceededError','QuotaExceededError')};
-      S.pts=999;save();addPts(5);const warned=[...document.querySelectorAll('.modal,.toast,.bubble.on')].map(e=>e.innerText).join('|');Storage.prototype.setItem=o;
+      S.pts=999;save();addPts(5);const warned=[...document.querySelectorAll('.modal,.toast,.bubble.on,#saveWarn')].map(e=>e.innerText).join('|');Storage.prototype.setItem=o;
       return {inMemory:S.pts,onDisk:JSON.parse(localStorage.getItem(SK)).pts,warningShown:warned.length>0,warningText:warned.slice(0,80)}}""")
     rec('E1', 'Saving while storage is full: progress is lost with no warning', 'CONFIRMED' if not r['warningShown'] and r['onDisk'] != r['inMemory'] else 'NOT SEEN', r)
     await pg._c.close()
@@ -82,8 +82,8 @@ async def e4(b):
         await pg.evaluate("()=>QA.act(true)"); await pg.wait_for_timeout(1400)
     before = await pg.evaluate("()=>({step:LS.i,of:LS.q.length,pts:S.pts})")
     await pg.reload(); await pg.wait_for_function('typeof S!=="undefined"'); await pg.wait_for_timeout(1500)
-    after = await pg.evaluate("()=>({screen:document.getElementById('app').innerText.slice(0,40),pts:S.pts,lessonResumable:typeof LS!=='undefined'&&!!LS&&LS.i>0})")
-    rec('E4', 'Closing the game mid-lesson: stars kept, lesson position lost (restarts from the start)', 'CONFIRMED' if after['pts'] >= before['pts'] and not after['lessonResumable'] else 'DIFFERENT', {'before': before, 'after': after})
+    after = await pg.evaluate("()=>({screen:document.getElementById('app').innerText.slice(0,40),pts:S.pts,lessonResumable:(typeof LS!=='undefined'&&!!LS&&LS.i>0)||!!document.getElementById('rsGo')})")
+    rec('E4', 'Closing the game mid-lesson: stars kept, lesson position lost (restarts from the start)', 'CONFIRMED' if after['pts'] >= before['pts'] and not after['lessonResumable'] else 'NOT SEEN', {'before': before, 'after': after})
     await pg._c.close()
 
 async def e5(b):
@@ -168,5 +168,6 @@ async def main():
             except Exception as ex: rec(t.__name__.upper(), 'harness error', 'ERROR', str(ex)[:300])
         ver = b.version; await b.close()
     os.makedirs(os.path.join(ROOT, 'tests', 'evidence'), exist_ok=True)
-    json.dump({'when': time.strftime('%Y-%m-%d %H:%M'), 'browser': 'Chromium ' + ver + ' headless', 'seed': SEED, 'results': OUT}, open(os.path.join(ROOT, 'tests', 'evidence', 'evidence.json'), 'w'), indent=1, ensure_ascii=False)
+    OUTF = os.environ.get('OUTFILE', 'evidence.json')
+    json.dump({'when': time.strftime('%Y-%m-%d %H:%M'), 'browser': 'Chromium ' + ver + ' headless', 'seed': SEED, 'results': OUT}, open(os.path.join(ROOT, 'tests', 'evidence', OUTF), 'w'), indent=1, ensure_ascii=False)
 asyncio.run(main())

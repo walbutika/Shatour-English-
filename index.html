@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شطور إنجليزي</title>
 <style>/* fonts bundled with the game (SIL Open Font License, see fonts/OFL-*.txt) — no outside requests */
-@font-face{font-family:'Fredoka';src:url(fonts/fredoka.woff) format('woff');font-weight:500 700;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(fonts/fredoka-500.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(fonts/fredoka-600.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(fonts/fredoka-700.woff) format('woff');font-weight:700 900;font-display:swap}
 @font-face{font-family:'Tajawal';src:url(fonts/tajawal-500.woff) format('woff');font-weight:500;font-display:swap}
 @font-face{font-family:'Tajawal';src:url(fonts/tajawal-700.woff) format('woff');font-weight:600 700;font-display:swap}
 @font-face{font-family:'Tajawal';src:url(fonts/tajawal-800.woff) format('woff');font-weight:800 900;font-display:swap}</style>
@@ -1952,6 +1954,8 @@ let a11yQ=0;const a11yRun=()=>{if(a11yQ)return;a11yQ=requestAnimationFrame(()=>{
 new MutationObserver(a11yRun).observe(document.body,{childList:true,subtree:true});addEventListener('resize',a11yRun);addEventListener('scroll',a11yRun,{passive:true});
 
 /* ================= START ================= */
+/* load the bundled fonts up front so the first screen never shows a stand-in font */
+try{['500','600','700'].forEach(w=>document.fonts.load(w+' 20px Fredoka','a'));['500','700','800'].forEach(w=>document.fonts.load(w+' 20px Tajawal','ب'))}catch(e){}
 loadArt().then(()=>{
 if(famHash()){}else if((!S.g||!S.name||!S.look)&&FR)remote();else
 if(!S.g||!S.name||!S.look)onboard();else{

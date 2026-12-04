@@ -4,7 +4,7 @@ The game no longer loads fonts from Google's servers. These files are bundled so
 
 | File | Font | Weights | Characters kept |
 | --- | --- | --- | --- |
-| fredoka.woff | Fredoka (variable) | 500–700, width 100 | Latin (U+0020–007E, U+00A0–00FF, common punctuation) |
+| fredoka-500.woff, fredoka-600.woff, fredoka-700.woff | Fredoka (fixed instances of the variable font) | 500, 600, 700 at width 100 | Latin (U+0020–007E, U+00A0–00FF, common punctuation) |
 | tajawal-500.woff, tajawal-700.woff, tajawal-800.woff | Tajawal | 500, 700, 800 | Arabic (U+0600–06FF, U+0750–077F, presentation forms) plus the Latin set |
 
 Source: github.com/google/fonts at commit ea38d57 (folders ofl/fredoka and ofl/tajawal). The files were subset and converted to WOFF with fontTools 4.67; see tests/README.md.
