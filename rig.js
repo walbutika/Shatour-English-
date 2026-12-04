@@ -1,13 +1,13 @@
 /* ---- arm rig: split each arm picture at the elbow so the forearm can bend; extra hand pictures ---- */
 const HANDS={fist:{src:'hands/fist.webp',w:66,r:154/145,ax:.46,ay:.04},thumb:{src:'hands/thumb.webp',w:80,r:220/189,ax:.04,ay:.80},clap:{src:'hands/clap.webp',w:92,r:220/168}};
 const AGEO={};
-function armGeo(rec,side){const k=rec[0]+side;if(AGEO[k])return AGEO[k];const W=rec[3],H=rec[4];let e=[side==='L'?.48*W:.52*W,.45*H],w=[side==='L'?.3*W:.7*W,.66*H],col='#f3a571';
+function armGeo(rec,side){const k=rec[0]+side;if(AGEO[k])return AGEO[k];const ready=!!AIMG[rec[0]];const W=rec[3],H=rec[4];let e=[side==='L'?.48*W:.52*W,.45*H],w=[side==='L'?.3*W:.7*W,.66*H],col='#f3a571';
  const im=AIMG[rec[0]];if(im){try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data,sx=W/im.width,sy=H/im.height;
   const ctr=fr=>{const y=Math.round(im.height*fr);let a=-1,b=-1;for(let i=0;i<im.width;i++){if(d[(y*im.width+i)*4+3]>60){if(a<0)a=i;b=i}}return a<0?null:[(a+b)/2,y]};
   const E=ctr(.45),Wr=ctr(.66);if(E)e=[E[0]*sx,E[1]*sy];if(Wr)w=[Wr[0]*sx,Wr[1]*sy];
   const E2=ctr(.45);if(E2){const p=(Math.round(E2[1])*im.width+Math.round(E2[0]))*4;col=`rgb(${d[p]},${d[p+1]},${d[p+2]})`}}catch(err){}}
  const ex=rec[1]+e[0],ey=rec[2]+e[1],wx=rec[1]+w[0],wy=rec[2]+w[1],dx=wx-ex,dy=wy-ey;
- return AGEO[k]={ex,ey,wx,wy,ang:Math.atan2(-dx,dy)*180/Math.PI,dir:Math.atan2(dy,dx)*180/Math.PI,wid:Math.abs(rec[3])*.42,col}}
+ const g={ex,ey,wx,wy,ang:Math.atan2(-dx,dy)*180/Math.PI,dir:Math.atan2(dy,dx)*180/Math.PI,wid:Math.abs(rec[3])*.42,col};if(ready)AGEO[k]=g;return g} /* measured geometry is kept only once the picture is decoded */
 
 /* ---- forearm+hand pose pictures (thumbs-up, clap), joined to Shatour's own upper arm at the elbow ---- */
 const FK={pt:.8,pc:.8};

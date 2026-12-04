@@ -24,12 +24,18 @@ self.addEventListener('message',e=>{if(e.data==='activate-now')self.skipWaiting(
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
  e.respondWith(caches.open(C).then(c=>(r.mode==='navigate'?c.match('index.html'):c.match(r,{ignoreSearch:true})).then(m=>m||fetch(r))))});
 """
+def files():
+    a = []
+    for d, _, fs in os.walk(os.path.join(ROOT, 'assets')):
+        a += [os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/') for f in fs if not (d == os.path.join(ROOT, 'assets') and f == 'manifest.json')]
+    return FILES + sorted(a)
+
 def build():
     h = hashlib.sha256(); h.update(TEMPLATE.encode())
-    for f in FILES:
+    for f in files():
         h.update(f.encode()); h.update(open(os.path.join(ROOT, f), 'rb').read())
     v = h.hexdigest()[:12]
-    return v, TEMPLATE.replace('__V__', v).replace('__F__', json.dumps(['./'] + FILES))
+    return v, TEMPLATE.replace('__V__', v).replace('__F__', json.dumps(['./'] + files()))
 if __name__ == '__main__':
     v, txt = build(); path = os.path.join(ROOT, 'sw.js')
     cur = open(path).read() if os.path.exists(path) else ''
