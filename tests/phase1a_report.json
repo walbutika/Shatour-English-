@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 18:09",
+ "when": "2026-12-04 20:30",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -77,7 +77,7 @@
    "package": "1A.1",
    "test": "Storage full: child is warned at once, progress stays in memory",
    "status": "PASS",
-   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (05:58 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (08:18 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
   },
   {
    "package": "1A.1",
@@ -153,15 +153,15 @@
   },
   {
    "package": "1A.2",
-   "test": "5 wrong PINs lock the gate for 1 minute; the lock survives closing the game; the next wrong try locks for 2 minutes",
+   "test": "5 wrong PINs: wait 1 minute; the wait survives closing the game; each further wrong PIN: wait 5 minutes",
    "status": "PASS",
-   "detail": "{'locked': True, 'keys': 0, 'left': 60} after reload {'locked': True, 'left': 58} next {'locked': True, 'left': 120}"
+   "detail": "{'locked': True, 'keys': 0, 'left': 60} after reload {'locked': True, 'left': 58} next {'locked': True, 'left': 300}"
   },
   {
    "package": "1A.2",
-   "test": "First visit with no PIN: an adult question, then a PIN must be chosen before the parents page opens",
+   "test": "First visit with no PIN: no maths question; a grown-up chooses a 4-digit PIN (with an explanation), then the parents page opens",
    "status": "PASS",
-   "detail": "question: 'سؤال للكبار: قدّاش ثمنطاش ضرب تسعة؟'; {'pin': '1357', 'dash': True}"
+   "detail": "explanation: 'اختاروا 4 أرقام تتفكّروها وما يعرفهاش الطفل. الرقم هذا يحمي صفحة الوالدين والمشاركة والوات'; {'pin': '1357', 'dash': True}"
   },
   {
    "package": "1A.2",
@@ -171,9 +171,9 @@
   },
   {
    "package": "1A.2",
-   "test": "Forgot PIN: two adult questions, a new PIN, progress untouched",
+   "test": "Forgot PIN: a grown-up asks for a new PIN, can choose it 30 minutes later; backing out keeps the old PIN; progress untouched",
    "status": "PASS",
-   "detail": "{\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true}"
+   "detail": "just asked: {'newBtn': False, 'left': 30}; after backing out PIN is 1357; {\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true, \"rr\": 0}"
   },
   {
    "package": "1A.2/N6",
@@ -203,7 +203,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "307 requests, all to the game itself; outside hosts: []"
+   "detail": "304 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -304,14 +304,14 @@
   {
    "package": "1A.5",
    "test": "sw.js version matches the game files (a forgotten version change fails the tests)",
-   "status": "PASS",
-   "detail": "sw.js up to date"
+   "status": "FAIL",
+   "detail": "sw.js OUT OF DATE: run python3 tools/build_sw.py"
   },
   {
    "package": "1A.5",
    "test": "Interrupted update (a file failed to download): the game keeps running the old complete version",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-879fc8cd3752']"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-999d730d9566']"
   },
   {
    "package": "1A.5",
@@ -365,7 +365,7 @@
    "package": "1A-fix",
    "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
    "status": "PASS",
-   "detail": "banner: '✅ محفوظ: ⭐ 130 (06:08 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 4\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (08:29 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 4\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
   },
   {
    "package": "1A-fix",
@@ -375,9 +375,9 @@
   },
   {
    "package": "1A-fix",
-   "test": "Wrong answers in \"Forgot PIN\" count towards the lock-out; the lock survives a restart and the PIN is unchanged",
+   "test": "A new-PIN request cannot be finished early, even after closing the game; the PIN stays the same meanwhile",
    "status": "PASS",
-   "detail": "{'lock': True, 'left': 60} after restart {'lock': True, 'pin': '4821'}"
+   "detail": "{\"newBtn\": false, \"waitMin\": 30, \"pin\": \"4821\", \"canSkip\": false}"
   },
   {
    "package": "1A-fix",
@@ -387,9 +387,9 @@
   },
   {
    "package": "1A-fix",
-   "test": "Every first-time route (7) asks the adult question; the parents routes then require a PIN",
+   "test": "With no PIN, every protected route (7) first asks a grown-up to choose a PIN; nothing opens before that; no maths",
    "status": "PASS",
-   "detail": "{\"parents button\": \"adult question -> must choose a PIN\", \"tutorial goal button\": \"adult question -> must choose a PIN\", \"direct call to parents page\": \"adult question -> must choose a PIN\", \"home share card\": \"adult question -> continues\", \"send report\": \"adult question -> continues\", \"new phone: I am a parent\": \"adult question -> continues\", \"emergency backup\": \"adult question -> continues\"}"
+   "detail": "{\"parents button\": \"choose a PIN first -> continues\", \"tutorial goal button\": \"choose a PIN first -> continues\", \"direct call to parents page\": \"choose a PIN first -> continues\", \"home share card\": \"choose a PIN first -> continues\", \"send report\": \"choose a PIN first -> continues\", \"new phone: I am a parent\": \"choose a PIN first -> continues\", \"emergency backup\": \"choose a PIN first -> continues\"}"
   },
   {
    "package": "1A-fix",

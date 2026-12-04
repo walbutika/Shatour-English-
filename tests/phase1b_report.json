@@ -1,12 +1,12 @@
 {
- "when": "2026-12-04 18:48",
+ "when": "2026-12-04 20:30",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
    "package": "1B.1",
    "test": "All 434 pictures are separate files, byte-identical to the originals, and every reference in the game points at one",
    "status": "PASS",
-   "detail": "index.html 0.32 MB (was 7.6 MB), embedded pictures left: 0, checksum mismatches: 0, missing references: []"
+   "detail": "index.html 0.33 MB (was 7.6 MB), embedded pictures left: 0, checksum mismatches: 0, missing references: []"
   },
   {
    "package": "1B.1",
@@ -24,7 +24,7 @@
    "package": "1B.1",
    "test": "Web: data loaded before the first usable screen is at most 1.5 MB",
    "status": "PASS",
-   "detail": "817 KB in 39 files (was 7,594 KB in one file)"
+   "detail": "753 KB in 38 files (was 7,594 KB in one file)"
   },
   {
    "package": "1B.1",
