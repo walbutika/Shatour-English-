@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 16:32",
+ "when": "2026-12-04 18:13",
  "browser": "Chromium 158.0.8127.88 headless (Linux)",
  "results": [
   {
@@ -12,7 +12,7 @@
    "category": "startup",
    "test": "Startup size and memory (measured)",
    "status": "PASS",
-   "detail": "index.html 7.4 MB, 284 embedded pictures, JS heap 22 MB, local load 1.3s (local disk, no network)"
+   "detail": "index.html 0.3 MB, 284 embedded pictures, JS heap 10 MB, local load 1.2s (local disk, no network)"
   },
   {
    "category": "lessons",

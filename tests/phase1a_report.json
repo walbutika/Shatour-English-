@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 16:37",
+ "when": "2026-12-04 18:09",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -77,7 +77,7 @@
    "package": "1A.1",
    "test": "Storage full: child is warned at once, progress stays in memory",
    "status": "PASS",
-   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (04:16 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (05:58 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
   },
   {
    "package": "1A.1",
@@ -152,6 +152,48 @@
    "detail": "gates open: 1"
   },
   {
+   "package": "1A.2",
+   "test": "5 wrong PINs lock the gate for 1 minute; the lock survives closing the game; the next wrong try locks for 2 minutes",
+   "status": "PASS",
+   "detail": "{'locked': True, 'keys': 0, 'left': 60} after reload {'locked': True, 'left': 58} next {'locked': True, 'left': 120}"
+  },
+  {
+   "package": "1A.2",
+   "test": "First visit with no PIN: an adult question, then a PIN must be chosen before the parents page opens",
+   "status": "PASS",
+   "detail": "question: 'سؤال للكبار: قدّاش ثمنطاش ضرب تسعة؟'; {'pin': '1357', 'dash': True}"
+  },
+  {
+   "package": "1A.2",
+   "test": "Leaving the parents page locks it again; 2 minutes idle closes it",
+   "status": "PASS",
+   "detail": "after home: {'gate': True, 'dash': False}; after idle: {'dash': False, 'open': False}"
+  },
+  {
+   "package": "1A.2",
+   "test": "Forgot PIN: two adult questions, a new PIN, progress untouched",
+   "status": "PASS",
+   "detail": "{\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true}"
+  },
+  {
+   "package": "1A.2/N6",
+   "test": "Family messages are checked: only well-formed, unused messages carrying this family's check code change anything (the check code proves the sender had the family invite, not who they are)",
+   "status": "PASS",
+   "detail": "{\"goodGoal\": {\"parsed\": true, \"ok\": true}, \"numberIsScript\": {\"parsed\": false, \"ok\": null}, \"textHasTags\": {\"parsed\": false, \"ok\": null}, \"unknownType\": {\"parsed\": false, \"ok\": null}, \"protoKey\": {\"parsed\": false, \"ok\": null}, \"huge\": {\"parsed\": false, \"ok\": null}, \"notJson\": {\"parsed\": false, \"ok\": null}, \"deep\": {\"parsed\": false, \"ok\": null}, \"wrongFamily\": {\"parsed\": true, \"ok\": false}, \"replay\": {\"parsed\": true, \"ok\": false}, \"goals\": [\"gx\"], \"xss\": false}"
+  },
+  {
+   "package": "1A.2/N6",
+   "test": "A family link never applies by itself; removing a person or changing the report number needs the parent gate",
+   "status": "PASS",
+   "detail": "opened: {'gate': False, 'removed': False}; tapped Open: {'gate': True, 'removed': False}; after PIN: {'removed': True}; number change: {'gate': True, 'aph': '0912345678'}"
+  },
+  {
+   "package": "1A.2/N6",
+   "test": "Opening a family link shows it for confirmation; nothing changes until someone taps Open",
+   "status": "PASS",
+   "detail": "{\"inbox\": true, \"applied\": false, \"hash\": \"\"}"
+  },
+  {
    "package": "1A.3",
    "test": "Fonts load from the game itself with the internet blocked",
    "status": "PASS",
@@ -161,7 +203,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "14 requests, all to the game itself; outside hosts: []"
+   "detail": "307 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -269,7 +311,7 @@
    "package": "1A.5",
    "test": "Interrupted update (a file failed to download): the game keeps running the old complete version",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-49d3e2c3f8c9']"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-879fc8cd3752']"
   },
   {
    "package": "1A.5",
@@ -323,7 +365,7 @@
    "package": "1A-fix",
    "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
    "status": "PASS",
-   "detail": "banner: '✅ محفوظ: ⭐ 130 (04:27 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 4\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (06:08 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 4\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
   },
   {
    "package": "1A-fix",
@@ -384,48 +426,6 @@
    "test": "R2: the game asks the browser to protect its storage and tells the parent the answer; backups remain the safety net",
    "status": "PASS",
    "detail": "{\"asked\": 1, \"line\": \"💾 حماية التخزين: المتصفح ما وافقش — اعملوا نسخة احتياطية بشكل دوري\"}"
-  },
-  {
-   "package": "1A.2",
-   "test": "5 wrong PINs lock the gate for 1 minute; the lock survives closing the game; the next wrong try locks for 2 minutes",
-   "status": "PASS",
-   "detail": "{'locked': True, 'keys': 0, 'left': 60} after reload {'locked': True, 'left': 58} next {'locked': True, 'left': 120}"
-  },
-  {
-   "package": "1A.2",
-   "test": "First visit with no PIN: an adult question, then a PIN must be chosen before the parents page opens",
-   "status": "PASS",
-   "detail": "question: 'سؤال للكبار: قدّاش ثمنطاش ضرب تسعة؟'; {'pin': '1357', 'dash': True}"
-  },
-  {
-   "package": "1A.2",
-   "test": "Leaving the parents page locks it again; 2 minutes idle closes it",
-   "status": "PASS",
-   "detail": "after home: {'gate': True, 'dash': False}; after idle: {'dash': False, 'open': False}"
-  },
-  {
-   "package": "1A.2",
-   "test": "Forgot PIN: two adult questions, a new PIN, progress untouched",
-   "status": "PASS",
-   "detail": "{\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true}"
-  },
-  {
-   "package": "1A.2/N6",
-   "test": "Family messages are checked: only well-formed, unused messages carrying this family's check code change anything (the check code proves the sender had the family invite, not who they are)",
-   "status": "PASS",
-   "detail": "{\"goodGoal\": {\"parsed\": true, \"ok\": true}, \"numberIsScript\": {\"parsed\": false, \"ok\": null}, \"textHasTags\": {\"parsed\": false, \"ok\": null}, \"unknownType\": {\"parsed\": false, \"ok\": null}, \"protoKey\": {\"parsed\": false, \"ok\": null}, \"huge\": {\"parsed\": false, \"ok\": null}, \"notJson\": {\"parsed\": false, \"ok\": null}, \"deep\": {\"parsed\": false, \"ok\": null}, \"wrongFamily\": {\"parsed\": true, \"ok\": false}, \"replay\": {\"parsed\": true, \"ok\": false}, \"goals\": [\"gx\"], \"xss\": false}"
-  },
-  {
-   "package": "1A.2/N6",
-   "test": "A family link never applies by itself; removing a person or changing the report number needs the parent gate",
-   "status": "PASS",
-   "detail": "opened: {'gate': False, 'removed': False}; tapped Open: {'gate': True, 'removed': False}; after PIN: {'removed': True}; number change: {'gate': True, 'aph': '0912345678'}"
-  },
-  {
-   "package": "1A.2/N6",
-   "test": "Opening a family link shows it for confirmation; nothing changes until someone taps Open",
-   "status": "PASS",
-   "detail": "{\"inbox\": true, \"applied\": false, \"hash\": \"\"}"
   }
  ]
 }

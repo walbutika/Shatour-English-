@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 17:26",
+ "when": "2026-12-04 18:14",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
@@ -24,7 +24,7 @@
    "package": "1B.1",
    "test": "Web: data loaded before the first usable screen is at most 1.5 MB",
    "status": "PASS",
-   "detail": "886 KB in 42 files (was 7,594 KB in one file)"
+   "detail": "844 KB in 42 files (was 7,594 KB in one file)"
   },
   {
    "package": "1B.1",
@@ -37,6 +37,126 @@
    "test": "Picture formats: already compact WebP at sensible sizes; re-encoding was tested and rejected",
    "status": "PASS",
    "detail": "re-encoding at WebP quality 85 made word pictures 4% and backgrounds 17% LARGER with visible loss (PSNR 34-39 dB), so the original files are kept byte-for-byte"
+  },
+  {
+   "package": "1B.2",
+   "test": "Inside the app every save is copied to the app's own store (Preferences)",
+   "status": "PASS",
+   "detail": "web view copy and app copy identical"
+  },
+  {
+   "package": "1B.2",
+   "test": "25 quick saves: app-store writes never overlap, never go backwards, and end with the newest save",
+   "status": "PASS",
+   "detail": "2 writes for 25 saves, last write = save #28, newest = #28"
+  },
+  {
+   "package": "1B.2",
+   "test": "The phone clears the web view's storage: progress is restored from the app store at the next start",
+   "status": "PASS",
+   "detail": "before 105 stars, after {\"pts\": 105, \"name\": \"Adam\", \"home\": true}"
+  },
+  {
+   "package": "1B.2",
+   "test": "Two different copies at start: the newer save (higher write counter) wins, and the other is kept as a recovery copy",
+   "status": "PASS",
+   "detail": "{\"pts\": 777, \"seq\": 901, \"rec\": [\"web view copy replaced by the app copy\"]}"
+  },
+  {
+   "package": "1B.2",
+   "test": "If the app was closed before its store caught up, the newer web-view save wins and is copied back",
+   "status": "PASS",
+   "detail": "{\"pts\": 999, \"app\": 999}"
+  },
+  {
+   "package": "1B.2",
+   "test": "Two failed writes to the app store, then a normal one: the app store still ends with the newest save",
+   "status": "PASS",
+   "detail": "{\"web\": 6004, \"app\": 6004, \"errors\": 2}"
+  },
+  {
+   "package": "1B.2",
+   "test": "App update with a save from an older version: loads from the app store, upgraded, nothing lost",
+   "status": "PASS",
+   "detail": "{\"pts\": 162, \"total\": 282, \"lessons\": {\"animals0\": 3, \"food0\": 3, \"colors0\": 3, \"family0\": 3}, \"sv\": 3, \"rep\": [], \"goal\": 100}"
+  },
+  {
+   "package": "1B.2",
+   "test": "Unfinished lesson is still offered after the phone wipes the web view",
+   "status": "PASS",
+   "detail": "stopped at step 4; after restart {'offered': True, 'i': 4}"
+  },
+  {
+   "package": "1B.2",
+   "test": "PIN lock-out survives the phone wiping the web view (kept in the app store)",
+   "status": "PASS",
+   "detail": "locked after restart: True"
+  },
+  {
+   "package": "1B.2",
+   "test": "Inside the app the web offline copy (service worker) is never started, and the microphone is never used",
+   "status": "PASS",
+   "detail": "bridge calls: []"
+  },
+  {
+   "package": "1B.2",
+   "test": "App speech uses the installed OFFLINE English voice, never the network one; normal and slow speeds; the promise ends when speech ends",
+   "status": "PASS",
+   "detail": "voices offered: network en-US (index 0), offline en-GB (index 1); chose 1; normal rate 0.89, slow 0.55; finished after 41 ms"
+  },
+  {
+   "package": "1B.2",
+   "test": "A new word interrupts the one playing: the first ends as \"interrupted\", the second plays",
+   "status": "PASS",
+   "detail": "{\"first\": {\"ok\": false, \"how\": \"native\", \"interrupted\": true}, \"second\": {\"ok\": true, \"how\": \"native\"}, \"stops\": 2}"
+  },
+  {
+   "package": "1B.2",
+   "test": "A speech-engine error is reported, not thrown, and the game carries on",
+   "status": "PASS",
+   "detail": "{\"ok\": false, \"how\": \"native\", \"error\": \"tts engine error\"}"
+  },
+  {
+   "package": "1B.2",
+   "test": "Only a network voice on the phone: the app does NOT use it, says so on the parents page and in lessons, and lessons still work",
+   "status": "PASS",
+   "detail": "status online; spoke: False; parents page: '🔊 النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️'; lesson notice: '🔇 نطق الكلمات ما يخدمش في هذي الشاشة\\nما فيش صوت إنجليزي يخدم بدون نت ف'"
+  },
+  {
+   "package": "1B.2",
+   "test": "Bundled recordings (Phase 2) are used first when present, for normal and slow speed; other words fall back to the phone voice",
+   "status": "PASS",
+   "detail": "{\"a\": {\"ok\": true, \"how\": \"clip\"}, \"s\": {\"ok\": true, \"how\": \"clip\"}, \"t\": {\"ok\": true, \"how\": \"native\"}, \"ttsCalls\": [\"banana\"]}"
+  },
+  {
+   "package": "1B.2",
+   "test": "Share card inside the app: PIN, preview, then the phone's own share sheet with the picture",
+   "status": "PASS",
+   "detail": "[[\"writeFile\", \"shatour-card.png\"], [\"share\", [\"file:///cache/shatour-card.png\"]]]"
+  },
+  {
+   "package": "1B.2",
+   "test": "Android back button: closes an open window first, leaves a lesson the same way as the in-game button, and on home sends the app to the background",
+   "status": "PASS",
+   "detail": "window open 1 -> 0; in lesson -> {'lesson': False, 'modal': 0}; on home minimised: True"
+  },
+  {
+   "package": "1B.2",
+   "test": "App paused (home button, call): progress is saved",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "package": "1B.2",
+   "test": "App files = website files (one codebase); no service worker, no remote website address, no live-reload server in the app configuration",
+   "status": "PASS",
+   "detail": "www/ ready: 457 files, version test (abc1234), no service worker, no remote code; config: appId ly.jawna.shatour.dev, webDir www"
+  },
+  {
+   "package": "1B.2",
+   "test": "Real Android device: install, airplane-mode first launch, startup time, save and update",
+   "status": "NOT YET TESTABLE",
+   "detail": "needs the APK from GitHub Actions on the Samsung S25 Ultra (device script); everything above is a simulation in desktop Chromium"
   }
  ]
 }
