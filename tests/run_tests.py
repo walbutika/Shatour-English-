@@ -227,8 +227,9 @@ async def t_audio(b):
     pg = await page(b, speech=True)
     r = await pg.evaluate("""async()=>{QA.fresh('boy');const real=window.speechSynthesis;Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true});
       let err='';try{lesson(TOPICS.findIndex(t=>t.id==='food'),0);for(let i=0;i<4;i++){QA.act(true);await new Promise(r=>setTimeout(r,2500))}}catch(e){err=String(e)}
-      return {err,progressed:LS.i>0,msg:!!document.getElementById('nvMsg')}}""")
-    rec('audio', 'Lessons keep working when the phone has no voice engine (and say so)', 'PASS' if not r['err'] and r['progressed'] and r['msg'] else 'FAIL', json.dumps(r))
+      return {err,progressed:LS.i>0,msg:!!document.getElementById('nvMsg'),clips:Object.keys(AUDIO.clips).length}}""")
+    # since 4 Dec 2026 the game has its own recorded voice: with no phone voice engine there is nothing to warn about
+    rec('audio', 'Lessons keep working when the phone has no voice engine, using the built-in recorded voice (no warning needed)', 'PASS' if not r['err'] and r['progressed'] and not r['msg'] and r['clips'] >= 336 else 'FAIL', json.dumps(r))
     await pg._ctx.close()
     pg = await page(b, speech=True)
     r = await pg.evaluate("""async()=>{QA.fresh('boy');speechSynthesis.speak=()=>{throw new Error('boom')};let err='';try{speak('apple');lesson(TOPICS.findIndex(t=>t.id==='food'),0);QA.act(true)}catch(e){err=String(e)}return {err}}""")
