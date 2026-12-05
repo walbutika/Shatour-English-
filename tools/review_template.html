@@ -33,14 +33,14 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <div class="bar"><div class="tabs" id="tabs"></div>
 <select id="show" aria-label="Show"><option value="all">Show all</option><option value="todo">Not reviewed yet</option><option value="mine">My recordings</option><option value="noted">With notes</option></select>
 <input id="q" type="search" placeholder="Search a word…" aria-label="Search">
-<button id="dl">⬇ Download my work</button><div id="stat" aria-live="polite"></div></div>
+<button id="dl">⬇ Download my work</button><button id="sh" hidden>📤 Send my work</button><div id="stat" aria-live="polite"></div></div>
 <main><div id="msg" role="status"></div>
 <details><summary>How to record well (please read once)</summary><ul>
-<li>Use a quiet room, phone or laptop microphone 15–20 cm from your mouth. The first time, the browser asks to use the microphone: allow it.</li>
+<li>Works on iPhone (Safari), Android and computers. Use a quiet room, phone or laptop microphone 15–20 cm from your mouth. The first time, the browser asks to use the microphone: allow it.</li>
 <li>Press ● Record, wait half a second, say it once clearly, then press ■ Stop. Listen with ▶ Mine. Not happy? Record again — it replaces your last take.</li>
 <li>Letter sounds: say the pure sound, short for b, c, d, g, k, p, t (no "uh"), long for a, e, i, o, u, f, m, n, s, v, z.</li>
 <li>Record the normal speed only; the slow version is made from it.</li>
-<li>Your work is saved in this browser on this computer as you go. When finished (or to send part of it), press <b>⬇ Download my work</b> and send the .zip file back.</li>
+<li>Your work is saved on this phone or computer as you go (don't clear Safari's history and website data until you've sent it). When finished (or to send part of it), press <b>📤 Send my work</b> (phone) or <b>⬇ Download my work</b> and send the .zip file back.</li>
 <li>Voice in the game now: __VOICE__.</li></ul></details>
 <div id="list"></div></main>
 <script>
@@ -65,7 +65,7 @@ function play(btn,src){if(playing)playing.classList.remove('playing');if(playing
 let stream=null,mr=null,recId=null,stopT=0;
 const MIME=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
 async function startRec(id,btn){if(mr&&mr.state==='recording'){mr.stop();if(recId===id)return}
- try{if(!stream)stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){msg('The microphone could not be used ('+(e&&e.name||e)+'). Allow the microphone for this file, or use Chrome / Edge. You can also attach a recording with 📎.');return}
+ try{if(!stream)stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){msg('The microphone could not be used ('+(e&&e.name||e)+'). Allow the microphone for this page (on iPhone: Settings → Safari → Microphone → Allow). You can also attach a recording with 📎.');return}
  const chunks=[];mr=new MediaRecorder(stream,MIME?{mimeType:MIME}:undefined);recId=id;btn.classList.add('on');btn.textContent='■ Stop';
  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
  mr.onstop=()=>{clearTimeout(stopT);btn.classList.remove('on');btn.textContent='● Record';recId=null;const type=(mr.mimeType||MIME||'audio/webm').split(';')[0];const blob=new Blob(chunks,{type});
@@ -106,17 +106,21 @@ function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
  const cs=cen.reduce((s,x)=>s+(x.byteLength||x.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
  return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
 const ext=t=>/mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/wav/.test(t)?'wav':/mpeg|mp3/.test(t)?'mp3':/webm/.test(t)?'webm':'audio';
-$('#dl').onclick=async()=>{const enc=new TextEncoder(),files=[];
+async function makeZip(){const enc=new TextEncoder(),files=[];
  for(const r of ROWS){if(rec[r.id])files.push({name:'recordings/'+r.id+'.'+ext(rec[r.id].type),data:new Uint8Array(await rec[r.id].blob.arrayBuffer())})}
  const q2=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
  const csv=['id,kind,text,ok,my recording,note',...ROWS.map(r=>{const m=meta[r.id]||{};return[r.id,r.k,q2(r.t),m.ok?'yes':'',rec[r.id]?'yes':'',q2(m.note)].join(',')})].join('\n');
  files.push({name:'review.csv',data:enc.encode('﻿'+csv)});
  files.push({name:'review.json',data:enc.encode(JSON.stringify({made:new Date().toString(),items:ROWS.map(r=>({id:r.id,ok:!!(meta[r.id]||{}).ok,note:(meta[r.id]||{}).note||'',recording:rec[r.id]?'recordings/'+r.id+'.'+ext(rec[r.id].type):null}))},null,1))});
- const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));const d=new Date();a.download=`Shatour-review-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`;document.body.append(a);a.click();a.remove();
- msg(`Downloaded: ${Object.keys(rec).length} recordings, plus your OK marks and notes. Send this .zip back.`)};
+ const d=new Date();return{blob:zip(files),name:`Shatour-review-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`}}
+$('#dl').onclick=async()=>{const z=await makeZip();const a=document.createElement('a');a.href=URL.createObjectURL(z.blob);a.download=z.name;document.body.append(a);a.click();a.remove();
+ msg(`Downloaded ${z.name}: ${Object.keys(rec).length} recordings, plus your OK marks and notes. Send this .zip back.`)};
+/* iPhone/Android: send the zip straight to WhatsApp or Mail with the share sheet */
+try{const t=new File([new Uint8Array(1)],'t.zip',{type:'application/zip'});if(navigator.canShare&&navigator.canShare({files:[t]}))$('#sh').hidden=false}catch(e){}
+$('#sh').onclick=async()=>{const z=await makeZip();try{await navigator.share({files:[new File([z.blob],z.name,{type:'application/zip'})],title:'Shatour review'})}catch(e){if(e&&e.name!=='AbortError')msg('Sharing did not work; use Download instead.')}};
 /* ---------- start ---------- */
 (async()=>{idb=await open();if(!idb)msg('This browser cannot keep your work after closing. Press "Download my work" before closing the file.');
  Object.assign(rec,await all('rec'));Object.assign(meta,await all('meta'));build();stats();
- if(!window.MediaRecorder)msg('Recording is not available in this browser. Use Chrome or Edge on a computer or Android phone, or attach recordings with 📎.')})();
+ if(!window.MediaRecorder)msg('Recording is not available in this browser. Please update the phone or use another browser, or attach recordings with 📎.')})();
 }
 </script></body></html>

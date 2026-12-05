@@ -67,6 +67,7 @@ Nothing else is generated until you choose a voice and approve the sample.
 ## Letter review (5 Dec 2026)
 - The owner marked A, H, I, K and O. Chosen replacements: H = breathy "hh", K = short "kuh", O = "o" as in "saw"; A and I unchanged. The owner is still not fully happy with the letters.
 - Teacher review file: `python3 tools/make_review_file.py` makes `dist/Shatour-pronunciation-review.html` (one offline file, 5.8 MB): all 336 items with the game's voice, OK tick, note, and recording over any item. Her work comes back as one .zip; `python3 tools/audio_import.py <zip>` puts the recordings into the game (normal + slow) and keeps her notes in `audio/review/`.
+- Because the teacher has only an iPhone (which cannot run a local HTML file), the same page is hosted, with the owner's approval, at https://walbutika.github.io/Shatour-English-/review/ (only `review/` was added to main; noindex; no personal data; recordings stay on her phone until she sends the .zip).
 
 ## 4. After approval
 1. Generate all 672 files in the chosen voice (same workflow, full list).
