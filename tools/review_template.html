@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shatour English – pronunciation review</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1fd,#1b1225);--card:light-dark(#fff,#2a1d38);--ink:light-dark(#2b1d3a,#f2eafb);--mute:light-dark(#6a5a7e,#bcaad0);--line:light-dark(#e6dcf3,#3b2a4e);--pur:#5a2a82;--org:#e2561f;--ok:#1f8a4c}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--pur);color:#fff;padding:20px max(4vw,14px) 14px}h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15}
+header p{margin:6px 0 0;max-width:75ch;opacity:.93}.ar{direction:rtl;text-align:right;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button,.bar select,.bar input{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.bar input{flex:1 1 180px}#dl{background:var(--org);color:#fff;border:0;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button[aria-pressed=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
+#stat{font-size:14px;color:var(--mute);width:100%}
+main{padding:12px max(4vw,14px) 60px;max-width:1100px;margin:0 auto}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.r.mine{border-color:var(--org);box-shadow:inset 4px 0 0 var(--org)}.r.okd{box-shadow:inset 4px 0 0 var(--ok)}
+.t{font-size:19px;font-weight:700;word-break:break-word}.u{font-size:13px;color:var(--mute)}.id{font:12px ui-monospace,monospace;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.ctl button{font:inherit;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:light-dark(#f4eeff,#36254a);color:var(--ink);cursor:pointer;padding:0 10px}
+.ctl .rec{background:#fff0ec;color:#b3261e;border-color:#f3c3b8;font-weight:700}.ctl .rec.on{background:#b3261e;color:#fff;animation:p 1s infinite}
+@keyframes p{50%{opacity:.6}}@media (prefers-reduced-motion:reduce){.ctl .rec.on{animation:none}}
+.ctl button.playing{background:var(--org);color:#fff}
+.low{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.low label{display:flex;gap:6px;align-items:center;min-height:36px;font-size:15px}.low input[type=checkbox]{width:22px;height:22px}
+.low input[type=text]{flex:1 1 220px;font:inherit;font-size:16px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--bg);color:var(--ink)}
+.hide{display:none}#msg{margin:10px 0;padding:10px 12px;border-radius:12px;background:#fff4d6;color:#5a4300;display:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0}summary{font-weight:700;cursor:pointer;min-height:32px}
+@media(max-width:640px){.r{grid-template-columns:1fr}.ctl{justify-content:flex-start}}
+</style></head><body>
+<header><h1>Shatour English – pronunciation review</h1>
+<p>Every letter name, letter sound, word and sentence the game says. Listen to the game's voice (▶ normal, 🐢 slow). If one is wrong, press <b>● Record</b> and say it yourself; your version will replace it in the game. You can also just tick <b>OK</b> or write a note.</p>
+<p class="ar">كل الحروف والأصوات والكلمات والجمل اللي تقولها اللعبة. اسمعي صوت اللعبة، ولو فيه غلط اضغطي ● Record وسجّلي بصوتك، وتسجيلك ياخذ مكانه في اللعبة.</p></header>
+<div class="bar"><div class="tabs" id="tabs"></div>
+<select id="show" aria-label="Show"><option value="all">Show all</option><option value="todo">Not reviewed yet</option><option value="mine">My recordings</option><option value="noted">With notes</option></select>
+<input id="q" type="search" placeholder="Search a word…" aria-label="Search">
+<button id="dl">⬇ Download my work</button><div id="stat" aria-live="polite"></div></div>
+<main><div id="msg" role="status"></div>
+<details><summary>How to record well (please read once)</summary><ul>
+<li>Use a quiet room, phone or laptop microphone 15–20 cm from your mouth. The first time, the browser asks to use the microphone: allow it.</li>
+<li>Press ● Record, wait half a second, say it once clearly, then press ■ Stop. Listen with ▶ Mine. Not happy? Record again — it replaces your last take.</li>
+<li>Letter sounds: say the pure sound, short for b, c, d, g, k, p, t (no "uh"), long for a, e, i, o, u, f, m, n, s, v, z.</li>
+<li>Record the normal speed only; the slow version is made from it.</li>
+<li>Your work is saved in this browser on this computer as you go. When finished (or to send part of it), press <b>⬇ Download my work</b> and send the .zip file back.</li>
+<li>Voice in the game now: __VOICE__.</li></ul></details>
+<div id="list"></div></main>
+<script>
+{
+const ROWS=/*ROWS*/[];
+const AUDIO=/*AUDIO*/{};
+const KINDS=[['all','All'],['letter','Letter names'],['sound','Letter sounds'],['word','Words'],['sentence','Sentences']];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ROWS.forEach(r=>{if(r.k==='phrase')r.k='word'});
+let kind='all',show='all',q='';const rec={},meta={};
+const msg=t=>{const m=$('#msg');m.textContent=t;m.style.display=t?'block':'none'};
+/* ---------- storage: IndexedDB, so work survives closing the file ---------- */
+let idb=null;
+const open=()=>new Promise(res=>{try{const r=indexedDB.open('shatour-review',1);r.onupgradeneeded=()=>{r.result.createObjectStore('rec');r.result.createObjectStore('meta')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const put=(st,k,v)=>{if(!idb)return;try{const tx=idb.transaction(st,'readwrite');v===undefined?tx.objectStore(st).delete(k):tx.objectStore(st).put(v,k)}catch(e){}};
+const all=st=>new Promise(res=>{if(!idb)return res({});const o={};try{const c=idb.transaction(st).objectStore(st).openCursor();c.onsuccess=()=>{const x=c.result;if(x){o[x.key]=x.value;x.continue()}else res(o)};c.onerror=()=>res(o)}catch(e){res(o)}});
+/* ---------- playback ---------- */
+const au=new Audio();let playing=null;const urls={};
+const b64url=k=>{if(urls[k])return urls[k];const b=atob(AUDIO[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return urls[k]=URL.createObjectURL(new Blob([a],{type:'audio/mp4'}))};
+function play(btn,src){if(playing)playing.classList.remove('playing');if(playing===btn){au.pause();playing=null;return}playing=btn;btn.classList.add('playing');au.src=src;au.onended=()=>{btn.classList.remove('playing');playing=null};au.play().catch(()=>{btn.classList.remove('playing');playing=null})}
+/* ---------- recording ---------- */
+let stream=null,mr=null,recId=null,stopT=0;
+const MIME=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+async function startRec(id,btn){if(mr&&mr.state==='recording'){mr.stop();if(recId===id)return}
+ try{if(!stream)stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){msg('The microphone could not be used ('+(e&&e.name||e)+'). Allow the microphone for this file, or use Chrome / Edge. You can also attach a recording with 📎.');return}
+ const chunks=[];mr=new MediaRecorder(stream,MIME?{mimeType:MIME}:undefined);recId=id;btn.classList.add('on');btn.textContent='■ Stop';
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ mr.onstop=()=>{clearTimeout(stopT);btn.classList.remove('on');btn.textContent='● Record';recId=null;const type=(mr.mimeType||MIME||'audio/webm').split(';')[0];const blob=new Blob(chunks,{type});
+  if(blob.size<800){msg('That recording was empty. Try again.');return}msg('');rec[id]={blob,type,at:Date.now()};put('rec',id,rec[id]);draw(id);stats()};
+ mr.start();const r=ROWS.find(x=>x.id===id);stopT=setTimeout(()=>{if(mr&&mr.state==='recording')mr.stop()},r&&r.k==='sentence'?15000:7000)}
+function attach(id){const i=document.createElement('input');i.type='file';i.accept='audio/*';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;rec[id]={blob:f,type:f.type||'audio/unknown',at:Date.now(),name:f.name};put('rec',id,rec[id]);draw(id);stats()};i.click()}
+/* ---------- list ---------- */
+const kindName=k=>({letter:'Letter name',sound:'Letter sound',word:'Word',sentence:'Sentence'}[k]);
+function rowHTML(r){const m=meta[r.id]||{},mine=rec[r.id];
+ return `<div class="t">${esc(r.t)}</div><div class="ctl">
+ <button data-a="n" aria-label="Play game voice">▶</button><button data-a="s" aria-label="Play game voice slow">🐢</button>
+ <button data-a="r" class="rec">● Record</button>${mine?'<button data-a="m">▶ Mine</button><button data-a="x" aria-label="Delete my recording">🗑</button>':'<button data-a="f" aria-label="Attach a recording file">📎</button>'}</div>
+ <div class="low"><span class="u">${kindName(r.k)} · ${esc(r.u)} · <span class="id">${esc(r.id)}</span></span>
+ <label><input type="checkbox" data-a="ok" ${m.ok?'checked':''}> OK as it is</label>
+ <input type="text" data-a="note" value="${esc(m.note||'')}" placeholder="Note (optional)" aria-label="Note for ${esc(r.t)}"></div>`}
+function draw(id){const el=document.getElementById('r_'+id);if(!el)return;const r=ROWS.find(x=>x.id===id);el.innerHTML=rowHTML(r);el.classList.toggle('mine',!!rec[id]);el.classList.toggle('okd',!rec[id]&&!!(meta[id]||{}).ok)}
+function build(){$('#list').innerHTML=ROWS.map(r=>`<div class="r" id="r_${esc(r.id)}" data-id="${esc(r.id)}"></div>`).join('');ROWS.forEach(r=>draw(r.id));filter()}
+function filter(){const qq=q.trim().toLowerCase();ROWS.forEach(r=>{const m=meta[r.id]||{};let v=(kind==='all'||r.k===kind)&&(!qq||r.t.toLowerCase().includes(qq));
+ if(show==='todo')v=v&&!m.ok&&!rec[r.id]&&!m.note;if(show==='mine')v=v&&!!rec[r.id];if(show==='noted')v=v&&!!m.note;document.getElementById('r_'+r.id).classList.toggle('hide',!v)})}
+function stats(){const n=ROWS.length,mine=Object.keys(rec).length,ok=ROWS.filter(r=>(meta[r.id]||{}).ok).length,notes=ROWS.filter(r=>(meta[r.id]||{}).note).length;
+ $('#stat').textContent=`${n} items · ${mine} recorded by you · ${ok} marked OK · ${notes} notes · ${n-ROWS.filter(r=>rec[r.id]||(meta[r.id]||{}).ok||(meta[r.id]||{}).note).length} not reviewed yet`}
+$('#tabs').innerHTML=KINDS.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
+$('#show').onchange=e=>{show=e.target.value;filter()};$('#q').oninput=e=>{q=e.target.value;filter()};
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.r').dataset.id,a=b.dataset.a;
+ if(a==='n')play(b,b64url(id));else if(a==='s')play(b,b64url(id+'.slow'));else if(a==='r')startRec(id,b);else if(a==='f')attach(id);
+ else if(a==='m'&&rec[id]){if(!rec[id].url)rec[id].url=URL.createObjectURL(rec[id].blob);play(b,rec[id].url)}
+ else if(a==='x'){delete rec[id];put('rec',id,undefined);draw(id);stats()}});
+const setMeta=(id,k,v)=>{const m=meta[id]=Object.assign({},meta[id],{[k]:v,at:Date.now()});put('meta',id,m);stats();const el=document.getElementById('r_'+id);el.classList.toggle('okd',!rec[id]&&!!m.ok)};
+$('#list').addEventListener('change',e=>{const t=e.target,id=t.closest('.r')&&t.closest('.r').dataset.id;if(!id)return;if(t.dataset.a==='ok')setMeta(id,'ok',t.checked);if(t.dataset.a==='note')setMeta(id,'note',t.value.trim().slice(0,500))});
+/* ---------- download: one zip (stored, no compression; audio is already compressed) ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=t[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const f of files){const name=enc.encode(f.name),d=f.data,crc=CRC(d),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,name.length,true);
+  parts.push(h.buffer,name,d);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+  cen.push(c.buffer,name);off+=30+name.length+d.length}
+ const cs=cen.reduce((s,x)=>s+(x.byteLength||x.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
+const ext=t=>/mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/wav/.test(t)?'wav':/mpeg|mp3/.test(t)?'mp3':/webm/.test(t)?'webm':'audio';
+$('#dl').onclick=async()=>{const enc=new TextEncoder(),files=[];
+ for(const r of ROWS){if(rec[r.id])files.push({name:'recordings/'+r.id+'.'+ext(rec[r.id].type),data:new Uint8Array(await rec[r.id].blob.arrayBuffer())})}
+ const q2=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
+ const csv=['id,kind,text,ok,my recording,note',...ROWS.map(r=>{const m=meta[r.id]||{};return[r.id,r.k,q2(r.t),m.ok?'yes':'',rec[r.id]?'yes':'',q2(m.note)].join(',')})].join('\n');
+ files.push({name:'review.csv',data:enc.encode('﻿'+csv)});
+ files.push({name:'review.json',data:enc.encode(JSON.stringify({made:new Date().toString(),items:ROWS.map(r=>({id:r.id,ok:!!(meta[r.id]||{}).ok,note:(meta[r.id]||{}).note||'',recording:rec[r.id]?'recordings/'+r.id+'.'+ext(rec[r.id].type):null}))},null,1))});
+ const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));const d=new Date();a.download=`Shatour-review-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`;document.body.append(a);a.click();a.remove();
+ msg(`Downloaded: ${Object.keys(rec).length} recordings, plus your OK marks and notes. Send this .zip back.`)};
+/* ---------- start ---------- */
+(async()=>{idb=await open();if(!idb)msg('This browser cannot keep your work after closing. Press "Download my work" before closing the file.');
+ Object.assign(rec,await all('rec'));Object.assign(meta,await all('meta'));build();stats();
+ if(!window.MediaRecorder)msg('Recording is not available in this browser. Use Chrome or Edge on a computer or Android phone, or attach recordings with 📎.')})();
+}
+</script></body></html>

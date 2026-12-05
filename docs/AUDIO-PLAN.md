@@ -64,6 +64,10 @@ Nothing else is generated until you choose a voice and approve the sample.
 - The owner is not happy with the letters. All 336 clips are bundled in the game; the 52 letter clips (names and sounds) are marked as open and will be replaced. A second, phoneme-based version of the letter names was made for comparison (not in the game).
 - 30-minute PIN reset approved.
 
+## Letter review (5 Dec 2026)
+- The owner marked A, H, I, K and O. Chosen replacements: H = breathy "hh", K = short "kuh", O = "o" as in "saw"; A and I unchanged. The owner is still not fully happy with the letters.
+- Teacher review file: `python3 tools/make_review_file.py` makes `dist/Shatour-pronunciation-review.html` (one offline file, 5.8 MB): all 336 items with the game's voice, OK tick, note, and recording over any item. Her work comes back as one .zip; `python3 tools/audio_import.py <zip>` puts the recordings into the game (normal + slow) and keeps her notes in `audio/review/`.
+
 ## 4. After approval
 1. Generate all 672 files in the chosen voice (same workflow, full list).
 2. Teacher review (your sister) using `audio/script.csv`; re-make or hand-record any clip she marks.
