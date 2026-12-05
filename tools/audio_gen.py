@@ -33,6 +33,7 @@ def main():
         os.makedirs(os.path.join(out, v), exist_ok=True)
         for it in items:
             for tag, speed in (('', NORMAL), ('.slow', SLOW)):
+                if it.get('speed'): speed = it['speed'] * (SLOW / NORMAL if tag == '.slow' else 1)
                 if it['kind'] == 'sound' and tag == '.slow' and it.get('stop'):
                     speed = NORMAL         # a stop consonant (b, t, k...) cannot be slowed down
                 audio, how = synth(P, it, acc, speed, v)

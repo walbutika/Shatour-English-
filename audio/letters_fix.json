@@ -1,0 +1,154 @@
+{
+"items": [
+{
+"id": "l_a__v1",
+"kind": "letter",
+"note": "A name: \"ay\" (in game now)",
+"say": "ay"
+},
+{
+"id": "l_a__v2",
+"kind": "letter",
+"note": "A name: phonetic, slower",
+"ipa": {
+"a": "ˈA"
+},
+"speed": 0.75
+},
+{
+"id": "l_a__v3",
+"kind": "letter",
+"note": "A name: said as a letter in a phrase, cut out",
+"say": "A.",
+"speed": 0.8
+},
+{
+"id": "ph_a__v1",
+"kind": "sound",
+"note": "a sound /æ/ (in game now)",
+"ipa": {
+"a": "æ"
+}
+},
+{
+"id": "ph_a__v2",
+"kind": "sound",
+"note": "a sound /æ/ longer",
+"ipa": {
+"a": "æ"
+},
+"speed": 0.65
+},
+{
+"id": "ph_h__v1",
+"kind": "sound",
+"note": "h sound (in game now)",
+"ipa": {
+"a": "h"
+}
+},
+{
+"id": "ph_h__v2",
+"kind": "sound",
+"note": "h sound as a breathy \"hh\"",
+"ipa": {
+"a": "hh"
+}
+},
+{
+"id": "ph_h__v3",
+"kind": "sound",
+"note": "h sound with a tiny vowel \"huh\"",
+"ipa": {
+"a": "hə"
+},
+"speed": 1.1
+},
+{
+"id": "ph_i__v1",
+"kind": "sound",
+"note": "i sound /ɪ/ (in game now)",
+"ipa": {
+"a": "ɪ"
+}
+},
+{
+"id": "ph_i__v2",
+"kind": "sound",
+"note": "i sound /ɪ/ longer",
+"ipa": {
+"a": "ɪ"
+},
+"speed": 0.6
+},
+{
+"id": "ph_i__v3",
+"kind": "sound",
+"note": "i sound /ɪ/ doubled",
+"ipa": {
+"a": "ɪɪ"
+}
+},
+{
+"id": "ph_k__v1",
+"kind": "sound",
+"note": "k sound (in game now)",
+"ipa": {
+"a": "k"
+},
+"stop": 1
+},
+{
+"id": "ph_k__v2",
+"kind": "sound",
+"note": "k sound, puff of air",
+"ipa": {
+"a": "kh"
+},
+"stop": 1
+},
+{
+"id": "ph_k__v3",
+"kind": "sound",
+"note": "k sound with a tiny vowel \"kuh\"",
+"ipa": {
+"a": "kə"
+},
+"speed": 1.1,
+"stop": 1
+},
+{
+"id": "ph_o__v1",
+"kind": "sound",
+"note": "o sound (in game now)",
+"ipa": {
+"a": "ɑ"
+}
+},
+{
+"id": "ph_o__v2",
+"kind": "sound",
+"note": "o sound /ɑ/ longer (as in \"hot\", American)",
+"ipa": {
+"a": "ɑ"
+},
+"speed": 0.65
+},
+{
+"id": "ph_o__v3",
+"kind": "sound",
+"note": "o sound /ɒ/ (as in \"hot\", British)",
+"ipa": {
+"a": "ɒ"
+}
+},
+{
+"id": "ph_o__v4",
+"kind": "sound",
+"note": "o sound /ɔ/ (as in \"saw\")",
+"ipa": {
+"a": "ɔ"
+}
+}
+]
+}
