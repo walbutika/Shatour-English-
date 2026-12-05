@@ -41,6 +41,10 @@ jobs:
         run: |
           set -o pipefail
           CHROME=/usr/bin/google-chrome ONLY="a1 a2 a3 a5 a7" python3 tests/phase1a.py 2>&1 | tee phase1a.log
+      - name: Built-in audio validation (every lesson line has a recording that decodes; no phone speech, no microphone)
+        run: |
+          set -o pipefail
+          CHROME=/usr/bin/google-chrome ONLY="b3" AUDIO_QUICK=1 python3 tests/phase1b.py 2>&1 | tee audio.log
       - name: Original 33-test suite
         run: |
           set -o pipefail
@@ -55,7 +59,7 @@ jobs:
       - name: Report failure details
         if: failure()
         run: |
-          for f in phase1a.log run_tests.log; do [ -f "$f" ] || continue
+          for f in phase1a.log audio.log run_tests.log; do [ -f "$f" ] || continue
             msg=$(grep -E "FAIL|ERRO|Error|Traceback" -A3 "$f" | tail -40 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
             echo "::error title=Test failures in $f::${msg:-see log}"
           done
@@ -65,6 +69,7 @@ jobs:
           name: test-results
           path: |
             phase1a.log
+            audio.log
             run_tests.log
             tests/phase1a_report.json
             tests/report.json
@@ -107,16 +112,17 @@ jobs:
           npx cap add android 2>&1 | tee cap.log
           python3 tools/android_setup.py --version-code "${{ steps.v.outputs.code }}" --version-name "${{ steps.v.outputs.name }}"
           npx cap sync android 2>&1 | tee -a cap.log
-      - name: Shared development signing key
+      - name: Development signing key (made from the owner's secret phrase; never stored or uploaded)
         env:
-          DEV_KEYSTORE_B64: ${{ secrets.ANDROID_DEV_KEYSTORE_B64 }}
+          ANDROID_DEV_KEY_SEED: ${{ secrets.ANDROID_DEV_KEY_SEED }}
         run: |
           mkdir -p ~/.android
-          if [ -n "$DEV_KEYSTORE_B64" ]; then
-            echo "$DEV_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
-            echo "::notice title=Signing::Signed with the shared development key (updates install over earlier test builds)"
+          if [ -n "$ANDROID_DEV_KEY_SEED" ]; then
+            pip install "cryptography==44.0.0" >/dev/null
+            python3 tools/dev_key_from_seed.py ~/.android/debug.keystore
+            echo "::notice title=Signing::Signed with the shared development key (later test builds install over this one and keep progress)"
           else
-            echo "::warning title=Signing::Secret ANDROID_DEV_KEYSTORE_B64 is not set. This APK uses a one-off key, so it cannot update an earlier test build (uninstall first)."
+            echo "::warning title=Signing::Secret ANDROID_DEV_KEY_SEED is not set. This APK uses a one-off key, so a later build cannot update it (uninstall first, which deletes progress)."
           fi
       - name: Build APK
         run: |

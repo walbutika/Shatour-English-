@@ -54,7 +54,12 @@ async def main():
         elif kind == 'letter': key = 'l_' + e['letter']
         elif kind == 'sound': key = 'ph_' + e['letter']
         elif kind == 'phrase': key = 'p_' + slug(text)
-        else: key = 's_' + slug(text)
+        else:
+            key = 's_' + slug(text)
+            # a "sentence" that is only a word or phrase already recorded ("Goodbye!", "Thank you!") is the same clip:
+            # the game finds both by the same text, so one recording serves both
+            if 'w_' + slug(text) in clips or any(e2['kind'] == 'word' and slug(e2['text']) == slug(text) for e2 in r['out']):
+                key = 'w_' + slug(text); kind = 'word'
         c = clips.setdefault(key, {'id': key, 'kind': kind, 'text': text if kind != 'word' else text.lower(), 'where': []})
         if kind == 'word' and text.lower() == 'i': c['text'] = 'I'
         for k in ('letter', 'ipa', 'old'):

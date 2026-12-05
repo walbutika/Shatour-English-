@@ -2,15 +2,25 @@
 
 This is a **development build** for testing. It is not on Google Play, and it shows as **"Shatour Dev"**.
 
-## One-time setup (on a computer, about 3 minutes)
+## One-time setup (about 3 minutes, phone or computer)
 
-This makes every future test APK update the previous one without losing progress.
+This makes every future test APK update the previous one without losing progress. You choose a secret phrase and
+type it straight into GitHub. Nobody else sees it: not Claude, not the public repository, not the build logs.
+Each build turns the phrase into the same development signing key inside the build machine, then throws the key away.
 
-1. Open the file `ANDROID_DEV_KEYSTORE_B64.txt` that Claude sent, and copy all of its text.
-2. On github.com, open the repository **walbutika/Shatour-English-**, then go to **Settings → Secrets and variables → Actions → New repository secret**.
-3. Name: `ANDROID_DEV_KEYSTORE_B64`. Secret: paste the text. Save.
+1. **Retire the old key.** If you still have the file `ANDROID_DEV_KEYSTORE_B64.txt` from 4 Dec, delete it (it was
+   sent through the chat, so it is not used any more). If you added a GitHub secret called `ANDROID_DEV_KEYSTORE_B64`,
+   delete that secret too.
+2. **Make a phrase** of 5 or more random words, for example by opening a dictionary at random pages
+   (at least 20 characters). Write it down somewhere private. Do not send it to anyone, including Claude.
+3. On github.com, open **walbutika/Shatour-English-** → **Settings** → **Secrets and variables** → **Actions** →
+   **New repository secret**.
+4. Name: `ANDROID_DEV_KEY_SEED`. Secret: your phrase. Press **Add secret**.
+5. Tell Claude "the secret is added" (only that sentence).
 
-This is a development-only key. Do not use it for the Google Play release, which will get its own key.
+This is a development-only key. The Google Play release will get its own key, created and stored offline.
+If the phrase is ever lost, choose a new one: test builds will then need one uninstall (which removes progress
+saved in the test app).
 
 ## Download the APK
 
@@ -44,4 +54,4 @@ Install the new APK over the old one. Do **not** uninstall: uninstalling deletes
 ## If something goes wrong
 
 - **"App not installed".** The new APK was signed with a different key, which happens when the secret was missing for one of the builds. Make a backup code from the parents page, uninstall, install the new APK, then restore the backup code.
-- **No English sound.** Check the 🔊 line on the parents page. On Samsung: **Settings → General management → Text-to-speech output**. Choose Samsung or Google text-to-speech and download the English voice, then restart the app.
+- **No English sound.** The game has its own recorded voice; nothing on the phone needs setting up. Check the phone's media volume and that it is not on silent. If the 🔊 line on the parents page says the sounds did not load, reinstall the APK.

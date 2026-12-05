@@ -23,7 +23,12 @@ main{padding:12px max(4vw,14px) 60px;max-width:1100px;margin:0 auto}
 .low{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .low label{display:flex;gap:6px;align-items:center;min-height:36px;font-size:15px}.low input[type=checkbox]{width:22px;height:22px}
 .low input[type=text]{flex:1 1 220px;font:inherit;font-size:16px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--bg);color:var(--ink)}
-.hide{display:none}#msg{margin:10px 0;padding:10px 12px;border-radius:12px;background:#fff4d6;color:#5a4300;display:none}
+.hide{display:none}.card2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}.mute{color:var(--mute)}
+.acc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}.acc label{display:flex;gap:6px;align-items:center;min-height:40px}.acc input{width:22px;height:22px}
+#accNote{width:100%;font:inherit;font-size:16px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--bg);color:var(--ink)}
+#testBox{background:#fff8e6;color:#3a2a00;border:2px solid var(--org);border-radius:16px;padding:12px 16px;margin:10px 0}#testBox h2{margin:0 0 4px}
+#steps li{margin:6px 0;font-size:17px}#steps li.done{color:#1f6b3a}#steps li.done::marker{content:"✅ "}.big{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:0;background:var(--org);color:#fff;padding:0 16px}
+#bkBanner button,#bkNow{font:inherit;min-height:44px;border-radius:12px;border:0;background:var(--org);color:#fff;padding:0 14px;margin-inline-start:8px}#msg{margin:10px 0;padding:10px 12px;border-radius:12px;background:#fff4d6;color:#5a4300;display:none}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0}summary{font-weight:700;cursor:pointer;min-height:32px}
 @media(max-width:640px){.r{grid-template-columns:1fr}.ctl{justify-content:flex-start}}
 </style></head><body>
@@ -33,28 +38,40 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <div class="bar"><div class="tabs" id="tabs"></div>
 <select id="show" aria-label="Show"><option value="all">Show all</option><option value="todo">Not reviewed yet</option><option value="mine">My recordings</option><option value="noted">With notes</option></select>
 <input id="q" type="search" placeholder="Search a word…" aria-label="Search">
-<button id="dl">⬇ Download my work</button><button id="sh" hidden>📤 Send my work</button><div id="stat" aria-live="polite"></div></div>
+<button id="dl">⬇ Download my work</button><button id="sh" hidden>📤 Send my work</button><button id="rs">♻️ Restore a backup</button><div id="stat" aria-live="polite"></div></div>
 <main><div id="msg" role="status"></div>
+<section id="testBox" class="hide"><h2>iPhone test (about 5 minutes)</h2><p>This short test checks that everything works on your phone before the full review. Test recordings are kept apart from the real review.</p>
+<ol id="steps"></ol><p id="testNext"></p><button id="testDone" class="big">📤 Send the test result</button> <a id="leaveTest" href="?">Leave the test</a></section>
+<section id="startBox" class="card2"><b>First time?</b> Please do the <a href="?test">5-minute iPhone test</a> first. <span class="mute">Your notes and recordings stay on your own phone until you press Send or Download.</span></section>
+<section class="card2" id="accBox"><b>One question for you:</b> for Libyan children's school English, which accent should the game use?
+<div class="acc"><label><input type="radio" name="acc" value="british"> British</label><label><input type="radio" name="acc" value="american"> American</label><label><input type="radio" name="acc" value="either"> Either is fine</label></div>
+<input type="text" id="accNote" placeholder="Why? (optional)" aria-label="Accent note"></section>
+<div id="bkBanner" class="card2 hide" role="status"><b>Time for a backup.</b> You have recorded a lot since your last backup. <button id="bkNow">⬇ Backup now</button></div>
 <details><summary>How to record well (please read once)</summary><ul>
 <li>Works on iPhone (Safari), Android and computers. Use a quiet room, phone or laptop microphone 15–20 cm from your mouth. The first time, the browser asks to use the microphone: allow it.</li>
 <li>Press ● Record, wait half a second, say it once clearly, then press ■ Stop. Listen with ▶ Mine. Not happy? Record again — it replaces your last take.</li>
 <li>Letter sounds: say the pure sound, short for b, c, d, g, k, p, t (no "uh"), long for a, e, i, o, u, f, m, n, s, v, z.</li>
 <li>Record the normal speed only; the slow version is made from it.</li>
 <li>Your work is saved on this phone or computer as you go (don't clear Safari's history and website data until you've sent it). When finished (or to send part of it), press <b>📤 Send my work</b> (phone) or <b>⬇ Download my work</b> and send the .zip file back.</li>
+<li>A backup is a normal "Download my work" file. Keep the latest one (Files app). If anything is lost, "♻️ Restore a backup" brings it back.</li>
+<li>Recording format on this device: <b id="fmt">checking…</b>.</li>
 <li>Voice in the game now: __VOICE__.</li></ul></details>
 <div id="list"></div></main>
 <script>
 {
-const ROWS=/*ROWS*/[];
+const ALLROWS=/*ROWS*/[];
+const TEST=/[?&]test\b/.test(location.search);
+const TEST_IDS=['l_b','ph_m','w_cat','s_it_is_a_cat'];
+const ROWS=TEST?ALLROWS.filter(r=>TEST_IDS.includes(r.id)):ALLROWS;
 const AUDIO=/*AUDIO*/{};
 const KINDS=[['all','All'],['letter','Letter names'],['sound','Letter sounds'],['word','Words'],['sentence','Sentences']];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-ROWS.forEach(r=>{if(r.k==='phrase')r.k='word'});
+ALLROWS.forEach(r=>{if(r.k==='phrase')r.k='word'});
 let kind='all',show='all',q='';const rec={},meta={};
 const msg=t=>{const m=$('#msg');m.textContent=t;m.style.display=t?'block':'none'};
 /* ---------- storage: IndexedDB, so work survives closing the file ---------- */
 let idb=null;
-const open=()=>new Promise(res=>{try{const r=indexedDB.open('shatour-review',1);r.onupgradeneeded=()=>{r.result.createObjectStore('rec');r.result.createObjectStore('meta')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const open=()=>new Promise(res=>{try{const r=indexedDB.open(TEST?'shatour-review-test':'shatour-review',1);r.onupgradeneeded=()=>{r.result.createObjectStore('rec');r.result.createObjectStore('meta')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
 const put=(st,k,v)=>{if(!idb)return;try{const tx=idb.transaction(st,'readwrite');v===undefined?tx.objectStore(st).delete(k):tx.objectStore(st).put(v,k)}catch(e){}};
 const all=st=>new Promise(res=>{if(!idb)return res({});const o={};try{const c=idb.transaction(st).objectStore(st).openCursor();c.onsuccess=()=>{const x=c.result;if(x){o[x.key]=x.value;x.continue()}else res(o)};c.onerror=()=>res(o)}catch(e){res(o)}});
 /* ---------- playback ---------- */
@@ -69,9 +86,9 @@ async function startRec(id,btn){if(mr&&mr.state==='recording'){mr.stop();if(recI
  const chunks=[];mr=new MediaRecorder(stream,MIME?{mimeType:MIME}:undefined);recId=id;btn.classList.add('on');btn.textContent='■ Stop';
  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
  mr.onstop=()=>{clearTimeout(stopT);btn.classList.remove('on');btn.textContent='● Record';recId=null;const type=(mr.mimeType||MIME||'audio/webm').split(';')[0];const blob=new Blob(chunks,{type});
-  if(blob.size<800){msg('That recording was empty. Try again.');return}msg('');rec[id]={blob,type,at:Date.now()};put('rec',id,rec[id]);draw(id);stats()};
+  if(blob.size<800){msg('That recording was empty. Try again.');return}msg('');blob.arrayBuffer().then(buf=>{rec[id]={buf,type,at:Date.now()};put('rec',id,rec[id]);changed();draw(id);stats()})};
  mr.start();const r=ROWS.find(x=>x.id===id);stopT=setTimeout(()=>{if(mr&&mr.state==='recording')mr.stop()},r&&r.k==='sentence'?15000:7000)}
-function attach(id){const i=document.createElement('input');i.type='file';i.accept='audio/*';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;rec[id]={blob:f,type:f.type||'audio/unknown',at:Date.now(),name:f.name};put('rec',id,rec[id]);draw(id);stats()};i.click()}
+function attach(id){const i=document.createElement('input');i.type='file';i.accept='audio/*';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;f.arrayBuffer().then(buf=>{rec[id]={buf,type:f.type||'audio/unknown',at:Date.now(),name:f.name};put('rec',id,rec[id]);changed();draw(id);stats()})};i.click()}
 /* ---------- list ---------- */
 const kindName=k=>({letter:'Letter name',sound:'Letter sound',word:'Word',sentence:'Sentence'}[k]);
 function rowHTML(r){const m=meta[r.id]||{},mine=rec[r.id];
@@ -92,9 +109,10 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#show').onchange=e=>{show=e.target.value;filter()};$('#q').oninput=e=>{q=e.target.value;filter()};
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.r').dataset.id,a=b.dataset.a;
  if(a==='n')play(b,b64url(id));else if(a==='s')play(b,b64url(id+'.slow'));else if(a==='r')startRec(id,b);else if(a==='f')attach(id);
- else if(a==='m'&&rec[id]){if(!rec[id].url)rec[id].url=URL.createObjectURL(rec[id].blob);play(b,rec[id].url)}
- else if(a==='x'){delete rec[id];put('rec',id,undefined);draw(id);stats()}});
-const setMeta=(id,k,v)=>{const m=meta[id]=Object.assign({},meta[id],{[k]:v,at:Date.now()});put('meta',id,m);stats();const el=document.getElementById('r_'+id);el.classList.toggle('okd',!rec[id]&&!!m.ok)};
+ else if(a==='m'&&rec[id]){if(!rec[id].url)rec[id].url=URL.createObjectURL(blobOf(rec[id]));play(b,rec[id].url);T.mine=1;tick()}
+ else if(a==='x'){delete rec[id];put('rec',id,undefined);draw(id);stats()}
+ if(a==='n'||a==='s'){T.played.add(id);tick()}});
+const setMeta=(id,k,v)=>{const m=meta[id]=Object.assign({},meta[id],{[k]:v,at:Date.now()});put('meta',id,m);stats();tick();const el=document.getElementById('r_'+id);el.classList.toggle('okd',!rec[id]&&!!m.ok)};
 $('#list').addEventListener('change',e=>{const t=e.target,id=t.closest('.r')&&t.closest('.r').dataset.id;if(!id)return;if(t.dataset.a==='ok')setMeta(id,'ok',t.checked);if(t.dataset.a==='note')setMeta(id,'note',t.value.trim().slice(0,500))});
 /* ---------- download: one zip (stored, no compression; audio is already compressed) ---------- */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=t[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
@@ -107,20 +125,51 @@ function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
  return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
 const ext=t=>/mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/wav/.test(t)?'wav':/mpeg|mp3/.test(t)?'mp3':/webm/.test(t)?'webm':'audio';
 async function makeZip(){const enc=new TextEncoder(),files=[];
- for(const r of ROWS){if(rec[r.id])files.push({name:'recordings/'+r.id+'.'+ext(rec[r.id].type),data:new Uint8Array(await rec[r.id].blob.arrayBuffer())})}
+ for(const r of ROWS){if(rec[r.id])files.push({name:'recordings/'+r.id+'.'+ext(rec[r.id].type),data:new Uint8Array(await bufOf(rec[r.id]))})}
  const q2=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
  const csv=['id,kind,text,ok,my recording,note',...ROWS.map(r=>{const m=meta[r.id]||{};return[r.id,r.k,q2(r.t),m.ok?'yes':'',rec[r.id]?'yes':'',q2(m.note)].join(',')})].join('\n');
  files.push({name:'review.csv',data:enc.encode('﻿'+csv)});
- files.push({name:'review.json',data:enc.encode(JSON.stringify({made:new Date().toString(),items:ROWS.map(r=>({id:r.id,ok:!!(meta[r.id]||{}).ok,note:(meta[r.id]||{}).note||'',recording:rec[r.id]?'recordings/'+r.id+'.'+ext(rec[r.id].type):null}))},null,1))});
- const d=new Date();return{blob:zip(files),name:`Shatour-review-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`}}
-$('#dl').onclick=async()=>{const z=await makeZip();const a=document.createElement('a');a.href=URL.createObjectURL(z.blob);a.download=z.name;document.body.append(a);a.click();a.remove();
+ files.push({name:'review.json',data:enc.encode(JSON.stringify({made:new Date().toString(),test:TEST,device:{ua:navigator.userAgent,recordFormat:MIME||'(browser default)',checks:TEST?testState():undefined},accent:meta._accent||null,items:ROWS.map(r=>({id:r.id,ok:!!(meta[r.id]||{}).ok,note:(meta[r.id]||{}).note||'',recording:rec[r.id]?'recordings/'+r.id+'.'+ext(rec[r.id].type):null,type:rec[r.id]?rec[r.id].type:null}))},null,1))});
+ const d=new Date();return{blob:zip(files),name:`Shatour-${TEST?'iphone-test':'review'}-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.zip`}}
+$('#dl').onclick=async()=>{T.exported=1;const z=await makeZip();backedUp();tick();const a=document.createElement('a');a.href=URL.createObjectURL(z.blob);a.download=z.name;document.body.append(a);a.click();a.remove();
  msg(`Downloaded ${z.name}: ${Object.keys(rec).length} recordings, plus your OK marks and notes. Send this .zip back.`)};
 /* iPhone/Android: send the zip straight to WhatsApp or Mail with the share sheet */
 try{const t=new File([new Uint8Array(1)],'t.zip',{type:'application/zip'});if(navigator.canShare&&navigator.canShare({files:[t]}))$('#sh').hidden=false}catch(e){}
-$('#sh').onclick=async()=>{const z=await makeZip();try{await navigator.share({files:[new File([z.blob],z.name,{type:'application/zip'})],title:'Shatour review'})}catch(e){if(e&&e.name!=='AbortError')msg('Sharing did not work; use Download instead.')}};
+$('#sh').onclick=async()=>{T.exported=1;const z=await makeZip();try{await navigator.share({files:[new File([z.blob],z.name,{type:'application/zip'})],title:'Shatour review'});backedUp();T.exported=1;tick()}catch(e){if(e&&e.name!=='AbortError')msg('Sharing did not work; use Download instead.')}};
+/* ---------- recordings as bytes ---------- */
+function blobOf(r){return r.blob||new Blob([r.buf],{type:r.type})}
+async function bufOf(r){return r.buf||await r.blob.arrayBuffer()}
+/* ---------- backups: remind after every 15 changes; restore from any downloaded file ---------- */
+function changed(){const m=meta._bk=Object.assign({n:0},meta._bk);m.n++;put('meta','_bk',m);if(!TEST&&m.n>=15)$('#bkBanner').classList.remove('hide');T.rec=Object.keys(rec).length;tick()}
+function backedUp(){meta._bk={n:0,at:Date.now()};put('meta','_bk',meta._bk);$('#bkBanner').classList.add('hide')}
+$('#bkNow').onclick=()=>$('#dl').click();
+function unzip(buf){const v=new DataView(buf),out={},dec=new TextDecoder();let p=0;
+ while(p+30<=buf.byteLength&&v.getUint32(p,true)===0x04034b50){const method=v.getUint16(p+8,true),size=v.getUint32(p+18,true),nl=v.getUint16(p+26,true),xl=v.getUint16(p+28,true);
+  const name=dec.decode(new Uint8Array(buf,p+30,nl)),start=p+30+nl+xl;if(method!==0)throw new Error('not a Shatour backup file');out[name]=buf.slice(start,start+size);p=start+size}return out}
+$('#rs').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.zip,application/zip';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;
+ try{const files=unzip(await f.arrayBuffer()),rv=JSON.parse(new TextDecoder().decode(files['review.json']));let nr=0,nm=0;
+  for(const it of rv.items||[]){if(!ROWS.find(r=>r.id===it.id))continue;
+   if(it.recording&&files[it.recording]){rec[it.id]={buf:files[it.recording],type:it.type||({m4a:'audio/mp4',webm:'audio/webm',ogg:'audio/ogg',wav:'audio/wav',mp3:'audio/mpeg'}[it.recording.split('.').pop()]||'audio/mp4'),at:Date.now()};put('rec',it.id,rec[it.id]);nr++}
+   if(it.ok||it.note){meta[it.id]=Object.assign({},meta[it.id],{ok:!!it.ok,note:it.note||''});put('meta',it.id,meta[it.id]);nm++}}
+  if(rv.accent){meta._accent=rv.accent;put('meta','_accent',rv.accent);paintAccent()}
+  build();stats();msg(`Restored ${nr} recordings and ${nm} marks/notes from ${f.name}.`)}catch(e){msg('That file could not be restored: '+(e&&e.message||e))}};i.click()};
+/* ---------- accent question ---------- */
+function paintAccent(){const a=meta._accent||{};document.querySelectorAll('input[name=acc]').forEach(r=>r.checked=r.value===a.choice);$('#accNote').value=a.note||''}
+const saveAccent=()=>{const c=document.querySelector('input[name=acc]:checked');meta._accent={choice:c?c.value:'',note:$('#accNote').value.trim().slice(0,300),at:Date.now()};put('meta','_accent',meta._accent)};
+document.querySelectorAll('input[name=acc]').forEach(r=>r.onchange=saveAccent);$('#accNote').onchange=saveAccent;
+/* ---------- iPhone test checklist ---------- */
+const T={played:new Set(),rec:0,mine:0,exported:0,reopened:0};
+function testState(){return{played:T.played.size,recorded:Object.keys(rec).length,listenedToMine:!!T.mine,notes:ROWS.filter(r=>(meta[r.id]||{}).note).length,reopenedAndKept:!!T.reopened,exported:!!T.exported,format:MIME||'(browser default)'}}
+function tick(){if(!TEST)return;put('meta','_t',{played:[...T.played],mine:T.mine,exported:T.exported,reopened:T.reopened});const t=testState();const L=[['Play 3 different words (▶ or 🐢)',t.played>=3],['Record 3 of them yourself (● Record, then ■ Stop)',t.recorded>=3],['Listen to one of your recordings (▶ Mine)',t.listenedToMine],['Write a note on one item',t.notes>=1],
+ ['Close Safari completely (swipe it away), open this page again: your recordings and note must still be here',t.reopenedAndKept],['Press 📤 Send the test result and send it to your brother',t.exported]];
+ $('#steps').innerHTML=L.map(([x,d])=>`<li class="${d?'done':''}">${x}</li>`).join('');const nx=L.find(x=>!x[1]);$('#testNext').textContent=nx?'Next: '+nx[0]:'All done — thank you! 🎉'}
+if(TEST){$('#testBox').classList.remove('hide');$('#startBox').classList.add('hide');$('#accBox').classList.add('hide');$('#testDone').onclick=()=>($('#sh').hidden?$('#dl'):$('#sh')).click()}
 /* ---------- start ---------- */
 (async()=>{idb=await open();if(!idb)msg('This browser cannot keep your work after closing. Press "Download my work" before closing the file.');
- Object.assign(rec,await all('rec'));Object.assign(meta,await all('meta'));build();stats();
+ Object.assign(rec,await all('rec'));Object.assign(meta,await all('meta'));build();stats();paintAccent();
+ $('#fmt').textContent=!window.MediaRecorder?'recording not supported in this browser':(MIME||'browser default')+(MIME.includes('mp4')?' (AAC, normal on iPhone)':'');
+ if(TEST){const t0=meta._t||{};(t0.played||[]).forEach(x=>T.played.add(x));T.mine=t0.mine||0;T.exported=t0.exported||0;T.reopened=t0.reopened||0;const was=meta._seen&&Object.keys(rec).length>0&&ROWS.some(r=>(meta[r.id]||{}).note);if(was&&!sessionStorage.getItem('shatour-test-open'))T.reopened=1;sessionStorage.setItem('shatour-test-open','1');meta._seen=1;put('meta','_seen',1);tick()}
+ if(!TEST&&meta._bk&&meta._bk.n>=15)$('#bkBanner').classList.remove('hide');
  if(!window.MediaRecorder)msg('Recording is not available in this browser. Please update the phone or use another browser, or attach recordings with 📎.')})();
 }
 </script></body></html>

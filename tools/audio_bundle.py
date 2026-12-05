@@ -21,7 +21,8 @@ for c in script:
         f = os.path.join(src, s + tag + '.m4a')
         if not os.path.exists(f): missing.append(s + tag); ok = False; continue
         shutil.copy(f, os.path.join(dst, i + tag + '.m4a')); size += os.path.getsize(f)
-    if ok: clips[i] = {'p': 'en', 'k': c['kind'], 't': c['text']}
+    if ok: clips[i] = {'p': 'en', 'k': c['kind'], 't': c['text'], 'src': 'ai:kokoro-82m/' + a.voice,
+                       'status': 'provisional' if c['kind'] in ('letter', 'sound') else 'ai-unreviewed'}
 man = {'v': 2, 'packs': {'en': {'lang': 'en', 'dir': 'assets/audio/en/', 'voice': 'Kokoro-82M af_heart (American English)',
         'licence': 'Kokoro-82M model: Apache-2.0', 'letters': a.letters, 'review': 'pending teacher review'}}, 'clips': clips}
 json.dump(man, open(os.path.join(ROOT, 'assets', 'audio', 'manifest.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

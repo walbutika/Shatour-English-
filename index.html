@@ -457,81 +457,56 @@ const sBad=()=>{tone(220,.22,'square',.06);tone(180,.28,'square',.05,.12)};
 const sTap=(n=0)=>tone(520+n*35,.07,'triangle',.07);
 const sCoin=()=>{tone(988,.08,'square',.06);tone(1319,.2,'square',.06,.07)};
 const sWin=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.13,i*.12));
-/* ================= AUDIO (Phase 1B: one interface for every way the game can speak) =================
-   AUDIO.say(text,{rate,lang,slow,onStart}) -> Promise<{ok,how,interrupted?,error?}>, resolved when speech ends
+/* ================= AUDIO (built-in recordings only) =================
+   AUDIO.say(text,{ids,lang,slow,onStart}) -> Promise<{ok,how,interrupted?,error?}>, resolved when the clip(s) end
    AUDIO.stop()  AUDIO.busy()  AUDIO.ok()  AUDIO.status()
-   Order of sources, first that can play wins:
-     1. bundled recordings shipped inside the game (assets/audio/manifest.json) — THE way the game speaks.
-        Every word, letter name, letter sound, sentence and conversation line has a normal and a slow clip.
-        Nothing to install, no phone settings, no internet, no microphone.
-     2. only for something not recorded yet: the phone's offline voice (app) or the browser's voice (web).
-        If neither exists the game stays silent for that line and never asks the family to change settings.
+   The game speaks ONLY from recordings bundled inside it (assets/audio/manifest.json): every word, letter name,
+   letter sound, sentence and conversation line has a normal and a slow clip. It never uses the phone's or the
+   browser's text-to-speech, never downloads voices, never needs settings, the internet or a microphone.
    say(text,{ids}) plays a list of clip ids in order (e.g. "A says /æ/ /æ/ apple" = l_a, p_says, ph_a, ph_a, w_apple);
-   without ids the text is looked up among the recorded words and sentences.
-   Packs: each pack is one voice ("en" = the English teacher voice; later "ar-shatour", "ar-shatoura", "ar-guide" for
+   without ids the text is looked up among the recorded words and sentences. A line with no recording stays silent
+   and is listed in AUDIO.missing (the automated tests fail on any missing lesson line).
+   Packs: each pack is one voice ("en" = the English voice; later "ar-shatour", "ar-shatoura", "ar-guide" for
    friendly Libyan Arabic character lines). Clips name their pack; Arabic lines are looked up by their Arabic text.
    A new say() interrupts the one playing; the interrupted promise resolves with {interrupted:true}. */
 const IS_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-let VOICE=null,VOICE_AR=null;
-const AUDIO={clips:{},packs:{},byText:{},cur:null,seq:0,native:null,nVoice:-1,nVoiceAr:-1,nState:'unknown',el:null,
- key:t=>String(t).toLowerCase().replace(/[^a-z0-9' ]/g,'').trim().replace(/\s+/g,'_'),
+const AUDIO={clips:{},packs:{},byText:{},cur:null,seq:0,el:null,state:'loading',missing:[],
  has(ids){return !!ids&&ids.length>0&&ids.every(i=>this.clips[i])},
- find(text,lang){const t=this.byText[lang||'en'];return t&&t[lang==='ar'?String(text).replace(/[^\u0600-\u06FF0-9 ]/g,'').trim():aSlug(text)]},
+ find(text,lang){const t=this.byText[lang||'en'];return t&&t[lang==='ar'?String(text).replace(/[^؀-ۿ0-9 ]/g,'').trim():aSlug(text)]},
  url(id,slow){const c=this.clips[id],p=this.packs[c.p]||{};return (p.dir||'assets/audio/')+id+(slow&&c.s!==0?'.slow':'')+'.m4a'},
- ok(){if(Object.keys(this.clips).length)return true;if(IS_NATIVE)return this.nState==='offline';try{return !!window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}},
- status(){if(IS_NATIVE)return this.nState;try{if(!('speechSynthesis' in window))return 'none';const v=speechSynthesis.getVoices();if(!v.length)return 'unknown';const en=v.filter(x=>/^en/i.test(x.lang));if(!en.length)return 'noEnglish';return en.some(x=>x.localService)?'offline':'online'}catch(e){return 'none'}},
- busy(){if(this.cur)return true;if(!IS_NATIVE){try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){}}return false},
- stop(){const c=this.cur;this.cur=null;if(c)c.done({ok:false,how:c.how,interrupted:true});try{if(this.el){this.el.pause();this.el.src=''}}catch(e){}
-  if(IS_NATIVE&&this.native){try{this.native.stop()}catch(e){}}else{try{speechSynthesis.cancel()}catch(e){}}},
- say(text,o={}){const lang=o.lang||'en',rate=o.rate||(o.slow?.55:.85);this.stop();const id=++this.seq;
-  return new Promise(res=>{let fin=false;const cur={id,how:'',done:r=>{if(fin)return;fin=true;if(this.cur&&this.cur.id===id)this.cur=null;res(r)}};this.cur=cur;
-   const started=()=>{try{o.onStart&&o.onStart()}catch(e){}};
+ ok(){return this.state!=='failed'},
+ status(){return this.state},
+ busy(){return !!this.cur},
+ stop(){const c=this.cur;this.cur=null;if(c)c.done({ok:false,how:'clip',interrupted:true});try{if(this.el){this.el.onended=this.el.onerror=null;this.el.pause()}}catch(e){}},
+ say(text,o={}){const lang=o.lang||'en';this.stop();const id=++this.seq;
+  return new Promise(res=>{let fin=false;const cur={id,how:'clip',done:r=>{if(fin)return;fin=true;if(this.cur&&this.cur.id===id)this.cur=null;res(r)}};this.cur=cur;
    let ids=this.has(o.ids)?o.ids:null;if(!ids){const f=this.find(text,lang);if(f)ids=[f]}
-   if(ids){cur.how='clip';let k=0,first=true;const a=this.el||(this.el=new Audio());
-    const next=()=>{if(!this.cur||this.cur.id!==id)return;if(k>=ids.length)return cur.done({ok:true,how:'clip'});
-     try{a.onplay=()=>{if(first){first=false;started()}};a.onended=()=>{k++;if(k<ids.length)setTimeout(next,220);else next()};a.onerror=()=>cur.done({ok:false,how:'clip',error:'clip failed: '+ids[k]});
-      a.src=this.url(ids[k],o.slow);a.playbackRate=1;const p=a.play();if(p&&p.catch)p.catch(e=>cur.done({ok:false,how:'clip',error:String(e)}))}catch(e){cur.done({ok:false,how:'clip',error:String(e)})}};
-    next();return}
-   if(IS_NATIVE){cur.how='native';const v=lang==='ar'?this.nVoiceAr:this.nVoice;
-    if(!this.native||v<0)return cur.done({ok:false,how:'native',error:'no offline '+(lang==='ar'?'Arabic':'English')+' voice on this phone'});
-    started();this.native.speak({text:String(text),lang:lang==='ar'?'ar':'en-US',rate:Math.max(.3,rate*(o.slow?1:1.05)),pitch:lang==='ar'?1:1.12,volume:1,voice:v,queueStrategy:0})
-     .then(()=>cur.done({ok:true,how:'native'})).catch(e=>cur.done({ok:false,how:'native',error:String(e&&e.message||e)}));return}
-   cur.how='browser';let ss;try{ss=window.speechSynthesis}catch(e){}if(!ss)return cur.done({ok:false,how:'browser',error:'no speech engine'});
-   if(!VOICE&&!VOICE_AR)pickVoice();
-   const go=()=>{if(!this.cur||this.cur.id!==id)return;try{const u=new SpeechSynthesisUtterance(String(text));const v=lang==='ar'?VOICE_AR:VOICE;u.lang=v?v.lang:(lang==='ar'?'ar-SA':'en-US');if(v)u.voice=v;
-     u.rate=rate;u.pitch=lang==='ar'?1:1.12;u.volume=1;u.onstart=started;u.onend=()=>cur.done({ok:true,how:'browser'});u.onerror=e=>cur.done({ok:false,how:'browser',error:e&&e.error||'error'});try{ss.resume()}catch(e){}ss.speak(u)}catch(e){cur.done({ok:false,how:'browser',error:String(e)})}};
-   /* some phones drop a sentence sent right after cancel(), so wait a moment */
-   setTimeout(go,(()=>{try{return ss.speaking||ss.pending}catch(e){return false}})()?140:20);
-   /* a voice engine that never answers must not block the lesson */
-   setTimeout(()=>cur.done({ok:false,how:'browser',error:'timeout'}),Math.max(6000,String(text).length*400))})},
- /* inside the app: pick an installed offline voice once; never a voice that needs the internet */
- async nativeInit(){if(!IS_NATIVE)return;try{this.native=window.Capacitor.registerPlugin('TextToSpeech');const r=await this.native.getSupportedVoices();const vs=(r&&r.voices)||[];
-   const pick=re=>{let best=-1;vs.forEach((v,i)=>{if(v.localService&&re.test(v.lang||'')){if(best<0||(/en-US/i.test(v.lang)&&!/en-US/i.test(vs[best].lang)))best=i}});return best};
-   this.nVoice=pick(/^en/i);this.nVoiceAr=pick(/^ar/i);this.nState=this.nVoice>=0?'offline':(vs.some(v=>/^en/i.test(v.lang||''))?'online':'noEnglish')}catch(e){this.nState='none'}},
+   if(!ids){const m=(o.ids&&o.ids.length?o.ids.filter(i=>!this.clips[i]).join('+'):'')||lang+':'+String(text);if(this.missing.length<200&&!this.missing.includes(m))this.missing.push(m);
+    if(lang==='en')try{console.warn('[audio] no recording for',m)}catch(e){}return cur.done({ok:false,how:'missing',error:'no recording: '+m})}
+   let k=0,first=true;const a=this.el||(this.el=new Audio());
+   const next=()=>{if(!this.cur||this.cur.id!==id)return;if(k>=ids.length)return cur.done({ok:true,how:'clip'});
+    try{a.onplay=()=>{if(first){first=false;try{o.onStart&&o.onStart()}catch(e){}}};a.onended=()=>{k++;if(k<ids.length)setTimeout(next,220);else next()};a.onerror=()=>cur.done({ok:false,how:'clip',error:'clip failed: '+ids[k]});
+     a.src=this.url(ids[k],o.slow);a.playbackRate=1;const p=a.play();if(p&&p.catch)p.catch(e=>cur.done({ok:false,how:'clip',error:String(e)}))}catch(e){cur.done({ok:false,how:'clip',error:String(e)})}};
+   next()})},
  /* assets/audio/manifest.json: {"v":2,"packs":{"en":{"lang":"en","dir":"assets/audio/en/",...}},
-    "clips":{"w_cat":{"p":"en","k":"word","t":"cat"},"ph_b":{"p":"en","k":"sound","s":0}}}  ("s":0 = no separate slow file) */
- async clipsInit(){try{const r=await fetch('assets/audio/manifest.json');if(!r.ok)return;const m=await r.json();if(!m||m.v!==2||!isObj(m.clips))return;
+    "clips":{"w_cat":{"p":"en","k":"word","t":"cat","src":"…","status":"…"}}}  ("s":0 = no separate slow file) */
+ async clipsInit(){try{const r=await fetch('assets/audio/manifest.json');if(!r.ok)throw 0;const m=await r.json();if(!m||m.v!==2||!isObj(m.clips))throw 0;
    this.packs=isObj(m.packs)?m.packs:{};const bt={};Object.entries(m.clips).forEach(([id,c])=>{if(!isObj(c)||!this.packs[c.p])return;
-    if(c.t&&c.k!=='letter'&&c.k!=='sound'){const lang=this.packs[c.p].lang||'en',t=bt[lang]=bt[lang]||{};const key=lang==='ar'?String(c.t).replace(/[^\u0600-\u06FF0-9 ]/g,'').trim():aSlug(c.t);if(!t[key])t[key]=id}});
-   this.clips=Object.fromEntries(Object.entries(m.clips).filter(([,c])=>isObj(c)&&this.packs[c.p]));this.byText=bt}catch(e){}}};
-/* voices that run on the device (localService) are preferred, so words are spoken without the internet */
-function pickVoice(){try{const all=speechSynthesis.getVoices(),loc=all.filter(x=>x.localService);const en=v=>v.find(x=>/en[-_]US/i.test(x.lang)&&/samantha|google us|female|aria|jenny/i.test(x.name))||v.find(x=>/en[-_](US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;
- VOICE=en(loc)||en(all);VOICE_AR=loc.find(x=>/^ar/i.test(x.lang))||all.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
-if(!IS_NATIVE){try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
-AUDIO.nativeInit();AUDIO.clipsInit();
-/* the game's existing calls keep working: speak(text, rate, lang) */
-function speak(t,rate=.85,lang='en',ids){AUDIO.say(t,{rate,lang,ids,slow:rate<=.5});}
+    if(c.t&&c.k!=='letter'&&c.k!=='sound'){const lang=this.packs[c.p].lang||'en',t=bt[lang]=bt[lang]||{};const key=lang==='ar'?String(c.t).replace(/[^؀-ۿ0-9 ]/g,'').trim():aSlug(c.t);if(!t[key])t[key]=id}});
+   this.clips=Object.fromEntries(Object.entries(m.clips).filter(([,c])=>isObj(c)&&this.packs[c.p]));this.byText=bt;this.state=Object.keys(this.clips).length?'ready':'failed'}catch(e){this.state='failed'}}};
+AUDIO.clipsInit();
+/* the game's existing calls keep working: speak(text, rate, lang, ids); rate <= .5 = the slow recording */
+function speak(t,rate=.85,lang='en',ids){AUDIO.say(t,{lang,ids,slow:rate<=.5});}
 
-/* can this screen speak? (some in-app viewers, e.g. Android WebView, have no voice engine) */
+/* the built-in sounds failed to load (a damaged install) */
 function speechOK(){return AUDIO.ok()}
-function noVoiceMsg(){return`<div class="card" id="nvMsg" style="margin:10px 0;border:3px solid #ff7a8a;font-size:15px;line-height:1.6">🔇 <b>${tx('نطق الكلمات ما يخدمش في هذي الشاشة','Word sounds don\'t work on this screen')}</b><br>${IS_NATIVE?tx('الأصوات ما تحمّلتش في هذي النسخة. حدّثوا اللعبة، وإذا تمّت المشكلة كلّمونا.','The sounds did not load in this version. Update the game; if it continues, contact us.'):tx('افتحوا اللعبة من المتصفح (Safari في الآيفون أو Chrome في الأندرويد) باش تسمعوا الكلمات.','Open the game in a browser (Safari on iPhone or Chrome on Android) to hear the words.')}</div>`}
-/* guide lines: Arabic voice only if the phone has one */
-function speakLine(t){const clean=String(t).replace(/<[^>]+>/g,'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu,'');if(AR()){if(AUDIO.find(clean,'ar')||(IS_NATIVE?AUDIO.nVoiceAr>=0:VOICE_AR))speak(clean,.95,'ar')}else speak(clean,.9)}
-/* phones need one tap before sound can play */
-let unlocked=false;function unlockAudio(){if(unlocked)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}}
+function noVoiceMsg(){return`<div class="card" id="nvMsg" style="margin:10px 0;border:3px solid #ff7a8a;font-size:15px;line-height:1.6">🔇 <b>${tx('أصوات اللعبة ما تحمّلتش','The game\'s sounds did not load')}</b><br>${tx('سكّروا اللعبة وافتحوها من جديد. إذا تمّت المشكلة، حدّثوا اللعبة أو كلّمونا.','Close the game and open it again. If it continues, update the game or contact us.')}</div>`}
+/* guide lines: spoken only if a character voice recording exists for that line (Libyan Arabic packs, later) */
+function speakLine(t){const clean=String(t).replace(/<[^>]+>/g,'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu,'');const lang=AR()?'ar':'en';if(AUDIO.find(clean,lang))speak(clean,.9,lang)}
+/* phones need one tap before sound can play: start the shared audio element on the first tap */
+let unlocked=false;function unlockAudio(){if(unlocked)return;unlocked=true;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+ try{if(!AUDIO.cur){const a=AUDIO.el||(AUDIO.el=new Audio());a.muted=true;a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=a.play();const un=()=>{try{a.pause();a.muted=false}catch(e){}};if(p&&p.then)p.then(un,un);else un()}}catch(e){}}
 addEventListener('touchend',unlockAudio,{passive:true});addEventListener('click',unlockAudio);
-/* Chrome bug: long speech sometimes pauses — keep it awake */
-if(!IS_NATIVE)setInterval(()=>{try{if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();speechSynthesis.resume()}}catch(e){}},10000);
 
 /* ================= FUN FX ================= */
 function confetti(n=40){n=Math.min(Math.round(n*.5),28);for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.textContent=['⭐','🎉','✨','🌟','🎈','💜'][i%6];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.6+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
@@ -1051,20 +1026,15 @@ const XK={
   $('#sq').onclick=()=>speak(c.q,.75);$('#sa').onclick=()=>speak(cA(c),.75);setTimeout(()=>{speak(c.q,.75);setTimeout(()=>speak(cA(c),.75),2200)},300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قول الجواب معاي! 🗣️','Say the answer with me! 🗣️')),1200)},
  cv(q){const c=q.c,o=shuffle([c,...shuffle(CONV.filter(x=>x!==c)).slice(0,2)]);xRender(`<div class="qt">${tx('شطور يسألك… شن تجاوبه؟ 💬','Shatour asks… what do you answer? 💬').replace('شطور',S.g==='girl'?'شطورة':'شطور')}</div><div class="emo">${CP(c)}</div>
   <div class="bub-q"><span>🧒</span><div><b dir="ltr">${c.q}</b></div><button class="say" id="sq">🔊</button></div><div class="opts" style="grid-template-columns:1fr">${o.map(x=>`<button class="opt" data-a="${esc(x.q)}" dir="ltr" style="font-size:20px">${cA(x)}</button>`).join('')}</div>`);
-  const say=()=>speak(c.q,.75);$('#sq').onclick=say;setTimeout(say,300);xChoose(q,c.q,()=>speak(cA(c),.75))},say(q){const w=q.w;const SR=null;let tries=0,busy=false;
+  const say=()=>speak(c.q,.75);$('#sq').onclick=say;setTimeout(say,300);xChoose(q,c.q,()=>speak(cA(c),.75))},say(q){const w=q.w;let busy=false; /* self-check only: the game never uses the microphone */
   xRender(`<div class="qt">${tx('قولها بصوتك! 🎤','Say it out loud! 🎤')}</div><div class="emo">${WP(w)}</div><div class="w" dir="ltr" style="font-size:36px;text-align:center">${en(w.en)}</div><button class="say" id="s1" style="display:block;margin:6px auto 10px">🔊 ${tx('اسمع أول','Listen first')}</button>
   <button class="mic" id="mic">🎤</button><div id="hr" class="hr">${tx('اسمع، وبعدين اضغط وقول الكلمة بصوتك','Listen, then tap and say the word')}</div><button id="skip" class="skipl">${tx('ما نقدرش نتكلم توا ⏭️','Can\'t speak now ⏭️')}</button>`);
   $('#s1').onclick=()=>speak(w.en,.7);setTimeout(()=>speak(w.en,.7),300);
   const done=ok=>{$('#mic').onclick=null;$('#skip').disabled=true;if(ok){$('#hr').innerHTML=`✅ ${tx('ممتاز! نطقك حلو','Great pronunciation!')}`;dqInc('speak')}answer(ok,Object.assign({},q,{noRetry:1}))};
   $('#skip').onclick=()=>{sTap();LS.i++;step()};
   $('#mic').onclick=()=>{if(busy)return;sTap();
-   if(!SR){busy=true;$('#hr').innerHTML=tx('قولها بصوت عالي… 🗣️','Say it out loud… 🗣️');$('#mic').classList.add('on');setTimeout(()=>{$('#mic').classList.remove('on');$('#hr').innerHTML=`${tx('قلتها صح؟','Did you say it right?')}<div class="row2" style="margin-top:6px"><button class="btn gr" id="yes">${tx('ايه ✔','Yes ✔')}</button><button class="btn gy" id="ag">${tx('عاود 🔁','Again 🔁')}</button></div>`;$('#yes').onclick=()=>done(true);$('#ag').onclick=()=>{busy=false;$('#hr').textContent='';speak(w.en,.7)}},2200);return}
-   busy=true;const r=new SR();r.lang='en-US';r.maxAlternatives=5;r.interimResults=false;$('#mic').classList.add('on');$('#hr').innerHTML=tx('نسمع فيك… 👂','Listening… 👂');
-   let got=false;r.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);const ok=alts.some(t=>sayMatch(t,w.en));
-    if(ok)return done(true);tries++;$('#hr').innerHTML=`${tx('سمعت:','I heard:')} <b dir="ltr">${esc(alts[0]||'…')}</b><br>${tries>=3?tx('مش مشكلة! نكمّلوا ونعاودوها بعدين 💪','No problem! We\'ll try again later 💪'):tx('قريب! اسمع وعاود 🔁','Close! Listen and try again 🔁')}`;speak(w.en,.65);if(tries>=3){$('#mic').onclick=null;setTimeout(()=>{LS.i++;step()},2200)}};
-   r.onerror=e=>{busy=false;$('#mic').classList.remove('on');$('#hr').innerHTML=e.error==='not-allowed'||e.error==='service-not-allowed'?tx('لازم تسمح للمايك من إعدادات المتصفح 🎤','Please allow the microphone in browser settings 🎤'):e.error==='network'?tx('التعرّف على الصوت يحتاج نت 📶','Voice check needs internet 📶'):tx('ما سمعتش، عاود 🔁','I didn\'t hear you, try again 🔁')};
-   r.onend=()=>{busy=false;$('#mic')&&$('#mic').classList.remove('on');if(!got&&$('#hr')&&/👂/.test($('#hr').textContent))$('#hr').innerHTML=tx('ما سمعتش، عاود 🔁','I didn\'t hear you, try again 🔁')};
-   try{speechSynthesis.cancel();r.start()}catch(e){busy=false}}}};
+   {busy=true;$('#hr').innerHTML=tx('قولها بصوت عالي… 🗣️','Say it out loud… 🗣️');$('#mic').classList.add('on');setTimeout(()=>{$('#mic').classList.remove('on');$('#hr').innerHTML=`${tx('قلتها صح؟','Did you say it right?')}<div class="row2" style="margin-top:6px"><button class="btn gr" id="yes">${tx('ايه ✔','Yes ✔')}</button><button class="btn gy" id="ag">${tx('عاود 🔁','Again 🔁')}</button></div>`;$('#yes').onclick=()=>done(true);$('#ag').onclick=()=>{busy=false;$('#hr').textContent='';speak(w.en,.7)}},2200)}
+   }}};
 
 
 
@@ -1228,6 +1198,7 @@ function tutorial(first){
   {e:'⭐',t:tx('النجوم','Stars'),d:tx('كل إجابة صح = ⭐2<br>كمّل الدرس = ⭐10<br>درس بدون ولا غلطة = ⭐15 زيادة<br>أول درس كل يوم = ⭐20<br>كل يوم تتعلّم، تقرّب من جوايز أكبر! 🎁','Right answer = 2⭐<br>Finish a lesson = 10⭐<br>No mistakes = +15⭐<br>First lesson each day = +20⭐<br>Learn every day to reach bigger prizes! 🎁')},
   {e:'🛒',av:'dance',t:tx('المحل','The shop'),d:tx('بالنجوم تشري لبسات، قصّات شعر، أماكن، وحركات رقص. الحاجات الأسطورية تتفتح لما يطلع مستواك!','Spend stars on outfits, hair, places and dance moves. Legendary items unlock as your level goes up!')},
   {e:'🏅',t:tx('الأوسمة','Badges'),d:tx(`فيه ${BADGES.length} وسام: عادي، نادر، ملحمي، أسطوري، وخرافي! اجمعهم وورّيهم لصحابك.`,`There are ${BADGES.length} badges: Common, Rare, Epic, Legendary and Mythic! Collect them and show your friends.`)},
+  {e:'🔑',pin:1,t:tx('للكبار: رقم سري (اختياري)','For grown-ups: a parent PIN (optional)'),d:tx('الطفل يقدر يلعب ويتعلّم من غير رقم سري.<br>المشاركة، الواتساب، الفيسبوك وصفحة الوالدين يقعدوا مقفولين لين واحد كبير يختار رقم سري من 4 أرقام.<br>تقدروا تحطوه توّا أو بعدين.','Your child can play and learn without a PIN.<br>Sharing, WhatsApp, Facebook and the parents page stay locked until a grown-up chooses a 4-digit PIN.<br>You can set it now or later.')},
   {e:'👨‍👩‍👦',t:tx('لماما وبابا','For mum and dad'),d:tx('خلّي ماما وبابا يحطوا لك هدف أسبوعي وجايزة حقيقية، مثلاً: آيس كريم يوم الجمعة 🍦. ويقدروا يتابعوا تقدّمك من صفحة الوالدين.','Ask mum and dad to set a weekly goal with a real reward, like ice cream on Friday 🍦. They can follow your progress in the parents page.'),parent:1},
  ];
  let i=0;
@@ -1237,6 +1208,7 @@ function tutorial(first){
    ${s.av?`<div style="width:46%;margin:0 auto">${avW(S.look,s.av)}</div>`:`<div style="font-size:90px;margin:10px 0">${s.e}</div>`}
    <h2 style="color:#5a2a82;margin:6px 0">${s.t}</h2><div style="font-size:18px;line-height:1.6">${s.d}</div>
    ${s.sound?`<button class="btn wh" id="snd" style="margin-top:14px">🔊 ${tx('جرّب الصوت','Test the sound')}</button><div style="font-size:13px;color:#5f4f73;margin-top:6px">${tx('ما سمعتش؟ علّي الصوت، وفي الآيفون طفّي الوضع الصامت 🔕','No sound? Turn the volume up. On iPhone, turn off silent mode 🔕')}</div>`:''}
+   ${s.pin?(S.pin?`<div id="pinOk" style="margin-top:14px;font-size:17px;font-weight:700;color:#1f7a3a">✅ ${tx('الرقم السري محطوط','A PIN is set')}</div>`:`<button class="btn gr" id="pinNow" style="margin-top:14px">🔑 ${tx('للكبار: اختاروا الرقم السري توّا','Grown-ups: choose the PIN now')}</button><div style="font-size:14px;color:#5f4f73;margin-top:8px">${tx('أو اضغطوا التالي للتخطي','or tap Next to skip')}</div>`):''}
    <div style="flex:1"></div>
    ${s.parent?`<button class="btn gr" id="setG" style="margin-top:14px">🎯 ${tx('حطوا الهدف الحين','Set the goal now')}</button><button class="btn wh" id="later" style="margin-top:10px">${tx('بعدين','Later')}</button>`:`<div class="row2" style="margin-top:14px">${i?`<button class="btn gy" id="prev">${tx('رجوع','Back')}</button>`:''}<button class="btn" id="nxt">${tx('التالي','Next')} ${AR()?'←':'→'}</button></div>`}
   </div>${!first?`<button class="btn wh" id="skip" style="margin-top:10px">${tx('سكّر','Close')}</button>`:''}</div>`;
@@ -1244,6 +1216,7 @@ function tutorial(first){
   const sn=$('#snd');if(sn)sn.onclick=()=>{sGood();if(!speechOK()){if(!$('#nvMsg'))sn.insertAdjacentHTML('afterend',noVoiceMsg());return}
    let started=false;AUDIO.say('Hello! Let us learn English!',{rate:.85,onStart:()=>{started=true}});
    setTimeout(()=>{if(!started&&!$('#nvMsg'))sn.insertAdjacentHTML('afterend',noVoiceMsg())},2500)};
+  const pn=$('#pinNow');if(pn)pn.onclick=()=>pinSetup(()=>{i++;draw()},'setup');
   const nx=$('#nxt');if(nx)nx.onclick=()=>{i++;sTap();draw()};const pv=$('#prev');if(pv)pv.onclick=()=>{i--;draw()};
   const fin=()=>{S.tut=1;save()};
   const sg=$('#setG');if(sg)sg.onclick=()=>{fin();parent(true)};
@@ -1596,7 +1569,7 @@ function extPreview(title,text,onSend){const d=document.createElement('div');d.c
    This says honestly whether this phone has an English voice that works without the internet.
    (Recorded pronunciation audio bundled in the game remains a release requirement — Phase 2.) */
 function audioStatus(){return AUDIO.status()}
-function audioLine(){if(Object.keys(AUDIO.clips).length)return tx('النطق: صوت مسجّل داخل اللعبة، يخدم بدون نت ✅','Pronunciation: recorded voice built into the game, works offline ✅');return{offline:tx('النطق: صوت إنجليزي في التلفون يخدم بدون نت ✅','Pronunciation: this phone has an English voice that works offline ✅'),online:tx('النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️','Pronunciation: this phone\'s English voice needs the internet ⚠️'),noEnglish:tx('النطق: ما فيش صوت إنجليزي في هذا التلفون ❌ (نزّلوه من إعدادات التلفون: تحويل النص إلى كلام)','Pronunciation: no English voice on this phone ❌ (add one in the phone\'s text-to-speech settings)'),none:tx('النطق: التلفون ما يدعمش الصوت ❌','Pronunciation: this phone cannot speak words ❌'),unknown:tx('النطق: الأصوات لسّا ما ظهرتش — جرّبوا درس وبعدين ارجعوا','Pronunciation: voices not listed yet — play a lesson and look again')}[audioStatus()]}
+function audioLine(){return AUDIO.state==='failed'?tx('النطق: أصوات اللعبة ما تحمّلتش ❌ سكّروا اللعبة وافتحوها، أو حدّثوها','Pronunciation: the game\'s sounds did not load ❌ close and reopen the game, or update it'):tx('النطق: صوت مسجّل داخل اللعبة، يخدم بدون نت ✅','Pronunciation: recorded voice built into the game, works offline ✅')}
 /* readable names for repaired parts of a save */
 const REPN={lessons:['الدروس','lessons'],owned:['الحاجات المشرية','bought items'],badges:['الأوسمة','badges'],pts:['النجوم','stars'],total:['مجموع النجوم','total stars'],look:['اللبسة','outfit'],mast:['حفظ الكلمات','word memory'],weak:['كلمات المراجعة','review words'],st:['الإحصائيات','statistics'],log:['سجل الأيام','daily log'],goal:['الهدف الأسبوعي','weekly goal'],name:['الاسم','name'],fam:['ربط العيلة','family link']};
 const repName=k=>{const b=String(k).split(/[. (]/)[0];return REPN[b]?tx(REPN[b][0],REPN[b][1]):k};
@@ -2124,6 +2097,6 @@ if(!S.g||!S.name||!S.look)onboard();else{
 </script>
 <script>/* offline copy: a new version is fetched in full in the background and used from the next launch (sw.js) */
 /* not inside the Android/iOS app (it carries its own files), and only after the first screen so the offline download does not slow it */
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),3000))}</script>
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),3000))}</script>
 </body>
 </html>

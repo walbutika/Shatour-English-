@@ -234,6 +234,30 @@ async def a2(b):
     await pg.wait_for_timeout(300)
     done = await pg.evaluate("()=>({pin:S.pin,dash:!!document.getElementById('cpin')})")
     rec(P, 'First visit with no PIN: no maths question; a grown-up chooses a 4-digit PIN (with an explanation), then the parents page opens', setup and not q['maths'] and len(q['info']) > 40 and done == {'pin': '1357', 'dash': True}, f"explanation: {q['info'][:90]!r}; {done}")
+    # first launch: an optional, explained PIN step; children can play without it; skipping keeps sharing locked
+    async def to_pin_slide():
+        await pg.evaluate("()=>{localStorage.removeItem(GK);sessionStorage.removeItem(GK);GMEM={};document.querySelectorAll('.modal').forEach(m=>m.remove());QA.fresh('boy');S.pin='';S.tut=0;save();gateLock();tutorial(true)}")
+        for _ in range(12):
+            if await pg.evaluate("()=>!!document.getElementById('pinNow')"): return True
+            await pg.click('#nxt'); await pg.wait_for_timeout(100)
+        return False
+    found = await to_pin_slide()
+    txt = await pg.evaluate("()=>document.querySelector('.card').innerText")
+    await pg.click('#pinNow')
+    for ch in '25802580': await pg.click(f'.modal.pinS [data-k="{ch}"]')
+    await pg.wait_for_timeout(300)
+    set_ok = await pg.evaluate("()=>({pin:S.pin,moved:!document.getElementById('pinNow'),modal:!!document.querySelector('.modal.pinS')})")
+    await to_pin_slide()
+    await pg.click('#nxt'); await pg.wait_for_timeout(100)
+    skipped = await pg.evaluate("()=>S.pin")
+    await pg.evaluate("()=>{S.tut=1;save();home()}")
+    play = await pg.evaluate("()=>{lesson(TOPICS.findIndex(t=>t.id==='food'),0);return !!LS&&LS.q.length>0}")
+    await pg.evaluate("()=>{home();shareCard()}"); await pg.wait_for_timeout(200)
+    locked = await pg.evaluate("()=>({setup:!!document.querySelector('.modal.pinS'),preview:!!document.getElementById('scGo')})")
+    rec(P, 'First launch offers an optional, explained parent PIN step; setting it works; skipping lets the child play while sharing stays locked until a grown-up sets a PIN',
+        found and set_ok == {'pin': '2580', 'moved': True, 'modal': False} and skipped == '' and play and locked == {'setup': True, 'preview': False} and ('optional' in txt.lower() or 'اختياري' in txt),
+        f"step found {found}; text: {txt[:110]!r}; set {set_ok}; after skip PIN={skipped!r}; lesson starts {play}; share after skip {locked}")
+    await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());QA.fresh('boy');S.pin='1357';S.tut=1;save();gateLock();home()}")
     # re-lock on leaving, and after 2 minutes idle
     await pg.evaluate("()=>{home();dash()}"); left = await pg.evaluate("()=>({gate:!!document.querySelector('.modal.gate'),dash:!!document.getElementById('cpin')})")
     await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove())}")
@@ -705,6 +729,7 @@ async def main():
     for r in OUT: old[r['package'] + r['test']] = r
     json.dump({'when': time.strftime('%Y-%m-%d %H:%M'), 'browser': 'Chromium ' + ver + ' headless', 'seeds': SEEDS, 'results': list(old.values())}, open(pth, 'w'), indent=1, ensure_ascii=False)
     bad = [r for r in OUT if r['status'] not in ('PASS', 'ACCEPTED RISK', 'NOT YET TESTABLE')]
-    print(f"\n{len(OUT) - len(bad)} of {len(OUT)} passed")
+    import collections; cnt = collections.Counter(r["status"] for r in OUT)
+    print(f"\n{len(OUT)} tests: " + ", ".join(f"{v} {k}" for k, v in sorted(cnt.items())) + f" — {len(bad)} failing")
     sys.exit(1 if bad else 0)
 asyncio.run(main())

@@ -1368,16 +1368,6 @@
 "say": "Do you like apples?"
 },
 {
-"id": "s_good_night",
-"kind": "sentence",
-"say": "Good night!"
-},
-{
-"id": "s_goodbye",
-"kind": "sentence",
-"say": "Goodbye!"
-},
-{
 "id": "s_hello_how_are_you",
 "kind": "sentence",
 "say": "Hello! How are you?"
@@ -1741,11 +1731,6 @@
 "id": "s_my_name_is_shatoura",
 "kind": "sentence",
 "say": "My name is [Shatoura](/ʃətˈuɹə/)."
-},
-{
-"id": "s_thank_you",
-"kind": "sentence",
-"say": "Thank you!"
 },
 {
 "id": "s_this_is_a_book",

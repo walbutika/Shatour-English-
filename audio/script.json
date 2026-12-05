@@ -2,19 +2,19 @@
  "summary": {
   "lessons": 59,
   "mentions_before_dedup": 754,
-  "unique_clips": 336,
+  "unique_clips": 333,
   "by_kind": {
    "letter": 26,
    "sound": 26,
    "word": 169,
    "phrase": 1,
-   "sentence": 114
+   "sentence": 111
   },
   "speeds": [
    "normal",
    "slow"
   ],
-  "files_needed": 672
+  "files_needed": 666
  },
  "clips": [
   {
@@ -1088,7 +1088,9 @@
    "kind": "word",
    "text": "good night",
    "where": [
-    "Greetings"
+    "Greetings",
+    "Greetings conversation (question)",
+    "Greetings conversation (answer)"
    ]
   },
   {
@@ -1096,7 +1098,8 @@
    "kind": "word",
    "text": "goodbye",
    "where": [
-    "Greetings"
+    "Greetings",
+    "Greetings conversation (question)"
    ]
   },
   {
@@ -1759,7 +1762,8 @@
    "kind": "word",
    "text": "thank you",
    "where": [
-    "Greetings"
+    "Greetings",
+    "Greetings conversation (question)"
    ]
   },
   {
@@ -2066,23 +2070,6 @@
    "id": "s_do_you_like_apples",
    "kind": "sentence",
    "text": "Do you like apples?",
-   "where": [
-    "Greetings conversation (question)"
-   ]
-  },
-  {
-   "id": "s_good_night",
-   "kind": "sentence",
-   "text": "Good night!",
-   "where": [
-    "Greetings conversation (question)",
-    "Greetings conversation (answer)"
-   ]
-  },
-  {
-   "id": "s_goodbye",
-   "kind": "sentence",
-   "text": "Goodbye!",
    "where": [
     "Greetings conversation (question)"
    ]
@@ -2669,14 +2656,6 @@
    "text": "My name is Shatoura.",
    "where": [
     "Greetings conversation (answer)"
-   ]
-  },
-  {
-   "id": "s_thank_you",
-   "kind": "sentence",
-   "text": "Thank you!",
-   "where": [
-    "Greetings conversation (question)"
    ]
   },
   {

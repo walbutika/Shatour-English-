@@ -6,6 +6,7 @@ banking app. The gate is a plain 4-digit PIN chosen by a parent. No accounts, no
 ## How it works
 | Situation | What happens |
 |---|---|
+| First launch | The how-to-play slides include an optional step: "For grown-ups: a parent PIN (optional)". It explains that the child can play without a PIN, and that sharing, WhatsApp, Facebook and the parents page stay locked until a grown-up chooses one. "Grown-ups: choose the PIN now" or Next to skip. |
 | No PIN yet, any protected action | "Grown-ups: choose a PIN" screen explains what the PIN protects (parents page, sharing, WhatsApp, Facebook) and that it can be changed later. Enter 4 numbers twice, then the action continues. **Nothing that leaves the game opens without a PIN.** |
 | PIN set | Enter the 4-digit PIN. |
 | 5 wrong PINs | Wait 1 minute. Each further wrong PIN: wait 5 minutes. The wait survives closing the game (kept in the app's store too). |
@@ -29,7 +30,7 @@ Everything sent is shown in full before it leaves the game.
   personalised ads), children's data and an accurate privacy policy. Shatour has no ads, no analytics and no data
   collection. No specific gate format was found.
 
-## Known limits (accepted for simplicity)
+## Known limits (accepted for simplicity; independent review 5 Dec 2026: keep the PIN and the 30-minute reset, no maths)
 - If a child reaches a protected action before any parent has set a PIN, the child could choose the PIN.
   The setup screen is clearly addressed to grown-ups. A future option, if a store reviewer asks for it: suggest
   PIN setup in the first-launch parent steps (still no maths).
@@ -38,3 +39,6 @@ Everything sent is shown in full before it leaves the game.
 
 Tests: `tests/phase1a.py` packages a2 and a7 (lock-out times, no-PIN routes, recovery wait, progress kept,
 no maths anywhere).
+
+
+Store compliance is to be verified again before any store submission (release gate).

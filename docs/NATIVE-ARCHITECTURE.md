@@ -50,7 +50,7 @@ These keys are protected: the save, its last-good copy, its recovery copies, the
 
 ## Audio (one interface)
 
-> **Changed 4 Dec 2026:** built-in recorded audio is now the primary and required source; phone text-to-speech is only a silent-safe fallback for anything not yet recorded. See `docs/AUDIO-PLAN.md`. The text below describes the fallback layer.
+> **Changed 5 Dec 2026:** the game speaks ONLY from recordings bundled inside it. Phone and browser text-to-speech were removed completely (code and the `@capacitor-community/text-to-speech` plugin). A missing recording is silent and fails the automated tests. See `docs/AUDIO-PLAN.md`. The text below is the earlier design, kept for history.
 
 `AUDIO.say(text, {rate, slow, lang, onStart})` returns a promise that resolves when the speech ends. It resolves with `{ok, how}`, plus `{interrupted}` or `{error}` when relevant. `AUDIO.stop()`, `AUDIO.busy()`, `AUDIO.ok()` and `AUDIO.status()` complete the interface.
 
@@ -92,6 +92,6 @@ The development build requests **no runtime permissions**: no microphone, camera
 | @capacitor/app | 8.1.2 | back button, pause |
 | @capacitor/filesystem | 8.1.6 | share-card image file |
 | @capacitor/share | 8.0.3 | phone share sheet |
-| @capacitor-community/text-to-speech | 8.0.2 | temporary offline voice |
+| ~~@capacitor-community/text-to-speech~~ | removed 5 Dec 2026 | no longer used |
 
 There is no analytics, advertising or tracking package.

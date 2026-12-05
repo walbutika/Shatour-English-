@@ -5,7 +5,7 @@ the unified audio interface, and the app's save store, sharing and back button.
   python3 tests/phase1b.py              ONLY="b1 b2" to choose packages
   -> tests/phase1b_report.json
 
-The Android/iOS app is SIMULATED here: a stand-in for Capacitor's plugins (Preferences, TextToSpeech, App,
+The Android/iOS app is SIMULATED here: a stand-in for Capacitor's plugins (Preferences, TextToSpeech [present only to prove it is never called], App,
 Filesystem, Share) is put into a desktop Chromium page. These tests prove the game's own logic; they do not
 prove behaviour on a real phone (that needs the APK and the device script).
 """
@@ -196,30 +196,11 @@ async def b2(b):
     rec(P, 'Inside the app the web offline copy (service worker) is never started, and the microphone is never used', 'sw.register' not in calls and await pg.evaluate("()=>window.__mic") == 0, f'bridge calls: {sorted(set(calls))}')
     await pg._c.close()
 
-    # ---------- audio
+    # ---------- audio: the phone HAS text-to-speech voices; the app must still never use them (removed 5 Dec 2026)
     pg = await app_page(b, VOICES)
-    st = await pg.evaluate("()=>({state:AUDIO.nState,voice:AUDIO.nVoice,ok:AUDIO.ok()})")
-    r1 = await pg.evaluate("async()=>{window.__calls=[];const t0=performance.now();const r=await AUDIO.say('apple');const n=window.__calls.find(c=>c[0]==='speak');return {r,voice:n&&n[1].voice,rate:n&&n[1].rate,ms:Math.round(performance.now()-t0)}}")
-    r2 = await pg.evaluate("async()=>{window.__calls=[];await AUDIO.say('apple',{slow:true});const n=window.__calls.find(c=>c[0]==='speak');return n&&n[1].rate}")
-    rec(P, 'App speech uses the installed OFFLINE English voice, never the network one; normal and slow speeds; the promise ends when speech ends', st['state'] == 'offline' and st['voice'] == 1 and r1['voice'] == 1 and r1['r']['ok'] and r1['r']['how'] == 'native' and r2 < r1['rate'],
-        f"voices offered: network en-US (index 0), offline en-GB (index 1); chose {r1['voice']}; normal rate {r1['rate']:.2f}, slow {r2:.2f}; finished after {r1['ms']} ms")
-    r3 = await pg.evaluate("async()=>{window.__calls=[];const a=AUDIO.say('this is a long sentence to interrupt');await new Promise(r=>setTimeout(r,30));const b=AUDIO.say('cat');return {first:await a,second:await b,stops:window.__calls.filter(c=>c[0]==='stop').length}}")
-    rec(P, 'A new word interrupts the one playing: the first ends as "interrupted", the second plays', r3['first'].get('interrupted') and r3['second']['ok'] and r3['stops'] >= 1, json.dumps(r3))
-    r4 = await pg.evaluate("async()=>{window.__ttsFail=true;const r=await AUDIO.say('dog');window.__ttsFail=false;return r}")
-    rec(P, 'A speech-engine error is reported, not thrown, and the game carries on', r4['ok'] is False and 'error' in r4, json.dumps(r4))
-    await pg._c.close()
-    pg = await app_page(b, [VOICES[0]])
-    r5 = await pg.evaluate("async()=>{window.__calls=[];const r=await AUDIO.say('apple');return {state:AUDIO.nState,r,spoke:window.__calls.some(c=>c[0]==='speak')}}")
-    await pg.evaluate("()=>{QA.fresh('boy');gPass();dash()}"); line = await pg.evaluate("()=>document.getElementById('auSt').innerText")
-    await pg.evaluate("()=>{lesson(TOPICS.findIndex(t=>t.id==='food'),0)}"); await pg.wait_for_timeout(300)
-    msg = await pg.evaluate("()=>(document.getElementById('nvMsg')||{}).innerText||''")
-    rec(P, 'Only a network voice on the phone: the app does NOT use it, says so on the parents page and in lessons, and lessons still work', r5['state'] == 'online' and not r5['spoke'] and not r5['r']['ok'] and 'نت' in line and 'بدون نت' in msg,
-        f"status {r5['state']}; spoke: {r5['spoke']}; parents page: {line!r}; lesson notice: {msg[:70]!r}")
-    await pg._c.close()
-    pg = await app_page(b, VOICES)
-    clip = wav_b64()
-    r6 = await pg.evaluate("async(c)=>{AUDIO.clips={'apple':{n:c,s:c}};window.__calls=[];const a=await AUDIO.say('Apple');const s=await AUDIO.say('apple',{slow:true});const t=await AUDIO.say('banana');return {a,s,t,ttsCalls:window.__calls.filter(x=>x[0]==='speak').map(x=>x[1].text)}}", clip)
-    rec(P, 'Bundled recordings (Phase 2) are used first when present, for normal and slow speed; other words fall back to the phone voice', r6['a']['how'] == 'clip' and r6['a']['ok'] and r6['s']['how'] == 'clip' and r6['t']['how'] == 'native' and r6['ttsCalls'] == ['banana'], json.dumps(r6))
+    await pg.wait_for_function("()=>AUDIO.state!=='loading'", timeout=10000)
+    r1 = await pg.evaluate("async()=>{window.__calls=[];const a=await AUDIO.say('apple');const s=await AUDIO.say('apple',{slow:true});return {a,s,tts:window.__calls.filter(c=>c[0]==='speak'||c[0]==='getSupportedVoices').length,state:AUDIO.state}}")
+    rec(P, 'Even on a phone with text-to-speech voices, the app speaks only from its own recordings and never calls the phone voice', r1['a']['how'] == 'clip' and r1['a']['ok'] and r1['s']['ok'] and r1['tts'] == 0 and r1['state'] == 'ready', json.dumps(r1))
     # ---------- sharing and the back button
     await pg.evaluate("()=>{QA.fresh('boy');S.pin='4821';save();gateLock();window.__calls=[];shareCard()}")
     for ch in '4821': await pg.click(f'.modal.gate [data-k="{ch}"]')
@@ -246,6 +227,7 @@ async def b2(b):
     shutil.rmtree(www, ignore_errors=True)
     rec(P, 'Real Android device: install, airplane-mode first launch, startup time, save and update', 'NOT YET TESTABLE', 'needs the APK from GitHub Actions on the Samsung S25 Ultra (device script); everything above is a simulation in desktop Chromium')
 
+FAST1B = "(()=>{const o=window.setTimeout;window.setTimeout=(f,ms,...a)=>o(f,ms>150?ms*0.1:ms,...a)})();"
 # ============================================================ built-in recorded audio (brought forward from Phase 2)
 def audio_manifest():
     sc = json.load(open(os.path.join(ROOT, 'audio', 'script.json')))['clips']
@@ -266,34 +248,90 @@ async def audio_page(b, voices):
 
 async def b3(b):
     P = '1B-audio'
-    pg = await audio_page(b, [])          # an app on a phone with NO text-to-speech voice at all
+    sc = json.load(open(os.path.join(ROOT, 'audio', 'script.json'))); script_ids = {c['id'] for c in sc['clips']}
+    man = json.load(open(os.path.join(ROOT, 'assets', 'audio', 'manifest.json'))); man_ids = set(man['clips'])
+    # 1. the files: every clip the curriculum needs is in the game, normal and slow, nothing extra
+    miss_files = [f'{i}{t}' for i in sorted(script_ids) for t in ('', '.slow') if not os.path.exists(os.path.join(ROOT, 'assets', 'audio', 'en', f'{i}{t}.m4a'))]
+    rec(P, f'All {len(script_ids)} required clips are in the game manifest with a normal and a slow file ({2*len(script_ids)} files); no clip missing, none unlisted',
+        script_ids == man_ids and not miss_files, f'missing from manifest: {sorted(script_ids-man_ids)[:10]}; not in script: {sorted(man_ids-script_ids)[:10]}; missing files: {miss_files[:10]}')
+    srcs = {c.get('src') for c in man['clips'].values()}; sts = {c.get('status') for c in man['clips'].values()}
+    alpha = [c for c in man['clips'].values() if c['k'] in ('letter', 'sound')]
+    rec(P, 'Every clip records its source and review status (licence register audio/SOURCES.md); the 52 alphabet clips are marked provisional',
+        None not in srcs and None not in sts and all(c['status'] == 'provisional' for c in alpha) and len(alpha) == 52 and os.path.exists(os.path.join(ROOT, 'audio', 'SOURCES.md')), f'sources {sorted(map(str,srcs))}; statuses {sorted(map(str,sts))}')
+
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(NATIVE_MOCK); await ctx.add_init_script(FAST1B)
+    await ctx.add_init_script("""(()=>{window.__played=[];const p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!this.src.startsWith('data:'))window.__played.push(this.src.replace(/^.*assets\\/audio\\//,''));return p.call(this)}})()""")
+    pg = await app_page(b, [], ctx=ctx)
+    await pg.wait_for_function("()=>AUDIO.state!=='loading'", timeout=10000)
+    # 2. every file decodes in the browser engine and is a usable, untruncated sound
+    dec = await pg.evaluate("""async()=>{const AC=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,24000);const bad=[],trunc=[],stats={n:0,minDur:9,maxDur:0};
+      for(const id of Object.keys(AUDIO.clips))for(const slow of [false,true]){const u=AUDIO.url(id,slow);stats.n++;
+       try{const buf=await (await fetch(u)).arrayBuffer();const a=await AC.decodeAudioData(buf);const d=a.getChannelData(0),sr=a.sampleRate;let pk=0;for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));
+        const rms=(f,t)=>{let s=0,n=0;for(let i=Math.max(0,f);i<Math.min(d.length,t);i++){s+=d[i]*d[i];n++}return n?Math.sqrt(s/n):0};
+        const dur=a.duration;stats.minDur=Math.min(stats.minDur,dur);stats.maxDur=Math.max(stats.maxDur,dur);
+        if(dur<0.08||pk<0.05)bad.push(id+(slow?'.slow':'')+' dur '+dur.toFixed(3)+' peak '+pk.toFixed(3));
+        /* trimming must leave a quiet lead-in: a clip that starts at full loudness was cut into the consonant */
+        const head=rms(0,Math.round(sr*.005)),body=rms(0,d.length);if(head>0.25*pk||head>body)trunc.push(id+(slow?'.slow':'')+' head '+head.toFixed(3)+' / peak '+pk.toFixed(3))
+       }catch(e){bad.push(id+(slow?'.slow':'')+' '+e)}}
+      stats.minDur=+stats.minDur.toFixed(3);stats.maxDur=+stats.maxDur.toFixed(2);return {bad,trunc,stats}}""")
+    rec(P, f"All {dec['stats']['n']} audio files decode in the browser engine, last 0.08 s or more and are not silent", not dec['bad'], json.dumps({'bad': dec['bad'][:8], **dec['stats']}))
+    rec(P, 'Silence trimming kept the start of every sound (no clip begins at full loudness; checks short consonants such as /b/ /k/ /t/ /p/)', not dec['trunc'], json.dumps(dec['trunc'][:8]))
+    # 3. reconciliation: every line the lessons can ask for resolves to a clip, and together they reach every clip
+    cov = await pg.evaluate("""()=>{const miss=[],used=new Set();let n=0;const chk=(what,ids,text)=>{n++;const r=ids?(AUDIO.has(ids)?ids:null):(AUDIO.find(text,'en')?[AUDIO.find(text,'en')]:null);if(!r)miss.push(what);else r.forEach(x=>used.add(x))};
+      ABC.w.forEach(w=>{chk('letter step '+w.en,['l_'+w.en,'p_says','ph_'+w.en,'ph_'+w.en,...idW(w.ex)]);chk('letter name '+w.en,idL(w));chk('sound+example '+w.en,idPh(w));chk('spell tile '+w.en,['l_'+w.en])});
+      Object.values(MP).forEach(ws=>ws.forEach(([en])=>chk('pair word '+en,idW(en))));
+      TOPICS.forEach(t=>{if(t.abc)return;t.w.forEach(w=>{chk('word '+w.en,null,w.en);const s=sentOf(w);if(s){chk('sentence '+s.en,null,s.en);s.en.split(/\\s+/).forEach(tok=>chk('tile '+tok,null,tok))}})});
+      const g0=S.g;['boy','girl'].forEach(g=>{S.g=g;CONV.forEach(c=>{chk('question '+c.q,null,c.q);chk('answer '+cA(c),null,cA(c));cA(c).split(/\\s+/).forEach(tok=>chk('answer tile '+tok,null,tok))})});
+      ['Hi! I\\'m Shatour!','Hi! I\\'m Shatoura!'].forEach(x=>chk('avatar hello',null,x));S.g=g0;
+      return {requests:n,miss:miss.slice(0,20),missing:miss.length,used:[...used]}}""")
+    unused = sorted(man_ids - set(cov['used']))
+    rec(P, f"Reconciliation: {sc['summary']['mentions_before_dedup']} curriculum mentions = {len(script_ids)} unique clips; the {cov['requests']} playback requests the lessons can make all resolve, and together use all {len(script_ids)} clips",
+        cov['missing'] == 0 and not unused, f"missing: {cov['miss']}; clips never requested: {unused[:15]}")
+    # 4. play all 59 lessons (and the greetings again as Shatoura): nothing the game asks to say is missing
+    if os.environ.get('AUDIO_QUICK'): rec(P, 'Playing all 59 lessons', 'NOT YET TESTABLE', 'skipped in quick mode (CI); run without AUDIO_QUICK for the full play-through'); plays = None
+    else:
+      plays = None
+      plays = await pg.evaluate("""async()=>{const said=[];const o=AUDIO.say.bind(AUDIO);AUDIO.say=(t,op={})=>{said.push((op.ids||[]).join('+')||t);return o(t,op)};AUDIO.missing=[];let lessons=0;
+        const run=async(ti,j)=>{lesson(ti,j);lessons++;for(let k=0;k<400&&LS&&LS.i<LS.q.length&&!document.getElementById('again');k++){const i0=LS.i;try{QA.act(true)}catch(e){}for(let w=0;w<40&&LS&&LS.i===i0&&!document.getElementById('again');w++)await new Promise(r=>setTimeout(r,25))}};
+        for(const g of ['boy','girl']){QA.fresh(g);S.noMic=true;for(let ti=0;ti<TOPICS.length;ti++){const t=TOPICS[ti];if(g==='girl'&&t.id!=='hello')continue;for(let j=0;j<t.seq.length;j++)await run(ti,j)}}
+        AUDIO.say=o;return {lessons,requests:said.length,unique:new Set(said).size,missing:AUDIO.missing.slice()}}""")
+      rec(P, f"Playing all 59 lessons (plus greetings as Shatoura, {plays['lessons']} plays): {plays['requests']} speech requests ({plays['unique']} different), none without a recording", plays['missing'] == [] and plays['lessons'] >= 59, json.dumps(plays['missing'][:10]))
+    # 5. playback behaviour with the real files
+    await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true;save();window.__calls=[];window.__played=[];lesson(0,0)}"); await pg.wait_for_timeout(4000)
+    st = await pg.evaluate("()=>({warn:!!document.getElementById('nvMsg'),played:window.__played.slice(0,5),tts:window.__calls.filter(c=>c[0]==='speak').length,state:AUDIO.state})")
+    rec(P, 'Composite sequence: the letter lesson plays "A says /æ/ /æ/ apple" as 5 clips in order, from the game files, no warning, no phone speech', not st['warn'] and st['played'] == ['en/l_a.m4a', 'en/p_says.m4a', 'en/ph_a.m4a', 'en/ph_a.m4a', 'en/w_apple.m4a'] and st['tts'] == 0, json.dumps(st))
+    pb = await pg.evaluate("""async()=>{AUDIO.stop();window.__played=[];const n=await AUDIO.say('It is a cat.');const s=await AUDIO.say('It is a cat.',{slow:true});
+      const a=AUDIO.say('I want to be a police officer.');await new Promise(r=>setTimeout(r,120));const b=AUDIO.say('cat');const ra=await a,rb=await b;
+      const taps=[];for(let i=0;i<6;i++){taps.push(AUDIO.say('apple'));await new Promise(r=>setTimeout(r,15))}const tr=await Promise.all(taps);
+      const m=await AUDIO.say('zzz not a word');return {n,s,ra,rb,taps:tr.map(x=>x.ok?'ok':x.interrupted?'int':'err'),busyAfter:AUDIO.busy(),miss:m,played:window.__played.slice()}}""")
+    ok = (pb['n']['ok'] and pb['s']['ok'] and 'en/s_it_is_a_cat.slow.m4a' in pb['played'] and pb['ra'].get('interrupted') and pb['rb']['ok']
+          and pb['taps'][-1] == 'ok' and pb['taps'][:-1].count('int') == 5 and not pb['busyAfter'] and pb['miss']['how'] == 'missing')
+    rec(P, 'Normal and slow playback, interrupting a sentence, 6 fast repeated taps (only the last plays to the end), and a missing line (silent, reported, never phone speech)', ok, json.dumps({k: pb[k] for k in ('taps', 'busyAfter', 'miss')}))
+    rec(P, 'No microphone and no phone speech anywhere in the children\'s game', await pg.evaluate("()=>window.__mic") == 0 and not any(x in open(os.path.join(ROOT, 'index.html')).read() for x in ('getUserMedia', 'SpeechRecognition', 'speechSynthesis', 'MediaRecorder', 'TextToSpeech')),
+        'index.html contains none of getUserMedia, SpeechRecognition, speechSynthesis, MediaRecorder, TextToSpeech')
+    await pg.evaluate("()=>{S.lang='ar';}"); line = await pg.evaluate("()=>audioLine()")
+    rec(P, 'Parents page says pronunciation comes from the recorded voice built into the game', 'مسجّل' in line, line)
+    await pg._c.close()
+    # 6. a damaged install (sounds cannot load) says so plainly; Arabic character packs plug in the same way
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(NATIVE_MOCK)
+    await ctx.route('**/assets/audio/manifest.json', lambda r: r.fulfill(status=404, body=''))
+    pg = await app_page(b, [], ctx=ctx); await pg.wait_for_function("()=>AUDIO.state!=='loading'", timeout=10000)
+    await pg.evaluate("()=>{QA.fresh('boy');lesson(TOPICS.findIndex(t=>t.id==='food'),0)}"); await pg.wait_for_timeout(500)
+    m = await pg.evaluate("()=>({state:AUDIO.state,msg:(document.getElementById('nvMsg')||{}).innerText||''})")
+    rec(P, 'If the built-in sounds cannot load, lessons still run and a plain message says to reopen or update the game (no phone settings)', m['state'] == 'failed' and 'إعدادات' not in m['msg'] and len(m['msg']) > 10, json.dumps(m, ensure_ascii=False))
+    await pg._c.close()
+    pg = await audio_page(b, [])
     await pg.wait_for_function("()=>Object.keys(AUDIO.clips).length>300", timeout=10000)
-    # 1. everything the 59 lessons can say has a recording
-    cov = await pg.evaluate("""()=>{const miss=[],chk=(what,ids,text)=>{if(ids?!AUDIO.has(ids):!AUDIO.find(text,'en'))miss.push(what)};let n=0;
-      ABC.w.forEach(w=>{n+=4;chk('letter '+w.en,['l_'+w.en,'p_says','ph_'+w.en,...idW(w.ex)]);chk('letter '+w.en+' name',idL(w));chk('sound '+w.en,idPh(w));chk('spell '+w.en,['l_'+w.en])});
-      Object.values(MP).forEach(ws=>ws.forEach(([en])=>{n++;chk('pair word '+en,idW(en))}));
-      TOPICS.forEach(t=>{if(t.abc)return;t.w.forEach(w=>{n++;chk('word '+w.en,null,w.en);const s=sentOf(w);if(s){n++;chk('sentence '+s.en,null,s.en);s.en.split(/\\s+/).forEach(tok=>{n++;chk('tile '+tok,null,tok)})}})});
-      ['boy','girl'].forEach(g=>{S.g=g;CONV.forEach(c=>{n+=2;chk('question '+c.q,null,c.q);chk('answer '+cA(c),null,cA(c))})});
-      return {n,miss:miss.slice(0,20),missing:miss.length}}""")
-    rec(P, f"Every word, letter name, letter sound, sentence, tile and conversation line in the 59 lessons has a built-in recording ({cov['n']} checked)", cov['missing'] == 0, json.dumps(cov))
-    # 2. a lesson on a phone with no voice: recordings play, no warning, no phone text-to-speech
-    await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true;save();window.__calls=[];window.__played=[];lesson(0,0)}"); await pg.wait_for_timeout(2500)
-    st = await pg.evaluate("()=>({warn:!!document.getElementById('nvMsg'),played:window.__played.slice(),tts:window.__calls.filter(c=>c[0]==='speak').length,how:AUDIO.status()})")
-    rec(P, 'Phone with no text-to-speech voice: the letter lesson speaks from built-in recordings, shows no "change your settings" message, never uses phone speech', not st['warn'] and st['played'][:5] == ['en/l_a.m4a', 'en/p_says.m4a', 'en/ph_a.m4a', 'en/ph_a.m4a', 'en/w_apple.m4a'] and st['tts'] == 0, json.dumps(st))
-    # 3. slow button plays the slow recording
-    await pg.evaluate("()=>{window.__played=[];const w=TOPICS.find(t=>t.id==='animals').w[0];return AUDIO.say(sentOf(w).en,{rate:.45,slow:true})}")
-    await pg.wait_for_timeout(400); sl = await pg.evaluate("()=>window.__played")
-    rec(P, 'The slow button plays the slow recording of the same sentence', sl == ['en/s_it_is_a_cat.slow.m4a'], json.dumps(sl))
-    # 4. Arabic character voice packs plug in the same way
     await pg.evaluate("()=>{window.__played=[];S.lang='ar';speakLine('وسام جديد! 🏅')}"); await pg.wait_for_timeout(400)
     ar = await pg.evaluate("()=>window.__played")
     rec(P, 'A Libyan Arabic voice pack plugs in through the same manifest (test line played from the "ar-guide" pack)', ar == ['ar/guide/ar_badge.m4a'], json.dumps(ar))
-    # 5. parents page reports the built-in voice
-    await pg.evaluate("()=>{S.pin='';gateLock();}")
-    line = await pg.evaluate("()=>audioLine()")
-    rec(P, 'Parents page says pronunciation comes from the recorded voice built into the game', 'recorded' in line or 'مسجّل' in line, line)
-    rec(P, 'No microphone is used', await pg.evaluate("()=>window.__mic") == 0)
     await pg._c.close()
+    # 7. the teacher review tool is not part of the children's app
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_www.py')], capture_output=True, text=True)
+    www = os.path.join(ROOT, 'www'); found = [os.path.relpath(os.path.join(d, f), www) for d, _, fs in os.walk(www) for f in fs if 'review' in f or f.endswith('.py') or 'template' in f]
+    sw = open(os.path.join(ROOT, 'sw.js')).read()
+    rec(P, 'The teacher review tool (recording page, importer) is not in the app build or the offline copy', r.returncode == 0 and not found and 'review' not in sw, f'unexpected files in app build: {found[:5]}')
+    shutil.rmtree(www, ignore_errors=True)
 
 async def seed_and_restart(pg, app_copy, web_copy):
     """restart the app with given copies in the app store and in the web view store (set before the game starts)"""
@@ -313,5 +351,6 @@ async def main():
         ver = b.version; await b.close()
     json.dump({'when': time.strftime('%Y-%m-%d %H:%M'), 'browser': 'Chromium ' + ver + ' headless (app bridge simulated)', 'results': OUT}, open(os.path.join(ROOT, 'tests', 'phase1b_report.json'), 'w'), indent=1, ensure_ascii=False)
     bad = [r for r in OUT if r['status'] not in ('PASS', 'NOT YET TESTABLE')]
-    print(f"\n{len(OUT) - len(bad)} of {len(OUT)} passed"); sys.exit(1 if bad else 0)
+    import collections; cnt = collections.Counter(r["status"] for r in OUT)
+    print(f"\n{len(OUT)} tests: " + ", ".join(f"{v} {k}" for k, v in sorted(cnt.items())) + f" — {len(bad)} failing"); sys.exit(1 if bad else 0)
 asyncio.run(main())
