@@ -1,23 +1,23 @@
 [
  [
   "finished@large-412x915.png",
-  "CHANGED",
-  0.89
+  "same",
+  0.37
  ],
  [
   "finished@phone-390x844.png",
-  "CHANGED",
-  1.01
+  "same",
+  0.43
  ],
  [
   "finished@small-360x640.png",
   "CHANGED",
-  0.93
+  0.61
  ],
  [
   "finished@tablet-768x1024.png",
-  "CHANGED",
-  0.68
+  "same",
+  0.18
  ],
  [
   "games@large-412x915.png",
@@ -41,43 +41,43 @@
  ],
  [
   "home-girl@large-412x915.png",
-  "same",
-  0.0
+  "CHANGED",
+  0.67
  ],
  [
   "home-girl@phone-390x844.png",
-  "same",
-  0.0
+  "CHANGED",
+  0.77
  ],
  [
   "home-girl@small-360x640.png",
-  "same",
-  0.0
+  "CHANGED",
+  1.1
  ],
  [
   "home-girl@tablet-768x1024.png",
   "same",
-  0.0
+  0.32
  ],
  [
   "home@large-412x915.png",
-  "same",
-  0.0
+  "CHANGED",
+  0.67
  ],
  [
   "home@phone-390x844.png",
-  "same",
-  0.0
+  "CHANGED",
+  0.77
  ],
  [
   "home@small-360x640.png",
-  "same",
-  0.0
+  "CHANGED",
+  1.1
  ],
  [
   "home@tablet-768x1024.png",
   "same",
-  0.0
+  0.32
  ],
  [
   "letter@large-412x915.png",

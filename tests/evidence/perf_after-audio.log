@@ -1,0 +1,12 @@
+on-device files (store-app-like) | CPU 1x | cold 0.27 0.3 0.33
+on-device files (store-app-like) | CPU 1x | warm 0.17 0.19 0.21
+on-device files (store-app-like) | CPU 4x | cold 0.76 0.84 0.98
+on-device files (store-app-like) | CPU 4x | warm 0.51 0.62 0.68
+on-device files (store-app-like) | CPU 6x | cold 1.15 1.31 1.49
+on-device files (store-app-like) | CPU 6x | warm 0.72 0.86 1.02
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | cold 1.97 1.99 2.01
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | warm 0.2 0.24 0.25
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | cold 2.37 2.4 2.42
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | warm 0.62 0.74 0.75
+offline readiness 1.98 2.2 10.94 MB
+memory {'js_heap_mb': 10, 'browser_rss_mb': 1071, 'decoded_images_mb_est': 33.4} outfit parts decoded at first screen (MB est) 3 sustained growth 0 115

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 20:30",
+ "when": "2026-12-05 23:42",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -77,7 +77,7 @@
    "package": "1A.1",
    "test": "Storage full: child is warned at once, progress stays in memory",
    "status": "PASS",
-   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (08:18 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (11:24 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
   },
   {
    "package": "1A.1",
@@ -165,6 +165,12 @@
   },
   {
    "package": "1A.2",
+   "test": "First launch offers an optional, explained parent PIN step; setting it works; skipping lets the child play while sharing stays locked until a grown-up sets a PIN",
+   "status": "PASS",
+   "detail": "step found True; text: '🔑\\nللكبار: رقم سري (اختياري)\\nالطفل يقدر يلعب ويتعلّم من غير رقم سري.\\nالمشاركة، الواتساب، الفيسبوك وصفحة الوالدي'; set {'pin': '2580', 'moved': True, 'modal': False}; after skip PIN=''; lesson starts True; share after skip {'setup': True, 'preview': False}"
+  },
+  {
+   "package": "1A.2",
    "test": "Leaving the parents page locks it again; 2 minutes idle closes it",
    "status": "PASS",
    "detail": "after home: {'gate': True, 'dash': False}; after idle: {'dash': False, 'open': False}"
@@ -203,7 +209,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "304 requests, all to the game itself; outside hosts: []"
+   "detail": "1439 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -269,7 +275,7 @@
    "package": "1A.5",
    "test": "Game closed after each of the 12 steps in turn: the lesson continues and ends with exactly the same stars as without closing",
    "status": "PASS",
-   "detail": "uninterrupted: {'total': 103, 'pts': 103, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
+   "detail": "uninterrupted: {'total': 133, 'pts': 133, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
   },
   {
    "package": "1A.5",
@@ -293,7 +299,7 @@
    "package": "1A.5",
    "test": "An old copy of a lesson that was already finished cannot pay its stars again",
    "status": "PASS",
-   "detail": "total after finishing 66; after replaying the old copy 66 (offered again: True)"
+   "detail": "total after finishing 86; after replaying the old copy 86 (offered again: True)"
   },
   {
    "package": "1A.5",
@@ -304,14 +310,14 @@
   {
    "package": "1A.5",
    "test": "sw.js version matches the game files (a forgotten version change fails the tests)",
-   "status": "FAIL",
-   "detail": "sw.js OUT OF DATE: run python3 tools/build_sw.py"
+   "status": "PASS",
+   "detail": "sw.js up to date"
   },
   {
    "package": "1A.5",
    "test": "Interrupted update (a file failed to download): the game keeps running the old complete version",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-999d730d9566']"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-08fcd4cb104f']"
   },
   {
    "package": "1A.5",
@@ -365,7 +371,7 @@
    "package": "1A-fix",
    "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
    "status": "PASS",
-   "detail": "banner: '✅ محفوظ: ⭐ 130 (08:29 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 4\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (11:41 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 5\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
   },
   {
    "package": "1A-fix",
@@ -401,19 +407,25 @@
    "package": "1A-fix",
    "test": "At 320 px every screen was really reached (parents through the gate), and no item spills off-screen except inside sideways-scrolling rows or clipped pictures",
    "status": "PASS",
-   "detail": "{\"home\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"map\": {\"reached\": true, \"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"lesson\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"shop\": {\"reached\": true, \"inScrollRow\": 12, \"clipped\": 224, \"real\": []}, \"parents\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"finished\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}}"
+   "detail": "{\"home\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"map\": {\"reached\": true, \"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"lesson\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"shop\": {\"reached\": true, \"inScrollRow\": 12, \"clipped\": 224, \"real\": []}, \"parents\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"finished\": {\"reached\": true, \"inScrollRow\": 13, \"clipped\": 0, \"real\": []}}"
+  },
+  {
+   "package": "a7",
+   "test": "harness error",
+   "status": "ERROR",
+   "detail": "Page.evaluate: ReferenceError: pickVoice is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:1:129)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
   },
   {
    "package": "1A-fix",
-   "test": "Pronunciation is reported separately from the game working offline: the parents page shows whether this phone has an offline English voice, and an on-device voice is chosen first",
+   "test": "Pronunciation is reported separately from the game working offline: the parents page says the recorded voice is built into the game and works offline",
    "status": "PASS",
-   "detail": "{\"offline\": {\"status\": \"offline\", \"line\": \"🔊 النطق: صوت إنجليزي في التلفون يخدم بدون نت ✅\", \"chosen\": \"Local EN\"}, \"online\": {\"status\": \"online\", \"line\": \"🔊 النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️\", \"chosen\": \"Net EN\"}, \"noEnglish\": {\"status\": \"noEnglish\", \"line\": \"🔊 النطق: ما فيش صوت إنجليزي في هذا التلفون ❌ (نزّلوه من إعدادات التلفون: تحويل النص إلى كلام)\", \"chosen\": null}}"
+   "detail": "{\"state\": \"ready\", \"line\": \"🔊 النطق: صوت مسجّل داخل اللعبة، يخدم بدون نت ✅\"}"
   },
   {
    "package": "1A-fix",
    "test": "Real English audio in airplane mode",
    "status": "NOT YET TESTABLE",
-   "detail": "this headless browser has 0 speech voices ([]), so no sound can be produced here; must be heard on real phones (device script), and bundled recorded audio is a release requirement"
+   "detail": "release gate: must be heard on the real phone (device script B2); the files are verified to decode in the browser engine (test 1B-audio)"
   },
   {
    "package": "1A-fix",

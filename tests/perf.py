@@ -36,6 +36,26 @@ def serve(d):
     s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d)); s.daemon_threads = True
     threading.Thread(target=s.serve_forever, daemon=True).start(); return s
 
+def serve_throttled(d, bytes_per_s, latency_s):
+    """A server whose whole connection is limited like a 4G phone line (shared by every request, including the
+    service worker's background downloads, which DevTools network emulation does not slow down)."""
+    lock = threading.Lock(); state = {'t': time.time()}
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def end_headers(self):
+            self.send_header('Cache-Control', 'no-store'); super().end_headers()
+        def copyfile(self, src, dst):
+            time.sleep(latency_s)
+            while True:
+                buf = src.read(16384)
+                if not buf: break
+                with lock:  # one shared line: chunks queue for it
+                    now = time.time(); start = max(now, state['t']); state['t'] = start + len(buf) / bytes_per_s
+                    wait = state['t'] - now
+                time.sleep(wait); dst.write(buf)
+    s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d)); s.daemon_threads = True
+    threading.Thread(target=s.serve_forever, daemon=True).start(); return s
+
 def browser_rss(b_pid):
     try:
         p = psutil.Process(b_pid); procs = [p] + p.children(recursive=True)
@@ -57,13 +77,15 @@ async def one(b, url, cpu, net, warm):
     kb = await pg.evaluate("()=>{const n=performance.getEntriesByType('navigation')[0];let b=n?n.encodedBodySize:0;performance.getEntriesByType('resource').forEach(r=>{b+=r.encodedBodySize||r.decodedBodySize||0});return Math.round(b/1024)}")
     await ctx.close(); return t, heap, kb
 
-async def offline_ready(b, url, net):
+async def offline_ready(b, url, net=None):
     """web version: seconds from opening the page until the WHOLE game (pictures, sounds, code) is stored for offline use"""
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page(); cdp = await ctx.new_cdp_session(pg)
-    await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', {'offline': False, 'downloadThroughput': net[0], 'uploadThroughput': net[1], 'latency': net[2]})
     t0 = time.time(); await pg.goto(url); await pg.wait_for_function(READY, timeout=300000); first = time.time() - t0
-    await pg.wait_for_function("""async()=>{try{const t=await (await fetch('sw.js',{cache:'no-store'})).text();const F=JSON.parse(t.match(/F=(\\[[^\\]]*\\])/)[1]),V=t.match(/V='([^']+)'/)[1];
-      if(!(await caches.has('shatour-'+V)))return false;const c=await caches.open('shatour-'+V);return (await c.keys()).length>=F.length}catch(e){return false}}""", timeout=600000, polling=500)
+    CHECK = """async()=>{try{const t=await (await fetch('sw.js',{cache:'no-store'})).text();const F=JSON.parse(t.match(/F=(\\[[^\\]]*\\])/)[1]),V=t.match(/V='([^']+)'/)[1];
+      if(!(await caches.has('shatour-'+V)))return 0;const c=await caches.open('shatour-'+V);return (await c.keys()).length/F.length}catch(e){return -1}}"""
+    while time.time() - t0 < 600:   # a plain poll: an async check must be awaited, not taken as "truthy"
+        if await pg.evaluate(CHECK) >= 1: break
+        await pg.wait_for_timeout(250)
     ready = time.time() - t0; await ctx.close(); return first, ready
 
 async def main():
@@ -72,7 +94,8 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
         out['browser'] = 'Chromium ' + b.version
-        cases = [('on-device files (store-app-like)', file_url, None)] + [('web over simulated 4G (4 Mbit/s, 60 ms)', http_url, (4e6 / 8, 2e6 / 8, 60))]
+        if os.environ.get('ONLY_OFFLINE'): cases = []
+        else: cases = [('on-device files (store-app-like)', file_url, None)] + [('web over simulated 4G (4 Mbit/s, 60 ms)', http_url, (4e6 / 8, 2e6 / 8, 60))]
         for name, url, net in cases:
             for cpu in ([1, 4, 6] if net is None else [1, 6]):
                 for warm in (False, True):
@@ -86,11 +109,16 @@ async def main():
         total = sum(os.path.getsize(os.path.join(ROOT, f)) for f in F if f not in ('./',) and os.path.exists(os.path.join(ROOT, f)))
         audio = sum(os.path.getsize(os.path.join(ROOT, f)) for f in F if f.startswith('assets/audio/'))
         fs, rs = [], []
+        tsrv = serve_throttled(ROOT, 4e6 / 8, 0.06); t_url = f'http://127.0.0.1:{tsrv.server_address[1]}/index.html'
         for _ in range(RUNS):
-            f1, r1 = await offline_ready(b, http_url, (4e6 / 8, 2e6 / 8, 60)); fs.append(f1); rs.append(r1)
+            f1, r1 = await offline_ready(b, t_url); fs.append(f1); rs.append(r1)
+        tsrv.shutdown()
         out['web_offline_readiness_4g'] = {'first_usable_screen': summary(fs), 'whole_game_stored_offline': summary(rs), 'files': len(F), 'bytes_total_mb': round(total / 1e6, 2), 'of_which_audio_mb': round(audio / 1e6, 2),
-            'note': 'offline download starts 3 s after the first screen, in the background; the child can play meanwhile'}
+            'note': 'server-side 4 Mbit/s line shared by all requests (incl. the service worker), 60 ms per request; offline download starts 3 s after the first screen, in the background; the child can play meanwhile'}
         print('offline readiness', out['web_offline_readiness_4g']['first_usable_screen']['median_s'], out['web_offline_readiness_4g']['whole_game_stored_offline']['median_s'], round(total / 1e6, 2), 'MB', flush=True)
+        if os.environ.get('ONLY_OFFLINE'):
+            await b.close(); srv.shutdown(); prev = json.load(open(os.path.join(OUTDIR, f'perf_{LABEL}.json'))); prev['web_offline_readiness_4g'] = out['web_offline_readiness_4g']
+            json.dump(prev, open(os.path.join(OUTDIR, f'perf_{LABEL}.json'), 'w'), indent=1); return
         # memory after start and over 20 lessons
         ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page(); cdp = await ctx.new_cdp_session(pg)
         await pg.goto(file_url); await pg.wait_for_function(READY); await pg.wait_for_timeout(2000)

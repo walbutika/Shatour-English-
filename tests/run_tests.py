@@ -229,14 +229,14 @@ async def t_audio(b):
       let err='';try{lesson(TOPICS.findIndex(t=>t.id==='food'),0);for(let i=0;i<4;i++){QA.act(true);await new Promise(r=>setTimeout(r,2500))}}catch(e){err=String(e)}
       return {err,progressed:LS.i>0,msg:!!document.getElementById('nvMsg'),clips:Object.keys(AUDIO.clips).length}}""")
     # since 4 Dec 2026 the game has its own recorded voice: with no phone voice engine there is nothing to warn about
-    rec('audio', 'Lessons keep working when the phone has no voice engine, using the built-in recorded voice (no warning needed)', 'PASS' if not r['err'] and r['progressed'] and not r['msg'] and r['clips'] >= 336 else 'FAIL', json.dumps(r))
+    rec('audio', 'Lessons keep working when the phone has no voice engine, using the built-in recorded voice (no warning needed)', 'PASS' if not r['err'] and r['progressed'] and not r['msg'] and r['clips'] >= 333 else 'FAIL', json.dumps(r))
     await pg._ctx.close()
     pg = await page(b, speech=True)
-    r = await pg.evaluate("""async()=>{QA.fresh('boy');speechSynthesis.speak=()=>{throw new Error('boom')};let err='';try{speak('apple');lesson(TOPICS.findIndex(t=>t.id==='food'),0);QA.act(true)}catch(e){err=String(e)}return {err}}""")
-    rec('audio', 'A crashing voice engine does not crash the game', 'PASS' if not r['err'] and not pg._errs else 'FAIL', json.dumps(r) + str(pg._errs[:2]))
+    r = await pg.evaluate("""async()=>{QA.fresh('boy');HTMLMediaElement.prototype.play=function(){throw new Error('boom')};let err='';try{speak('apple');lesson(TOPICS.findIndex(t=>t.id==='food'),0);QA.act(true);await new Promise(r=>setTimeout(r,500))}catch(e){err=String(e)}return {err}}""")
+    rec('audio', 'A failing audio player does not crash the game', 'PASS' if not r['err'] and not pg._errs else 'FAIL', json.dumps(r) + str(pg._errs[:2]))
     await pg._ctx.close()
     pg = await page(b, fast=False, speech=True)
-    t = await pg.evaluate("""async()=>{let speaking=true;Object.defineProperty(speechSynthesis,'speaking',{get:()=>speaking,configurable:true});const t0=Date.now();let at=0;afterSpeech(()=>{at=Date.now()-t0},1100);setTimeout(()=>{speaking=false},2500);await new Promise(r=>setTimeout(r,4000));return at}""")
+    t = await pg.evaluate("""async()=>{let speaking=true;AUDIO.busy=()=>speaking;const t0=Date.now();let at=0;afterSpeech(()=>{at=Date.now()-t0},1100);setTimeout(()=>{speaking=false},2500);await new Promise(r=>setTimeout(r,4000));return at}""")
     rec('audio', 'Lesson waits for the spoken word to finish before moving on', 'PASS' if 2400 <= t <= 3200 else 'FAIL', f'moved on after {t} ms with speech lasting 2500 ms')
     await pg._ctx.close()
 

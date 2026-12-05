@@ -1,5 +1,5 @@
 {
- "when": "2026-12-04 21:37",
+ "when": "2026-12-05 23:40",
  "browser": "Chromium 158.0.8127.88 headless (Linux)",
  "results": [
   {
@@ -132,7 +132,7 @@
    "category": "daily",
    "test": "Daily quests complete and the reward box opens only once per day",
    "status": "PASS",
-   "detail": "{\"quests\": [\"l1\", \"gm\", \"st60\"], \"done\": true, \"changed\": true, \"secondBoxBlocked\": true}"
+   "detail": "{\"quests\": [\"l1\", \"c20\", \"spk\"], \"done\": true, \"changed\": true, \"secondBoxBlocked\": true}"
   },
   {
    "category": "daily",
@@ -162,11 +162,11 @@
    "category": "audio",
    "test": "Lessons keep working when the phone has no voice engine, using the built-in recorded voice (no warning needed)",
    "status": "PASS",
-   "detail": "{\"err\": \"\", \"progressed\": true, \"msg\": false, \"clips\": 336}"
+   "detail": "{\"err\": \"\", \"progressed\": true, \"msg\": false, \"clips\": 333}"
   },
   {
    "category": "audio",
-   "test": "A crashing voice engine does not crash the game",
+   "test": "A failing audio player does not crash the game",
    "status": "PASS",
    "detail": "{\"err\": \"\"}[]"
   },
@@ -174,7 +174,7 @@
    "category": "audio",
    "test": "Lesson waits for the spoken word to finish before moving on",
    "status": "PASS",
-   "detail": "moved on after 2794 ms with speech lasting 2500 ms"
+   "detail": "moved on after 2796 ms with speech lasting 2500 ms"
   },
   {
    "category": "privacy",

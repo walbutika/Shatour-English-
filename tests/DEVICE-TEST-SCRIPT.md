@@ -38,7 +38,8 @@ Install the app as described in `docs/INSTALL-ANDROID-APK.md`. Write down the ve
 | # | Do this | Expected |
 |---|---|---|
 | B1 | **Airplane-mode first launch (mandatory):** after installing, turn on airplane mode **before opening the app for the first time**. Open it, choose a character and name, then play a full lesson, open the shop and closet, and open the parents page. | Everything works, including pictures, fonts and the outfit, with no internet at any point. |
-| B2 | Still offline, **without changing any phone setting**, play a letter lesson and a sentence lesson; tap 🔊 and the slow 🐢 button. Check the 🔊 line on the parents page. | English is heard every time from the game's own recorded voice (normal and slow), with no message about phone voices. The 🔊 line says the recorded voice is built into the game. *(Needs the full recorded collection; until then this step is not run.)* |
+| B2 | Still offline, **without changing any phone setting**, play a letter lesson and a sentence lesson; tap 🔊 and the slow 🐢 button. Check the 🔊 line on the parents page. | English is heard every time from the game's own recorded voice (normal and slow), with no message about phone voices. The 🔊 line says the recorded voice is built into the game. *(This milestone uses provisional AI recordings; the alphabet will be replaced after the teacher review. Note any word that sounds wrong.)* |
+| B2b | First launch only: the how-to-play slides include **"For grown-ups: a parent PIN (optional)"**. Skip it. Then try Share card from home. | The child can play without a PIN. Share asks a grown-up to choose a PIN first; nothing is shared before that. |
 | B3 | **Cold start:** fully close the app (swipe it away from recent apps), then open it. Time it 5 times. **Warm start:** press Home, then reopen from recent apps, 5 times. | Write down all 10 times. Target on this phone: 1–2 s cold. |
 | B4 | Start a lesson, answer 3 questions, then swipe the app away. Reopen it. | It offers "Continue where I stopped" at the same question with the same stars. |
 | B5 | During a lesson press Android **Back**: first with a window open (for example the share preview), then in the lesson, then on home. | Back closes the window, then leaves the lesson, then sends the app to the background (no crash, no lost progress). |
@@ -49,3 +50,6 @@ Install the app as described in `docs/INSTALL-ANDROID-APK.md`. Write down the ve
 | B10 | Play for 20 minutes: lessons, shop, games. | No crash, reload or slowdown. Write down the minute if the phone gets hot. |
 
 **Not covered here:** low-end Android phones and iPhone. They are not available yet and stay open in the issue register. Results from this phone do not prove those.
+
+
+**Release gates that stay open until done on a real phone:** B1 (airplane-mode first launch) and B2 (built-in audio heard offline with no settings changed). Simulated results never close them.

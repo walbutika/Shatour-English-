@@ -687,17 +687,13 @@ async def a7(b):
         await pg.screenshot(path=os.path.join(ROOT, 'tests', 'evidence', f'overflow_{name}_320.png'))
     await pg._c.close()
     rec(P, 'At 320 px every screen was really reached (parents through the gate), and no item spills off-screen except inside sideways-scrolling rows or clipped pictures', all(v['reached'] and not v['real'] for v in out.values()), json.dumps(out, ensure_ascii=False)[:900])
-    # 5. pronunciation, separate from the game working offline
+    # 5. pronunciation, separate from the game working offline (since 5 Dec 2026: built-in recordings only)
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await page(b, ctx=ctx)
-    real = await pg.evaluate("()=>new Promise(r=>{const v=speechSynthesis.getVoices();if(v.length)return r(v.map(x=>[x.name,x.lang,x.localService]));speechSynthesis.onvoiceschanged=()=>r(speechSynthesis.getVoices().map(x=>[x.name,x.lang,x.localService]));setTimeout(()=>r([]),3000)})")
     await ctx.set_offline(True)
-    st = {}
-    for name, voices in {'offline': [['Local EN', 'en-US', True], ['Net EN', 'en-US', False]], 'online': [['Net EN', 'en-US', False]], 'noEnglish': [['Arabic', 'ar-SA', True]]}.items():
-        st[name] = await pg.evaluate("""(vs)=>{speechSynthesis.getVoices=()=>vs.map(([name,lang,localService])=>({name,lang,localService,voiceURI:name,default:false}));pickVoice();
-           QA.fresh('boy');gPass();dash();return {status:audioStatus(),line:document.getElementById('auSt').innerText,chosen:VOICE&&VOICE.name}}""", voices)
-    ok5 = st['offline']['status'] == 'offline' and st['offline']['chosen'] == 'Local EN' and st['online']['status'] == 'online' and st['noEnglish']['status'] == 'noEnglish'
-    rec(P, 'Pronunciation is reported separately from the game working offline: the parents page shows whether this phone has an offline English voice, and an on-device voice is chosen first', ok5, json.dumps(st, ensure_ascii=False)[:700])
-    rec(P, 'Real English audio in airplane mode', 'NOT YET TESTABLE', f'this headless browser has {len(real)} speech voices ({real[:3]}), so no sound can be produced here; must be heard on real phones (device script), and bundled recorded audio is a release requirement')
+    await pg.wait_for_function("()=>AUDIO.state!=='loading'", timeout=10000)
+    st = await pg.evaluate("()=>{QA.fresh('boy');gPass();dash();return {state:AUDIO.state,line:document.getElementById('auSt').innerText}}")
+    rec(P, 'Pronunciation is reported separately from the game working offline: the parents page says the recorded voice is built into the game and works offline', st['state'] == 'ready' and ('built into the game' in st['line'] or 'داخل اللعبة' in st['line']), json.dumps(st, ensure_ascii=False))
+    rec(P, 'Real English audio in airplane mode', 'NOT YET TESTABLE', 'release gate: must be heard on the real phone (device script B2); the files are verified to decode in the browser engine (test 1B-audio)')
     await ctx.close()
     # 6. backup preview shows the repaired parts before anything is replaced
     pg = await page(b)
