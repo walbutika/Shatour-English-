@@ -11,7 +11,7 @@ on:
       branch: { description: 'output branch', default: 'audio-sample' }
   push:
     branches: [phase1b]
-    paths: ['audio/full.json', 'audio/sample.json', 'audio/letters_fix.json', 'tools/audio_gen.py', '.github/workflows/audio-sample.yml']
+    paths: ['audio/full.json', 'audio/sample.json', 'tools/audio_gen.py', '.github/workflows/audio-sample.yml']
 permissions:
   contents: write        # only to push the audio-sample branch
 concurrency: { group: audio-sample, cancel-in-progress: true }
@@ -19,9 +19,9 @@ jobs:
   sample:
     runs-on: ubuntu-24.04
     env:
-      # a push of the letters list makes letter candidates on their own branch; otherwise the whole collection
-      LIST: ${{ inputs.list || (contains(github.event.head_commit.modified, 'audio/letters_fix.json') || contains(github.event.head_commit.added, 'audio/letters_fix.json')) && 'audio/letters_fix.json' || 'audio/full.json' }}
-      BRANCH: ${{ inputs.branch || (contains(github.event.head_commit.modified, 'audio/letters_fix.json') || contains(github.event.head_commit.added, 'audio/letters_fix.json')) && 'audio-letters' || 'audio-sample' }}
+      # push: the whole collection; letter candidates etc. are started by hand (workflow_dispatch with list/branch)
+      LIST: ${{ inputs.list || 'audio/full.json' }}
+      BRANCH: ${{ inputs.branch || 'audio-sample' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
