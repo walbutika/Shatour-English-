@@ -1,0 +1,218 @@
+[
+ {
+  "voice": "af_heart",
+  "id": "l_a__v1",
+  "how": "text",
+  "bytes": 3229
+ },
+ {
+  "voice": "af_heart",
+  "id": "l_a__v1.slow",
+  "how": "text",
+  "bytes": 3704
+ },
+ {
+  "voice": "af_heart",
+  "id": "l_a__v2",
+  "how": "phonemes",
+  "bytes": 3485
+ },
+ {
+  "voice": "af_heart",
+  "id": "l_a__v2.slow",
+  "how": "phonemes",
+  "bytes": 4228
+ },
+ {
+  "voice": "af_heart",
+  "id": "l_a__v3",
+  "how": "text",
+  "bytes": 3463
+ },
+ {
+  "voice": "af_heart",
+  "id": "l_a__v3.slow",
+  "how": "text",
+  "bytes": 4051
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_a__v1",
+  "how": "phonemes",
+  "bytes": 2699
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_a__v1.slow",
+  "how": "phonemes",
+  "bytes": 3566
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_a__v2",
+  "how": "phonemes",
+  "bytes": 4113
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_a__v2.slow",
+  "how": "phonemes",
+  "bytes": 5189
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_h__v1",
+  "how": "phonemes",
+  "bytes": 2339
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_h__v1.slow",
+  "how": "phonemes",
+  "bytes": 3399
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_h__v2",
+  "how": "phonemes",
+  "bytes": 2996
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_h__v2.slow",
+  "how": "phonemes",
+  "bytes": 3568
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_h__v3",
+  "how": "phonemes",
+  "bytes": 3115
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_h__v3.slow",
+  "how": "phonemes",
+  "bytes": 3784
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_i__v1",
+  "how": "phonemes",
+  "bytes": 3384
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_i__v1.slow",
+  "how": "phonemes",
+  "bytes": 3914
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_i__v2",
+  "how": "phonemes",
+  "bytes": 4915
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_i__v2.slow",
+  "how": "phonemes",
+  "bytes": 6222
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_i__v3",
+  "how": "phonemes",
+  "bytes": 3533
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_i__v3.slow",
+  "how": "phonemes",
+  "bytes": 4009
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_k__v1",
+  "how": "phonemes",
+  "bytes": 2158
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_k__v1.slow",
+  "how": "phonemes",
+  "bytes": 2135
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_k__v2",
+  "how": "phonemes",
+  "bytes": 4006
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_k__v2.slow",
+  "how": "phonemes",
+  "bytes": 4060
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_k__v3",
+  "how": "phonemes",
+  "bytes": 3565
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_k__v3.slow",
+  "how": "phonemes",
+  "bytes": 4022
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_o__v1",
+  "how": "phonemes",
+  "bytes": 2782
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_o__v1.slow",
+  "how": "phonemes",
+  "bytes": 3718
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_o__v2",
+  "how": "phonemes",
+  "bytes": 4025
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_o__v2.slow",
+  "how": "phonemes",
+  "bytes": 4862
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_o__v3",
+  "how": "phonemes",
+  "bytes": 2983
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_o__v3.slow",
+  "how": "phonemes",
+  "bytes": 3862
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_o__v4",
+  "how": "phonemes",
+  "bytes": 3284
+ },
+ {
+  "voice": "af_heart",
+  "id": "ph_o__v4.slow",
+  "how": "phonemes",
+  "bytes": 3947
+ }
+]
