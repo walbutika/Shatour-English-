@@ -29,7 +29,16 @@
     },
     "median_stars_per_practice_replay": 49,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 125.2
+    "words_at_level_3_plus": 125.2,
+    "items_bought_per_week": [
+     11,
+     4.4,
+     3.8,
+     3.8,
+     0.8
+    ],
+    "longest_days_without_new_item": 2.4,
+    "first_item_day": 1
    },
    "proposed": {
     "stars_30_days": 4634.6,
@@ -53,7 +62,16 @@
     },
     "median_stars_per_practice_replay": 17,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 125.2
+    "words_at_level_3_plus": 125.2,
+    "items_bought_per_week": [
+     11,
+     4.4,
+     3.8,
+     3.8,
+     0.4
+    ],
+    "longest_days_without_new_item": 2.8,
+    "first_item_day": 1
    }
   },
   "Strong reader (9-10)": {
@@ -79,12 +97,21 @@
     },
     "median_stars_per_practice_replay": 49,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 130.6
+    "words_at_level_3_plus": 130.6,
+    "items_bought_per_week": [
+     13,
+     5.8,
+     4.4,
+     2.8,
+     1
+    ],
+    "longest_days_without_new_item": 2.8,
+    "first_item_day": 1
    },
    "proposed": {
-    "stars_30_days": 5276,
-    "stars_per_active_day": 175.9,
-    "level": 9.2,
+    "stars_30_days": 5270.8,
+    "stars_per_active_day": 175.7,
+    "level": 9,
     "shop_items_affordable": 50.8,
     "lessons_finished": 59,
     "plays": {
@@ -97,13 +124,22 @@
      "first": 2554,
      "improve": 0,
      "review": 0,
-     "practice": 437,
+     "practice": 429,
      "bonus": 1700,
      "games": 600
     },
     "median_stars_per_practice_replay": 16.6,
     "practice_plays_after_allowance": 10,
-    "words_at_level_3_plus": 130.6
+    "words_at_level_3_plus": 130.6,
+    "items_bought_per_week": [
+     13,
+     5.8,
+     4.2,
+     1.8,
+     0.2
+    ],
+    "longest_days_without_new_item": 4.4,
+    "first_item_day": 1
    }
   },
   "Many mistakes (younger or struggling)": {
@@ -129,11 +165,20 @@
     },
     "median_stars_per_practice_replay": 28.8,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 70
+    "words_at_level_3_plus": 70,
+    "items_bought_per_week": [
+     10,
+     4,
+     3.8,
+     3.2,
+     0.8
+    ],
+    "longest_days_without_new_item": 3,
+    "first_item_day": 1
    },
    "proposed": {
-    "stars_30_days": 3725.2,
-    "stars_per_active_day": 124.2,
+    "stars_30_days": 3710.8,
+    "stars_per_active_day": 123.7,
     "level": 8,
     "shop_items_affordable": 44,
     "lessons_finished": 33.2,
@@ -147,13 +192,22 @@
      "first": 1005,
      "improve": 463,
      "review": 0,
-     "practice": 282,
+     "practice": 267,
      "bonus": 1350,
      "games": 600
     },
-    "median_stars_per_practice_replay": 16.8,
+    "median_stars_per_practice_replay": 15.6,
     "practice_plays_after_allowance": 0.2,
-    "words_at_level_3_plus": 70
+    "words_at_level_3_plus": 70,
+    "items_bought_per_week": [
+     9.8,
+     3.8,
+     3.6,
+     3,
+     0.8
+    ],
+    "longest_days_without_new_item": 3,
+    "first_item_day": 1
    }
   },
   "Likes revision (does due reviews)": {
@@ -179,7 +233,16 @@
     },
     "median_stars_per_practice_replay": null,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 99.4
+    "words_at_level_3_plus": 99.4,
+    "items_bought_per_week": [
+     10.8,
+     4.2,
+     4,
+     4,
+     0
+    ],
+    "longest_days_without_new_item": 3,
+    "first_item_day": 1
    },
    "proposed": {
     "stars_30_days": 4555.8,
@@ -203,7 +266,16 @@
     },
     "median_stars_per_practice_replay": null,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 99.4
+    "words_at_level_3_plus": 99.4,
+    "items_bought_per_week": [
+     10.8,
+     4.2,
+     4,
+     4,
+     0
+    ],
+    "longest_days_without_new_item": 3,
+    "first_item_day": 1
    }
   },
   "Plays every other day": {
@@ -229,7 +301,16 @@
     },
     "median_stars_per_practice_replay": null,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 61.2
+    "words_at_level_3_plus": 61.2,
+    "items_bought_per_week": [
+     7,
+     2.8,
+     2.2,
+     2,
+     0
+    ],
+    "longest_days_without_new_item": 4,
+    "first_item_day": 1
    },
    "proposed": {
     "stars_30_days": 1797,
@@ -253,7 +334,16 @@
     },
     "median_stars_per_practice_replay": null,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 61.2
+    "words_at_level_3_plus": 61.2,
+    "items_bought_per_week": [
+     7,
+     2.8,
+     2.2,
+     2,
+     0
+    ],
+    "longest_days_without_new_item": 4,
+    "first_item_day": 1
    }
   },
   "Star farmer (replays one easy lesson)": {
@@ -279,12 +369,21 @@
     },
     "median_stars_per_practice_replay": 61.0,
     "practice_plays_after_allowance": 0,
-    "words_at_level_3_plus": 13.6
+    "words_at_level_3_plus": 13.6,
+    "items_bought_per_week": [
+     18,
+     8,
+     5,
+     4,
+     1
+    ],
+    "longest_days_without_new_item": 2,
+    "first_item_day": 1
    },
    "proposed": {
-    "stars_30_days": 3380.2,
-    "stars_per_active_day": 112.7,
-    "level": 7.8,
+    "stars_30_days": 3308.2,
+    "stars_per_active_day": 110.3,
+    "level": 7,
     "shop_items_affordable": 42,
     "lessons_finished": 3,
     "plays": {
@@ -297,13 +396,22 @@
      "first": 166,
      "improve": 0,
      "review": 0,
-     "practice": 1300,
+     "practice": 1226,
      "bonus": 1000,
      "games": 900
     },
     "median_stars_per_practice_replay": 0.0,
-    "practice_plays_after_allowance": 145,
-    "words_at_level_3_plus": 13.6
+    "practice_plays_after_allowance": 146.4,
+    "words_at_level_3_plus": 13.6,
+    "items_bought_per_week": [
+     10,
+     3.6,
+     2.8,
+     2.6,
+     1
+    ],
+    "longest_days_without_new_item": 3,
+    "first_item_day": 1
    }
   }
  }

@@ -1,7 +1,13 @@
 Profile                                       stars/30d now  proposed items now  proposed replay ⭐ now  proposed
 Steady learner (6-8, plays daily)                    4666.6    4634.6      48.2      48.2           49        17
-Strong reader (9-10)                                   6251      5276      54.8      50.8           49      16.6
-Many mistakes (younger or struggling)                3906.4    3725.2        45        44         28.8      16.8
+                                             items bought by week (proposed): [11, 4.4, 3.8, 3.8, 0.4]  first item day 1  longest wait 2.8 days
+Strong reader (9-10)                                   6251    5270.8      54.8      50.8           49      16.6
+                                             items bought by week (proposed): [13, 5.8, 4.2, 1.8, 0.2]  first item day 1  longest wait 4.4 days
+Many mistakes (younger or struggling)                3906.4    3710.8        45        44         28.8      15.6
+                                             items bought by week (proposed): [9.8, 3.8, 3.6, 3, 0.8]  first item day 1  longest wait 3 days
 Likes revision (does due reviews)                    4555.8    4555.8        48        48         None      None
+                                             items bought by week (proposed): [10.8, 4.2, 4, 4, 0]  first item day 1  longest wait 3 days
 Plays every other day                                  1797      1797      30.4      30.4         None      None
-Star farmer (replays one easy lesson)               11970.8    3380.2        72        42         61.0       0.0
+                                             items bought by week (proposed): [7, 2.8, 2.2, 2, 0]  first item day 1  longest wait 4 days
+Star farmer (replays one easy lesson)               11970.8    3308.2        72        42         61.0       0.0
+                                             items bought by week (proposed): [10, 3.6, 2.8, 2.6, 1]  first item day 1  longest wait 3 days

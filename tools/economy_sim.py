@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, 'tests', 'evidence', 'economy_data.json')))
 LESSONS = D['lessons']; MINT = D['mint']
 PRICES = sorted(x['cost'] for x in D['items'] if x['cost'] > 0)
+SHOP = sorted(((x['cost'], x['lvl']) for x in D['items'] if x['cost'] > 0))
 TOPIC_LAST = {}
 for i, l in enumerate(LESSONS): TOPIC_LAST[l['ti']] = i
 
@@ -77,7 +78,7 @@ def simulate(profile, rules, seed=1, days=30):
                 g = 2 if ok else 0          # a mistake is retried later for 0 stars
                 if not ok: mistakes += 1
                 earned_all += g                 # first play, improvement or review: every answer counts in full
-                if w in due_at_start: earned_full += g   # practice: words due for revision still count in full
+                if w in due_at_start and ok: earned_full += g; due_at_start.discard(w)   # practice: a due word pays in full once per lesson
                 elif rules and ok: earned_prac += rules['practice_per_right']
             stars = 3 if mistakes == 0 else 2 if mistakes <= 2 else 1
             bonus = 0
@@ -104,17 +105,29 @@ def simulate(profile, rules, seed=1, days=30):
             S['total'] += got + bonus
         if S['streak'] % 7 == 0: S['total'] += 100; log['by_kind']['bonus'] += 100
         g = min(3, games) * 10; S['total'] += g; log['by_kind']['games'] += g
+        # the child buys the cheapest item it can afford and has the level for, as often as it can each day
+        wallet = S['total'] - S.get('spent', 0); lv = lvl_of(S['total']); bought = 0
+        for c, need in SHOP:
+            if (c, need) in S.setdefault('owned', set()) or need > lv: continue
+            if c <= wallet: wallet -= c; S['spent'] = S.get('spent', 0) + c; S['owned'].add((c, need)); bought += 1
+        log.setdefault('buys_by_day', [0] * days)[day] = bought
     # what the stars buy: cheapest items first (shop has 171 items, 148 with a price)
     spent, items = 0, 0
     for c in PRICES:
         if spent + c > S['total']: break
         spent += c; items += 1
     remembered = sum(1 for w, m in mast.items() if m[0] >= 3)
+    bd = log.get('buys_by_day', [0] * days); active = [d for d in range(days) if not (pattern == 'alternate' and d % 2)]
+    gaps, last = [], -1
+    for d in range(days):
+        if bd[d]: gaps.append(d - last); last = d
+    weeks = [sum(bd[w * 7:(w + 1) * 7]) for w in range(4)] + [sum(bd[28:])]
     return {'stars_30_days': S['total'], 'stars_per_active_day': round(S['total'] / max(1, sum(1 for d in range(days) if not (pattern == 'alternate' and d % 2))), 1),
             'level': lvl_of(S['total']), 'shop_items_affordable': items, 'lessons_finished': len(best),
             'plays': log['plays'], 'stars_by_kind': log['by_kind'],
             'median_stars_per_practice_replay': statistics.median(log['practice_rewards']) if log['practice_rewards'] else None,
-            'practice_plays_after_allowance': log['practice_capped_plays'], 'words_at_level_3_plus': remembered}
+            'practice_plays_after_allowance': log['practice_capped_plays'], 'words_at_level_3_plus': remembered,
+            'items_bought_per_week': weeks, 'longest_days_without_new_item': max(gaps + [days - last]) if last >= 0 else days, 'first_item_day': next((d + 1 for d in range(days) if bd[d]), None)}
 
 def run(seeds=(1, 2, 3, 4, 5)):
     out = {}
@@ -122,7 +135,7 @@ def run(seeds=(1, 2, 3, 4, 5)):
         row = {}
         for label, rules in (('current', None), ('proposed', NEW)):
             rs = [simulate(prof, rules, s) for s in seeds]
-            row[label] = {k: (round(statistics.mean(r[k] for r in rs), 1) if isinstance(rs[0][k], (int, float)) else rs[0][k]) for k in rs[0]}
+            row[label] = {k: (round(statistics.mean(r[k] for r in rs), 1) if isinstance(rs[0][k], (int, float)) else [round(statistics.mean(r[k][i] for r in rs), 1) for i in range(len(rs[0][k]))] if isinstance(rs[0][k], list) else rs[0][k]) for k in rs[0]}
         out[name] = row
     return out
 
@@ -138,4 +151,5 @@ if __name__ == '__main__':
     for n, r in res.items():
         c, p = r['current'], r['proposed']
         print(f"{n:44} {c['stars_30_days']:>14} {p['stars_30_days']:>9} {c['shop_items_affordable']:>9} {p['shop_items_affordable']:>9} {str(c['median_stars_per_practice_replay']):>12} {str(p['median_stars_per_practice_replay']):>9}")
+        print(f"{'':44} items bought by week (proposed): {p['items_bought_per_week']}  first item day {p['first_item_day']}  longest wait {p['longest_days_without_new_item']} days")
     json.dump({'rules_proposed': NEW, 'seeds': 5, 'results': res}, open(os.path.join(ROOT, 'tests', 'evidence', 'economy_sim.json'), 'w'), indent=1, ensure_ascii=False)

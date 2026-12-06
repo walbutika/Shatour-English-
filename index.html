@@ -1167,7 +1167,7 @@ const batal=()=>S.g==='girl'?tx('يا بطلة','ya batala'):tx('يا بطل','y
 function logDay(k,v){const d=today();S.log[d]=S.log[d]||{pts:0,sec:0,les:0};S.log[d][k]+=v}
 /* D5 reward balance (Phase 2.0, 6 Dec 2026; simulated in tools/economy_sim.py). A lesson pays in full the first time,
    when the result improves, and in review lessons. Replaying a finished lesson without improving is PRACTICE: words due
-   for revision still pay in full; other right answers pay 1 star, plus 5 for finishing, up to 40 practice stars a day.
+   for revision still pay in full (once per word per lesson); other right answers pay 1 star, plus 5 for finishing, up to 40 practice stars a day.
    After that, practice stays open without limit and still strengthens the words. Stars, items and badges already
    earned are never taken away. */
 const REWARD={practiceDay:40,practiceDone:5,practicePerRight:1};
@@ -1446,7 +1446,7 @@ function step(){
   answer(ok,q)});
  if(q.k==='spell'){const tiles=$$('.tiles .tile'),slot=$('#slot');let picked=[];const want=w.en.split('');
   const draw=()=>{slot.innerHTML=picked.map((t,k)=>`<button class="tile" data-k="${k}">${t.textContent}</button>`).join('');slot.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{picked.splice(+b.dataset.k,1)[0].classList.remove('used');draw()})};
-  const check=()=>{const ok=picked.map(t=>t.textContent).join('')===w.en;tiles.forEach(t=>t.onclick=null);$('#clr').disabled=$('#hint').disabled=true;slot.classList.add(ok?'ok':'bad');if(ok)S.st.spell++;speak(w.en,.8);if(!ok)$('#feed').innerHTML=`✍️ <b>${en(w.en)}</b>`;answer(ok,q)};
+  const check=()=>{if(!slot.isConnected)return; /* the child left the question during the short pause */const ok=picked.map(t=>t.textContent).join('')===w.en;tiles.forEach(t=>t.onclick=null);$('#clr').disabled=$('#hint').disabled=true;slot.classList.add(ok?'ok':'bad');if(ok)S.st.spell++;speak(w.en,.8);if(!ok)$('#feed').innerHTML=`✍️ <b>${en(w.en)}</b>`;answer(ok,q)};
   tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;t.classList.add('used');picked.push(t);sTap(picked.length);speak(t.textContent,.9,'en',['l_'+t.textContent.toLowerCase()]);draw();if(picked.length===want.length)setTimeout(check,350)});
   $('#clr').onclick=()=>{picked.forEach(t=>t.classList.remove('used'));picked=[];draw()};
   $('#hint').onclick=()=>{q.helped=1;let k=0;while(k<picked.length&&picked[k].textContent===want[k])k++;picked.slice(k).forEach(t=>t.classList.remove('used'));picked=picked.slice(0,k);const t=tiles.find(t=>!t.classList.contains('used')&&t.textContent===want[k]);if(t){t.classList.add('used');picked.push(t);speak(want[k],.9,'en',['l_'+want[k].toLowerCase()])}draw();if(picked.length===want.length)setTimeout(check,350)}}
@@ -1459,7 +1459,7 @@ function answer(ok,q,matchDone){
  if(!matchDone)mastUpd(q,ok);
  LS.done++;$('.lbar i').style.width=(LS.done/LS.total*100)+'%';
  if(ok){dqInc('correct');if(q.k==='sb')dqInc('sent');if(q.k==='spell')dqInc('spell');if(['listen','sl','aS'].includes(q.k))dqInc('listen');const g=q.retry?0:q.helped?1:2;LS.earned+=g;S.st.correct++;sGood();
-  if(LS.prev!=null){if(q.w&&(LS.due||[]).includes(mKey(q.w))){LS.pFull+=g;popText('+'+g+' ⭐')}else{const p=g?REWARD.practicePerRight:0;LS.pPrac+=p;popText(pracLeft()>LS.pPrac?'+'+p+' ⭐':'💪')}}else popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
+  if(LS.prev!=null){if(q.w&&g&&(LS.due||[]).includes(mKey(q.w))){LS.pFull+=g;LS.due=LS.due.filter(k=>k!==mKey(q.w));popText('+'+g+' ⭐')}else{const p=g?REWARD.practicePerRight:0;LS.pPrac+=p;popText(pracLeft()>LS.pPrac?'+'+p+' ⭐':'💪')}}else popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
  else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
  else{LS.earned+=3;if(LS.prev!=null)LS.pPrac+=REWARD.practicePerRight;sGood()}
  lsSnap(LS.i+1);$('#lsE').textContent=LS.prev!=null?LS.pFull+Math.min(LS.pPrac,pracLeft()):LS.earned;save();

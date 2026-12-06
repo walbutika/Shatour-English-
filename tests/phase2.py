@@ -285,7 +285,45 @@ async def measures(b):
         'checked the parents page text')
     await pg._c.close()
 
-PKG = {'ui1': ui1, 'd5': d5, 'n4': n4, 'ins': ins, 'measures': measures}
+# moves the game's clock (Date.now and new Date()) without touching timers
+SHIFT = "(()=>{const R=Date;let off=0;class D extends R{constructor(...a){if(!a.length)super(R.now()+off);else super(...a)}static now(){return R.now()+off}};window.__shift=ms=>{off+=ms};window.Date=D})();"
+
+async def d5b(b):
+    P = 'D5'
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844})
+    await ctx.add_init_script(SHIFT); await ctx.add_init_script(FAST)
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e) + ' @ ' + (e.stack or '')[:300]))
+    await pg.goto(URL); await pg.wait_for_function('typeof TOPICS!=="undefined"&&typeof S!=="undefined"'); await pg.wait_for_timeout(900)
+    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>{AUDIO.say=async()=>({ok:true,how:'test'});AUDIO.busy=()=>false}")
+    ti = await pg.evaluate("()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.st.last=today();save();return TOPICS.findIndex(t=>t.id==='colors')}")
+    # 1. deliberately poor first play, then small improvements: each better result pays in full, at most 3 times per lesson
+    runs = [await pg.evaluate(PLAY, [ti, 0, w]) for w in (12, 2, 0, 0)]
+    modes = [r['mode'] for r in runs]; st = [r['stars'] for r in runs]; gains = [r['gain'] for r in runs]
+    rec(P, 'Poor first play, then small improvements: each better result (1 -> 2 -> 3 lesson stars) pays in full; once at 3 stars, replays are practice',
+        st[0] == 1 and modes[0] == 'full' and all((modes[i] == 'better') == (st[i] > st[i - 1]) for i in range(1, len(st))) and modes[-1] == 'practice' and sum(1 for m in modes if m in ('full', 'better')) <= 3 and not errs,
+        f'lesson stars {st}; kind {modes}; lesson stars paid {gains}; errors {errs[:2]}')
+    # 2. the same due word pays in full once, not on every question or every replay
+    await pg.evaluate("()=>{S.prac={d:today(),n:40};save()}")
+    rep = await pg.evaluate("""async(ti)=>{const t=TOPICS[ti];const w=t.w[0],k=mKey(w);S.mast[k]=Object.assign(S.mast[k]||{l:1},{d:Date.now()-1000});save();
+      const P=%s;const a=await P([ti,0,0]);const b=await P([ti,0,0]);return {first:a.gain,second:b.gain,dueLeft:S.mast[k].d>Date.now()}}""" % PLAY, ti)
+    rec(P, 'The same word due for revision pays full stars once: the next replay (allowance used up) pays nothing for it',
+        0 < rep['first'] <= 2 and rep['second'] == 0 and rep['dueLeft'], json.dumps(rep))
+    # 3. abandoned lessons pay nothing until finished, and a finished run is never paid twice
+    ab = await pg.evaluate("""async(ti)=>{const p0=S.pts;lesson(ti+1,0,true);for(let k=0;k<4;k++){QA.act(true);await new Promise(z=>setTimeout(z,400))}const mid=S.pts-p0;home();
+      const resumed=lessonResume();const P=%s;let n=0;for(let k=0;k<400&&LS&&LS.i<LS.q.length&&!document.getElementById('again');k++){const i0=LS.i;try{QA.act(true)}catch(e){}for(let w=0;w<60&&LS&&LS.i===i0&&!document.getElementById('again');w++)await new Promise(z=>setTimeout(z,20))}
+      await new Promise(z=>setTimeout(z,600));const paid=S.pts-p0;const run=LS.run;S.cur={...S.cur,run};const again=lessonResume();return {midway:mid,resumed,paid,payAgain:again}}""" % PLAY, ti)
+    rec(P, 'An abandoned lesson pays nothing on the way; resumed and finished it pays once; the same run cannot be paid again',
+        ab['midway'] == 0 and ab['resumed'] and ab['paid'] > 0 and ab['payAgain'] is False, json.dumps(ab))
+    # 4. a practice replay started before midnight and finished after it uses the new day's allowance
+    mid = await pg.evaluate("""async(ti)=>{S.prac={d:today(),n:40};save();lesson(ti,0,true);for(let k=0;k<3;k++){QA.act(true);await new Promise(z=>setTimeout(z,400))}
+      const before=pracLeft();__shift(24*3600e3);const after=pracLeft();
+      for(let k=0;k<400&&LS&&LS.i<LS.q.length&&!document.getElementById('again');k++){const i0=LS.i;try{QA.act(true)}catch(e){}for(let w=0;w<60&&LS&&LS.i===i0&&!document.getElementById('again');w++)await new Promise(z=>setTimeout(z,20))}
+      await new Promise(z=>setTimeout(z,600));const tb=[...document.querySelectorAll('.stat b')].pop();return {leftBefore:before,leftAfterMidnight:after,paid:tb?+tb.innerText.replace(/[^0-9]/g,''):-1,day:S.prac.d===today(),mode:LS.mode}}""", ti)
+    rec(P, 'A practice replay started before midnight and finished after it: the new day\'s allowance applies (and the day\'s first-lesson bonus), nothing breaks',
+        mid['leftBefore'] == 0 and mid['leftAfterMidnight'] == 40 and mid['paid'] > 0 and mid['day'] and mid['mode'] == 'practice' and not errs, json.dumps(mid) + f' errors {errs[:2]}')
+    await ctx.close()
+
+PKG = {'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
