@@ -26,12 +26,16 @@ window.__tag=(sel,name)=>{const e=document.querySelector(sel);if(e)e.__t=name;re
 window.__same=(sel,name)=>{const e=document.querySelector(sel);return !!(e&&e.__t===name)};
 window.__dots=()=>document.querySelectorAll('.modal .pin i.f').length;"""
 
-async def page(b, w=390, h=844):
+FAST = "(()=>{const o=window.setTimeout;window.setTimeout=(f,ms,...a)=>o(f,ms>150?ms*0.1:ms,...a)})();"
+
+async def page(b, w=390, h=844, fast=False):
     ctx = await b.new_context(viewport={'width': w, 'height': h})
     await ctx.add_init_script(WATCH)
+    if fast: await ctx.add_init_script(FAST)
     pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(URL); await pg.wait_for_function('typeof TOPICS!=="undefined"&&typeof S!=="undefined"', timeout=30000)
     await pg.wait_for_timeout(900); await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")
+    if fast: await pg.evaluate("()=>{AUDIO.say=async()=>({ok:true,how:'test'});AUDIO.busy=()=>false}")
     pg._e = errs; pg._c = ctx
     return pg
 
@@ -143,7 +147,65 @@ async def ui1(b):
         'PASS' if await pg.evaluate("()=>document.querySelectorAll('.pad3').length<=1") else 'FAIL', 'code review of every numeric input; the keypad is used only by the PIN and maths windows')
     await pg._c.close()
 
-PKG = {'ui1': ui1}
+# plays a whole lesson; wrong = how many answers to get wrong (the first ones); returns stars gained and the lesson result
+PLAY = """async([ti,j,wrong])=>{const p0=S.pts;lesson(ti,j,true);let n=0;
+  for(let k=0;k<400&&LS&&LS.i<LS.q.length&&!document.getElementById('again');k++){const i0=LS.i;let r='';try{r=QA.act(n>=wrong)}catch(e){}
+   if(/^(opt|tiles|match|skip)/.test(r))n++;for(let w=0;w<60&&LS&&LS.i===i0&&!document.getElementById('again');w++)await new Promise(z=>setTimeout(z,20))}
+  for(let w=0;w<100&&!document.getElementById('again');w++)await new Promise(z=>setTimeout(z,20));
+  document.querySelectorAll('.modal').forEach(m=>m.remove());
+  const rows=[...document.querySelectorAll('.stat span')].map(e=>e.innerText);const tb=[...document.querySelectorAll('.stat b')].pop();
+  return {gain:tb?+tb.innerText.replace(/[^0-9]/g,''):-1,all:S.pts-p0,stars:S.lessons[TOPICS[ti].id+j]||0,mode:LS&&LS.mode,rows}}"""
+
+async def d5(b):
+    P = 'D5'
+    pg = await page(b, fast=True)
+    ti = await pg.evaluate("()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.st.last=today();save();return TOPICS.findIndex(t=>t.id==='animals')}")
+    owned0 = await pg.evaluate("()=>({pts:S.pts,owned:Object.keys(S.owned).length,badges:Object.keys(S.badges).length})")
+    first = await pg.evaluate(PLAY, [ti, 0, 0])
+    plays = [await pg.evaluate(PLAY, [ti, 0, 0]) for _ in range(4)]
+    gains = [x['gain'] for x in plays]
+    used = await pg.evaluate("()=>S.prac")
+    rec(P, 'First completion pays the full reward; replaying the same finished lesson without improving pays a small practice reward, at most 40 practice stars a day',
+        first['gain'] >= 25 and first['mode'] == 'full' and all(x['mode'] == 'practice' for x in plays) and sum(gains) <= 40 and gains[0] > 0 and gains[0] < first['gain'] / 2,
+        f"first play +{first['gain']}; replays {gains}; practice used today {used}")
+    m0 = await pg.evaluate("()=>S.st.correct")
+    after = await pg.evaluate(PLAY, [ti, 0, 0])
+    m1 = await pg.evaluate("()=>S.st.correct")
+    msg = [r for r in after['rows'] if '💪' in r]
+    rec(P, 'After the daily practice stars are used up, practice stays open, pays 0 lesson stars, says so kindly, and the answers still count as practice',
+        after['gain'] == 0 and after['mode'] == 'practice' and msg and m1 > m0, f"lesson stars {after['gain']}; message {msg[:1]}; right answers counted {m0}->{m1}")
+    await pg.evaluate("()=>{S.prac={d:'2000-01-01',n:40};save()}")
+    nd = await pg.evaluate(PLAY, [ti, 0, 0])
+    rec(P, 'Next day the practice allowance starts again', 0 < nd['gain'] <= 40, f"gain {nd['gain']}")
+    # improvement pays in full
+    tj = await pg.evaluate("()=>TOPICS.findIndex(t=>t.id==='food')")
+    weak = await pg.evaluate(PLAY, [tj, 0, 4])
+    better = await pg.evaluate(PLAY, [tj, 0, 0])
+    rec(P, 'Genuine improvement (fewer mistakes than the best so far) pays the full reward and says "Better than last time"',
+        weak['stars'] < 3 and better['mode'] == 'better' and better['gain'] >= 25 and any('📈' in r for r in better['rows']), f"with mistakes: {weak['stars']} stars +{weak['gain']}; then perfect: {better['stars']} stars +{better['gain']} ({better['mode']})")
+    # words due for revision pay in full inside practice
+    await pg.evaluate("()=>{S.prac={d:today(),n:40};save()}")
+    nodue = await pg.evaluate(PLAY, [ti, 0, 0])
+    await pg.evaluate("()=>{const now=Date.now();Object.keys(S.mast).forEach(k=>{S.mast[k].d=now-1000});save()}")
+    due = await pg.evaluate(PLAY, [ti, 0, 0])
+    rec(P, 'Revision counts: in a replay, words that are due for review pay full stars even when the practice allowance is used up',
+        nodue['gain'] == 0 and due['gain'] >= 6 and due['mode'] == 'practice', f"allowance used, no due words: +{nodue['gain']}; same with due words: +{due['gain']}")
+    # nothing already earned is taken away; review lessons pay in full
+    o1 = await pg.evaluate("()=>({owned:Object.keys(S.owned).length,badges:Object.keys(S.badges).length,neg:S.pts<0})")
+    rec(P, 'Stars, items and badges already earned are never taken away (the rules only change future earnings)',
+        not o1['neg'] and o1['owned'] >= owned0['owned'] and o1['badges'] >= owned0['badges'] and not pg._e, f"{owned0} -> {o1}; errors {pg._e[:2]}")
+    # resume in the middle of a practice replay keeps the practice rules
+    await pg.evaluate("()=>{S.prac={d:'2000-01-01',n:0};save();lesson(%d,0,true)}" % ti)
+    for _ in range(3):
+        await pg.evaluate("()=>QA.act(true)"); await pg.wait_for_timeout(300)
+    await pg.evaluate("()=>{lsSnap();save()}")
+    await pg.reload(); await pg.wait_for_function('typeof S!=="undefined"&&typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(1200)
+    await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>{AUDIO.say=async()=>({ok:true,how:'test'});AUDIO.busy=()=>false}")
+    res = await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());const ok=lessonResume();return {ok,prev:LS&&LS.prev}}")
+    rec(P, 'An unfinished practice replay resumed after closing the game keeps the practice rules', res['ok'] and res['prev'] is not None, json.dumps(res))
+    await pg._c.close()
+
+PKG = {'ui1': ui1, 'd5': d5}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()

@@ -1,0 +1,2994 @@
+{
+"lessons": [
+{
+"key": "abc0",
+"ti": 0,
+"j": 0,
+"n": 18,
+"words": [
+"a",
+"b",
+"c",
+"d",
+"e"
+],
+"kinds": [
+"aL",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aP",
+"aF",
+"aS",
+"aP",
+"aF",
+"match",
+"aF",
+"aF",
+"aF"
+]
+},
+{
+"key": "abc1",
+"ti": 0,
+"j": 1,
+"n": 18,
+"words": [
+"f",
+"g",
+"h",
+"i",
+"j"
+],
+"kinds": [
+"aL",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aP",
+"aF",
+"aS",
+"aP",
+"aF",
+"match",
+"aF",
+"aF",
+"aF"
+]
+},
+{
+"key": "abc2",
+"ti": 0,
+"j": 2,
+"n": 18,
+"words": [
+"k",
+"l",
+"m",
+"n",
+"o"
+],
+"kinds": [
+"aL",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aP",
+"aF",
+"aS",
+"aP",
+"aF",
+"match",
+"aF",
+"aF",
+"aF"
+]
+},
+{
+"key": "abc3",
+"ti": 0,
+"j": 3,
+"n": 18,
+"words": [
+"p",
+"q",
+"r",
+"s",
+"t"
+],
+"kinds": [
+"aL",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aP",
+"aF",
+"aS",
+"aP",
+"aF",
+"match",
+"aF",
+"aF",
+"aF"
+]
+},
+{
+"key": "abc4",
+"ti": 0,
+"j": 4,
+"n": 21,
+"words": [
+"u",
+"v",
+"w",
+"x",
+"y",
+"z"
+],
+"kinds": [
+"aL",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aL",
+"aS",
+"aP",
+"aF",
+"aS",
+"aP",
+"aF",
+"aS",
+"match",
+"aF",
+"aF",
+"aF"
+]
+},
+{
+"key": "abc6",
+"ti": 0,
+"j": 6,
+"n": 12,
+"words": [
+"father",
+"van",
+"panda",
+"farmer",
+"bird",
+"pencil",
+"fox",
+"violin",
+"pilot"
+],
+"kinds": [
+"mpI",
+"mpI",
+"mp",
+"mp",
+"mp",
+"mp",
+"mp",
+"mp",
+"mp",
+"mp",
+"mp",
+"mp"
+]
+},
+{
+"key": "abc5",
+"ti": 0,
+"j": 5,
+"n": 12,
+"words": [
+"a",
+"y",
+"j",
+"t",
+"m",
+"h",
+"l",
+"p",
+"z",
+"g"
+],
+"kinds": [
+"aS",
+"aF",
+"match",
+"aS",
+"aF",
+"aS",
+"match",
+"aF",
+"aS",
+"aF",
+"aS",
+"aF"
+]
+},
+{
+"key": "hello0",
+"ti": 1,
+"j": 0,
+"n": 10,
+"words": [
+"hello",
+"goodbye",
+"good morning",
+"good night"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"learn",
+"pic",
+"learn",
+"pic",
+"say",
+"word",
+"listen",
+"word",
+"listen",
+"match"
+]
+},
+{
+"key": "hello1",
+"ti": 1,
+"j": 1,
+"n": 10,
+"words": [
+"thank you",
+"sorry",
+"yes",
+"no"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"learn",
+"pic",
+"learn",
+"pic",
+"say",
+"word",
+"listen",
+"word",
+"listen",
+"match"
+]
+},
+{
+"key": "hello3",
+"ti": 1,
+"j": 3,
+"n": 14,
+"words": [
+"I'm fine, thank you.",
+"My name is Shatour.",
+"I'm six.",
+"I'm from Libya.",
+"You're welcome.",
+"Bye! See you!"
+],
+"kinds": [
+"cI",
+"cv",
+"cI",
+"cv",
+"cI",
+"cv",
+"sb",
+"cI",
+"cv",
+"cI",
+"cv",
+"sb",
+"cI",
+"cv"
+]
+},
+{
+"key": "hello2",
+"ti": 1,
+"j": 2,
+"n": 12,
+"words": [
+"thank you",
+"Bye! See you!",
+"Good night!",
+"hello",
+"You're welcome.",
+"no",
+"good night",
+"yes",
+"I'm from Libya.",
+"I'm six.",
+"I'm fine, thank you."
+],
+"kinds": [
+"pic",
+"cv",
+"sb",
+"word",
+"cv",
+"listen",
+"pic",
+"listen",
+"cv",
+"cv",
+"cv",
+"cv"
+]
+},
+{
+"key": "animals0",
+"ti": 2,
+"j": 0,
+"n": 11,
+"words": [
+"cat",
+"dog",
+"bird",
+"fish"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "animals1",
+"ti": 2,
+"j": 1,
+"n": 11,
+"words": [
+"horse",
+"camel",
+"lion",
+"cow"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "animals3",
+"ti": 2,
+"j": 3,
+"n": 11,
+"words": [
+"cow",
+"bird",
+"horse",
+"fish",
+"camel",
+"cat",
+"lion",
+"dog"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "animals2",
+"ti": 2,
+"j": 2,
+"n": 12,
+"words": [
+"bird",
+"lion",
+"cow",
+"fish",
+"dog",
+"horse",
+"cat",
+"camel"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "colors0",
+"ti": 3,
+"j": 0,
+"n": 11,
+"words": [
+"red",
+"blue",
+"green",
+"yellow"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "colors1",
+"ti": 3,
+"j": 1,
+"n": 11,
+"words": [
+"orange",
+"purple",
+"black",
+"white"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"say",
+"pic",
+"learn",
+"word",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "colors3",
+"ti": 3,
+"j": 3,
+"n": 11,
+"words": [
+"white",
+"yellow",
+"blue",
+"black",
+"purple",
+"orange",
+"red",
+"green"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "colors2",
+"ti": 3,
+"j": 2,
+"n": 12,
+"words": [
+"red",
+"yellow",
+"purple",
+"orange",
+"white",
+"green",
+"blue",
+"black"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "numbers0",
+"ti": 4,
+"j": 0,
+"n": 11,
+"words": [
+"one",
+"two",
+"three",
+"four"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "numbers1",
+"ti": 4,
+"j": 1,
+"n": 11,
+"words": [
+"five",
+"six",
+"seven",
+"eight"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "numbers3",
+"ti": 4,
+"j": 3,
+"n": 11,
+"words": [
+"eight",
+"four",
+"two",
+"six",
+"one",
+"three",
+"seven",
+"five"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "numbers2",
+"ti": 4,
+"j": 2,
+"n": 12,
+"words": [
+"two",
+"one",
+"seven",
+"six",
+"five",
+"eight",
+"three",
+"four"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "family0",
+"ti": 5,
+"j": 0,
+"n": 11,
+"words": [
+"mother",
+"father",
+"sister",
+"brother"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "family1",
+"ti": 5,
+"j": 1,
+"n": 11,
+"words": [
+"grandmother",
+"grandfather",
+"baby",
+"family"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"say",
+"learn",
+"word",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "family3",
+"ti": 5,
+"j": 3,
+"n": 11,
+"words": [
+"family",
+"mother",
+"father",
+"sister",
+"grandmother",
+"grandfather",
+"brother",
+"baby"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "family2",
+"ti": 5,
+"j": 2,
+"n": 12,
+"words": [
+"baby",
+"sister",
+"grandfather",
+"mother",
+"brother",
+"family",
+"grandmother",
+"father"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "food0",
+"ti": 6,
+"j": 0,
+"n": 11,
+"words": [
+"apple",
+"bread",
+"milk",
+"egg"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "food1",
+"ti": 6,
+"j": 1,
+"n": 11,
+"words": [
+"banana",
+"water",
+"cake",
+"rice"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "food3",
+"ti": 6,
+"j": 3,
+"n": 11,
+"words": [
+"banana",
+"cake",
+"bread",
+"milk",
+"rice",
+"apple",
+"water",
+"egg"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "food2",
+"ti": 6,
+"j": 2,
+"n": 12,
+"words": [
+"apple",
+"banana",
+"egg",
+"water",
+"rice",
+"cake",
+"milk",
+"bread"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "body0",
+"ti": 7,
+"j": 0,
+"n": 11,
+"words": [
+"eye",
+"ear",
+"nose",
+"mouth"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "body1",
+"ti": 7,
+"j": 1,
+"n": 11,
+"words": [
+"hand",
+"foot",
+"hair",
+"tooth"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "body3",
+"ti": 7,
+"j": 3,
+"n": 11,
+"words": [
+"hand",
+"tooth",
+"eye",
+"foot",
+"hair",
+"ear",
+"nose",
+"mouth"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "body2",
+"ti": 7,
+"j": 2,
+"n": 12,
+"words": [
+"foot",
+"mouth",
+"hair",
+"hand",
+"tooth",
+"ear",
+"eye",
+"nose"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "school0",
+"ti": 8,
+"j": 0,
+"n": 11,
+"words": [
+"book",
+"pen",
+"pencil",
+"bag"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "school1",
+"ti": 8,
+"j": 1,
+"n": 11,
+"words": [
+"chair",
+"teacher",
+"ruler",
+"school"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "school3",
+"ti": 8,
+"j": 3,
+"n": 11,
+"words": [
+"pen",
+"teacher",
+"school",
+"ruler",
+"pencil",
+"book",
+"chair",
+"bag"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "school2",
+"ti": 8,
+"j": 2,
+"n": 12,
+"words": [
+"pencil",
+"ruler",
+"teacher",
+"school",
+"bag",
+"book",
+"chair",
+"pen"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "jobs0",
+"ti": 9,
+"j": 0,
+"n": 11,
+"words": [
+"doctor",
+"farmer",
+"pilot",
+"cook"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "jobs1",
+"ti": 9,
+"j": 1,
+"n": 11,
+"words": [
+"police",
+"driver",
+"firefighter",
+"nurse"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "jobs3",
+"ti": 9,
+"j": 3,
+"n": 11,
+"words": [
+"nurse",
+"pilot",
+"police",
+"farmer",
+"driver",
+"firefighter",
+"doctor",
+"cook"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "jobs2",
+"ti": 9,
+"j": 2,
+"n": 12,
+"words": [
+"driver",
+"farmer",
+"police",
+"nurse",
+"firefighter",
+"cook",
+"doctor",
+"pilot"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "days0",
+"ti": 10,
+"j": 0,
+"n": 11,
+"words": [
+"saturday",
+"sunday",
+"monday",
+"tuesday"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "days1",
+"ti": 10,
+"j": 1,
+"n": 11,
+"words": [
+"wednesday",
+"thursday",
+"friday",
+"week"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "days3",
+"ti": 10,
+"j": 3,
+"n": 11,
+"words": [
+"friday",
+"week",
+"sunday",
+"thursday",
+"tuesday",
+"wednesday",
+"monday",
+"saturday"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "days2",
+"ti": 10,
+"j": 2,
+"n": 12,
+"words": [
+"sunday",
+"tuesday",
+"week",
+"monday",
+"thursday",
+"friday",
+"saturday",
+"wednesday"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "numbers20",
+"ti": 11,
+"j": 0,
+"n": 11,
+"words": [
+"nine",
+"ten",
+"eleven",
+"twelve"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "numbers21",
+"ti": 11,
+"j": 1,
+"n": 11,
+"words": [
+"thirteen",
+"fourteen",
+"fifteen",
+"twenty"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "numbers23",
+"ti": 11,
+"j": 3,
+"n": 11,
+"words": [
+"fourteen",
+"twenty",
+"twelve",
+"eleven",
+"nine",
+"ten",
+"thirteen",
+"fifteen"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "numbers22",
+"ti": 11,
+"j": 2,
+"n": 12,
+"words": [
+"thirteen",
+"nine",
+"fifteen",
+"fourteen",
+"ten",
+"twenty",
+"twelve",
+"eleven"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "clothes0",
+"ti": 12,
+"j": 0,
+"n": 11,
+"words": [
+"shirt",
+"dress",
+"shoes",
+"socks"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "clothes1",
+"ti": 12,
+"j": 1,
+"n": 11,
+"words": [
+"jacket",
+"trousers",
+"scarf",
+"cap"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"say",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "clothes3",
+"ti": 12,
+"j": 3,
+"n": 11,
+"words": [
+"cap",
+"shirt",
+"jacket",
+"scarf",
+"shoes",
+"dress",
+"socks",
+"trousers"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "clothes2",
+"ti": 12,
+"j": 2,
+"n": 12,
+"words": [
+"shirt",
+"socks",
+"shoes",
+"cap",
+"scarf",
+"jacket",
+"dress",
+"trousers"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "weather0",
+"ti": 13,
+"j": 0,
+"n": 11,
+"words": [
+"sunny",
+"rainy",
+"windy",
+"cloudy"
+],
+"kinds": [
+"learn",
+"learn",
+"pic",
+"learn",
+"word",
+"say",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "weather1",
+"ti": 13,
+"j": 1,
+"n": 11,
+"words": [
+"hot",
+"cold",
+"happy",
+"sad"
+],
+"kinds": [
+"learn",
+"learn",
+"say",
+"pic",
+"learn",
+"word",
+"learn",
+"listen",
+"say",
+"pic",
+"spell",
+"word",
+"match",
+"listen",
+"spell"
+]
+},
+{
+"key": "weather3",
+"ti": 13,
+"j": 3,
+"n": 11,
+"words": [
+"cold",
+"sad",
+"cloudy",
+"happy",
+"sunny",
+"windy",
+"hot",
+"rainy"
+],
+"kinds": [
+"sI",
+"sI",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl",
+"sb",
+"sr",
+"sb",
+"sl"
+]
+},
+{
+"key": "weather2",
+"ti": 13,
+"j": 2,
+"n": 12,
+"words": [
+"cold",
+"happy",
+"sad",
+"sunny",
+"windy",
+"hot",
+"cloudy",
+"rainy"
+],
+"kinds": [
+"listen",
+"word",
+"spell",
+"pic",
+"match",
+"listen",
+"spell",
+"word",
+"spell",
+"match",
+"listen",
+"spell"
+]
+}
+],
+"items": [
+{
+"id": "hair:short",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "hair:ponytail",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hair:spiky",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hair:pigtails",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hair:curly",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hair:fade",
+"cost": 80,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hair:bun",
+"cost": 160,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hair:braids",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hair:long",
+"cost": 200,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hair:afro",
+"cost": 260,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hair:mohawk",
+"cost": 650,
+"lvl": 4,
+"rar": "epic",
+"free": false
+},
+{
+"id": "hair:bald",
+"cost": 500,
+"lvl": 3,
+"rar": "epic",
+"free": false
+},
+{
+"id": "hairc:black",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "hairc:dbrown",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "hairc:brown",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "hairc:blonde",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hairc:red",
+"cost": 80,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hairc:orange",
+"cost": 200,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hairc:blue",
+"cost": 250,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hairc:pink",
+"cost": 250,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hairc:green",
+"cost": 250,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hairc:purple",
+"cost": 500,
+"lvl": 3,
+"rar": "epic",
+"free": false
+},
+{
+"id": "hairc:silver",
+"cost": 600,
+"lvl": 4,
+"rar": "epic",
+"free": false
+},
+{
+"id": "hairc:white",
+"cost": 650,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "hairc:gold",
+"cost": 1500,
+"lvl": 8,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "hairc:rainbow",
+"cost": 5000,
+"lvl": 18,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "hat:none",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "hat:hj_black",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:hj_pink",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:hj_sky",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:hj_white",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:bow",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:headband",
+"cost": 50,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:cap_red",
+"cost": 70,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:cap_blue",
+"cost": 70,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:beanie",
+"cost": 90,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "hat:party",
+"cost": 180,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hat:cap_back",
+"cost": 200,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hat:flower",
+"cost": 220,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hat:chechia",
+"cost": 300,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "hat:grad",
+"cost": 750,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "hat:wizard",
+"cost": 850,
+"lvl": 6,
+"rar": "epic",
+"free": false
+},
+{
+"id": "hat:hj_gold",
+"cost": 1500,
+"lvl": 8,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "hat:tiara",
+"cost": 2200,
+"lvl": 10,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "hat:crown",
+"cost": 2200,
+"lvl": 10,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "hat:helmet",
+"cost": 6000,
+"lvl": 20,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "top:tee_blue",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "top:tee_pink",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "top:tee_white",
+"cost": 40,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "top:tee_red",
+"cost": 40,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "top:tee_green",
+"cost": 40,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "top:tee_yellow",
+"cost": 40,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "top:tee_black",
+"cost": 50,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "top:striped",
+"cost": 90,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "top:dress_pink",
+"cost": 120,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "top:hoodie_grey",
+"cost": 180,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "top:hoodie_purple",
+"cost": 220,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "top:jersey",
+"cost": 320,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "top:denim",
+"cost": 350,
+"lvl": 3,
+"rar": "rare",
+"free": false
+},
+{
+"id": "top:dress_party",
+"cost": 700,
+"lvl": 4,
+"rar": "epic",
+"free": false
+},
+{
+"id": "top:libya",
+"cost": 600,
+"lvl": 3,
+"rar": "epic",
+"free": false
+},
+{
+"id": "top:jird",
+"cost": 700,
+"lvl": 4,
+"rar": "epic",
+"free": false
+},
+{
+"id": "top:leather",
+"cost": 850,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "top:jalabiya",
+"cost": 1300,
+"lvl": 7,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "top:eid_dress",
+"cost": 1300,
+"lvl": 7,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "top:farmla",
+"cost": 1600,
+"lvl": 8,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "top:kaftan",
+"cost": 1600,
+"lvl": 8,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "top:hero",
+"cost": 5000,
+"lvl": 15,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "top:astro",
+"cost": 6000,
+"lvl": 20,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "top:goldsuit",
+"cost": 8000,
+"lvl": 25,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "bottom:jeans",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "bottom:skirt_pink",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "bottom:joggers",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "bottom:shorts",
+"cost": 50,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "bottom:skirt_denim",
+"cost": 70,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "bottom:camo",
+"cost": 220,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bottom:sirwal",
+"cost": 280,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bottom:galaxy",
+"cost": 900,
+"lvl": 6,
+"rar": "epic",
+"free": false
+},
+{
+"id": "bottom:goldpants",
+"cost": 1800,
+"lvl": 10,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "shoes:sn_white",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "shoes:slipper",
+"cost": 30,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "shoes:flats",
+"cost": 50,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "shoes:sn_red",
+"cost": 50,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "shoes:sn_blue",
+"cost": 50,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "shoes:sn_black",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "shoes:boots",
+"cost": 220,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "shoes:hightop",
+"cost": 300,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "shoes:sparkly",
+"cost": 800,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "shoes:lightup",
+"cost": 800,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "shoes:goldsn",
+"cost": 2000,
+"lvl": 12,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "shoes:rocket",
+"cost": 6000,
+"lvl": 20,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "glasses:none",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "glasses:round",
+"cost": 60,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "glasses:g3d",
+"cost": 90,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "glasses:sun",
+"cost": 160,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "glasses:heart",
+"cost": 220,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "glasses:star",
+"cost": 240,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "glasses:pixel",
+"cost": 750,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "glasses:vr",
+"cost": 1600,
+"lvl": 9,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "neck:none",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "neck:bowtie",
+"cost": 70,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "neck:scarf",
+"cost": 260,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "neck:phones",
+"cost": 320,
+"lvl": 3,
+"rar": "rare",
+"free": false
+},
+{
+"id": "neck:chain",
+"cost": 900,
+"lvl": 6,
+"rar": "epic",
+"free": false
+},
+{
+"id": "neck:medal",
+"cost": 1500,
+"lvl": 10,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "hand:none",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "hand:skate",
+"cost": 1000,
+"lvl": 7,
+"rar": "epic",
+"free": false
+},
+{
+"id": "back:none",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "back:backpack",
+"cost": 80,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "back:cape",
+"cost": 900,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "back:wings",
+"cost": 2200,
+"lvl": 11,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "back:jetpack",
+"cost": 6500,
+"lvl": 22,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "bg:tripoli",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "bg:room",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "bg:school",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "bg:beach",
+"cost": 100,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "bg:desert",
+"cost": 250,
+"lvl": 0,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bg:ghadames",
+"cost": 300,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bg:pitch",
+"cost": 300,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bg:night",
+"cost": 350,
+"lvl": 3,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bg:akakus",
+"cost": 700,
+"lvl": 4,
+"rar": "epic",
+"free": false
+},
+{
+"id": "bg:space",
+"cost": 900,
+"lvl": 6,
+"rar": "epic",
+"free": false
+},
+{
+"id": "bg:rainbow",
+"cost": 1500,
+"lvl": 8,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "bg:palace",
+"cost": 2500,
+"lvl": 12,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "bg:sabratha",
+"cost": 2000,
+"lvl": 9,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "bg:zuwara",
+"cost": 450,
+"lvl": 3,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bg:benghazi",
+"cost": 500,
+"lvl": 4,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bg:misrata",
+"cost": 500,
+"lvl": 5,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bg:sabha",
+"cost": 700,
+"lvl": 6,
+"rar": "epic",
+"free": false
+},
+{
+"id": "bg:derna",
+"cost": 700,
+"lvl": 8,
+"rar": "epic",
+"free": false
+},
+{
+"id": "bg:susa",
+"cost": 750,
+"lvl": 9,
+"rar": "epic",
+"free": false
+},
+{
+"id": "bg:ajdabiya",
+"cost": 600,
+"lvl": 9,
+"rar": "rare",
+"free": false
+},
+{
+"id": "bg:ghat",
+"cost": 900,
+"lvl": 10,
+"rar": "epic",
+"free": false
+},
+{
+"id": "bg:tobruk",
+"cost": 800,
+"lvl": 7,
+"rar": "epic",
+"free": false
+},
+{
+"id": "bg:khums",
+"cost": 1800,
+"lvl": 8,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "bg:galaxy",
+"cost": 5000,
+"lvl": 18,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "aura:none",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "aura:sparkle",
+"cost": 400,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "aura:hearts",
+"cost": 400,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "aura:stars",
+"cost": 900,
+"lvl": 4,
+"rar": "epic",
+"free": false
+},
+{
+"id": "aura:fire",
+"cost": 1200,
+"lvl": 6,
+"rar": "epic",
+"free": false
+},
+{
+"id": "aura:lightning",
+"cost": 2000,
+"lvl": 9,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "aura:rainbow",
+"cost": 2500,
+"lvl": 11,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "aura:galaxy",
+"cost": 7000,
+"lvl": 22,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "aura:royal",
+"cost": 9000,
+"lvl": 28,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "move:wave",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "move:thumbs",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "move:jump",
+"cost": 100,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "move:clap",
+"cost": 120,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "move:dance",
+"cost": 250,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "move:dabke",
+"cost": 400,
+"lvl": 3,
+"rar": "rare",
+"free": false
+},
+{
+"id": "move:floss",
+"cost": 450,
+"lvl": 3,
+"rar": "rare",
+"free": false
+},
+{
+"id": "move:robot",
+"cost": 700,
+"lvl": 4,
+"rar": "epic",
+"free": false
+},
+{
+"id": "move:spin",
+"cost": 800,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "move:kickups",
+"cost": 900,
+"lvl": 6,
+"rar": "epic",
+"free": false
+},
+{
+"id": "move:victory",
+"cost": 1000,
+"lvl": 7,
+"rar": "epic",
+"free": false
+},
+{
+"id": "move:moonwalk",
+"cost": 1500,
+"lvl": 9,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "move:breakdance",
+"cost": 2000,
+"lvl": 11,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "move:zaffa",
+"cost": 2500,
+"lvl": 13,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "move:superstar",
+"cost": 5000,
+"lvl": 20,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "title:rookie",
+"cost": 0,
+"lvl": 0,
+"rar": "common",
+"free": true
+},
+{
+"id": "title:ninja",
+"cost": 100,
+"lvl": 0,
+"rar": "common",
+"free": false
+},
+{
+"id": "title:speller",
+"cost": 300,
+"lvl": 2,
+"rar": "rare",
+"free": false
+},
+{
+"id": "title:brainy",
+"cost": 400,
+"lvl": 3,
+"rar": "rare",
+"free": false
+},
+{
+"id": "title:hero",
+"cost": 800,
+"lvl": 5,
+"rar": "epic",
+"free": false
+},
+{
+"id": "title:prof",
+"cost": 950,
+"lvl": 7,
+"rar": "epic",
+"free": false
+},
+{
+"id": "title:legend",
+"cost": 2000,
+"lvl": 10,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "title:champ",
+"cost": 3000,
+"lvl": 14,
+"rar": "legendary",
+"free": false
+},
+{
+"id": "title:king",
+"cost": 5000,
+"lvl": 18,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "title:queen",
+"cost": 5000,
+"lvl": 18,
+"rar": "mythic",
+"free": false
+},
+{
+"id": "title:one",
+"cost": 9000,
+"lvl": 30,
+"rar": "mythic",
+"free": false
+}
+],
+"mint": [
+0,
+1,
+2,
+4,
+7,
+15
+],
+"rar": {
+"common": {
+"n": "Common",
+"a": "\u0639\u0627\u062f\u064a",
+"pts": 10
+},
+"rare": {
+"n": "Rare",
+"a": "\u0646\u0627\u062f\u0631",
+"pts": 20
+},
+"epic": {
+"n": "Epic",
+"a": "\u0645\u0644\u062d\u0645\u064a",
+"pts": 40
+},
+"legendary": {
+"n": "Legendary",
+"a": "\u0623\u0633\u0637\u0648\u0631\u064a",
+"pts": 80
+},
+"mythic": {
+"n": "Mythic",
+"a": "\u062e\u0631\u0627\u0641\u064a",
+"pts": 150
+}
+},
+"badges": 91
+}

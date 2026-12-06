@@ -1,0 +1,310 @@
+{
+ "rules_proposed": {
+  "practice_day": 40,
+  "practice_done": 5,
+  "practice_per_right": 1
+ },
+ "seeds": 5,
+ "results": {
+  "Steady learner (6-8, plays daily)": {
+   "current": {
+    "stars_30_days": 4666.6,
+    "stars_per_active_day": 155.5,
+    "level": 9,
+    "shop_items_affordable": 48.2,
+    "lessons_finished": 59,
+    "plays": {
+     "first": 59,
+     "improve": 0,
+     "review": 0,
+     "practice": 1
+    },
+    "stars_by_kind": {
+     "first": 2316,
+     "improve": 0,
+     "review": 0,
+     "practice": 49,
+     "bonus": 1700,
+     "games": 600
+    },
+    "median_stars_per_practice_replay": 49,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 125.2
+   },
+   "proposed": {
+    "stars_30_days": 4634.6,
+    "stars_per_active_day": 154.5,
+    "level": 9,
+    "shop_items_affordable": 48.2,
+    "lessons_finished": 59,
+    "plays": {
+     "first": 59,
+     "improve": 0,
+     "review": 0,
+     "practice": 1
+    },
+    "stars_by_kind": {
+     "first": 2316,
+     "improve": 0,
+     "review": 0,
+     "practice": 17,
+     "bonus": 1700,
+     "games": 600
+    },
+    "median_stars_per_practice_replay": 17,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 125.2
+   }
+  },
+  "Strong reader (9-10)": {
+   "current": {
+    "stars_30_days": 6251,
+    "stars_per_active_day": 208.4,
+    "level": 10,
+    "shop_items_affordable": 54.8,
+    "lessons_finished": 59,
+    "plays": {
+     "first": 59,
+     "improve": 0,
+     "review": 0,
+     "practice": 31
+    },
+    "stars_by_kind": {
+     "first": 2554,
+     "improve": 0,
+     "review": 0,
+     "practice": 1349,
+     "bonus": 1700,
+     "games": 600
+    },
+    "median_stars_per_practice_replay": 49,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 130.6
+   },
+   "proposed": {
+    "stars_30_days": 5276,
+    "stars_per_active_day": 175.9,
+    "level": 9.2,
+    "shop_items_affordable": 50.8,
+    "lessons_finished": 59,
+    "plays": {
+     "first": 59,
+     "improve": 0,
+     "review": 0,
+     "practice": 31
+    },
+    "stars_by_kind": {
+     "first": 2554,
+     "improve": 0,
+     "review": 0,
+     "practice": 437,
+     "bonus": 1700,
+     "games": 600
+    },
+    "median_stars_per_practice_replay": 16.6,
+    "practice_plays_after_allowance": 10,
+    "words_at_level_3_plus": 130.6
+   }
+  },
+  "Many mistakes (younger or struggling)": {
+   "current": {
+    "stars_30_days": 3906.4,
+    "stars_per_active_day": 130.2,
+    "level": 8,
+    "shop_items_affordable": 45,
+    "lessons_finished": 33.2,
+    "plays": {
+     "first": 34,
+     "improve": 11,
+     "review": 0,
+     "practice": 15
+    },
+    "stars_by_kind": {
+     "first": 1005,
+     "improve": 463,
+     "review": 0,
+     "practice": 478,
+     "bonus": 1350,
+     "games": 600
+    },
+    "median_stars_per_practice_replay": 28.8,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 70
+   },
+   "proposed": {
+    "stars_30_days": 3725.2,
+    "stars_per_active_day": 124.2,
+    "level": 8,
+    "shop_items_affordable": 44,
+    "lessons_finished": 33.2,
+    "plays": {
+     "first": 34,
+     "improve": 11,
+     "review": 0,
+     "practice": 15
+    },
+    "stars_by_kind": {
+     "first": 1005,
+     "improve": 463,
+     "review": 0,
+     "practice": 282,
+     "bonus": 1350,
+     "games": 600
+    },
+    "median_stars_per_practice_replay": 16.8,
+    "practice_plays_after_allowance": 0.2,
+    "words_at_level_3_plus": 70
+   }
+  },
+  "Likes revision (does due reviews)": {
+   "current": {
+    "stars_30_days": 4555.8,
+    "stars_per_active_day": 151.9,
+    "level": 9,
+    "shop_items_affordable": 48,
+    "lessons_finished": 37,
+    "plays": {
+     "first": 38,
+     "improve": 0,
+     "review": 22,
+     "practice": 0
+    },
+    "stars_by_kind": {
+     "first": 1418,
+     "improve": 0,
+     "review": 999,
+     "practice": 0,
+     "bonus": 1840,
+     "games": 300
+    },
+    "median_stars_per_practice_replay": null,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 99.4
+   },
+   "proposed": {
+    "stars_30_days": 4555.8,
+    "stars_per_active_day": 151.9,
+    "level": 9,
+    "shop_items_affordable": 48,
+    "lessons_finished": 37,
+    "plays": {
+     "first": 38,
+     "improve": 0,
+     "review": 22,
+     "practice": 0
+    },
+    "stars_by_kind": {
+     "first": 1418,
+     "improve": 0,
+     "review": 999,
+     "practice": 0,
+     "bonus": 1840,
+     "games": 300
+    },
+    "median_stars_per_practice_replay": null,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 99.4
+   }
+  },
+  "Plays every other day": {
+   "current": {
+    "stars_30_days": 1797,
+    "stars_per_active_day": 119.8,
+    "level": 5.4,
+    "shop_items_affordable": 30.4,
+    "lessons_finished": 30,
+    "plays": {
+     "first": 30,
+     "improve": 0,
+     "review": 0,
+     "practice": 0
+    },
+    "stars_by_kind": {
+     "first": 1032,
+     "improve": 0,
+     "review": 0,
+     "practice": 0,
+     "bonus": 600,
+     "games": 150
+    },
+    "median_stars_per_practice_replay": null,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 61.2
+   },
+   "proposed": {
+    "stars_30_days": 1797,
+    "stars_per_active_day": 119.8,
+    "level": 5.4,
+    "shop_items_affordable": 30.4,
+    "lessons_finished": 30,
+    "plays": {
+     "first": 30,
+     "improve": 0,
+     "review": 0,
+     "practice": 0
+    },
+    "stars_by_kind": {
+     "first": 1032,
+     "improve": 0,
+     "review": 0,
+     "practice": 0,
+     "bonus": 600,
+     "games": 150
+    },
+    "median_stars_per_practice_replay": null,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 61.2
+   }
+  },
+  "Star farmer (replays one easy lesson)": {
+   "current": {
+    "stars_30_days": 11970.8,
+    "stars_per_active_day": 399.0,
+    "level": 14,
+    "shop_items_affordable": 72,
+    "lessons_finished": 3,
+    "plays": {
+     "first": 3,
+     "improve": 0,
+     "review": 0,
+     "practice": 177
+    },
+    "stars_by_kind": {
+     "first": 166,
+     "improve": 0,
+     "review": 0,
+     "practice": 9848,
+     "bonus": 1000,
+     "games": 900
+    },
+    "median_stars_per_practice_replay": 61.0,
+    "practice_plays_after_allowance": 0,
+    "words_at_level_3_plus": 13.6
+   },
+   "proposed": {
+    "stars_30_days": 3380.2,
+    "stars_per_active_day": 112.7,
+    "level": 7.8,
+    "shop_items_affordable": 42,
+    "lessons_finished": 3,
+    "plays": {
+     "first": 3,
+     "improve": 0,
+     "review": 0,
+     "practice": 177
+    },
+    "stars_by_kind": {
+     "first": 166,
+     "improve": 0,
+     "review": 0,
+     "practice": 1300,
+     "bonus": 1000,
+     "games": 900
+    },
+    "median_stars_per_practice_replay": 0.0,
+    "practice_plays_after_allowance": 145,
+    "words_at_level_3_plus": 13.6
+   }
+  }
+ }
+}

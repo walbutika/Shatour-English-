@@ -1,5 +1,5 @@
 {
- "when": "2026-12-06 23:39",
+ "when": "2026-12-06 23:54",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -13,6 +13,54 @@
    "test": "harness error",
    "status": "ERROR",
    "detail": "Page.evaluate: TypeError: Cannot read properties of null (reading 'innerText')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:41)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "package": "D5",
+   "test": "First completion pays the full reward; replaying the same finished lesson without improving pays a small practice reward, at most 40 practice stars a day",
+   "status": "PASS",
+   "detail": "first play +43; replays [14, 14, 12, 0]; practice used today {'d': '2026-12-6', 'n': 40}"
+  },
+  {
+   "package": "D5",
+   "test": "After the daily practice stars are used up, practice stays open, pays 0, says so kindly, and still updates word memory",
+   "status": "FAIL",
+   "detail": "gain 10; message ['💪 تدريب — نجوم التدريب خلصت اليوم، والتدريب يقوّي كلماتك!']; word memory changed False"
+  },
+  {
+   "package": "D5",
+   "test": "Next day the practice allowance starts again",
+   "status": "PASS",
+   "detail": "gain 14"
+  },
+  {
+   "package": "D5",
+   "test": "Genuine improvement (fewer mistakes than the best so far) pays the full reward and says \"Better than last time\"",
+   "status": "PASS",
+   "detail": "with mistakes: 2 stars +24; then perfect: 3 stars +43 (better)"
+  },
+  {
+   "package": "D5",
+   "test": "Revision counts: in a replay, words that are due for review pay full stars even when the practice allowance is used up",
+   "status": "PASS",
+   "detail": "allowance used, no due words: +0; same with due words: +16"
+  },
+  {
+   "package": "D5",
+   "test": "Stars, items and badges already earned are never taken away (the rules only change future earnings)",
+   "status": "PASS",
+   "detail": "{'pts': 0, 'owned': 19, 'badges': 0} -> {'owned': 19, 'badges': 12, 'neg': False}; errors []"
+  },
+  {
+   "package": "D5",
+   "test": "An unfinished practice replay resumed after closing the game keeps the practice rules",
+   "status": "PASS",
+   "detail": "{\"ok\": true, \"prev\": 3}"
+  },
+  {
+   "package": "D5",
+   "test": "After the daily practice stars are used up, practice stays open, pays 0 lesson stars, says so kindly, and the answers still count as practice",
+   "status": "PASS",
+   "detail": "lesson stars 0; message ['💪 تدريب — نجوم التدريب خلصت اليوم، والتدريب يقوّي كلماتك!']; right answers counted 45->54"
   }
  ]
 }

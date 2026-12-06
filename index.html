@@ -1132,6 +1132,15 @@ function freeOwn(){ITEMS.forEach(x=>{if(x.price===0&&mine(x))S.owned[x.cat+':'+x
 const NM=()=>S.g==='girl'?tx('شطورة','Shatoura'):tx('شطور','Shatour');
 const batal=()=>S.g==='girl'?tx('يا بطلة','ya batala'):tx('يا بطل','ya batal');
 function logDay(k,v){const d=today();S.log[d]=S.log[d]||{pts:0,sec:0,les:0};S.log[d][k]+=v}
+/* D5 reward balance (Phase 2.0, 6 Dec 2026; simulated in tools/economy_sim.py). A lesson pays in full the first time,
+   when the result improves, and in review lessons. Replaying a finished lesson without improving is PRACTICE: words due
+   for revision still pay in full; other right answers pay 1 star, plus 5 for finishing, up to 40 practice stars a day.
+   After that, practice stays open without limit and still strengthens the words. Stars, items and badges already
+   earned are never taken away. */
+const REWARD={practiceDay:40,practiceDone:5,practicePerRight:1};
+function pracLeft(){const d=today();return S.prac&&S.prac.d===d?Math.max(0,REWARD.practiceDay-(S.prac.n|0)):REWARD.practiceDay}
+function pracUse(n){const d=today();if(!S.prac||S.prac.d!==d)S.prac={d,n:0};S.prac.n+=n}
+const dueSet=()=>{const now=Date.now();return Object.entries(S.mast||{}).filter(([k,m])=>m&&m.d<=now).map(([k])=>k)};
 function addPts(n){dqInc('stars',n);const before=lvlOf(S.total);S.pts+=n;S.total+=n;logDay('pts',n);save();const after=lvlOf(S.total);if(after>before)levelUp(after);checkGoal()}
 function weekPts(){let s=0;const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-i);s+=(S.log[dkey(d)]&&S.log[dkey(d)].pts)||0}return s}
 function weekKey(){const d=new Date(),o=new Date(d.getFullYear(),0,1);return d.getFullYear()+'w'+Math.floor((d-o)/6048e5)}
@@ -1357,11 +1366,11 @@ function buildLesson0(t,j){if(t.id==='abc')return abcLesson(j);if(t.id==='hello'
    answers it belongs to. Closing the game, a phone call or a crash continues from the same question, with no
    time limit. A finished lesson's run id is remembered, so its stars can never be paid twice. */
 const reviewTopic=()=>({id:'review',ic:'🔁',n:'Review',ar:'مراجعة',w:Object.values(allWords()).filter(w=>!w.L)});
-function lsSnap(i){if(!LS||!LS.q||!LS.run)return;S.cur={v:1,run:LS.run,tid:LS.t.id,ti:LS.t.id==='review'?'review':TOPICS.indexOf(LS.t),j:LS.j,q:LS.q,i:i==null?LS.i:i,mistakes:LS.mistakes,earned:LS.earned,total:LS.total,done:LS.done,spent:Date.now()-LS.start,at:Date.now()}}
+function lsSnap(i){if(!LS||!LS.q||!LS.run)return;S.cur={v:1,run:LS.run,tid:LS.t.id,ti:LS.t.id==='review'?'review':TOPICS.indexOf(LS.t),j:LS.j,q:LS.q,i:i==null?LS.i:i,mistakes:LS.mistakes,earned:LS.earned,total:LS.total,done:LS.done,spent:Date.now()-LS.start,at:Date.now(),prev:LS.prev,due:LS.due,pFull:LS.pFull,pPrac:LS.pPrac}}
 function lsTimer(){clearInterval(window.LT);window.LT=setInterval(()=>{if(!document.hidden)logDay('sec',1)},1000)}
 function lessonResume(){const c=S.cur;const t=c&&(c.ti==='review'?reviewTopic():TOPICS[c.ti]);
  if(!c||!t||t.id!==c.tid||!Array.isArray(c.q)||!c.q.length||!(c.i>=0&&c.i<=c.q.length)||(S.doneRuns||[]).includes(c.run)){delete S.cur;save();return false}
- LS={t,j:c.j,q:c.q,i:c.i,mistakes:c.mistakes|0,earned:c.earned|0,total:c.total||c.q.length,done:c.done|0,start:Date.now()-(c.spent||0),run:c.run};lsTimer();step();return true}
+ LS={t,j:c.j,q:c.q,i:c.i,mistakes:c.mistakes|0,earned:c.earned|0,total:c.total||c.q.length,done:c.done|0,start:Date.now()-(c.spent||0),run:c.run,prev:c.prev===undefined?null:c.prev,due:Array.isArray(c.due)?c.due:[],pFull:c.pFull|0,pPrac:c.pPrac|0};lsTimer();step();return true}
 function resumeAsk(onLater){const c=S.cur;if(!c)return false;const t=c.ti==='review'?reviewTopic():TOPICS[c.ti];if(!t)return false;
  const d=document.createElement('div');d.className='modal';d.id='resumeM';
  d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:46px">${t.ic||'📘'}</div><h2 style="color:#5a2a82;margin:4px 0">${tx('عندك درس ما كمّلتهوش','You have an unfinished lesson')}</h2>
@@ -1370,7 +1379,8 @@ function resumeAsk(onLater){const c=S.cur;if(!c)return false;const t=c.ti==='rev
  document.body.append(d);d.querySelector('#rsGo').onclick=()=>{d.remove();lessonResume()};d.querySelector('#rsNo').onclick=()=>{d.remove();onLater&&onLater()};return true}
 function lesson(ti,j,fresh){const t=ti==='review'?reviewTopic():TOPICS[ti];
  if(!fresh&&S.cur&&S.cur.tid===t.id&&S.cur.j===j&&S.cur.i>0&&!(S.doneRuns||[]).includes(S.cur.run))return resumeAsk(()=>lesson(ti,j,true));
- LS={t,j,q:buildLesson(t,j).map(x=>Object.assign({},x)),i:0,mistakes:0,earned:0,start:Date.now(),run:rndCode(8)};LS.total=LS.q.filter(x=>x.k!=='learn').length;LS.done=0;
+ LS={t,j,q:buildLesson(t,j).map(x=>Object.assign({},x)),i:0,mistakes:0,earned:0,start:Date.now(),run:rndCode(8)};
+ LS.prev=t.id==='review'?null:(S.lessons[t.id+j]==null?null:S.lessons[t.id+j]);LS.due=dueSet();LS.pFull=0;LS.pPrac=0;LS.total=LS.q.filter(x=>x.k!=='learn').length;LS.done=0;
  lsSnap(0);save();lsTimer();step()}
 function endTimer(){clearInterval(window.LT);save()}
 const OK_LINES=()=>AR()?[`برافو ${batal()}!`,'عفيه عليك! 🎉','شطور! ⭐','واو، ذكي!','ممتاز!','صح عليك!','هايل!']:[`Bravo ${batal()}!`,'Super!','Yes! 🎉','Wow, so smart!','Perfect!','You got it!','Amazing!'];
@@ -1415,10 +1425,11 @@ function step(){
 function answer(ok,q,matchDone){
  if(!matchDone)mastUpd(q,ok);
  LS.done++;$('.lbar i').style.width=(LS.done/LS.total*100)+'%';
- if(ok){dqInc('correct');if(q.k==='sb')dqInc('sent');if(q.k==='spell')dqInc('spell');if(['listen','sl','aS'].includes(q.k))dqInc('listen');const g=q.retry?0:q.helped?1:2;LS.earned+=g;S.st.correct++;sGood();popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
+ if(ok){dqInc('correct');if(q.k==='sb')dqInc('sent');if(q.k==='spell')dqInc('spell');if(['listen','sl','aS'].includes(q.k))dqInc('listen');const g=q.retry?0:q.helped?1:2;LS.earned+=g;S.st.correct++;sGood();
+  if(LS.prev!=null){if(q.w&&(LS.due||[]).includes(q.w.en)){LS.pFull+=g;popText('+'+g+' ⭐')}else{const p=g?REWARD.practicePerRight:0;LS.pPrac+=p;popText(pracLeft()>LS.pPrac?'+'+p+' ⭐':'💪')}}else popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
  else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
- else{LS.earned+=3;sGood()}
- lsSnap(LS.i+1);$('#lsE').textContent=LS.earned;save();
+ else{LS.earned+=3;if(LS.prev!=null)LS.pPrac+=REWARD.practicePerRight;sGood()}
+ lsSnap(LS.i+1);$('#lsE').textContent=LS.prev!=null?LS.pFull+Math.min(LS.pPrac,pracLeft()):LS.earned;save();
  afterSpeech(()=>{LS.i++;step()},ok?1100:1900);
 }
 /* wait until the phone has finished saying the word (max 6s) before moving on */
@@ -1434,7 +1445,12 @@ function finishLesson(){
  const d=today();let bonus=[[tx('📘 كمّلت الدرس','📘 Lesson done'),10]];
  if(S.st.last!==d){const sn=streakDay(d);if(sn)bonus.push([sn,0]);S.st.last=d;S.st.days++;S.st.best=Math.max(S.st.best,S.st.streak);bonus.push([tx('🌞 أول درس اليوم','🌞 First lesson today'),20]);if(S.st.streak%7===0)bonus.push([tx(`🔥 ${S.st.streak} أيام ورا بعض!`,`🔥 ${S.st.streak}-day streak!`),100])}
  logDay('les',1);if(!isRev&&!wasDone&&topicDone(t)){bonus.push([tx('🏙️ مدينة جديدة!','🏙️ New city!'),50]);arriveCity(TOPICS.indexOf(t))}if(isRev&&S.revDay!==d){S.revDay=d;bonus.push([tx('🔁 مراجعة اليوم','🔁 Daily review'),20])}if(stars===3)bonus.push([tx('💯 بدون ولا غلطة','💯 Perfect lesson'),15]);
- const tot=LS.earned+bonus.reduce((a,b)=>a+b[1],0); /* one save below (addPts) writes the stars and the finished lesson together */
+ const mode=isRev||LS.prev==null?'full':stars>LS.prev?'better':'practice';let base=LS.earned;LS.mode=mode;
+ if(mode==='better')bonus.push([tx('📈 أحسن من المرة اللي فاتت!','📈 Better than last time!'),0]);
+ if(mode==='practice'){bonus=bonus.filter(b=>b[0]!==tx('📘 كمّلت الدرس','📘 Lesson done')&&b[0]!==tx('💯 بدون ولا غلطة','💯 Perfect lesson'));const left=pracLeft(),take=Math.min(LS.pPrac+REWARD.practiceDone,left);pracUse(take);base=LS.pFull;
+  bonus.push([take?tx(`💪 تدريب (باقيلك اليوم ${left-take} ⭐ تدريب)`,`💪 Practice (${left-take} practice ⭐ left today)`):tx('💪 تدريب — نجوم التدريب خلصت اليوم، والتدريب يقوّي كلماتك!','💪 Practice — no practice stars left today, but practice makes your words stronger!'),take])}
+ LS.base=base;
+ const tot=base+bonus.reduce((a,b)=>a+b[1],0); /* one save below (addPts) writes the stars and the finished lesson together */
  const lv0=lvlOf(S.total);addPts(tot);checkBadges();const B=window.__B;window.__B=null;const bt=B.b.reduce((a,b)=>a+RAR[b.rar].pts,0);
  const cityHtml=B.city!=null?(()=>{const c=CITIES[TOPICS[B.city].id]||[],nx=TOPICS[B.city+1],n2=nx&&(CITIES[nx.id]||[nx.ar,nx.n]);return`<div class="rw-c">🏙️ ${tx(`خلّصت ${c[0]}!`,`You finished ${c[1]}!`)} ${n2?`<small>🚗 ${tx('الجاية:','Next:')} ${AR()?n2[0]:n2[1]}</small>`:''}</div>`})():'';
  const unl=B.lv?ITEMS.filter(x=>x.lvl>lv0&&x.lvl<=B.lv&&mine(x)):[];
@@ -1442,7 +1458,7 @@ function finishLesson(){
   ${B.b.length?`<div class="rw-bt">🏅 ${B.b.length>1?tx(`${B.b.length} أوسمة جديدة!`,`${B.b.length} new badges!`):tx('وسام جديد!','New badge!')} <small>+${bt} ⭐</small></div><div class="rw-bs">${B.b.map(b=>`<button class="rw-b" data-b="${b.id}">${badgeSVG(b)}<small>${esc(bN(b))}</small></button>`).join('')}</div>`:''}</div>`:'';
  $('#app').innerHTML=`<div class="pad" style="text-align:center"><div class="h2" style="margin-top:10px">${stars===3?tx('ممتاز! 💯','PERFECT! 💯'):stars===2?tx('عفيه عليك! 🎉','Great job! 🎉'):tx('برافو! 👍','Well done! 👍')}</div><div style="font-size:50px">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
  <div style="width:${rewards?38:62}%;margin:0 auto">${avW(S.look,stars===3?(S.look.move||'victory'):'jump')}</div>${rewards}
- <div class="card" style="margin-top:6px"><div class="stat"><span>${tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.earned} ⭐</b></div>${bonus.map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}<div class="stat" style="border:0;font-size:20px"><span>${tx('المجموع','Total')}</span><b style="color:#c2410c">+${tot} ⭐</b></div></div>
+ <div class="card" style="margin-top:6px"><div class="stat"><span>${LS.mode==='practice'?tx('🔁 كلمات وقت مراجعتها','🔁 Words due for review'):tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.base} ⭐</b></div>${bonus.map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}<div class="stat" style="border:0;font-size:20px"><span>${tx('المجموع','Total')}</span><b style="color:#c2410c">+${tot} ⭐</b></div></div>
  <div class="row2" style="margin-top:12px"><button class="btn pu" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn" id="next">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button></div><div class="row2" style="margin-top:10px"><button class="btn wh" id="homeB">🏠 ${tx('الرئيسية','Home')}</button><button class="btn wh" id="shopB">🛒 ${tx('اصرف نجومي','Spend my stars')}</button></div></div>`;
  sWin();confetti(stars===3||B.lv||B.b.length?55:25);speakLine(B.lv?tx(`مستوى جديد! برافو ${batal()}!`,`Level up! Level ${B.lv}!`):stars===3?tx(`ممتاز! برافو ${batal()}!`,`Perfect! Bravo!`):tx(`برافو! جمعت ${tot} نجمة!`,`Well done! You earned ${tot} stars!`));
  $$('.rw-b').forEach(x=>x.onclick=()=>{const b=BADGES.find(z=>z.id===x.dataset.b);queueModal(()=>badgeWin(b))});
