@@ -7,6 +7,7 @@ banking app. The gate is a plain 4-digit PIN chosen by a parent. No accounts, no
 | Situation | What happens |
 |---|---|
 | First launch | The how-to-play slides include an optional step: "For grown-ups: a parent PIN (optional)". It explains that the child can play without a PIN, and that sharing, WhatsApp, Facebook and the parents page stay locked until a grown-up chooses one. "Grown-ups: choose the PIN now" or Next to skip. |
+| Creating or resetting a PIN | **One easy grown-up maths question first** (e.g. 12 × 3: 11–15 times 3–5), so a young child cannot set the PIN alone. A wrong answer shows a new question and counts towards the cooldown. Owner decision after the S25 test, 6 Dec 2026; the question is NOT asked for normal access or changing the PIN (the current PIN is asked instead). |
 | No PIN yet, any protected action | "Grown-ups: choose a PIN" screen explains what the PIN protects (parents page, sharing, WhatsApp, Facebook) and that it can be changed later. Enter 4 numbers twice, then the action continues. **Nothing that leaves the game opens without a PIN.** |
 | PIN set | Enter the 4-digit PIN. |
 | 5 wrong PINs | Wait 1 minute. Each further wrong PIN: wait 5 minutes. The wait survives closing the game (kept in the app's store too). |

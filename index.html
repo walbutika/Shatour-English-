@@ -1543,13 +1543,24 @@ function parentGate(why,onPass){if(gateOpen()){GATE_ACT=Date.now();return onPass
    if(entry.length<4)entry+=k;if(entry.length<4)return draw();
    if(entry===S.pin){close();gPass();return onPass()}gFail();entry='';msg=tx('الرقم غلط','Wrong PIN');draw()})};
  document.body.append(d);draw()}
-/* choose a PIN. First time (no PIN yet) or after a finished reset request it opens directly; changing an existing PIN
-   needs the current one. Progress is never touched. */
+/* choose a PIN. Creating the first PIN, or a new one after a finished reset request, starts with ONE easy grown-up
+   maths question (e.g. 12 × 3) so a young child cannot set the PIN alone (owner decision, 6 Dec 2026). Changing an
+   existing PIN needs the current PIN instead. Wrong answers count towards the same short cooldown. Progress is never touched. */
+const gMath=()=>{const a=11+Math.floor(Math.random()*5),b=3+Math.floor(Math.random()*3);return{a,b,ans:a*b}};
 function pinSetup(done,why,reset){if(reset&&gResetLeft()!==0)reset=false;if(S.pin&&!gateOpen()&&!reset)return parentGate('pin',()=>pinSetup(done,why));
  document.querySelectorAll('.modal.gateUse.pinS').forEach(m=>m.remove());
  const first0=!S.pin,w=WHY[why]||null;
  const d=document.createElement('div');d.className='modal gate gateUse pinS';d.setAttribute('role','dialog');let entry='',first='',msg='';
- const draw=()=>{d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔑</div><h2 style="margin:2px 0;color:#5a2a82">${first?tx('عاودوا نفس الأرقام','Type the same 4 numbers again'):first0&&!reset?tx('للكبار: اختاروا رقم سري','Grown-ups: choose a PIN'):tx('اختاروا رقم سري جديد','Choose a new PIN')}</h2>
+ let mq=(first0||reset)?gMath():null,ma='';
+ const drawQ=()=>{const lock=gLockLeft();d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔒</div><h2 style="margin:2px 0;color:#5a2a82">${tx('للكبار فقط','Grown-ups only')}</h2>
+  <div style="font-size:15px;color:#5f4f73;line-height:1.6">${tx('قبل ما تختاروا الرقم السري، جاوبوا على السؤال هذا:','Before choosing the PIN, answer this:')}</div>
+  ${lock?`<div id="gLock" role="status" style="margin:14px 0;font-size:18px;font-weight:700;color:#b3261e">${tx(`استنّوا ${Math.ceil(lock/1000)} ثانية`,`Wait ${Math.ceil(lock/1000)} seconds`)}</div>`:`<div id="gMq" dir="ltr" style="font-size:30px;font-weight:700;margin:10px 0">${mq.a} × ${mq.b} = <span id="gMa" style="display:inline-block;min-width:2.2em;border-bottom:3px solid #5a2a82">${ma||'&nbsp;'}</span></div>
+  <div role="alert" style="color:#b3261e;min-height:22px">${msg}</div>${padHTML()}<button class="btn gr" id="gMok" style="margin-top:8px">${tx('تمام','OK')}</button>`}
+  <button class="btn gy" id="psX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
+  d.querySelector('#psX').onclick=()=>d.remove();if(lock){setTimeout(()=>{if(d.isConnected&&mq)drawQ()},1000);return}
+  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(k==='⌫')ma=ma.slice(0,-1);else if(ma.length<3)ma+=k;drawQ()});
+  d.querySelector('#gMok').onclick=()=>{sTap();if(+ma===mq.ans&&ma!==''){mq=null;msg='';return draw()}gFail();ma='';mq=gMath();msg=tx('مش صحيحة، جرّبوا هذي','Not right, try this one');drawQ()}};
+ const draw=()=>{if(mq)return drawQ();d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔑</div><h2 style="margin:2px 0;color:#5a2a82">${first?tx('عاودوا نفس الأرقام','Type the same 4 numbers again'):first0&&!reset?tx('للكبار: اختاروا رقم سري','Grown-ups: choose a PIN'):tx('اختاروا رقم سري جديد','Choose a new PIN')}</h2>
   <div id="psInfo" style="font-size:15px;color:#5f4f73;line-height:1.6;margin:4px 0">${first?'':tx('اختاروا 4 أرقام تتفكّروها وما يعرفهاش الطفل. الرقم هذا يحمي صفحة الوالدين والمشاركة والواتساب والفيسبوك. تقدروا تغيّروه بعدين من صفحة الوالدين.','Choose 4 numbers you will remember and your child doesn\'t know. This PIN protects the parents page, sharing, WhatsApp and Facebook. You can change it later on the parents page.')}${w&&first0&&!first?'<br><b>'+tx('بعدها نكمّلو: ','Then we continue: ')+tx(w[0],w[1])+'</b>':''}</div>
   ${dotsHTML(entry.length)}<div role="alert" style="color:#b3261e;min-height:22px">${msg}</div>${padHTML()}
   <button class="btn gy" id="psX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
