@@ -130,6 +130,13 @@ jobs:
         run: |
           set -o pipefail
           cd android && ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee ../gradle.log
+      - name: Signing details (public certificate information only)
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"; APKSIGNER=$(ls "$SDK"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
+          echo "ANDROID_USER_HOME=${ANDROID_USER_HOME:-} ANDROID_SDK_HOME=${ANDROID_SDK_HOME:-} ANDROID_PREFS_ROOT=${ANDROID_PREFS_ROOT:-} HOME=$HOME"
+          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -v "DN:" || true
+          [ -f ~/.android/debug.keystore ] && keytool -list -v -keystore ~/.android/debug.keystore -storepass android 2>/dev/null | grep -E "Alias|SHA256:" || true
+          cd android && ./gradlew :app:signingReport --no-daemon -q 2>/dev/null | grep -E "Variant|Store|SHA-256|Alias|Error" | head -20 || true
       - name: Name and check the APK
         id: apk
         env:
