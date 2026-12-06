@@ -2,10 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شطور إنجليزي</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>/* fonts bundled with the game (SIL Open Font License, see fonts/OFL-*.txt) — no outside requests */
+@font-face{font-family:'Fredoka';src:url(fonts/fredoka-500.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(fonts/fredoka-600.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(fonts/fredoka-700.woff) format('woff');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Tajawal';src:url(fonts/tajawal-500.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Tajawal';src:url(fonts/tajawal-700.woff) format('woff');font-weight:600 700;font-display:swap}
+@font-face{font-family:'Tajawal';src:url(fonts/tajawal-800.woff) format('woff');font-weight:800 900;font-display:swap}</style>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
@@ -13,9 +18,9 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .ar{direction:rtl;font-family:Tahoma,"Segoe UI",sans-serif;font-weight:600}
 #app{max-width:560px;margin:0 auto;min-height:100vh;background:linear-gradient(170deg,#9c6cff 0%,#7b4bd6 40%,#5a33b8 100%);position:relative;padding-bottom:30px}
 .pad{padding:calc(10px + env(safe-area-inset-top)) 14px 14px}
-.btn{display:block;width:100%;border:0;border-radius:18px;padding:14px;font:inherit;font-size:19px;color:#fff;background:#ff8a3d;box-shadow:0 5px 0 #c9601d;cursor:pointer}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c9601d}
-.btn.pu{background:#7b4bd6;box-shadow:0 5px 0 #4f2a9a}.btn.gr{background:#2fbf74;box-shadow:0 5px 0 #1f8f55}.btn.gy{background:#b9a6d8;box-shadow:0 5px 0 #8a76aa}.btn.wh{background:#fff;color:#5a2a82;box-shadow:0 5px 0 #d6c4f2}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:14px;font:inherit;font-size:19px;font-weight:700;color:#fff;background:#e2661a;box-shadow:0 5px 0 #a94a0f;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a94a0f}
+.btn.pu{background:#7b4bd6;box-shadow:0 5px 0 #4f2a9a}.btn.gr{background:#1f9d5c;box-shadow:0 5px 0 #16764a}.btn.gy{background:#b9a6d8;color:#3b2a60;box-shadow:0 5px 0 #8a76aa}.btn.wh{background:#fff;color:#5a2a82;box-shadow:0 5px 0 #d6c4f2}
 .btn:disabled{opacity:.5}
 .card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(40,10,90,.25)}
 .hide{display:none!important}
@@ -40,9 +45,11 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .bubble.on{opacity:1;transform:none}
 .homegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hb{border:0;border-radius:20px;padding:12px 8px;font:inherit;font-size:17px;background:#fff;color:#3b2a60;box-shadow:0 5px 0 rgba(40,10,90,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.hb span{font-size:32px;line-height:1.1}.hb small{font-size:12px;color:#8a7a99}
-.hb.big{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;font-size:24px;background:linear-gradient(135deg,#ffcf3a,#ff8a3d);color:#fff;box-shadow:0 6px 0 #c9601d;padding:16px}
-.dot{position:absolute;top:6px;right:10px;background:#ff3d6e;color:#fff;border-radius:10px;font-size:12px;padding:1px 7px}
+.hb span{font-size:32px;line-height:1.1}.hb small{font-size:12px;color:#5f4f73}
+.hb.big{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;font-size:24px;background:linear-gradient(135deg,#ffcf3a,#ff8a3d);color:#fff;box-shadow:0 6px 0 #c9601d;padding:16px;text-shadow:0 2px 0 #a94a0f,0 0 3px #a94a0f}
+/* Phase 1A.4: every tap target at least 44 x 44 px */
+.say,.tab,.x,#back,#langB{min-height:44px}.x,#back,#langB{min-width:44px}
+.dot{position:absolute;top:6px;right:10px;background:#d81b4f;color:#fff;border-radius:10px;font-size:12px;padding:1px 7px}
 /* avatar animation parts */
 .armL{transform-origin:68px 126px}.armR{transform-origin:132px 126px}.legL{transform-origin:90px 172px}.legR{transform-origin:110px 172px}.hd{transform-origin:100px 112px}.ab{transform-origin:100px 238px}
 .kball{opacity:0}
@@ -170,15 +177,15 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .csTop{position:sticky;top:0;z-index:20;margin:0 -14px 10px;padding:6px 14px 10px;background:linear-gradient(#7b4bd6 88%,rgba(123,75,214,0))}.csTop .stage{aspect-ratio:1/.78;margin:0}.csTop .avw{width:41%;bottom:3%}
 .shopSt{margin:4px 0 8px;aspect-ratio:1/.78}.shopSt .avw{width:41%;bottom:3%}
 .shopInfo{background:#fff;border-radius:16px;padding:8px 12px;min-height:46px;color:#5a2a82;box-shadow:0 3px 0 rgba(40,10,90,.25)}
-.si-hint{text-align:center;font-weight:700;padding:6px 0}.si-row{display:flex;align-items:center;gap:10px}.si-t{flex:1;font-size:16px}.si-s{font-size:13px;color:#8a7a99;margin-top:2px}
+.si-hint{text-align:center;font-weight:700;padding:6px 0}.si-row{display:flex;align-items:center;gap:10px}.si-t{flex:1;font-size:16px}.si-s{font-size:13px;color:#5f4f73;margin-top:2px}
 .btn.sm{width:auto;padding:10px 16px;font-size:16px;margin:0;flex:none}
 .it.try{outline:4px solid #ffb703;transform:scale(1.03)}
 
 .it .lk{position:absolute;inset:0;background:rgba(40,20,70,.55);color:#fff;display:grid;place-items:center;font-size:14px;text-align:center;border-radius:18px}
 .rar{position:absolute;top:6px;left:6px;font-size:10px;padding:1px 6px;border-radius:8px;color:#fff;z-index:2;text-transform:uppercase;letter-spacing:.4px}
-.r-common{background:#8f9bab}.r-rare{background:#3b8bff}.r-epic{background:#a34dff}.r-legendary{background:linear-gradient(90deg,#ffb020,#ff7a00)}.r-mythic{background:linear-gradient(90deg,#ff3d9a,#a34dff,#3b5bff,#19c6c0,#a34dff,#ff3d9a);background-size:300% 100%;animation:rbw 3s linear infinite}
+.r-common{background:#667085}.r-rare{background:#3b8bff}.r-epic{background:#a34dff}.r-legendary{background:linear-gradient(90deg,#ffb020,#ff7a00)}.r-mythic{background:linear-gradient(90deg,#ff3d9a,#a34dff,#3b5bff,#19c6c0,#a34dff,#ff3d9a);background-size:300% 100%;animation:rbw 3s linear infinite}
 @keyframes rbw{to{background-position:300% 0}}
-.bd-common{box-shadow:0 4px 0 #8f9bab}.bd-rare{box-shadow:0 4px 0 #3b8bff,0 0 0 2px #3b8bff inset}.bd-epic{box-shadow:0 4px 0 #a34dff,0 0 0 2px #a34dff inset}.bd-legendary{box-shadow:0 4px 0 #ff9a00,0 0 0 3px #ffb020 inset,0 0 14px rgba(255,176,32,.5)}.bd-mythic{box-shadow:0 4px 0 #a34dff,0 0 0 3px #ff3d6e inset,0 0 18px rgba(255,61,110,.5)}
+.bd-common{box-shadow:0 4px 0 #667085}.bd-rare{box-shadow:0 4px 0 #3b8bff,0 0 0 2px #3b8bff inset}.bd-epic{box-shadow:0 4px 0 #a34dff,0 0 0 2px #a34dff inset}.bd-legendary{box-shadow:0 4px 0 #ff9a00,0 0 0 3px #ffb020 inset,0 0 14px rgba(255,176,32,.5)}.bd-mythic{box-shadow:0 4px 0 #a34dff,0 0 0 3px #ff3d6e inset,0 0 18px rgba(255,61,110,.5)}
 .deal{background:linear-gradient(135deg,#ff3d6e,#ff8a3d);color:#fff;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:10px;box-shadow:0 4px 0 #b02a50;cursor:pointer}
 .deal .pv{position:relative;overflow:hidden;width:64px;height:64px;background:#fff;border-radius:14px;display:grid;place-items:center;flex:none}.deal svg{width:58px;height:58px}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -215,30 +222,30 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .opts.pics{grid-template-columns:repeat(3,1fr)}
 .opt{border:0;border-radius:18px;padding:14px;font:inherit;font-size:22px;background:#f6f0ff;color:#3b2a60;box-shadow:0 5px 0 #d6c4f2;cursor:pointer}
 .opts.pics .opt{font-size:54px;padding:10px 4px}
-.opt.ok{background:#4cd38a;color:#fff;box-shadow:0 5px 0 #25985c}.opt.bad{background:#ff7a8a;color:#fff;box-shadow:0 5px 0 #c94a5a;animation:shake .4s}.opt.dim{opacity:.4}
+.opt.ok{background:#4cd38a;color:#0b3d22;box-shadow:0 5px 0 #25985c}.opt.bad{background:#ff7a8a;color:#4a0b14;box-shadow:0 5px 0 #c94a5a;animation:shake .4s}.opt.dim{opacity:.4}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .slot{min-height:58px;border:3px dashed #d6c4f2;border-radius:18px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-bottom:12px}
 .slot.ok{border-color:#4cd38a;background:#eafff2}.slot.bad{border-color:#ff7a8a;animation:shake .4s}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
-.bigL{font-size:110px;font-weight:700;color:#ff6a3d;line-height:1;text-align:center}.bigL span{color:#7b4bd6;margin-inline-start:10px}
+.bigL{font-size:110px;font-weight:700;color:#e2561f;line-height:1;text-align:center}.bigL span{color:#7b4bd6;margin-inline-start:10px}
 .opts.pics .opt.lopt{font-size:40px;font-weight:700;font-family:Fredoka,"Trebuchet MS",sans-serif}
 .sent{font-size:28px;font-weight:700;text-align:center;background:#f6f0ff;border-radius:16px;padding:12px;margin:8px 0 14px;color:#3b2a60}
 .tile.wt{font-size:20px;padding:10px 12px}
 .wp{display:inline-block;width:150px;max-width:44vw;height:150px;object-fit:contain;vertical-align:middle}
 .opts.pics .opt .wp{width:100%;height:84px;max-width:none}.mi .wp{width:auto;height:52px;max-width:100%}
-.gcard{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:22px;background:#fff;padding:14px;margin-bottom:12px;font:inherit;color:#3b2a60;box-shadow:0 6px 0 rgba(40,10,90,.3);cursor:pointer}.gcard small{color:#8a7a99;font-size:14px}.gic{font-size:50px}
+.gcard{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:22px;background:#fff;padding:14px;margin-bottom:12px;font:inherit;color:#3b2a60;box-shadow:0 6px 0 rgba(40,10,90,.3);cursor:pointer}.gcard small{color:#5f4f73;font-size:14px}.gic{font-size:50px}
 .mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mc{position:relative;aspect-ratio:1/1;border:0;border-radius:16px;background:linear-gradient(135deg,#a77bff,#7b4bd6);box-shadow:0 5px 0 #4f2a9a;font:inherit;cursor:pointer;padding:4px;overflow:hidden}
 .mc .mf{font-size:40px}.mc .mk{display:none;color:#3b2a60;font-size:22px}.mc .mk .wp{width:82%;height:82%;max-width:none}.mc.on{background:#fff}.mc.on .mf{display:none}.mc.on .mk{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.mc.ok{background:#d9fbe6;box-shadow:0 5px 0 #2fbf74}
 .pond{position:relative;height:420px;border-radius:24px;background:linear-gradient(#bfe9ff,#7cc8ff);overflow:hidden}.bub{position:absolute;width:40%;aspect-ratio:1/1;border-radius:50%;border:3px solid rgba(255,255,255,.9);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.35) 40%,rgba(160,220,255,.35));box-shadow:inset 0 0 18px rgba(255,255,255,.8);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:flo 2.6s ease-in-out infinite alternate}.bub .wp{width:62%;height:62%;max-width:none}
 .bub.bad{animation:shk .3s}.bub.popd{animation:pp .5s forwards}@keyframes flo{from{transform:translateY(0)}to{transform:translateY(-16px)}}@keyframes pp{to{transform:scale(1.5);opacity:0}}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.rwd{margin-top:6px;text-align:start;padding:10px 14px}.rw-l{display:flex;align-items:center;gap:12px;padding:4px 0 8px;border-bottom:1px solid #f0e8ff}.rw-l small,.rw-c small{display:block;color:#8a7a99;font-size:14px}
+.rwd{margin-top:6px;text-align:start;padding:10px 14px}.rw-l{display:flex;align-items:center;gap:12px;padding:4px 0 8px;border-bottom:1px solid #f0e8ff}.rw-l small,.rw-c small{display:block;color:#5f4f73;font-size:14px}
 .rw-n{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#a77bff,#7b4bd6);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #4f2a9a}
 .rw-c{padding:8px 0;border-bottom:1px solid #f0e8ff;font-weight:700}.rw-bt{font-weight:700;padding-top:8px}.rw-bt small{color:#a06a00}.rw-bs{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
 .rw-b{border:0;background:#f6f0ff;border-radius:14px;padding:6px;min-width:84px;font:inherit;cursor:pointer}.rw-b .bdg{width:58px;height:58px}.rw-b small{display:block;font-size:11px;color:#5a2a82;line-height:1.1}
 .wkp{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;font-size:28px}.wkp .wp{width:40px;height:40px}
 .bub-q,.bub-a{display:flex;align-items:center;gap:8px;margin:8px 0;text-align:start}.bub-q>div,.bub-a>div{flex:1;border-radius:18px;padding:10px 12px;font-size:20px}.bub-q>div{background:#f1e9ff}.bub-a>div{background:#e3fbef}
-.bub-q small,.bub-a small{display:block;font-size:14px;color:#8a7a99}.bub-q>span,.bub-a>span{font-size:34px}
-.mpI{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.mpC{border:0;border-radius:18px;background:#f6f0ff;padding:10px;font:inherit;cursor:pointer;box-shadow:0 4px 0 #d9c8f7}.mpC b{font-size:42px;color:#ff6a3d;display:block}.mpC small{font-size:18px;color:#5a2a82}
+.bub-q small,.bub-a small{display:block;font-size:14px;color:#5f4f73}.bub-q>span,.bub-a>span{font-size:34px}
+.mpI{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.mpC{border:0;border-radius:18px;background:#f6f0ff;padding:10px;font:inherit;cursor:pointer;box-shadow:0 4px 0 #d9c8f7}.mpC b{font-size:42px;color:#e2561f;display:block}.mpC small{font-size:18px;color:#5a2a82}
 .mpw{display:block;font-size:56px}.mpw .wp{width:90px;height:90px}
 .gtg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.gtg .opt{font-size:15px;padding:10px 6px;min-height:0}
 .step{display:flex;gap:6px;align-items:center;margin-top:8px}.step .inp{flex:1;text-align:center;font-size:20px;margin:0}.step .say{font-size:24px;width:52px}
@@ -248,7 +255,7 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .nd{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;padding:0 .2em;border-radius:22%;background:linear-gradient(135deg,#ffcf3a,#ff8a3d);color:#fff;font-weight:700;font-family:Fredoka,"Trebuchet MS",sans-serif;font-size:1em;box-shadow:0 .08em 0 #c0702a;line-height:1}
 .dd{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:2.2em;height:2.2em;border-radius:.3em;background:#fff;border:.06em solid #7b4bd6;box-shadow:0 .06em 0 #4f2a9a;overflow:hidden;line-height:1}.dd i{display:block;width:100%;height:.5em;background:#7b4bd6;background-image:radial-gradient(circle,#fff 30%,transparent 32%),radial-gradient(circle,#fff 30%,transparent 32%);background-size:.22em .22em;background-repeat:no-repeat;background-position:30% 55%,70% 55%}.dd b{font-size:.36em;color:#5a2a82;margin:auto 0;white-space:nowrap}.dd.we{border-color:#2fbf74}.dd.we i{background:#2fbf74}
 .opts.pics .opt .nd{font-size:52px}.opts.pics .opt .dd{font-size:38px}.mi .nd,.mi .dd{font-size:34px}.bub .nd,.bub .dd,.mc .nd,.mc .dd{font-size:40px}
-.skipl{display:block;margin:10px auto 0;border:0;background:none;color:#8a7a99;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.skipl{display:block;margin:10px auto 0;border:0;background:none;color:#5f4f73;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
 .hr{text-align:center;min-height:44px;margin-top:8px;font-size:17px;color:#5a2a82}
 .tile{border:0;border-radius:14px;padding:10px 14px;font:inherit;font-size:24px;background:#fff3c4;color:#5a3a10;box-shadow:0 4px 0 #e3c96a;cursor:pointer;min-width:46px}.tile.used{visibility:hidden}
 .row2{display:flex;gap:10px}
@@ -268,7 +275,7 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .dqr{display:flex;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #f0e8ff;font-size:16px}.dqr.ok{color:#1f8f55}.dqr.ok span:nth-child(2){text-decoration:line-through;opacity:.7}
 .boxa{font-size:110px;display:inline-block;animation:bxs .25s ease-in-out infinite alternate}.boxa.open{animation:bxo .6s ease forwards}
 @keyframes bxs{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.05)}}@keyframes bxo{0%{transform:scale(1.2)}100%{transform:scale(0);opacity:0;height:0}}
-.trip{display:flex;align-items:center;overflow-x:auto;padding:8px 2px 2px;gap:0}.tc{display:flex;flex-direction:column;align-items:center;min-width:52px}.tc i{font-style:normal;font-size:22px}.tc small{font-size:11px;color:#8a7a99;white-space:nowrap}.tc.cur small{color:#ff8a3d;font-weight:700}.tc.ok small{color:#1f8f55}.tl{flex:1;min-width:10px;height:3px;background:repeating-linear-gradient(90deg,#d6c4f2 0 6px,transparent 6px 10px);margin-bottom:14px}
+.trip{display:flex;align-items:center;overflow-x:auto;padding:8px 2px 2px;gap:0}.tc{display:flex;flex-direction:column;align-items:center;min-width:52px}.tc i{font-style:normal;font-size:22px}.tc small{font-size:11px;color:#5f4f73;white-space:nowrap}.tc.cur small{color:#c2410c;font-weight:700}.tc.ok small{color:#1f8f55}.tl{flex:1;min-width:10px;height:3px;background:repeating-linear-gradient(90deg,#d6c4f2 0 6px,transparent 6px 10px);margin-bottom:14px}
 .city{position:relative;height:92px;border-radius:20px;overflow:hidden;margin:18px 0 4px;box-shadow:0 5px 0 rgba(40,10,90,.3);background:linear-gradient(135deg,#ff8a3d,#ff5a7a)}.city img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}.city.lock img{filter:grayscale(.85) brightness(.8)}
 .cityT{position:absolute;inset:auto 0 0 0;padding:6px 12px;background:linear-gradient(transparent,rgba(30,10,60,.75));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;text-shadow:0 1px 2px rgba(0,0,0,.4)}.cityT span{font-size:15px}.cityT b{font-size:20px}
 .path{display:flex;flex-direction:column;gap:14px;align-items:center;padding:10px 0}
@@ -286,7 +293,7 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .pad3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:0 auto}
 .pad3 button{border:0;border-radius:16px;padding:14px;font:inherit;font-size:24px;background:#f6f0ff;box-shadow:0 4px 0 #d6c4f2;cursor:pointer;color:#3b2a60}
 .bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin:8px 0}
-.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:#8a7a99}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:#5f4f73}
 .bars b{width:100%;background:linear-gradient(#ffcf3a,#ff8a3d);border-radius:6px 6px 2px 2px;min-height:3px}
 input.inp{width:100%;border:3px solid #e0d2f5;border-radius:14px;padding:10px;font:inherit;font-size:18px;outline:none;margin:4px 0}
 .h2{color:#fff;font-size:24px;text-align:center;margin:6px 0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
@@ -312,12 +319,98 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today=()=>dkey(new Date());
 
-/* ================= SAVE ================= */
+/* ================= SAVE (Phase 1A.1: protected loading, recovery copies, save-failure warning) ================= */
 const SK='shatour-english-1';
+const SV=3; /* save format version. 1 = before v2 rules, 2 = v2 flag, 3 = checked and repaired by normState */
+const SK_LAST=SK+'.lastgood', SK_REC=SK+'.recovery', SK_PEND=SK+'.pending';
 const DEF={lang:'ar',g:null,name:'',pts:0,total:0,owned:{},look:null,badges:{},lessons:{},pin:'',goal:{target:0,reward:''},log:{},tut:0,st:{correct:0,wrong:0,lessons:0,perfect:0,streak:0,best:0,last:'',days:0,spent:0,listen:0,outfit:0,moves:0,shares:0,goals:0,tickle:0,spell:0,match:0,listenOk:0,early:0,night:0,weekend:0,speedy:0,comeback:0,lastStars:3},weak:{}};
-let S;try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
-S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});if(S.st&&S.st.freeze==null){S.st=S.st||{};}S.st=Object.assign({},DEF.st,S.st||{});S.goal=Object.assign({target:0,reward:''},S.goal||{});if(S.st.freeze==null)S.st.freeze=1;if(!S.v2){S.v2=1;if(S.st.speedy&&!S.st.pstreak)S.st.speedy=0;if(S.goal&&S.goal.target)S.goal.target=Math.round(S.goal.target/2);}
-const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const badKey=k=>k==='__proto__'||k==='constructor'||k==='prototype';
+/* a number from a number or a numeric string, kept inside [lo,hi]; undefined when it cannot be read */
+function nOK(v,lo,hi){if(typeof v==='boolean')v=+v;if(typeof v==='string'&&v.trim()!==''&&isFinite(+v))v=+v;if(typeof v!=='number'||!isFinite(v))return undefined;return Math.min(hi,Math.max(lo,v))}
+/* Check every part of a save and repair only what is broken. Unknown fields are kept untouched.
+   Returns {s: the repaired state, rep: list of repaired fields}. Never throws. */
+function normState(raw){const rep=[],D=JSON.parse(JSON.stringify(DEF));
+ if(!isObj(raw)){if(raw!=null)rep.push('whole save');return{s:D,rep}}
+ const s={};Object.keys(raw).forEach(k=>{if(!badKey(k))s[k]=raw[k]});
+ const fix=(k,v)=>{rep.push(k);return v};
+ const map=(k,each)=>{let o=s[k];if(o==null){s[k]={};return}if(Array.isArray(o)&&!o.length){s[k]=fix(k,{});return}
+  if(!isObj(o)){s[k]=fix(k,{});return}const r={};let bad=0;Object.keys(o).forEach(x=>{if(badKey(x)){bad++;return}const v=each(o[x],x);if(v===undefined)bad++;else r[x]=v});if(bad)rep.push(k+' ('+bad+' entries)');s[k]=r};
+ const num=(o,k,lo,hi,def,path)=>{const v=nOK(o[k],lo,hi);if(v===undefined){if(o[k]!=null)rep.push(path||k);o[k]=def}else{if(v!==o[k])rep.push(path||k);o[k]=v}};
+ if(s.lang!=='ar'&&s.lang!=='en')s.lang=s.lang==null?'ar':fix('lang','ar');
+ if(s.g!=='boy'&&s.g!=='girl')s.g=s.g==null?null:fix('g',null);
+ if(typeof s.name!=='string')s.name=s.name==null?'':fix('name',typeof s.name==='number'?String(s.name):'');s.name=s.name.slice(0,40);
+ if(typeof s.pin!=='string'||!/^(\d{4})?$/.test(s.pin))s.pin=s.pin==null?'':fix('pin',/^\d{4}$/.test(String(s.pin))?String(s.pin):'');
+ num(s,'tut',0,1,0);
+ map('owned',v=>v?1:undefined);map('badges',v=>v===true?1:nOK(v,0,1e14));map('lessons',v=>{const n=nOK(v,0,3);return n===undefined?undefined:Math.round(n)});
+ map('weak',v=>nOK(v,0,1e6));map('gbest',v=>nOK(v,0,1e9));
+ map('mast',v=>{if(!isObj(v))return undefined;const l=nOK(v.l,0,5),d=nOK(v.d,0,1e14);return l===undefined?undefined:Object.assign({},v,{l:Math.round(l),d:d||0})});
+ map('log',v=>{if(!isObj(v))return undefined;const r={};['pts','sec','les'].forEach(k=>{r[k]=nOK(v[k],0,1e9)||0});return r});
+ if(!isObj(s.st))s.st=s.st==null?{}:fix('st',{});
+ const st=Object.assign({},DEF.st);Object.keys(s.st).forEach(k=>{if(!badKey(k))st[k]=s.st[k]});s.st=st;
+ Object.keys(st).forEach(k=>{if(k==='last'){if(typeof st.last!=='string')st.last=fix('st.last','');return}num(st,k,0,1e9,DEF.st[k]||0,'st.'+k)});
+ if(!isObj(s.goal))s.goal=s.goal==null?{target:0,reward:''}:fix('goal',{target:0,reward:''});
+ num(s.goal,'target',0,1e6,0,'goal.target');if(typeof s.goal.reward!=='string')s.goal.reward=s.goal.reward==null?'':fix('goal.reward',String(s.goal.reward));
+ /* stars: spendable (pts) and lifetime (total). If one is unreadable, rebuild it from the other and the stars spent. */
+ const P=nOK(s.pts,0,1e9),T=nOK(s.total,0,1e9);
+ if(P===undefined&&T===undefined){if(s.pts!=null)rep.push('pts');if(s.total!=null)rep.push('total');s.pts=0;s.total=0}
+ else if(P===undefined){s.pts=fix('pts',Math.max(0,T-st.spent));s.total=T}
+ else if(T===undefined){s.pts=P;s.total=s.total==null&&!P?0:fix('total',P+st.spent)}
+ else{if(P!==s.pts)rep.push('pts');if(T!==s.total)rep.push('total');s.pts=Math.round(P);s.total=Math.round(T)}
+ if(s.look!=null&&!isObj(s.look))s.look=fix('look',null);
+ if(isObj(s.look))Object.keys(s.look).forEach(k=>{if(badKey(k)||typeof s.look[k]!=='string'&&!(k==='skin'&&typeof s.look[k]==='number')){delete s.look[k];rep.push('look.'+k)}});
+ ['hist','lg'].forEach(k=>{if(s[k]!=null&&!Array.isArray(s[k]))s[k]=fix(k,[])});
+ if(Array.isArray(s.hist)){const h=s.hist.filter(x=>isObj(x)&&nOK(x.t,0,1e14)!==undefined);if(h.length!==s.hist.length)rep.push('hist');s.hist=h.slice(-400)}
+ if(Array.isArray(s.lg)){const h=s.lg.filter(x=>isObj(x)&&typeof x.id==='string');if(h.length!==s.lg.length)rep.push('lg');s.lg=h}
+ ['dq','gd'].forEach(k=>{if(s[k]!=null&&!(isObj(s[k])&&typeof s[k].d==='string'))delete s[k]}); /* daily data: rebuilt each day */
+ if(s.dq&&!(Array.isArray(s.dq.q)&&isObj(s.dq.c)))delete s.dq;
+ ['bkAt','gift','v2'].forEach(k=>{if(s[k]!=null&&nOK(s[k],0,1e14)===undefined){delete s[k];rep.push(k)}});
+ if(s.revDay!=null&&typeof s.revDay!=='string')delete s.revDay;
+ if(s.cur!=null&&!(isObj(s.cur)&&Array.isArray(s.cur.q)&&typeof s.cur.tid==='string'&&typeof s.cur.run==='string'&&nOK(s.cur.i,0,1e4)!==undefined)){delete s.cur;rep.push('cur')}
+ if(s.doneRuns!=null)s.doneRuns=Array.isArray(s.doneRuns)?s.doneRuns.filter(x=>typeof x==='string').slice(-30):[];
+ if(s.fam!=null){const F=s.fam;if(!isObj(F)||typeof F.k!=='string'||typeof F.id!=='string')s.fam=fix('fam',null);
+  else{['m','rev','seen'].forEach(k=>{if(!isObj(F[k]))F[k]=fix('fam.'+k,{})});if(!Array.isArray(F.g))F.g=fix('fam.g',[]);F.g=F.g.filter(g=>isObj(g)&&typeof g.id==='string')}}
+ return{s,rep}}
+/* keep up to 3 untouched copies of a save before anything replaces it */
+function keepRecovery(txt,why){if(txt==null)return;try{let L=[];try{L=JSON.parse(localStorage.getItem(SK_REC))||[]}catch(e){}if(!Array.isArray(L))L=[];
+ if(L.some(x=>x&&x.data===txt))return;L.push({t:Date.now(),why:String(why).slice(0,200),data:txt});localStorage.setItem(SK_REC,JSON.stringify(L.slice(-3)))}catch(e){try{sessionStorage.setItem(SK_REC,JSON.stringify([{t:Date.now(),why,data:txt}]))}catch(e2){}}}
+let LOADINFO={from:'new',rep:[],ver:0};
+function loadState(){let txt=null,raw,from='new';
+ try{txt=localStorage.getItem(SK)}catch(e){LOADINFO.storageBlocked=1}
+ if(txt!=null){from='main';try{raw=JSON.parse(txt)}catch(e){raw=undefined;keepRecovery(txt,'unreadable save');from='lastgood';try{raw=JSON.parse(localStorage.getItem(SK_LAST))}catch(e2){raw=undefined}if(raw==null)from='unreadable'}}
+ /* progress that could not be written last time (storage full) but survived in this tab */
+ try{const p=JSON.parse(sessionStorage.getItem(SK_PEND));if(isObj(p)&&(!isObj(raw)||(nOK(p.ts,0,1e14)||0)>(nOK(raw.ts,0,1e14)||0))){raw=p;from='pending'}}catch(e){}
+ const ver=isObj(raw)?(nOK(raw.sv,0,99)||(raw.v2?2:1)):0;
+ const r=normState(raw);if(r.rep.length&&txt!=null)keepRecovery(txt,'repaired: '+r.rep.join(', '));
+ LOADINFO={from,rep:r.rep,ver};return r.s}
+let LASTSAVED=null;let S=loadState();LASTSAVED=LOADINFO.from==='main'||LOADINFO.from==='lastgood'?{total:S.total,pts:S.pts,t:Date.now()}:null;
+if(!S.v2){S.v2=1;if(S.st.speedy&&!S.st.pstreak)S.st.speedy=0;if(S.goal&&S.goal.target)S.goal.target=Math.round(S.goal.target/2);}
+if(S.st.freeze==null)S.st.freeze=1;S.sv=SV;
+/* Saving. A failed save keeps the progress in memory, warns, and retries; nothing already stored is overwritten with less. */
+let SAVEFAIL=0,saveRT=null,lastGoodAt=0;
+function saveRaw(){S.ts=Date.now();const j=JSON.stringify(S);localStorage.setItem(SK,j);return j}
+function save(){let j;try{j=saveRaw()}catch(e){j=null}
+ if(j){LASTSAVED={total:S.total,pts:S.pts,t:Date.now()};if(SAVEFAIL){SAVEFAIL=0;saveWarn(false)}try{sessionStorage.removeItem(SK_PEND)}catch(e){}
+  if(Date.now()-lastGoodAt>20000){try{localStorage.setItem(SK_LAST,j);lastGoodAt=Date.now()}catch(e){}}return true}
+ SAVEFAIL++;try{sessionStorage.setItem(SK_PEND,JSON.stringify(S))}catch(e){}saveWarn(true);clearTimeout(saveRT);saveRT=setTimeout(save,Math.min(30000,3000*SAVEFAIL));return false}
+/* What the child sees when saving fails: what IS safely saved, what is NOT saved yet, and a parent-only
+   emergency backup of everything in memory. Known limit: if storage stays unavailable and the game is closed
+   without an emergency backup, the unsaved part is lost — the phone gives the game nowhere else to keep it. */
+function saveWarn(on){let b=document.getElementById('saveWarn');if(!on){if(b)b.remove();return}if(!document.body)return;
+ if(!b){b=document.createElement('div');b.id='saveWarn';b.setAttribute('role','alert');
+  b.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#fff3cd;color:#5a3a00;border:3px solid #e0a800;border-radius:16px;padding:10px 12px;font:700 15px Tajawal,Fredoka,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25)';document.body.append(b)}
+ const E=S.lang==='en',ls=LASTSAVED,sv=ls?ls.total:null,pend=ls?Math.max(0,S.total-ls.total):S.total,tm=ls?new Date(ls.t).toLocaleTimeString(E?'en-GB':'ar-LY',{hour:'2-digit',minute:'2-digit'}):'';
+ b.innerHTML=`<div style="display:flex;gap:8px;align-items:center"><span style="font-size:26px">⚠️</span><span style="flex:1">${E?'Progress could not be saved — the phone storage may be full. Don\'t close the game; we keep trying.':'ما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.'}</span></div>
+ <div id="swSaved" style="font-size:14px;margin:6px 0 2px">✅ ${E?'Safely saved':'محفوظ'}: ${sv==null?(E?'nothing yet':'حتى شي'):`⭐ ${sv} (${tm})`}</div>
+ <div id="swPend" style="font-size:14px">⏳ ${E?'Not saved yet':'مش محفوظ لتوّا'}: ⭐ +${pend}</div>
+ <div style="display:flex;gap:8px;margin-top:8px"><button id="saveTry" style="flex:1;font:inherit;border:0;border-radius:12px;padding:8px 10px;background:#e0a800;color:#2b1a00;min-height:44px">${E?'Try again':'عاود'}</button><button id="saveEm" style="flex:1;font:inherit;border:0;border-radius:12px;padding:8px 10px;background:#5a2a82;color:#fff;min-height:44px">🆘 ${E?'Emergency backup (parents)':'نسخة طوارئ (للوالدين)'}</button></div>`;
+ b.querySelector('#saveTry').onclick=()=>save();b.querySelector('#saveEm').onclick=()=>emergencyBackup()}
+function emergencyBackup(){parentGate('backup',()=>{const code=bkMake(),d=document.createElement('div');d.className='modal gateUse';d.id='emB';
+ d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">🆘 ${tx('نسخة طوارئ','Emergency backup')}</h2><div style="font-size:15px;color:#2b1d3a">${tx(`فيها كل التقدّم اللي في اللعبة توّا (⭐ ${S.total})، حتى اللي ما تحفظش. انسخوها وحطّوها في مكان آمن، ورجّعوها من «عندي نسخة احتياطية».`,`It has all progress in the game right now (⭐ ${S.total}), including what was not saved. Copy it somewhere safe and restore it with "I have a backup".`)}</div>
+ <textarea class="inp" id="emT" rows="4" dir="ltr" readonly style="margin-top:8px;font-size:12px">${code}</textarea>
+ <div class="row2" style="margin-top:8px"><button class="btn gr" id="emC">📋 ${tx('انسخ','Copy')}</button><button class="btn gy" id="emX">${tx('سكّر','Close')}</button></div></div>`;
+ document.body.append(d);d.querySelector('#emX').onclick=()=>d.remove();d.querySelector('#emC').onclick=()=>{const t=d.querySelector('#emT');t.select();try{navigator.clipboard.writeText(code)}catch(e){try{document.execCommand('copy')}catch(e2){}}}})}
+addEventListener('pagehide',()=>save());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 
 /* ================= LANGUAGE ================= */
 const AR=()=>S.lang!=='en';
@@ -334,7 +427,9 @@ const sTap=(n=0)=>tone(520+n*35,.07,'triangle',.07);
 const sCoin=()=>{tone(988,.08,'square',.06);tone(1319,.2,'square',.06,.07)};
 const sWin=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.13,i*.12));
 let VOICE=null,VOICE_AR=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>/en[-_]US/i.test(x.lang)&&/samantha|google us|female|aria|jenny/i.test(x.name))||v.find(x=>/en[-_](US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;VOICE_AR=v.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
+/* voices that run on the device (localService) are preferred, so words are spoken without the internet */
+function pickVoice(){try{const all=speechSynthesis.getVoices(),loc=all.filter(x=>x.localService);const en=v=>v.find(x=>/en[-_]US/i.test(x.lang)&&/samantha|google us|female|aria|jenny/i.test(x.name))||v.find(x=>/en[-_](US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;
+ VOICE=en(loc)||en(all);VOICE_AR=loc.find(x=>/^ar/i.test(x.lang))||all.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 /* Speak safely: some phones drop a new sentence if it is sent right after cancel(), so wait a moment */
 let spT;
@@ -725,12 +820,13 @@ it('title','rookie','Rookie','مبتدئ','common',0);it('title','ninja','Word N
 const ITEM={};ITEMS.forEach(x=>ITEM[x.cat+':'+x.id]=x);
 const itN=x=>AR()?x.ar:x.name;
 const mine=x=>(!x.g||x.g===S.g)&&(typeof hasArt!=='function'||hasArt(x));
-const RARC={common:'#8f9bab',rare:'#3b8bff',epic:'#a34dff',legendary:'#ff9a00',mythic:'#ff3d6e'};
+const RARC={common:'#667085',rare:'#3b8bff',epic:'#a34dff',legendary:'#ff9a00',mythic:'#ff3d6e'};
 
 /* ================= LEVELS ================= */
 const lvlOf=t=>{let n=1;while(60*n*(n+1)<=t)n++;return n};
-const lvlStart=n=>30*(n-1)*n;
-const lvlNext=n=>30*n*(n+1);
+/* level n starts at 60·(n−1)·n stars and ends at 60·n·(n+1) — the same thresholds lvlOf uses (fixed in Phase 1A.4) */
+const lvlStart=n=>60*(n-1)*n;
+const lvlNext=n=>60*n*(n+1);
 
 /* ================= LESSON CONTENT ================= */
 const TOPICS=[
@@ -752,6 +848,9 @@ TOPICS.forEach(t=>t.w=t.w.map(([e1,e,ar])=>({en:e1,e,ar,t:t.id})));
 /* ================= LEARNING: letters, sentences, mastery & daily review ================= */
 const ABC_DATA=[['a','إيه','apple','🍎'],['b','بي','ball','⚽'],['c','سي','cat','🐱'],['d','دي','dog','🐶'],['e','إي','egg','🥚'],['f','إف','fish','🐟'],['g','جي','goat','🐐'],['h','إتش','hat','🎩'],['i','آي','insect','🐞'],['j','جيه','juice','🧃'],['k','كيه','kite','🪁'],['l','إل','lion','🦁'],['m','إم','moon','🌙'],['n','إن','nose','👃'],['o','أو','octopus','🐙'],['p','پي','pizza','🍕'],['q','كيو','queen','👸'],['r','آر','rabbit','🐰'],['s','إس','sun','☀️'],['t','تي','tree','🌳'],['u','يو','umbrella','☂️'],['v','ڤي','van','🚐'],['w','دبليو','watch','⌚'],['x','إكس','fox','🦊'],['y','واي','yo-yo','🪀'],['z','زد','zebra','🦓']];
 const PH={a:'ah',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fuh',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'luh',m:'muh',n:'nuh',o:'aw',p:'puh',q:'kwuh',r:'ruh',s:'suh',t:'tuh',u:'uh',v:'vuh',w:'wuh',x:'eks',y:'yuh',z:'zuh'};
+/* example word with the lesson letter coloured wherever it is (x is at the end of fox) */
+const startsWith=w=>w.ex[0]===w.en;
+const hiL=w=>{const i=Math.max(0,w.ex.indexOf(w.en));return`${w.ex.slice(0,i)}<b style="color:#e2561f">${w.ex[i]}</b>${w.ex.slice(i+1)}`};
 const PHD=l=>({c:'k',q:'kw',x:'ks'})[l]||l;
 const sayPh=w=>`${PH[w.en]}... ${PH[w.en]}... ${w.ex}`;
 const MP={p:[['pen'],['pencil'],['pilot'],['police'],['pizza','🍕','بيتزا'],['panda','🐼','باندا']],b:[['bag'],['banana'],['bird'],['book'],['bread'],['baby'],['ball','⚽','كورة'],['bus','🚌','باص']],
@@ -816,13 +915,13 @@ function abcPool(w,n=2){return shuffle(ABC.w.filter(x=>x.en!==w.en)).slice(0,n)}
 function sentPool(w,n=2){const T=TOPICS.find(t=>t.id===w.t);return shuffle(T.w.filter(x=>x.en!==w.en)).slice(0,n)}
 // extra question kinds
 const XK={
- aL(q){const w=q.w;xRender(`<div class="learn"><div style="color:#8a7a99;font-size:15px">${tx('حرف جديد! ✨','New letter! ✨')}</div><div class="bigL" dir="ltr">${w.e}<span>${w.en}</span></div><div class="a" style="font-size:20px">${tx('اسمه','Its name:')} <b>${w.ar}</b> · ${tx('صوته','Its sound:')} <b dir="ltr">/${PHD(w.en)}/</b></div><div style="font-size:60px;margin:6px 0">${XP(w)}</div><div class="w" dir="ltr" style="font-size:34px"><b style="color:#ff6a3d">${w.ex[0]}</b>${w.ex.slice(1)}</div><div class="row2" style="justify-content:center;margin:8px 0 12px"><button class="say" id="s1">🔊 ${tx('الاسم','Name')}</button><button class="say" id="s2">🔉 ${tx('الصوت','Sound')}</button><button class="say" id="s3">${w.xe} ${w.ex}</button></div><button class="btn pu" id="nx">${tx('فهمته! ✔','Got it! ✔')}</button></div>`);
-  const say=()=>speak(`${sayL(w)} ${w.e} says ${PH[w.en]}... ${PH[w.en]}... ${w.ex}.`,.65);$('#s1').onclick=()=>speak(sayL(w),.7);$('#s2').onclick=()=>speak(sayPh(w),.6);$('#s3').onclick=()=>speak(w.ex,.7);setTimeout(say,300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قول الحرف معاي! 🗣️','Say the letter with me! 🗣️')),900)},
+ aL(q){const w=q.w;xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('حرف جديد! ✨','New letter! ✨')}</div><div class="bigL" dir="ltr">${w.e}<span>${w.en}</span></div><div class="a" style="font-size:20px">${tx('اسمه','Its name:')} <b>${w.ar}</b> · ${tx('صوته','Its sound:')} <b dir="ltr">/${PHD(w.en)}/</b></div><div style="font-size:60px;margin:6px 0">${XP(w)}</div><div class="w" dir="ltr" style="font-size:34px">${hiL(w)}</div><div class="row2" style="justify-content:center;margin:8px 0 12px"><button class="say" id="s1">🔊 ${tx('الاسم','Name')}</button><button class="say" id="s2">🔉 ${tx('الصوت','Sound')}</button><button class="say" id="s3">${w.xe} ${w.ex}</button></div><button class="btn pu" id="nx">${tx('فهمته! ✔','Got it! ✔')}</button></div>`);
+  const say=()=>speak(`${w.e} says ${PH[w.en]}... ${PH[w.en]}... ${w.ex}.`,.65);$('#s1').onclick=()=>speak(sayL(w),.7);$('#s2').onclick=()=>speak(sayPh(w),.6);$('#s3').onclick=()=>speak(w.ex,.7);setTimeout(say,300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قول الحرف معاي! 🗣️','Say the letter with me! 🗣️')),900)},
  aS(q){const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="qt">${tx('اسمع واختار الحرف 👂','Listen and choose the letter 👂')}</div><button class="bigsay" id="s1">🔊</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
   const say=()=>speak(sayL(w),.6);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(sayL(w),.6))},
- aF(q){const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="emo">${XP(w)}</div><div class="qt">${tx('الصورة هذي تبدا بأي حرف؟','This picture starts with which letter?')}</div><button class="say" id="s1" style="display:block;margin:0 auto 12px">🔊 ${tx('اسمع','Listen')}</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
+ aF(q){if(!startsWith(q.w))return XK.aS(q);const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="emo">${XP(w)}</div><div class="qt">${tx('الصورة هذي تبدا بأي حرف؟','This picture starts with which letter?')}</div><button class="say" id="s1" style="display:block;margin:0 auto 12px">🔊 ${tx('اسمع','Listen')}</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
   const say=()=>speak(w.ex,.7);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(`${sayL(w)} ${w.ex}`,.7))},
- sI(q){const w=q.w,s=sentOf(w);xRender(`<div class="learn"><div style="color:#8a7a99;font-size:15px">${tx('جملة جديدة! 💬','New sentence! 💬')}</div><div class="emo" style="font-size:${s.e.length>4?44:96}px">${SP(w)}</div><div class="w" dir="ltr" style="font-size:30px">${hiSent(s.en,w.en)}</div><div class="a">${s.ar}</div><div class="row2" style="justify-content:center;margin:6px 0 12px"><button class="say" id="s1">🔊 ${tx('اسمع','Listen')}</button><button class="say" id="s2">🐢 ${tx('بالشوية','Slow')}</button></div><button class="btn pu" id="nx">${tx('فهمتها! ✔','Got it! ✔')}</button></div>`);
+ sI(q){const w=q.w,s=sentOf(w);xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('جملة جديدة! 💬','New sentence! 💬')}</div><div class="emo" style="font-size:${s.e.length>4?44:96}px">${SP(w)}</div><div class="w" dir="ltr" style="font-size:30px">${hiSent(s.en,w.en)}</div><div class="a">${s.ar}</div><div class="row2" style="justify-content:center;margin:6px 0 12px"><button class="say" id="s1">🔊 ${tx('اسمع','Listen')}</button><button class="say" id="s2">🐢 ${tx('بالشوية','Slow')}</button></div><button class="btn pu" id="nx">${tx('فهمتها! ✔','Got it! ✔')}</button></div>`);
   $('#s1').onclick=()=>speak(s.en,.8);$('#s2').onclick=()=>speak(s.en,.45);setTimeout(()=>speak(s.en,.8),300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قولها معاي! 🗣️','Say it with me! 🗣️')),900)},
  sl(q){const w=q.w,s=sentOf(w),o=shuffle([w,...sentPool(w)]);xRender(`<div class="qt">${tx('اسمع الجملة واختار الصورة 👂','Listen and choose the picture 👂')}</div><button class="bigsay" id="s1">🔊</button><button class="say" id="s2" style="display:block;margin:0 auto 12px">🐢 ${tx('بالشوية','Slow')}</button><div class="opts pics">${o.map(x=>{const e=sentOf(x).e;return`<button class="opt" data-a="${x.en}" style="${e.length>4?'font-size:22px;line-height:1.1':''}">${SP(x)}</button>`}).join('')}</div>`);
   $('#s1').onclick=()=>speak(s.en,.8);$('#s2').onclick=()=>speak(s.en,.45);setTimeout(()=>speak(s.en,.8),300);xChoose(q,w.en,()=>speak(s.en,.8))},
@@ -839,20 +938,20 @@ const XK={
   $('#hint').onclick=()=>{q.helped=1;let k=0;while(k<picked.length&&picked[k].textContent===words[k])k++;picked.slice(k).forEach(t=>t.classList.remove('used'));picked=picked.slice(0,k);const t=tiles.find(t=>!t.classList.contains('used')&&t.textContent===words[k]);if(t){t.classList.add('used');picked.push(t);speak(words[k],.85)}draw();if(picked.length===words.length)setTimeout(check,350)}},aP(q){const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="qt">${tx('اسمع الصوت واختار الحرف 🔉','Listen to the sound and choose the letter 🔉')}</div><button class="bigsay" id="s1">🔉</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
   const say=()=>speak(`${PH[w.en]}... ${PH[w.en]}`,.55);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(sayPh(w),.6))},
  mpI(q){const A=ABC.w.find(x=>x.en===q.a),B=ABC.w.find(x=>x.en===q.b),wa=mpWord(q.a),wb=mpWord(q.b);
-  xRender(`<div class="learn"><div style="color:#8a7a99;font-size:15px">${tx('انتبه للفرق! 👂','Hear the difference! 👂')}</div><div class="mpI"><button class="mpC" id="pa"><b dir="ltr">${ltr(A)}</b><span class="mpw">${WP(wa)}</span><small dir="ltr">${wa.en}</small></button><button class="mpC" id="pb2"><b dir="ltr">${ltr(B)}</b><span class="mpw">${WP(wb)}</span><small dir="ltr">${wb.en}</small></button></div>
+  xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('انتبه للفرق! 👂','Hear the difference! 👂')}</div><div class="mpI"><button class="mpC" id="pa"><b dir="ltr">${ltr(A)}</b><span class="mpw">${WP(wa)}</span><small dir="ltr">${wa.en}</small></button><button class="mpC" id="pb2"><b dir="ltr">${ltr(B)}</b><span class="mpw">${WP(wb)}</span><small dir="ltr">${wb.en}</small></button></div>
   <div class="a" style="font-size:16px;margin:6px 0 10px">${q.a==='p'?tx('<b>p</b>: نفخة هوا من الشفايف، بدون صوت من الحلق · <b>b</b>: الشفايف مسكّرة وفيه صوت','<b>p</b>: a puff of air, no voice · <b>b</b>: lips together, with voice'):tx('<b>f</b>: السنون على الشفة، هوا بس · <b>v</b>: نفس الحركة بس فيه صوت يزنّ','<b>f</b>: teeth on lip, just air · <b>v</b>: same, but buzzing with voice')}</div><button class="btn pu" id="nx">${tx('فهمت! ✔','Got it! ✔')}</button></div>`);
   $('#pa').onclick=()=>speak(`${PH[q.a]}... ${wa.en}`,.6);$('#pb2').onclick=()=>speak(`${PH[q.b]}... ${wb.en}`,.6);setTimeout(()=>speak(`${PH[q.a]}, ${wa.en}. ${PH[q.b]}, ${wb.en}.`,.6),300);$('#nx').onclick=()=>{LS.i++;step()}},
  mp(q){const w=q.w,[a,b]=q.pair.split(''),L=x=>ABC.w.find(z=>z.en===x);xRender(`<div class="qt">${tx('الكلمة تبدا بأي صوت؟ 👂','Which sound does it start with? 👂')}</div><button class="bigsay" id="s1">🔊</button><div class="opts pics" dir="ltr" style="grid-template-columns:1fr 1fr">${[a,b].map(x=>`<button class="opt lopt" data-a="${x}">${ltr(L(x))}</button>`).join('')}</div><div id="mpR" style="text-align:center;min-height:110px"></div>`);
-  const say=()=>speak(w.en,.6);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,q.l,()=>{$('#mpR').innerHTML=`<div class="mpw" style="display:inline-block">${WP(w)}</div><div dir="ltr" style="font-size:26px;font-weight:700"><b style="color:#ff6a3d">${w.en[0]}</b>${w.en.slice(1)}</div>`;speak(w.en,.6)})},
- cI(q){const c=q.c;xRender(`<div class="learn"><div style="color:#8a7a99;font-size:15px">${tx('محادثة! 💬','Conversation! 💬')}</div><div class="emo">${CP(c)}</div>
+  const say=()=>speak(w.en,.6);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,q.l,()=>{$('#mpR').innerHTML=`<div class="mpw" style="display:inline-block">${WP(w)}</div><div dir="ltr" style="font-size:26px;font-weight:700"><b style="color:#e2561f">${w.en[0]}</b>${w.en.slice(1)}</div>`;speak(w.en,.6)})},
+ cI(q){const c=q.c;xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('محادثة! 💬','Conversation! 💬')}</div><div class="emo">${CP(c)}</div>
   <div class="bub-q"><span>🧒</span><div><b dir="ltr">${c.q}</b><small>${c.qa}</small></div><button class="say" id="sq">🔊</button></div><div class="bub-a"><button class="say" id="sa">🔊</button><div><b dir="ltr">${cA(c)}</b><small>${c.aa}</small></div><span>🙋</span></div>
   <button class="btn pu" id="nx" style="margin-top:10px">${tx('فهمتها! ✔','Got it! ✔')}</button></div>`);
   $('#sq').onclick=()=>speak(c.q,.75);$('#sa').onclick=()=>speak(cA(c),.75);setTimeout(()=>{speak(c.q,.75);setTimeout(()=>speak(cA(c),.75),2200)},300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قول الجواب معاي! 🗣️','Say the answer with me! 🗣️')),1200)},
  cv(q){const c=q.c,o=shuffle([c,...shuffle(CONV.filter(x=>x!==c)).slice(0,2)]);xRender(`<div class="qt">${tx('شطور يسألك… شن تجاوبه؟ 💬','Shatour asks… what do you answer? 💬').replace('شطور',S.g==='girl'?'شطورة':'شطور')}</div><div class="emo">${CP(c)}</div>
   <div class="bub-q"><span>🧒</span><div><b dir="ltr">${c.q}</b></div><button class="say" id="sq">🔊</button></div><div class="opts" style="grid-template-columns:1fr">${o.map(x=>`<button class="opt" data-a="${esc(x.q)}" dir="ltr" style="font-size:20px">${cA(x)}</button>`).join('')}</div>`);
-  const say=()=>speak(c.q,.75);$('#sq').onclick=say;setTimeout(say,300);xChoose(q,c.q,()=>speak(cA(c),.75))},say(q){const w=q.w;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let tries=0,busy=false;
+  const say=()=>speak(c.q,.75);$('#sq').onclick=say;setTimeout(say,300);xChoose(q,c.q,()=>speak(cA(c),.75))},say(q){const w=q.w;const SR=null;let tries=0,busy=false;
   xRender(`<div class="qt">${tx('قولها بصوتك! 🎤','Say it out loud! 🎤')}</div><div class="emo">${WP(w)}</div><div class="w" dir="ltr" style="font-size:36px;text-align:center">${en(w.en)}</div><button class="say" id="s1" style="display:block;margin:6px auto 10px">🔊 ${tx('اسمع أول','Listen first')}</button>
-  <button class="mic" id="mic">🎤</button><div id="hr" class="hr">${tx('اضغط على المايك وقول الكلمة','Tap the mic and say the word')}</div><button id="skip" class="skipl">${tx('ما نقدرش نتكلم توا ⏭️','Can\'t speak now ⏭️')}</button>`);
+  <button class="mic" id="mic">🎤</button><div id="hr" class="hr">${tx('اسمع، وبعدين اضغط وقول الكلمة بصوتك','Listen, then tap and say the word')}</div><button id="skip" class="skipl">${tx('ما نقدرش نتكلم توا ⏭️','Can\'t speak now ⏭️')}</button>`);
   $('#s1').onclick=()=>speak(w.en,.7);setTimeout(()=>speak(w.en,.7),300);
   const done=ok=>{$('#mic').onclick=null;$('#skip').disabled=true;if(ok){$('#hr').innerHTML=`✅ ${tx('ممتاز! نطقك حلو','Great pronunciation!')}`;dqInc('speak')}answer(ok,Object.assign({},q,{noRetry:1}))};
   $('#skip').onclick=()=>{sTap();LS.i++;step()};
@@ -873,7 +972,9 @@ const NUMW={'1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':
 const HOMO={know:'no',to:'two',too:'two',for:'four',ate:'eight',won:'one',high:'hi',by:'bye',buy:'bye',i:'eye',aye:'eye',read:'red',son:'sun',yeah:'yes',yep:'yes',cot:'cat',pin:'pen'};
 function sayMatch(t,want){let a=sayNorm(t).split(' ').map(x=>NUMW[x]||x).map(x=>HOMO[x]&&want.toLowerCase().split(' ').includes(HOMO[x])?HOMO[x]:x).join(' '),b=sayNorm(want);if(!a)return false;if(a===b||(' '+a+' ').includes(' '+b+' '))return true;
  if(b.length<=3)return false;const ws=a.split(' ');const cands=[a].concat(ws);return cands.some(c=>1-lev(c,b)/Math.max(c.length,b.length)>=.7)}
-const canTalk=()=>!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+/* Phase 1A.3: speech recognition is switched off. Browser speech recognition can send the child's voice to an
+   outside service, which has not been verified, so speaking practice is listen-and-repeat with no recording. */
+const canTalk=()=>false;
 const hiSent=(s,w)=>s.replace(new RegExp('\\b('+w.replace(/[-]/g,'\\-')+'s?)\\b','i'),'<b style="color:#7b4bd6">$1</b>');
 function xRender(body){$('#app').innerHTML=`<div class="pad">${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;$('#back').onclick=()=>{endTimer();map()}}
 function xChoose(q,right,after){$$('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.a===right;$$('.opt').forEach(x=>{x.onclick=null;if(x.dataset.a===right)x.classList.add('ok');else if(x!==b)x.classList.add('dim')});if(!ok)b.classList.add('bad');after&&after();answer(ok,q)})}
@@ -964,7 +1065,7 @@ function weekPts(){let s=0;const now=new Date();for(let i=0;i<7;i++){const d=new
 function weekKey(){const d=new Date(),o=new Date(d.getFullYear(),0,1);return d.getFullYear()+'w'+Math.floor((d-o)/6048e5)}
 function checkGoal(){checkFam();if(!S.goal.target)return;const wk=weekKey();if(S.goal.hit===wk)return;if(weekPts()>=S.goal.target){S.goal.hit=wk;S.st.goals++;save();
  queueModal(()=>{setTimeout(()=>{sWin();confetti(60)},100);return`<div style="font-size:70px">🎯</div><h2 style="margin:4px 0;color:#5a2a82">${tx('وصلت للهدف الأسبوعي!','Weekly goal reached!')}</h2><div>${tx(`جمعت ${S.goal.target} ⭐ هالأسبوع!`,`You earned ${S.goal.target} ⭐ this week!`)}</div>${S.goal.reward?`<div style="margin:10px 0;font-size:22px">🎁 ${tx('جايزتك:','Your reward:')} <b>${esc(S.goal.reward)}</b></div>`:''}<button class="btn gr" style="margin-top:10px" onclick="goalSend()">📲 ${tx('ابعث لماما وبابا!','Tell mum and dad!')}</button>`},tx('سكّر','Close'))}}
-function goalSend(){const t=`🎉 ${tx(`${S.name} وصل للهدف الأسبوعي في شطور إنجليزي!`,`${S.name} reached the weekly goal in Shatour English!`)}
+function goalSend(){const t=`🎉 ${tx(`${kidName()} وصل للهدف الأسبوعي في شطور إنجليزي!`,`${kidName()} reached the weekly goal in Shatour English!`)}
 ⭐ ${weekPts()} / ${S.goal.target}${S.goal.reward?`
 🎁 ${tx('الجايزة:','Reward:')} ${S.goal.reward}`:''}
 ${tx('(تقدروا تتأكدوا من «للوالدين» في اللعبة)','(You can check it in the "Parents" page in the game)')}`;waOpen((S.fam&&S.fam.aph)||'',t)}
@@ -973,7 +1074,7 @@ function checkBadges(){let got=[];BADGES.forEach(b=>{if(!S.badges[b.id]&&b.test(
  if(got.length){got.forEach(b=>{S.pts+=RAR[b.rar].pts;S.total+=RAR[b.rar].pts});save();if(window.__B)window.__B.b.push(...got);else got.forEach(b=>queueModal(()=>badgeWin(b)));
   if(BADGES.some(b=>!S.badges[b.id]&&b.test()))checkBadges()}}
 function badgeWin(b){setTimeout(()=>{sWin();confetti(b.rar==='mythic'?60:b.rar==='legendary'?45:25);speakLine(tx('وسام جديد!','New badge! '+b.name))},150);
- return`<div style="font-size:15px;color:${RARC[b.rar]};letter-spacing:1px;text-transform:uppercase">✨ ${tx('وسام '+RAR[b.rar].a+' جديد','New '+RAR[b.rar].n+' badge')} ✨</div>${badgeSVG(b,1)}<h2 style="margin:4px 0;color:#5a2a82">${esc(bN(b))}</h2><div style="color:#8a7a99">${esc(bD(b))}</div><div style="margin:8px 0;font-size:20px;color:#a06a00">+${RAR[b.rar].pts} ⭐</div><button class="btn wh" onclick="shareCard('${b.id}')" style="margin-top:6px">📤 ${tx('ورّي صحابك','Show my friends')}</button>`}
+ return`<div style="font-size:15px;color:${RARC[b.rar]};letter-spacing:1px;text-transform:uppercase">✨ ${tx('وسام '+RAR[b.rar].a+' جديد','New '+RAR[b.rar].n+' badge')} ✨</div>${badgeSVG(b,1)}<h2 style="margin:4px 0;color:#5a2a82">${esc(bN(b))}</h2><div style="color:#5f4f73">${esc(bD(b))}</div><div style="margin:8px 0;font-size:20px;color:#a06a00">+${RAR[b.rar].pts} ⭐</div><button class="btn wh" onclick="shareCard('${b.id}')" style="margin-top:6px">📤 ${tx('ورّي صحابك','Show my friends')}</button>`}
 let MQ=[],MOPEN=false;
 function queueModal(f,btn){MQ.push([f,btn||tx('روعة! 🎉','Awesome!')]);if(!MOPEN)nextModal()}
 function nextModal(){const m=MQ.shift();if(!m){MOPEN=false;if(window.onModalsDone){const f=window.onModalsDone;window.onModalsDone=null;f()}return}MOPEN=true;
@@ -996,8 +1097,8 @@ function playMove(el,move,L){if(!el)return;clearTimeout(moveT);const a=auraOf(L)
 let bubT;function bubble(id,txt,talk=true){const b=$('#'+id+'Bub');if(!b)return;b.innerHTML=txt;b.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>b.classList.remove('on'),3800);if(talk)speakLine(txt)}
 
 /* ================= TOP BAR ================= */
-function topbar(back,lang){const lv=lvlOf(S.total),st=lvlStart(lv),nx=lvlNext(lv),pc=(S.total-st)/(nx-st)*100;
- return`<div class="tb">${back?`<button class="x" id="back">${AR()?'→':'←'}</button>`:''}<div class="chip">⭐ <b id="ptsN">${S.pts.toLocaleString('en')}</b></div><div class="chip lv"><div style="font-size:13px;white-space:nowrap">${tx('المستوى','Level')} <b>${lv}</b></div><div class="lvbar"><i style="width:${pc}%"></i></div></div><div class="chip">🔥 <b>${S.st.streak}</b></div>${lang?`<button class="x" id="langB" style="font-size:14px;width:auto;padding:0 10px">${AR()?'EN':'عربي'}</button>`:''}</div>`}
+function topbar(back,lang){const lv=lvlOf(S.total),st=lvlStart(lv),nx=lvlNext(lv),pc=Math.max(0,Math.min(99,Math.floor((S.total-st)/(nx-st)*100))); /* whole percent, never shows full before the level is reached */
+ return`<div class="tb">${back?`<button class="x" id="back">${AR()?'→':'←'}</button>`:''}<div class="chip">⭐ <b id="ptsN">${S.pts.toLocaleString('en')}</b></div><div class="chip lv"><div style="font-size:13px;white-space:nowrap">${tx('المستوى','Level')} <b>${lv}</b></div><div class="lvbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="${tx(`المستوى ${lv}: ${S.total-st} من ${nx-st} نجمة`,`Level ${lv}: ${S.total-st} of ${nx-st} stars`)}"><i style="width:${pc}%"></i></div></div><div class="chip">🔥 <b>${S.st.streak}</b></div>${lang?`<button class="x" id="langB" style="font-size:14px;width:auto;padding:0 10px">${AR()?'EN':'عربي'}</button>`:''}</div>`}
 
 /* ================= ONBOARDING ================= */
 function onboard(){
@@ -1009,7 +1110,7 @@ function onboard(){
  <button class="hb" id="pg" style="padding:6px"><div style="width:100%">${avW(g)}</div><b style="font-size:24px">${tx('شطورة','Shatoura')}</b><small>${tx('بنت','Girl')}</small></button></div>
  <button class="btn wh" id="obPar" style="margin-top:16px;font-size:17px">👨‍👩‍👦 ${tx('أنا ولي أمر — لوحة العيلة','I\'m a parent — Family panel')}</button>
  <button class="btn wh" id="obBk" style="margin-top:8px;font-size:15px;background:transparent;box-shadow:none;color:#fff;text-decoration:underline">♻️ ${tx('عندي نسخة احتياطية','I have a backup')}</button></div>`;
- $('#obPar').onclick=remote;$('#obBk').onclick=bkRestore;
+ $('#obPar').onclick=()=>parentGate('family',remote);$('#obBk').onclick=bkRestore;
  $('#langB').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();onboard()};
  const go=gg=>{S.g=gg;S.look=DEFLOOK(gg);freeOwn();save();
   $('#app').innerHTML=`<div class="pad"><div class="h2" style="margin-top:20px">${tx('شن اسمك؟','What\'s your name?')}</div><div style="width:60%;margin:0 auto">${avW(S.look,'wave')}</div><div class="card"><input class="inp" id="nm" maxlength="14" placeholder="${tx('اكتب اسمك','Your name')}" style="text-align:center;font-size:22px" autocomplete="off"><button class="btn" id="ok" style="margin-top:8px">${tx('يلا نبدوا! 🚀','Let\'s go! 🚀')}</button></div></div>`;
@@ -1033,7 +1134,7 @@ function tutorial(first){
   <div class="card" style="text-align:center;min-height:520px;display:flex;flex-direction:column">
    ${s.av?`<div style="width:46%;margin:0 auto">${avW(S.look,s.av)}</div>`:`<div style="font-size:90px;margin:10px 0">${s.e}</div>`}
    <h2 style="color:#5a2a82;margin:6px 0">${s.t}</h2><div style="font-size:18px;line-height:1.6">${s.d}</div>
-   ${s.sound?`<button class="btn wh" id="snd" style="margin-top:14px">🔊 ${tx('جرّب الصوت','Test the sound')}</button><div style="font-size:13px;color:#8a7a99;margin-top:6px">${tx('ما سمعتش؟ علّي الصوت، وفي الآيفون طفّي الوضع الصامت 🔕','No sound? Turn the volume up. On iPhone, turn off silent mode 🔕')}</div>`:''}
+   ${s.sound?`<button class="btn wh" id="snd" style="margin-top:14px">🔊 ${tx('جرّب الصوت','Test the sound')}</button><div style="font-size:13px;color:#5f4f73;margin-top:6px">${tx('ما سمعتش؟ علّي الصوت، وفي الآيفون طفّي الوضع الصامت 🔕','No sound? Turn the volume up. On iPhone, turn off silent mode 🔕')}</div>`:''}
    <div style="flex:1"></div>
    ${s.parent?`<button class="btn gr" id="setG" style="margin-top:14px">🎯 ${tx('حطوا الهدف الحين','Set the goal now')}</button><button class="btn wh" id="later" style="margin-top:10px">${tx('بعدين','Later')}</button>`:`<div class="row2" style="margin-top:14px">${i?`<button class="btn gy" id="prev">${tx('رجوع','Back')}</button>`:''}<button class="btn" id="nxt">${tx('التالي','Next')} ${AR()?'←':'→'}</button></div>`}
   </div>${!first?`<button class="btn wh" id="skip" style="margin-top:10px">${tx('سكّر','Close')}</button>`:''}</div>`;
@@ -1052,6 +1153,7 @@ function welcome(){setTimeout(()=>queueModal(()=>`<div style="font-size:60px">�
 /* ================= HOME ================= */
 const HELLO=()=>AR()?[`يلا ${esc(S.name)}، نتعلّموا! 📚`,'اضغط عليّ تشوف حركتي! 🕺','كمّل درس واجمع نجوم ⭐',`برافو ${batal()}! 💪`,'شوف الستايل متاعي! 😎','يلا نجمعوا أوسمة! 🏅']:[`Yalla ${esc(S.name)}! Let's learn! 📚`,'Tap me to see my move! 🕺','Finish a lesson, earn stars ⭐',`Bravo ${batal()}! 💪`,'Look at my style! 😎',"Let's get more badges! 🏅"];
 function home(){
+ gateLock();
  window.scrollTo(0,0);const L=S.look,nb=BADGES.filter(b=>S.badges[b.id]).length;
  const played=S.log[today()]&&S.log[today()].les;const wk=weekPts(),gp=S.goal.target?Math.min(100,wk/S.goal.target*100):0;
  $('#app').innerHTML=`<div class="pad">${topbar(0,1)}${speechOK()?'':noVoiceMsg()}${stageHTML(L)}
@@ -1132,7 +1234,7 @@ function closet(){
  window.scrollTo(0,0);const L=S.look;
  const owned=cat=>ITEMS.filter(x=>x.cat===cat&&S.owned[x.cat+':'+x.id]&&mine(x));
  $('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="csTop">${stageHTML(L,'cs')}</div>
- ${CATS.map(([k,ic])=>{const o=owned(k);return`<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b>${ic} ${catN(k)}</b><span style="font-size:13px;color:#8a7a99">${tx('عندك','owned')} ${o.length} · <a data-shop="${k}" style="color:#7b4bd6;cursor:pointer">${tx('جيب زيادة','get more')} 🛒</a></span></div><div class="tabs" style="padding-top:8px">${o.map(x=>`<button class="tab ${L[k]===x.id?'on':''}" data-w="${k}:${x.id}" style="background:${L[k]===x.id?'#fff':'#f1e8ff'};color:#5a2a82;${L[k]===x.id?'outline:3px solid #2fbf74':''}">${x.ico?x.ico+' ':''}${esc(itN(x))}</button>`).join('')}</div></div>`}).join('')}
+ ${CATS.map(([k,ic])=>{const o=owned(k);return`<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b>${ic} ${catN(k)}</b><span style="font-size:13px;color:#5f4f73">${tx('عندك','owned')} ${o.length} · <a data-shop="${k}" style="color:#7b4bd6;cursor:pointer">${tx('جيب زيادة','get more')} 🛒</a></span></div><div class="tabs" style="padding-top:8px">${o.map(x=>`<button class="tab ${L[k]===x.id?'on':''}" data-w="${k}:${x.id}" style="background:${L[k]===x.id?'#fff':'#f1e8ff'};color:#5a2a82;${L[k]===x.id?'outline:3px solid #2fbf74':''}">${x.ico?x.ico+' ':''}${esc(itN(x))}</button>`).join('')}</div></div>`}).join('')}
  <button class="btn gr" id="done">${tx('تمام ✅','Done ✅')}</button></div>`;
  $('#back').onclick=home;$('#done').onclick=home;
  const av=$('#csAv');av.onclick=()=>{S.st.moves++;save();playMove(av,S.look.move,S.look)};
@@ -1150,7 +1252,7 @@ function badges(){
  <div class="bgrid">${BADGES.slice().sort((a,b)=>(!!S.badges[b.id]-!!S.badges[a.id])||RO.indexOf(a.rar)-RO.indexOf(b.rar)).map(b=>`<div class="bc ${S.badges[b.id]?'':'lock'}" data-b="${b.id}">${badgeSVG(b)}<div class="bn">${S.badges[b.id]?esc(bN(b)):'؟؟؟'}</div><div style="font-size:10px;color:${RARC[b.rar]}">${rarN(b.rar)}</div></div>`).join('')}</div></div>`;
  $('#back').onclick=home;
  $$('.bc').forEach(c=>c.onclick=()=>{const b=BADGES.find(x=>x.id===c.dataset.b),has=S.badges[b.id];
-  const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><div style="font-size:14px;color:${RARC[b.rar]};letter-spacing:1px">${tx('وسام '+RAR[b.rar].a,RAR[b.rar].n+' badge')}</div><div style="${has?'':'filter:grayscale(1);opacity:.5'}">${badgeSVG(b,1)}</div><h2 style="margin:4px 0;color:#5a2a82">${has?esc(bN(b)):tx('مقفول 🔒','Locked 🔒')}</h2><div style="color:#8a7a99">${esc(bD(b))}</div>${has?`<div style="font-size:13px;color:#8a7a99;margin-top:4px">${tx('خذيته في','Earned')} ${new Date(S.badges[b.id]).toLocaleDateString(AR()?'ar-LY':'en-GB')}</div><button class="btn wh" id="shb" style="margin-top:10px">📤 ${tx('ورّي صحابك','Show my friends')}</button>`:`<div style="margin-top:6px">${tx('المكافأة:','Reward:')} +${RAR[b.rar].pts} ⭐</div>`}<button class="btn" id="cl" style="margin-top:10px">${tx('تمام','OK')}</button></div>`;
+  const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><div style="font-size:14px;color:${RARC[b.rar]};letter-spacing:1px">${tx('وسام '+RAR[b.rar].a,RAR[b.rar].n+' badge')}</div><div style="${has?'':'filter:grayscale(1);opacity:.5'}">${badgeSVG(b,1)}</div><h2 style="margin:4px 0;color:#5a2a82">${has?esc(bN(b)):tx('مقفول 🔒','Locked 🔒')}</h2><div style="color:#5f4f73">${esc(bD(b))}</div>${has?`<div style="font-size:13px;color:#5f4f73;margin-top:4px">${tx('خذيته في','Earned')} ${new Date(S.badges[b.id]).toLocaleDateString(AR()?'ar-LY':'en-GB')}</div><button class="btn wh" id="shb" style="margin-top:10px">📤 ${tx('ورّي صحابك','Show my friends')}</button>`:`<div style="margin-top:6px">${tx('المكافأة:','Reward:')} +${RAR[b.rar].pts} ⭐</div>`}<button class="btn" id="cl" style="margin-top:10px">${tx('تمام','OK')}</button></div>`;
   document.body.append(d);d.querySelector('#cl').onclick=()=>d.remove();const s=d.querySelector('#shb');if(s)s.onclick=()=>{d.remove();shareCard(b.id)}});
 }
 
@@ -1175,8 +1277,26 @@ function buildLesson(t,j){const q=buildLesson0(t,j);if(S.noMic||t.id==='abc'||t.
 function buildLesson0(t,j){if(t.id==='abc')return abcLesson(j);if(t.id==='hello')return greetLesson(j);if(t.id==='review')return reviewLesson();if(j===3)return sentLesson(t);const W=t.w,A=W.slice(0,4),Bw=W.slice(4,8);
  if(j<2){const g=j?Bw:A;return[{k:'learn',w:g[0]},{k:'learn',w:g[1]},{k:'pic',w:g[0]},{k:'learn',w:g[2]},{k:'word',w:g[1]},{k:'learn',w:g[3]},{k:'listen',w:g[2]},{k:'pic',w:g[3]},{k:'spell',w:g[0]},{k:'word',w:g[2]},{k:'match',ws:g},{k:'listen',w:g[1]},{k:'spell',w:g[3]}]}
  const s=shuffle(W);return[{k:'listen',w:s[0]},{k:'word',w:s[1]},{k:'spell',w:s[2]},{k:'pic',w:s[3]},{k:'match',ws:shuffle(W).slice(0,4)},{k:'listen',w:s[4]},{k:'spell',w:s[5]},{k:'word',w:s[6]},{k:'spell',w:s[7]},{k:'match',ws:shuffle(W).slice(0,4)},{k:'listen',w:s[1]},{k:'spell',w:s[0]}]}
-function lesson(ti,j){const t=ti==='review'?{id:'review',ic:'🔁',n:'Review',ar:'مراجعة',w:Object.values(allWords()).filter(w=>!w.L)}:TOPICS[ti];LS={t,j,q:buildLesson(t,j).map(x=>Object.assign({},x)),i:0,mistakes:0,earned:0,start:Date.now()};LS.total=LS.q.filter(x=>x.k!=='learn').length;LS.done=0;
- clearInterval(window.LT);window.LT=setInterval(()=>{if(!document.hidden)logDay('sec',1)},1000);step()}
+/* ================= INTERRUPTED LESSONS (Phase 1A.5) =================
+   The lesson in progress lives inside the save (S.cur), so it is written in the same step as the stars and
+   answers it belongs to. Closing the game, a phone call or a crash continues from the same question, with no
+   time limit. A finished lesson's run id is remembered, so its stars can never be paid twice. */
+const reviewTopic=()=>({id:'review',ic:'🔁',n:'Review',ar:'مراجعة',w:Object.values(allWords()).filter(w=>!w.L)});
+function lsSnap(i){if(!LS||!LS.q||!LS.run)return;S.cur={v:1,run:LS.run,tid:LS.t.id,ti:LS.t.id==='review'?'review':TOPICS.indexOf(LS.t),j:LS.j,q:LS.q,i:i==null?LS.i:i,mistakes:LS.mistakes,earned:LS.earned,total:LS.total,done:LS.done,spent:Date.now()-LS.start,at:Date.now()}}
+function lsTimer(){clearInterval(window.LT);window.LT=setInterval(()=>{if(!document.hidden)logDay('sec',1)},1000)}
+function lessonResume(){const c=S.cur;const t=c&&(c.ti==='review'?reviewTopic():TOPICS[c.ti]);
+ if(!c||!t||t.id!==c.tid||!Array.isArray(c.q)||!c.q.length||!(c.i>=0&&c.i<=c.q.length)||(S.doneRuns||[]).includes(c.run)){delete S.cur;save();return false}
+ LS={t,j:c.j,q:c.q,i:c.i,mistakes:c.mistakes|0,earned:c.earned|0,total:c.total||c.q.length,done:c.done|0,start:Date.now()-(c.spent||0),run:c.run};lsTimer();step();return true}
+function resumeAsk(onLater){const c=S.cur;if(!c)return false;const t=c.ti==='review'?reviewTopic():TOPICS[c.ti];if(!t)return false;
+ const d=document.createElement('div');d.className='modal';d.id='resumeM';
+ d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:46px">${t.ic||'📘'}</div><h2 style="color:#5a2a82;margin:4px 0">${tx('عندك درس ما كمّلتهوش','You have an unfinished lesson')}</h2>
+ <div style="font-size:17px;margin:6px 0 12px">${esc(topN(t))} · ${tx(`وصلت للسؤال ${Math.min(c.i+1,c.q.length)} من ${c.q.length}`,`You were on question ${Math.min(c.i+1,c.q.length)} of ${c.q.length}`)} · ⭐ ${c.earned|0}</div>
+ <button class="btn gr" id="rsGo">▶️ ${tx('كمّل من وين وقفت','Continue where I stopped')}</button><button class="btn gy" id="rsNo" style="margin-top:8px">${tx('بعدين','Later')}</button></div>`;
+ document.body.append(d);d.querySelector('#rsGo').onclick=()=>{d.remove();lessonResume()};d.querySelector('#rsNo').onclick=()=>{d.remove();onLater&&onLater()};return true}
+function lesson(ti,j,fresh){const t=ti==='review'?reviewTopic():TOPICS[ti];
+ if(!fresh&&S.cur&&S.cur.tid===t.id&&S.cur.j===j&&S.cur.i>0&&!(S.doneRuns||[]).includes(S.cur.run))return resumeAsk(()=>lesson(ti,j,true));
+ LS={t,j,q:buildLesson(t,j).map(x=>Object.assign({},x)),i:0,mistakes:0,earned:0,start:Date.now(),run:rndCode(8)};LS.total=LS.q.filter(x=>x.k!=='learn').length;LS.done=0;
+ lsSnap(0);save();lsTimer();step()}
 function endTimer(){clearInterval(window.LT);save()}
 const OK_LINES=()=>AR()?[`برافو ${batal()}!`,'عفيه عليك! 🎉','شطور! ⭐','واو، ذكي!','ممتاز!','صح عليك!','هايل!']:[`Bravo ${batal()}!`,'Super!','Yes! 🎉','Wow, so smart!','Perfect!','You got it!','Amazing!'];
 const BAD_LINES=()=>AR()?['ما عليش، تجيك مرة ثانية 💪','قريب!','شوف واسمع مزيان 👀','الغلطة تعلّمنا 💪']:['Oops! It will come back','Almost!','Look and listen 👀','Mistakes help us learn 💪'];
@@ -1187,14 +1307,15 @@ let mbT;function guideSay(t,move){const b=$('#mgB');if(b){b.textContent=t;b.clas
 function step(){
  window.scrollTo(0,0);
  if(LS.i>=LS.q.length)return finishLesson();
+ lsSnap();
  const q=LS.q[LS.i],w=q.w;let body='';if(XK[q.k])return XK[q.k](q);
  const sayBtns=`<div class="row2" style="justify-content:center;margin:6px 0 12px"><button class="say" id="s1">🔊 ${tx('اسمع','Listen')}</button><button class="say" id="s2">🐢 ${tx('بالشوية','Slow')}</button></div>`;
- if(q.k==='learn')body=`<div class="learn"><div style="color:#8a7a99;font-size:15px">${tx('كلمة جديدة! ✨','New word! ✨')}</div><div class="emo">${WP(w)}</div><div class="w">${en(w.en)}</div><div class="a">${w.ar}</div>${sayBtns}<button class="btn pu" id="nx">${tx('فهمتها! ✔','Got it! ✔')}</button></div>`;
+ if(q.k==='learn')body=`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('كلمة جديدة! ✨','New word! ✨')}</div><div class="emo">${WP(w)}</div><div class="w">${en(w.en)}</div><div class="a">${w.ar}</div>${sayBtns}<button class="btn pu" id="nx">${tx('فهمتها! ✔','Got it! ✔')}</button></div>`;
  if(q.k==='pic'){const o=shuffle([w,...distract(w)]);body=`<div class="qt">${tx('وين','Which one is')} <b style="color:#7b4bd6">${en(w.en)}</b>${tx('؟','?')}</div>${sayBtns}<div class="opts pics">${o.map(x=>`<button class="opt" data-a="${x.en}">${WP(x)}</button>`).join('')}</div>`}
  if(q.k==='word'){const o=shuffle([w,...distract(w)]);body=`<div class="emo">${WP(w)}</div><div class="qt">${tx('شن هذا بالإنجليزي؟','What is this?')}</div><div class="opts">${o.map(x=>`<button class="opt" data-a="${x.en}" dir="ltr">${x.en}</button>`).join('')}</div>`}
  if(q.k==='listen'){const o=shuffle([w,...distract(w)]);body=`<div class="qt">${tx('اسمع واختار الصورة 👂','Listen and choose 👂')}</div><button class="bigsay" id="s1">🔊</button><button class="say" id="s2" style="display:block;margin:0 auto 12px">🐢 ${tx('بالشوية','Slow')}</button><div class="opts pics">${o.map(x=>`<button class="opt" data-a="${x.en}">${WP(x)}</button>`).join('')}</div>`}
  if(q.k==='spell'){let ls=shuffle(w.en.split(''));if(ls.join('')===w.en)ls.reverse();body=`<div class="emo">${WP(w)}</div><div class="qt">${tx('اكتبها بالحروف!','Spell it!')}</div>${sayBtns}<div class="slot" id="slot" dir="ltr"></div><div class="tiles" dir="ltr">${ls.map(c=>`<button class="tile">${c}</button>`).join('')}</div><div class="row2"><button class="btn gy" id="clr">↺</button><button class="btn" id="hint">💡 ${tx('ساعدني','Help')}</button></div>`}
- if(q.k==='match'){const L=shuffle(q.ws),R2=shuffle(q.ws);body=`<div class="qt">${tx('وصّل الصورة بالكلمة! 🧩','Match the pairs! 🧩')}</div><div class="mgrid" dir="ltr">${L.map((x,k)=>`<button class="mi e" style="grid-column:1;grid-row:${k+1}" data-m="${x.en}" data-s="e">${WP(x)}</button>`).join('')}${R2.map((x,k)=>`<button class="mi" style="grid-column:2;grid-row:${k+1}" data-m="${x.en}" data-s="w">${x.en}</button>`).join('')}</div>`}
+ if(q.k==='match'){if(q.abc)q.ws=q.ws.filter(startsWith);const L=shuffle(q.ws),R2=shuffle(q.ws);body=`<div class="qt">${q.abc?tx('وصّل الحرف بالصورة اللي تبدا بيه! 🧩','Match each letter to its picture! 🧩'):tx('وصّل الصورة بالكلمة! 🧩','Match the pairs! 🧩')}</div><div class="mgrid" dir="ltr">${L.map((x,k)=>`<button class="mi e" style="grid-column:1;grid-row:${k+1}" data-m="${x.en}" data-s="e" data-x="${q.abc?x.ex:''}">${q.abc?XP(x):WP(x)}</button>`).join('')}${R2.map((x,k)=>`<button class="mi" style="grid-column:2;grid-row:${k+1}" data-m="${x.en}" data-s="w">${x.en}</button>`).join('')}</div>`}
  $('#app').innerHTML=`<div class="pad">${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;
  $('#back').onclick=()=>{endTimer();map()};
  const s1=$('#s1');if(s1)s1.onclick=()=>{S.st.listen++;speak(w.en,.8)};const s2=$('#s2');if(s2)s2.onclick=()=>{S.st.listen++;speak(w.en,.45)};
@@ -1211,7 +1332,7 @@ function step(){
   tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;t.classList.add('used');picked.push(t);sTap(picked.length);speak(t.textContent,.9);draw();if(picked.length===want.length)setTimeout(check,350)});
   $('#clr').onclick=()=>{picked.forEach(t=>t.classList.remove('used'));picked=[];draw()};
   $('#hint').onclick=()=>{q.helped=1;let k=0;while(k<picked.length&&picked[k].textContent===want[k])k++;picked.slice(k).forEach(t=>t.classList.remove('used'));picked=picked.slice(0,k);const t=tiles.find(t=>!t.classList.contains('used')&&t.textContent===want[k]);if(t){t.classList.add('used');picked.push(t);speak(want[k],.9)}draw();if(picked.length===want.length)setTimeout(check,350)}}
- if(q.k==='match'){let sel=null,left=q.ws.length,mis=0;$$('.mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;speak(q.abc?b.dataset.m.toUpperCase()+'.':b.dataset.m,.8);
+ if(q.k==='match'){let sel=null,left=q.ws.length,mis=0;$$('.mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;speak(q.abc?(b.dataset.s==='e'?b.dataset.x:b.dataset.m.toUpperCase()+'.'):b.dataset.m,.8);
   if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');sTap();return}
   sel.classList.remove('sel');if(sel.dataset.m===b.dataset.m){[sel,b].forEach(x=>x.classList.add('done'));sGood();left--;if(left===0){S.st.match++;answer(mis===0,q,true)}}
   else{mis++;LS.mistakes++;[sel,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),400)});sBad()}sel=null})}
@@ -1222,11 +1343,15 @@ function answer(ok,q,matchDone){
  if(ok){dqInc('correct');if(q.k==='sb')dqInc('sent');if(q.k==='spell')dqInc('spell');if(['listen','sl','aS'].includes(q.k))dqInc('listen');const g=q.retry?0:q.helped?1:2;LS.earned+=g;S.st.correct++;sGood();popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
  else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
  else{LS.earned+=3;sGood()}
- $('#lsE').textContent=LS.earned;save();
- setTimeout(()=>{LS.i++;step()},ok?1100:1900);
+ lsSnap(LS.i+1);$('#lsE').textContent=LS.earned;save();
+ afterSpeech(()=>{LS.i++;step()},ok?1100:1900);
 }
+/* wait until the phone has finished saying the word (max 6s) before moving on */
+function afterSpeech(fn,min){const t0=Date.now();const tick=()=>{let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if(Date.now()-t0<min||(busy&&Date.now()-t0<6000))return setTimeout(tick,120);setTimeout(fn,250)};setTimeout(tick,min)}
 function finishLesson(){
- window.__B={b:[]};endTimer();const t=LS.t,key=t.id+LS.j,secs=(Date.now()-LS.start)/1000,isRev=t.id==='review';
+ if(LS.run&&(S.doneRuns||[]).includes(LS.run)){delete S.cur;save();return home()}
+ if(LS.run)S.doneRuns=(S.doneRuns||[]).concat(LS.run).slice(-30);delete S.cur;
+ window.__B={b:[]};clearInterval(window.LT);const t=LS.t,key=t.id+LS.j,secs=(Date.now()-LS.start)/1000,isRev=t.id==='review';
  const stars=LS.mistakes===0?3:LS.mistakes<=2?2:1;
  S.hist=(S.hist||[]).concat([{t:Date.now(),k:key,s:stars}]).slice(-400);const wasDone=!isRev&&topicDone(t);if(!isRev)S.lessons[key]=Math.max(S.lessons[key]||0,stars);dqInc('lessons');if(stars===3)dqInc('perfect');if(isRev)dqInc('review');
  S.st.lessons++;if(stars===3){S.st.perfect++;if(S.st.lastStars===1)S.st.comeback++}S.st.lastStars=stars;
@@ -1234,7 +1359,7 @@ function finishLesson(){
  const d=today();let bonus=[[tx('📘 كمّلت الدرس','📘 Lesson done'),10]];
  if(S.st.last!==d){const sn=streakDay(d);if(sn)bonus.push([sn,0]);S.st.last=d;S.st.days++;S.st.best=Math.max(S.st.best,S.st.streak);bonus.push([tx('🌞 أول درس اليوم','🌞 First lesson today'),20]);if(S.st.streak%7===0)bonus.push([tx(`🔥 ${S.st.streak} أيام ورا بعض!`,`🔥 ${S.st.streak}-day streak!`),100])}
  logDay('les',1);if(!isRev&&!wasDone&&topicDone(t)){bonus.push([tx('🏙️ مدينة جديدة!','🏙️ New city!'),50]);arriveCity(TOPICS.indexOf(t))}if(isRev&&S.revDay!==d){S.revDay=d;bonus.push([tx('🔁 مراجعة اليوم','🔁 Daily review'),20])}if(stars===3)bonus.push([tx('💯 بدون ولا غلطة','💯 Perfect lesson'),15]);
- const tot=LS.earned+bonus.reduce((a,b)=>a+b[1],0);save();
+ const tot=LS.earned+bonus.reduce((a,b)=>a+b[1],0); /* one save below (addPts) writes the stars and the finished lesson together */
  const lv0=lvlOf(S.total);addPts(tot);checkBadges();const B=window.__B;window.__B=null;const bt=B.b.reduce((a,b)=>a+RAR[b.rar].pts,0);
  const cityHtml=B.city!=null?(()=>{const c=CITIES[TOPICS[B.city].id]||[],nx=TOPICS[B.city+1],n2=nx&&(CITIES[nx.id]||[nx.ar,nx.n]);return`<div class="rw-c">🏙️ ${tx(`خلّصت ${c[0]}!`,`You finished ${c[1]}!`)} ${n2?`<small>🚗 ${tx('الجاية:','Next:')} ${AR()?n2[0]:n2[1]}</small>`:''}</div>`})():'';
  const unl=B.lv?ITEMS.filter(x=>x.lvl>lv0&&x.lvl<=B.lv&&mine(x)):[];
@@ -1242,25 +1367,25 @@ function finishLesson(){
   ${B.b.length?`<div class="rw-bt">🏅 ${B.b.length>1?tx(`${B.b.length} أوسمة جديدة!`,`${B.b.length} new badges!`):tx('وسام جديد!','New badge!')} <small>+${bt} ⭐</small></div><div class="rw-bs">${B.b.map(b=>`<button class="rw-b" data-b="${b.id}">${badgeSVG(b)}<small>${esc(bN(b))}</small></button>`).join('')}</div>`:''}</div>`:'';
  $('#app').innerHTML=`<div class="pad" style="text-align:center"><div class="h2" style="margin-top:10px">${stars===3?tx('ممتاز! 💯','PERFECT! 💯'):stars===2?tx('عفيه عليك! 🎉','Great job! 🎉'):tx('برافو! 👍','Well done! 👍')}</div><div style="font-size:50px">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
  <div style="width:${rewards?38:62}%;margin:0 auto">${avW(S.look,stars===3?(S.look.move||'victory'):'jump')}</div>${rewards}
- <div class="card" style="margin-top:6px"><div class="stat"><span>${tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.earned} ⭐</b></div>${bonus.map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}<div class="stat" style="border:0;font-size:20px"><span>${tx('المجموع','Total')}</span><b style="color:#ff8a3d">+${tot} ⭐</b></div></div>
- <div class="row2" style="margin-top:12px"><button class="btn pu" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn" id="next">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button></div><button class="btn wh" id="shopB" style="margin-top:10px">🛒 ${tx('اصرف نجومي','Spend my stars')}</button></div>`;
+ <div class="card" style="margin-top:6px"><div class="stat"><span>${tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.earned} ⭐</b></div>${bonus.map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}<div class="stat" style="border:0;font-size:20px"><span>${tx('المجموع','Total')}</span><b style="color:#c2410c">+${tot} ⭐</b></div></div>
+ <div class="row2" style="margin-top:12px"><button class="btn pu" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn" id="next">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button></div><div class="row2" style="margin-top:10px"><button class="btn wh" id="homeB">🏠 ${tx('الرئيسية','Home')}</button><button class="btn wh" id="shopB">🛒 ${tx('اصرف نجومي','Spend my stars')}</button></div></div>`;
  sWin();confetti(stars===3||B.lv||B.b.length?55:25);speakLine(B.lv?tx(`مستوى جديد! برافو ${batal()}!`,`Level up! Level ${B.lv}!`):stars===3?tx(`ممتاز! برافو ${batal()}!`,`Perfect! Bravo!`):tx(`برافو! جمعت ${tot} نجمة!`,`Well done! You earned ${tot} stars!`));
  $$('.rw-b').forEach(x=>x.onclick=()=>{const b=BADGES.find(z=>z.id===x.dataset.b);queueModal(()=>badgeWin(b))});
  const ti=TOPICS.indexOf(t),j=LS.j;
  $('#again').onclick=()=>isRev?map():lesson(ti,j);if(isRev)$('#again').style.display='none';
  $('#next').onclick=()=>{if(isRev)return map();const k=t.seq.indexOf(j);if(k<t.seq.length-1)lesson(ti,t.seq[k+1]);else if(ti+1<TOPICS.length)lesson(ti+1,0);else map()};
- $('#shopB').onclick=()=>shop('hair');
+ $('#shopB').onclick=()=>shop('hair');$('#homeB').onclick=()=>home();
 }
 
 /* ================= SHARE CARD ================= */
-async function shareCard(badgeId){
+async function shareCardMake(badgeId,withName){
  const L=S.look,cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#9c6cff');g.addColorStop(1,'#4a2aa8');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  const img=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
  const rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
  const bi=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=ART.bg[L.bg]||ART.bg.tripoli});x.save();rr(90,150,900,820,60);x.clip();if(bi)x.drawImage(bi,90,110,900,900);x.restore();
  await drawAvatar(x,L,330,200,420);
- x.textAlign='center';x.direction=AR()?'rtl':'ltr';x.fillStyle='#fff';x.font='bold 64px Tajawal, Fredoka, Arial';x.fillText(S.name||NM(),540,100);
+ x.textAlign='center';x.direction=AR()?'rtl':'ltr';x.fillStyle='#fff';x.font='bold 64px Tajawal, Fredoka, Arial';x.fillText(withName&&S.name?S.name:tx('شطور إنجليزي','Shatour English'),540,100);
  const ti=ITEM['title:'+L.title]||{rar:'common'};x.font='bold 40px Tajawal, Fredoka, Arial';const tn=titleName(L.title);const tw=x.measureText(tn).width+50;x.fillStyle=RARC[ti.rar];rr(540-tw/2,880,tw,64,32);x.fill();x.fillStyle='#fff';x.fillText(tn,540,926);
  x.fillStyle='rgba(255,255,255,.95)';rr(90,1000,900,250,40);x.fill();
  x.fillStyle='#5a2a82';x.font='bold 46px Tajawal, Fredoka, Arial';x.fillText(`${tx('المستوى','Level')} ${lvlOf(S.total)}  ·  ⭐ ${S.total}  ·  🏅 ${Object.keys(S.badges).length}`,540,1070);
@@ -1269,26 +1394,125 @@ async function shareCard(badgeId){
   if(FR){const fi=await new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>r(null);m.src=FR[0]});if(fi){const h=130,w=h*FR[5],ox=cx+(130-w)/2;x.drawImage(fi,ox,1100,w,h);x.font=`${Math.round(h*FR[4]*.62)}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(B.ico,ox+w*(FR[1]+FR[3]/2),1100+h*(FR[2]+FR[4]/2));x.textBaseline='alphabetic'}continue}
   const s=badgeSVG(B);const svg=s.slice(s.indexOf('<svg'),s.indexOf('</svg>')+6).replace('<svg ','<svg width="130" height="130" ');const b2=await img(svg);if(b2)x.drawImage(b2,cx,1100,130,130)}
  x.fillStyle='#fff';x.font='bold 36px Tajawal, Fredoka, Arial';x.fillText(tx('شطور إنجليزي ⭐ Shatour English','Shatour English ⭐ شطور'),540,1310);
- S.st.shares++;save();checkBadges();
- cv.toBlob(async blob=>{const file=new File([blob],'shatour-card.png',{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){}
-  const u=URL.createObjectURL(blob);const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${tx('كرتي 📸','My card 📸')}</h2><img src="${u}" style="width:100%;border-radius:16px"><div style="margin:8px 0;color:#8a7a99;font-size:14px">${tx('اضغط على الصورة مطوّل باش تحفظها أو تبعثها','Press and hold the picture to save or share it')}</div><button class="btn" id="cl">${tx('تمام','OK')}</button></div>`;document.body.append(d);d.querySelector('#cl').onclick=()=>d.remove()},'image/png');
-}
-
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+/* sharing the card: grown-up gate, then a preview; the name is off unless the parent ticks it */
+function shareCard(badgeId){parentGate('share',async()=>{let withName=false;const d=document.createElement('div');d.className='modal gateUse';document.body.append(d);let blob=null,u='';
+ const draw=async()=>{d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${tx('هذا الكرت اللي بيتشارك','This is the card that will be shared')}</h2><div style="min-height:120px;display:grid;place-items:center">⏳</div></div>`;
+  blob=await shareCardMake(badgeId,withName);if(u)URL.revokeObjectURL(u);u=URL.createObjectURL(blob);
+  d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${tx('هذا الكرت اللي بيتشارك','This is the card that will be shared')}</h2><img src="${u}" alt="${tx('كرت شطور','Shatour card')}" style="width:100%;border-radius:16px">
+  <label style="display:flex;gap:10px;align-items:center;margin:8px 0;font-size:16px;color:#2b1d3a"><input type="checkbox" id="scN" ${withName?'checked':''} style="width:24px;height:24px">${tx('حط اسم الطفل في الكرت','Show the child\'s name on the card')}</label>
+  <div class="row2"><button class="btn gr" id="scGo">📤 ${tx('شارك','Share')}</button><button class="btn gy" id="scX">${tx('إلغاء','Cancel')}</button></div><div id="scTip" style="margin-top:6px;color:#5f4f73;font-size:14px"></div></div>`;
+  d.querySelector('#scX').onclick=()=>d.remove();d.querySelector('#scN').onchange=e=>{withName=e.target.checked;draw()};
+  d.querySelector('#scGo').onclick=async()=>{S.st.shares++;save();checkBadges();const file=new File([blob],'shatour-card.png',{type:'image/png'});
+   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});d.remove();return}}catch(e){}
+   d.querySelector('#scTip').textContent=tx('اضغطوا على الصورة مطوّل باش تحفظوها أو تبعثوها','Press and hold the picture to save or share it')}};
+ draw()})}
 /* ================= PARENTS (always Arabic-first) ================= */
-function parent(setup){
- let entry='',first=!S.pin,confirmPin='';
- const draw=msg=>{$('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="card" style="margin-top:14px;text-align:center"><div style="font-size:50px">👨‍👩‍👦</div><h2 style="margin:4px 0;color:#5a2a82">${tx('صفحة الوالدين','For parents')}</h2>
-  <div style="font-size:17px">${first?(confirmPin?tx('عاود نفس الرقم السري','Repeat the PIN'):tx('اختاروا رقم سري من 4 أرقام — باش الطفل ما يدخلش هنا','Choose a 4-digit PIN so the child can\'t open this page')):tx('دخّلوا الرقم السري','Enter your PIN')}</div>
-  <div class="pin">${[0,1,2,3].map(i=>`<i class="${entry.length>i?'f':''}"></i>`).join('')}</div><div style="color:#e04a5a;min-height:22px">${msg||''}</div><div class="pad3" dir="ltr">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div></div></div>`;
-  $('#back').onclick=home;
-  $$('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();if(k==='⌫')entry=entry.slice(0,-1);else if(entry.length<4)entry+=k;
-   if(entry.length===4){if(first){if(!confirmPin){confirmPin=entry;entry='';return draw()}if(entry===confirmPin){S.pin=entry;save();return dash(setup)}confirmPin='';entry='';return draw(tx('الرقمين مش زي بعض، عاودوا','PINs did not match'))}
-    if(entry===S.pin)return dash(setup);entry='';return draw(tx('الرقم غلط','Wrong PIN'))}draw()})};
- draw()}
+/* ================= PARENT GATE (Phase 1A.2) =================
+   One gate for everything a child should not do alone: the parents page, PIN setup and recovery, family settings,
+   sharing cards, sending reports or any message, and every link that leaves the game (WhatsApp now; Facebook or
+   Messenger later must also use openExternal). With a PIN: the PIN. Without a PIN: an adult question.
+   5 wrong answers lock it for 1 minute, then 2, 4 ... up to 1 hour; the lock survives closing the game.
+   Once open, it stays open only while an adult keeps using it: 2 minutes idle or leaving the parents area locks it. */
+const GK='shatour-gate',GATE_IDLE=120000,EXT_OK=/^https:\/\/(wa\.me|api\.whatsapp\.com|(www\.|m\.)?facebook\.com|m\.me)\//;
+let GATE_UNTIL=0,GATE_ACT=0,GMEM={};
+/* the lock is kept in three places (storage, this tab, memory) and the strictest one wins, so a storage failure cannot unlock it */
+function gGet(){const rd=st=>{try{const o=JSON.parse(st.getItem(GK));return isObj(o)?o:{}}catch(e){return{}}};const a=rd(localStorage),b=rd(sessionStorage);
+ return{n:Math.max(nOK(a.n,0,1e6)||0,nOK(b.n,0,1e6)||0,GMEM.n||0),until:Math.max(nOK(a.until,0,1e14)||0,nOK(b.until,0,1e14)||0,GMEM.until||0)}}
+function gPut(o){GMEM=o;const j=JSON.stringify(o);try{localStorage.setItem(GK,j)}catch(e){}try{sessionStorage.setItem(GK,j)}catch(e){}}
+const gLockLeft=()=>Math.max(0,gGet().until-Date.now());
+function gFail(){const o=gGet();o.n++;if(o.n>=5)o.until=Date.now()+Math.min(3600e3,60e3*Math.pow(2,o.n-5));gPut(o)}
+function gPass(){GMEM={};gPut({n:0,until:0});GATE_ACT=Date.now();GATE_UNTIL=GATE_ACT+GATE_IDLE}
+const gateOpen=()=>GATE_UNTIL>Date.now()&&Date.now()-GATE_ACT<GATE_IDLE;
+function gateLock(){GATE_UNTIL=0}
+addEventListener('pointerdown',()=>{if(gateOpen()){GATE_ACT=Date.now();GATE_UNTIL=GATE_ACT+GATE_IDLE}},true);
+setInterval(()=>{if(GATE_UNTIL&&!gateOpen()){GATE_UNTIL=0;if(document.getElementById('cpin')||document.querySelector('.gateUse')){document.querySelectorAll('.modal').forEach(m=>m.remove());home()}}},3000);
+const AR_N=['','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','احداش','اثناش','ثلطاش','أربعطاش','خمسطاش','سطاش','سبعطاش','ثمنطاش','تسعطاش'];
+const EN_N=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const WHY={parents:['صفحة الوالدين','Parents page'],share:['مشاركة كرت الطفل','Sharing your child\'s card'],whatsapp:['إرسال رسالة على واتساب','Sending a WhatsApp message'],link:['فتح رابط برّا اللعبة','Opening a link outside the game'],family:['إعدادات العيلة','Family settings'],pin:['تغيير الرقم السري','Changing the PIN'],backup:['نسخة احتياطية للتقدّم','Backing up progress']};
+/* parentGate(why, onPass): runs onPass only after an adult passes. */
+function parentGate(why,onPass){if(gateOpen()){GATE_ACT=Date.now();return onPass()}
+ const w=WHY[why]||WHY.parents;document.querySelectorAll('.modal.gate').forEach(m=>m.remove());
+ const d=document.createElement('div');d.className='modal gate';d.setAttribute('role','dialog');d.setAttribute('aria-label',tx('للكبار فقط','Grown-ups only'));
+ let mode=S.pin?'pin':'adult',entry='',q=null,need=1,msg='',recov=false;
+ const newQ=()=>{const a=12+Math.floor(Math.random()*8),b=3+Math.floor(Math.random()*7);q={a,b,ans:a*b}};
+ const close=()=>d.remove();
+ const draw=()=>{const lock=gLockLeft();const sec=Math.ceil(lock/1000);
+  const title=mode==='pin'?tx('دخّلوا الرقم السري','Enter your PIN'):tx(`سؤال للكبار: قدّاش ${AR_N[q.a]} ضرب ${AR_N[q.b]}؟`,`Grown-ups: what is ${EN_N[q.a]} times ${EN_N[q.b]}?`);
+  d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔒</div><h2 style="margin:2px 0;color:#5a2a82">${tx('للكبار فقط','Grown-ups only')}</h2>
+  <div style="font-size:15px;color:#5f4f73">${tx(w[0],w[1])}</div>
+  ${lock?`<div id="gLock" role="status" style="margin:14px 0;font-size:18px;font-weight:700;color:#b3261e">${tx(`محاولات غلط برشا. استنّوا ${sec} ثانية`,`Too many wrong tries. Wait ${sec} seconds`)}</div>`:
+  `<div id="gQ" style="font-size:19px;font-weight:700;margin:10px 0">${title}</div>
+  <div class="pin">${(mode==='pin'?[0,1,2,3]:[0,1,2]).map(i=>`<i class="${entry.length>i?'f':''}"></i>`).join('')}</div><div id="gMsg" role="alert" style="color:#b3261e;min-height:22px">${msg}</div>
+  <div class="pad3" dir="ltr">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?(mode==='adult'?`<button data-k="ok" aria-label="${tx('تأكيد','OK')}">✔</button>`:'<span></span>'):`<button data-k="${k}" aria-label="${k==='⌫'?tx('امسح','Delete'):k}">${k}</button>`).join('')}</div>`}
+  ${mode==='pin'&&!lock?`<button class="btn gy" id="gForgot" style="margin-top:8px;font-size:15px">${tx('نسيت الرقم السري','Forgot PIN')}</button>`:''}
+  <button class="btn gy" id="gX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
+  d.querySelector('#gX').onclick=close;
+  if(lock){setTimeout(()=>{if(d.isConnected)draw()},1000);return}
+  const fg=d.querySelector('#gForgot');if(fg)fg.onclick=()=>{mode='adult';need=2;recov=true;entry='';msg=tx('باش تغيّروا الرقم السري جاوبوا على سؤالين','Answer two questions to set a new PIN');newQ();draw()};
+  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(gLockLeft()){entry='';return draw()}
+   if(k==='⌫'){entry=entry.slice(0,-1);return draw()}
+   if(mode==='pin'){if(entry.length<4)entry+=k;if(entry.length<4)return draw();
+    if(entry===S.pin){close();gPass();return onPass()}gFail();entry='';msg=tx('الرقم غلط','Wrong PIN');return draw()}
+   if(k!=='ok'){if(entry.length<3)entry+=k;return draw()}
+   if(+entry===q.ans){need--;entry='';if(need>0){newQ();return draw()}
+    close();gPass();if(recov||(!S.pin&&why==='parents'))return pinSetup(onPass);return onPass()}
+   gFail();entry='';newQ();msg=tx('الجواب غلط','Wrong answer');draw()})};
+ if(mode==='adult')newQ();document.body.append(d);draw()}
+/* choose a new PIN (only reachable through the gate). Progress is never touched. */
+function pinSetup(done){if(!gateOpen())return parentGate('pin',()=>pinSetup(done));
+ const d=document.createElement('div');d.className='modal gate gateUse';let entry='',first='',msg='';
+ const draw=()=>{d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔑</div><h2 style="margin:2px 0;color:#5a2a82">${first?tx('عاودوا نفس الرقم','Repeat the PIN'):tx('اختاروا رقم سري من 4 أرقام','Choose a 4-digit PIN')}</h2>
+  <div style="font-size:15px;color:#5f4f73">${tx('باش الطفل ما يدخلش لصفحة الوالدين ولا يبعث رسايل','So the child can\'t open the parents page or send messages')}</div>
+  <div class="pin">${[0,1,2,3].map(i=>`<i class="${entry.length>i?'f':''}"></i>`).join('')}</div><div role="alert" style="color:#b3261e;min-height:22px">${msg}</div>
+  <div class="pad3" dir="ltr">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" aria-label="${k==='⌫'?tx('امسح','Delete'):k}">${k}</button>`).join('')}</div>
+  <button class="btn gy" id="psX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
+  d.querySelector('#psX').onclick=()=>d.remove();
+  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(k==='⌫')entry=entry.slice(0,-1);else if(entry.length<4)entry+=k;
+   if(entry.length===4){if(!first){first=entry;entry=''}else if(entry===first){S.pin=entry;save();d.remove();return done&&done()}else{first='';entry='';msg=tx('الرقمين مش زي بعض، عاودوا','PINs did not match')}}draw()})};
+ document.body.append(d);draw()}
+/* every link that leaves the game goes through here */
+function openExternal(url){if(!EXT_OK.test(url))return false;if(!gateOpen())return parentGate('link',()=>openExternal(url));
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();return true}
+/* show exactly what will be sent before it leaves the game */
+function extPreview(title,text,onSend){const d=document.createElement('div');d.className='modal gateUse';
+ d.innerHTML=`<div class="card"><h2 style="color:#5a2a82;margin:4px 0">${title}</h2><div dir="auto" style="white-space:pre-wrap;text-align:start;background:#f4eeff;border-radius:14px;padding:10px;max-height:46vh;overflow:auto;font-size:15px;color:#2b1d3a">${esc(text)}</div>
+ <div class="row2" style="margin-top:10px"><button class="btn gr" id="epGo">${tx('ابعث','Send')}</button><button class="btn gy" id="epX">${tx('إلغاء','Cancel')}</button></div></div>`;
+ document.body.append(d);d.querySelector('#epX').onclick=()=>d.remove();d.querySelector('#epGo').onclick=()=>{d.remove();onSend()}}
+/* Pronunciation is separate from the rest of the game working offline: words are spoken by the phone's own voice.
+   This says honestly whether this phone has an English voice that works without the internet.
+   (Recorded pronunciation audio bundled in the game remains a release requirement — Phase 2.) */
+function audioStatus(){try{if(!('speechSynthesis' in window))return 'none';const v=speechSynthesis.getVoices();if(!v.length)return 'unknown';const en=v.filter(x=>/^en/i.test(x.lang));if(!en.length)return 'noEnglish';return en.some(x=>x.localService)?'offline':'online'}catch(e){return 'none'}}
+function audioLine(){return{offline:tx('النطق: صوت إنجليزي في التلفون يخدم بدون نت ✅','Pronunciation: this phone has an English voice that works offline ✅'),online:tx('النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️','Pronunciation: this phone\'s English voice needs the internet ⚠️'),noEnglish:tx('النطق: ما فيش صوت إنجليزي في هذا التلفون ❌ (نزّلوه من إعدادات التلفون: تحويل النص إلى كلام)','Pronunciation: no English voice on this phone ❌ (add one in the phone\'s text-to-speech settings)'),none:tx('النطق: التلفون ما يدعمش الصوت ❌','Pronunciation: this phone cannot speak words ❌'),unknown:tx('النطق: الأصوات لسّا ما ظهرتش — جرّبوا درس وبعدين ارجعوا','Pronunciation: voices not listed yet — play a lesson and look again')}[audioStatus()]}
+/* readable names for repaired parts of a save */
+const REPN={lessons:['الدروس','lessons'],owned:['الحاجات المشرية','bought items'],badges:['الأوسمة','badges'],pts:['النجوم','stars'],total:['مجموع النجوم','total stars'],look:['اللبسة','outfit'],mast:['حفظ الكلمات','word memory'],weak:['كلمات المراجعة','review words'],st:['الإحصائيات','statistics'],log:['سجل الأيام','daily log'],goal:['الهدف الأسبوعي','weekly goal'],name:['الاسم','name'],fam:['ربط العيلة','family link']};
+const repName=k=>{const b=String(k).split(/[. (]/)[0];return REPN[b]?tx(REPN[b][0],REPN[b][1]):k};
+/* R2: ask the browser to keep the game's storage; show the parent whether it agreed. Backups stay the real safety net. */
+async function storageLine(){try{if(!(navigator.storage&&navigator.storage.persisted))return tx('حماية التخزين: هذا المتصفح ما يدعمهاش — اعملوا نسخة احتياطية','Storage protection: not supported here — keep a backup');
+ let p=await navigator.storage.persisted();if(!p&&navigator.storage.persist)p=await navigator.storage.persist();return p?tx('حماية التخزين: شغّالة ✅ (برّا هذا، النسخة الاحتياطية هي الأمان)','Storage protection: on ✅ (a backup is still the real safety net)'):tx('حماية التخزين: المتصفح ما وافقش — اعملوا نسخة احتياطية بشكل دوري','Storage protection: not granted by the browser — make regular backups')}catch(e){return tx('حماية التخزين: مش معروفة','Storage protection: unknown')}}
+/* the child's name is left out of anything shared unless a parent turns it on */
+const kidName=()=>S.shareName&&S.name?S.name:tx('بطلنا الصغير','our little learner');
+/* ================= FAMILY LINKS ARE UNTRUSTED (N6) =================
+   A family message can arrive from anyone (a link, a pasted text). Before the game reads it:
+   size limit, only known message types, numbers must be numbers, text short and free of < >, no hidden object keys.
+   A message that changes who is in the family or where reports go needs a grown-up (famSensitive). */
+const FAM_TYPES=['g','i','p','s','v','w','x'],FAM_NUM=['ts','v','wk','les','min','lv','st','bd','p','d','max','ap'];
+function famClean(x,depth,key){if(depth>6)return false;
+ if(x===null||typeof x==='boolean')return true;
+ if(typeof x==='number')return isFinite(x);
+ if(FAM_NUM.includes(key)&&typeof x==='string')return false;
+ if(typeof x==='string')return x.length<=600&&!/[<>]/.test(x);
+ if(Array.isArray(x))return x.length<=60&&x.every(v=>famClean(v,depth+1,''));
+ if(isObj(x)){const k=Object.keys(x);return k.length<=60&&k.every(n=>!badKey(n)&&n.length<=20&&famClean(x[n],depth+1,n))}
+ return false}
+function famValid(o){return isObj(o)&&isObj(o.p)&&FAM_TYPES.includes(o.p.t)&&(o.s==null||typeof o.s==='string'&&o.s.length<=64)&&famClean(o,0,'')}
+const famSensitive=o=>!!(o&&o.p&&(o.p.t==='v'||o.p.ro));
+
+function parent(setup){parentGate('parents',()=>dash(setup))}
 const PRESETS=[[150,'سهل','Easy','حوالي 3 دروس في الأسبوع','about 3 lessons a week','🙂'],[300,'متوسط','Medium','حوالي 5 إلى 6 دروس في الأسبوع','about 5–6 lessons a week','💪'],[500,'تحدّي','Challenge','حوالي درس كل يوم وزيادة','about a lesson every day','🔥']];
 const REWARDS=[['🍦','آيس كريم','Ice cream'],['🏖️','طلعة للبحر','A trip to the beach'],['🍕','بيتزا','Pizza night'],['🎮','وقت زيادة للعب','Extra game time'],['🎁','لعبة صغيرة','A small toy'],['📚','قصة قبل النوم','A bedtime story'],['🎡','طلعة للملاهي','Theme park trip'],['🍫','شوكولاتة','Chocolate']];
 function dash(focusGoal){
+ if(!gateOpen())return parent(focusGoal);
  window.scrollTo(0,0);const now=new Date();const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);days.push([d.toLocaleDateString(AR()?'ar-LY':'en-GB',{weekday:'short'}),S.log[dkey(d)]||{pts:0,sec:0,les:0}])}
  const mx=Math.max(50,...days.map(d=>d[1].pts)),wk=weekPts(),mins=Math.round(days.reduce((a,d)=>a+d[1].sec,0)/60),les=days.reduce((a,d)=>a+d[1].les,0);
  const acc=S.st.correct+S.st.wrong?Math.round(S.st.correct/(S.st.correct+S.st.wrong)*100):0;
@@ -1303,7 +1527,7 @@ function dash(focusGoal){
    ✅ ${tx('هدف صغير وواضح يبني عادة: 10 إلى 15 دقيقة في اليوم تكفي','A small, clear goal builds a habit: 10–15 minutes a day is enough')}<br>
    ✅ ${tx('لما يوصل للهدف، التطبيق يحتفل معاه ويقوله على الجايزة 🎉','When the goal is reached, the app celebrates and reminds them of the reward 🎉')}<br>
    ✅ ${tx('الهدف والجايزة يبانوا للطفل في الصفحة الرئيسية كل يوم','The goal and reward show on the home screen every day')}</div>`:''}
-  ${S.goal.target?`<div class="lvbar" style="height:16px;margin:10px 0 4px"><i style="width:${gp}%;background:linear-gradient(90deg,#4cd38a,#25b06a)"></i></div><div style="font-size:15px;color:#8a7a99"><span dir="ltr">${wk} / ${S.goal.target} ⭐</span> ${gp>=100?tx('— وصل! 🎉','— reached! 🎉'):''}</div>`:''}
+  ${S.goal.target?`<div class="lvbar" style="height:16px;margin:10px 0 4px"><i style="width:${gp}%;background:linear-gradient(90deg,#4cd38a,#25b06a)"></i></div><div style="font-size:15px;color:#5f4f73"><span dir="ltr">${wk} / ${S.goal.target} ⭐</span> ${gp>=100?tx('— وصل! 🎉','— reached! 🎉'):''}</div>`:''}
   <div style="margin-top:10px;font-weight:700">1. ${tx('اختاروا الهدف (نجوم في الأسبوع):','Pick the goal (stars per week):')}</div>
   <div style="display:grid;gap:8px;margin-top:6px">${PRESETS.map(([v,a,e,da,de,ic])=>`<button class="opt pre ${S.goal.target===v?'ok':''}" data-v="${v}" style="font-size:17px;text-align:start;padding:10px 14px">${ic} <b>${tx(a,e)} · ${v} ⭐</b><br><span style="font-size:14px;opacity:.8">${tx(da,de)}</span></button>`).join('')}</div>
   <div style="margin-top:12px;font-weight:700">2. ${tx('اختاروا الجايزة:','Pick the reward:')}</div>
@@ -1316,12 +1540,14 @@ function dash(focusGoal){
   <div class="stat"><span>⭐ ${tx('نجوم هالأسبوع','Stars this week')}</span><b>${wk}</b></div><div class="stat"><span>⏱️ ${tx('وقت التعلّم','Time learning')}</span><b>${mins} ${tx('دقيقة','min')}</b></div><div class="stat" style="border:0"><span>📘 ${tx('دروس هالأسبوع','Lessons this week')}</span><b>${les}</b></div></div>
  <div class="card" style="margin-bottom:10px"><b>📊 ${tx('بشكل عام','Overall')}</b>
   <div class="stat"><span>${tx('المستوى','Level')}</span><b>${lvlOf(S.total)}</b></div><div class="stat"><span>${tx('كل النجوم اللي جمعها','Total stars earned')}</span><b>${S.total}</b></div><div class="stat"><span>${tx('دروس كمّلها','Lessons finished')}</span><b>${S.st.lessons}</b></div><div class="stat"><span>📚 ${tx('كلمات وحروف أتقنها','Words & letters mastered')}</span><b>${mastCount()}</b></div><div class="stat"><span>🌱 ${tx('قاعد يتعلّم فيها','Still learning')}</span><b>${learnCount()}</b></div><div class="stat"><span>${tx('دروس مختلفة','Different lessons')}</span><b dir="ltr">${Object.keys(S.lessons).length} / 24</b></div><div class="stat"><span>${tx('دروس بدون غلط','Perfect lessons')}</span><b>${S.st.perfect}</b></div><div class="stat"><span>${tx('إجابات صح','Correct answers')}</span><b>${S.st.correct} (${acc}%)</b></div><div class="stat"><span>${tx('أيام ورا بعض','Day streak')}</span><b>🔥 ${S.st.streak} (${tx('أحسن','best')} ${S.st.best})</b></div><div class="stat" style="border:0"><span>${tx('الأوسمة','Badges')}</span><b dir="ltr">🏅 ${Object.keys(S.badges).length}/${BADGES.length}</b></div></div>
- <div class="card" style="margin-bottom:10px"><b>🧠 ${tx('كلمات يحتاج يراجعها','Words to practise')}</b><div style="margin-top:6px">${weak.length?`<div style="font-size:14px;color:#8a7a99;margin-bottom:4px">${tx('هذي الكلمات اللي يغلط فيها أكثر. اضغطوا 🔊 وقولوها معاه — وهي ترجعله في «مراجعة اليوم».','The words they get wrong most. Tap 🔊 and say them together — they also come back in the daily review.')}</div>`+weak.map(([w,n])=>`<div class="stat"><span style="display:flex;align-items:center;gap:8px">${allW[w]?`<span class="wkp">${WP(allW[w])}</span>`:''}<span><b dir="ltr">${en(w)}</b> <span style="font-size:14px;color:#8a7a99">${allW[w]?allW[w].ar:''}</span></span></span><span><button class="say wkS" data-w="${esc(w)}">🔊</button> <b style="color:#e04a5a">✗ ${n}</b></span></div>`).join(''):`<div style="color:#8a7a99">${tx('مافيش كلمات صعبة لين توا 👍','No weak words yet 👍')}</div>`}</div></div>
- <a class="btn gr" id="wa" target="_blank" style="text-align:center;text-decoration:none;margin-bottom:10px">📲 ${tx('ابعث التقرير على واتساب','Send report on WhatsApp')}</a>
- <div class="card" style="margin-bottom:10px"><b>💾 ${tx('نسخة احتياطية','Backup')}</b><div style="font-size:14px;color:#8a7a99;margin:4px 0 8px">${tx('كل تقدّم الطفل محفوظ في هذا التلفون بس. احفظوا نسخة عندكم — لو تمسح اللعبة أو تبدّلوا التلفون، ترجعوه كله.','All progress is saved only on this phone. Keep a copy — if the game is cleared or you change phones, you can bring it all back.')}${S.bkAt?`<br>✅ ${tx('آخر نسخة:','Last backup:')} ${new Date(S.bkAt).toLocaleDateString(AR()?'ar-LY':'en-GB')}`:''}</div>
+ <div class="card" style="margin-bottom:10px"><b>🧠 ${tx('كلمات يحتاج يراجعها','Words to practise')}</b><div style="margin-top:6px">${weak.length?`<div style="font-size:14px;color:#5f4f73;margin-bottom:4px">${tx('هذي الكلمات اللي يغلط فيها أكثر. اضغطوا 🔊 وقولوها معاه — وهي ترجعله في «مراجعة اليوم».','The words they get wrong most. Tap 🔊 and say them together — they also come back in the daily review.')}</div>`+weak.map(([w,n])=>`<div class="stat"><span style="display:flex;align-items:center;gap:8px">${allW[w]?`<span class="wkp">${WP(allW[w])}</span>`:''}<span><b dir="ltr">${en(w)}</b> <span style="font-size:14px;color:#5f4f73">${allW[w]?allW[w].ar:''}</span></span></span><span><button class="say wkS" data-w="${esc(w)}">🔊</button> <b style="color:#b3261e">✗ ${n}</b></span></div>`).join(''):`<div style="color:#5f4f73">${tx('مافيش كلمات صعبة لين توا 👍','No weak words yet 👍')}</div>`}</div></div>
+ <a class="btn gr" id="wa" href="#" style="text-align:center;text-decoration:none;margin-bottom:10px">📲 ${tx('ابعث التقرير على واتساب','Send report on WhatsApp')}</a>
+ <div class="card" style="margin-bottom:10px"><b>💾 ${tx('نسخة احتياطية','Backup')}</b><div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('كل تقدّم الطفل محفوظ في هذا التلفون بس. احفظوا نسخة عندكم — لو تمسح اللعبة أو تبدّلوا التلفون، ترجعوه كله.','All progress is saved only on this phone. Keep a copy — if the game is cleared or you change phones, you can bring it all back.')}${S.bkAt?`<br>✅ ${tx('آخر نسخة:','Last backup:')} ${new Date(S.bkAt).toLocaleDateString(AR()?'ar-LY':'en-GB')}`:''}</div>
  <div class="row2"><button class="btn gr" id="bkWa" style="font-size:16px">📲 ${tx('ابعثها لروحي','Send to me')}</button><button class="btn wh" id="bkCp" style="font-size:16px">📋 ${tx('انسخ','Copy')}</button></div><button class="btn gy" id="bkIn" style="margin-top:8px;font-size:16px">♻️ ${tx('رجّع من نسخة','Restore a backup')}</button></div>
- <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="micT" ${S.noMic?'':'checked'} style="width:24px;height:24px"><span>🎤 ${tx('تمارين النطق (يقول الكلمة بصوته)','Speaking practice (say the word out loud)')}${canTalk()?'':`<br><small style="color:#8a7a99">${tx('هذا التلفون ما يدعمش فحص الصوت — الطفل يقول الكلمة ويأكّد بنفسه','This phone can\'t check speech — the child says it and confirms')}</small>`}</span></label>
- <a href="privacy.html" target="_blank" rel="noopener" style="display:block;text-align:center;color:#fff;opacity:.85;margin:0 0 10px;font-size:14px">🔒 ${tx('سياسة الخصوصية — اللعبة ما تجمعش أي معلومات','Privacy policy — the game collects no data')}</a>
+ <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="micT" ${S.noMic?'':'checked'} style="width:24px;height:24px"><span>🗣️ ${tx('تمارين النطق (يسمع الكلمة ويعاودها)','Speaking practice (listen and repeat)')}<br><small style="color:#5f4f73">${tx('اللعبة ما تسجّلش صوت الطفل وما تستعملش المايك','The game never records your child\'s voice and never uses the microphone')}</small></span></label>
+ <div class="card" id="devSt" style="margin-bottom:10px;font-size:15px;line-height:1.7"><div id="auSt">🔊 ${audioLine()}</div><div id="stP">💾 ${tx('حماية التخزين: نتأكدو…','Storage protection: checking…')}</div></div>
+ <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="shN" ${S.shareName?'checked':''} style="width:24px;height:24px"><span>🪪 ${tx('حط اسم الطفل في التقارير والكروت اللي تتبعث','Include the child\'s name in reports and cards that are sent')}</span></label>
+ <a href="privacy.html" target="_blank" rel="noopener" style="display:block;text-align:center;color:#fff;opacity:.85;margin:0 0 10px;font-size:14px">🔒 ${tx('سياسة الخصوصية','Privacy policy')}</a>
  <button class="btn wh" id="lng" style="margin-bottom:10px;font-size:16px">🌐 ${tx('غيّر لغة التطبيق إلى English','Switch app to Arabic (عربي)')}</button>
  <button class="btn gy" id="cpin" style="margin-bottom:10px;font-size:16px">🔑 ${tx('غيّر الرقم السري','Change PIN')}</button>
  <button class="btn gy" id="rst" style="background:#ff7a8a;box-shadow:0 5px 0 #c94a5a;font-size:16px">🗑️ ${tx('امسح كل التقدّم','Reset all progress')}</button></div>`;
@@ -1330,13 +1556,13 @@ function dash(focusGoal){
  $$('.pre').forEach(b=>b.onclick=()=>{tgt=+b.dataset.v;$$('.pre').forEach(x=>x.classList.toggle('ok',x===b));sTap()});
  $$('.rw').forEach(b=>b.onclick=()=>{$('#gR').value=b.dataset.r;sTap()});
  $('#gS').onclick=()=>{if(!tgt){$('.pre').scrollIntoView({block:'center'});return}S.goal.target=tgt;S.goal.reward=$('#gR').value.trim();S.goal.hit='';save();sWin();confetti(30);
-  queueModal(()=>`<div style="font-size:60px">🎯</div><h2 style="color:#5a2a82;margin:4px 0">${tx('تم حفظ الهدف!','Goal saved!')}</h2><div style="font-size:18px">${tx(`${tgt} ⭐ في الأسبوع`,`${tgt} ⭐ per week`)}${S.goal.reward?`<br>🎁 ${esc(S.goal.reward)}`:''}</div><div style="color:#8a7a99;margin-top:8px">${tx(`${nm} بيشوف الهدف في الصفحة الرئيسية. لما يوصل، التطبيق بيحتفل معاه 🎉`,`${nm} will see the goal on the home screen and celebrate when it's reached 🎉`)}</div>`,tx('تمام','OK'));window.onModalsDone=()=>dash()};
- const rep=AR()?`⭐ شطور إنجليزي — ${S.name}\n📅 هذا الأسبوع:\n• النجوم: ${wk}\n• الدروس: ${les}\n• الوقت: ${mins} دقيقة\n🏆 المستوى ${lvlOf(S.total)} · 🔥 ${S.st.streak} أيام ورا بعض · 🏅 ${Object.keys(S.badges).length} وسام\n✅ الإجابات الصح: ${acc}%\n${weak.length?'🧠 يراجع: '+weak.map(w=>w[0]).join('، '):'👍 مافيش كلمات صعبة'}\n${S.goal.target?`🎯 الهدف: ${wk}/${S.goal.target} ⭐${S.goal.reward?' ← '+S.goal.reward:''}`:''}`
-  :`⭐ Shatour English — ${S.name}\n📅 This week:\n• Stars: ${wk}\n• Lessons: ${les}\n• Time: ${mins} min\n🏆 Level ${lvlOf(S.total)} · 🔥 ${S.st.streak} day streak · 🏅 ${Object.keys(S.badges).length} badges\n✅ Accuracy: ${acc}%\n${weak.length?'🧠 Practise: '+weak.map(w=>w[0]).join(', '):'👍 No weak words'}\n${S.goal.target?`🎯 Goal: ${wk}/${S.goal.target} ⭐${S.goal.reward?' → '+S.goal.reward:''}`:''}`;
- $('#wa').href='https://wa.me/?text='+encodeURIComponent(rep);
+  queueModal(()=>`<div style="font-size:60px">🎯</div><h2 style="color:#5a2a82;margin:4px 0">${tx('تم حفظ الهدف!','Goal saved!')}</h2><div style="font-size:18px">${tx(`${tgt} ⭐ في الأسبوع`,`${tgt} ⭐ per week`)}${S.goal.reward?`<br>🎁 ${esc(S.goal.reward)}`:''}</div><div style="color:#5f4f73;margin-top:8px">${tx(`${nm} بيشوف الهدف في الصفحة الرئيسية. لما يوصل، التطبيق بيحتفل معاه 🎉`,`${nm} will see the goal on the home screen and celebrate when it's reached 🎉`)}</div>`,tx('تمام','OK'));window.onModalsDone=()=>dash()};
+ const rep=AR()?`⭐ شطور إنجليزي — ${kidName()}\n📅 هذا الأسبوع:\n• النجوم: ${wk}\n• الدروس: ${les}\n• الوقت: ${mins} دقيقة\n🏆 المستوى ${lvlOf(S.total)} · 🔥 ${S.st.streak} أيام ورا بعض · 🏅 ${Object.keys(S.badges).length} وسام\n✅ الإجابات الصح: ${acc}%\n${weak.length?'🧠 يراجع: '+weak.map(w=>w[0]).join('، '):'👍 مافيش كلمات صعبة'}\n${S.goal.target?`🎯 الهدف: ${wk}/${S.goal.target} ⭐${S.goal.reward?' ← '+S.goal.reward:''}`:''}`
+  :`⭐ Shatour English — ${kidName()}\n📅 This week:\n• Stars: ${wk}\n• Lessons: ${les}\n• Time: ${mins} min\n🏆 Level ${lvlOf(S.total)} · 🔥 ${S.st.streak} day streak · 🏅 ${Object.keys(S.badges).length} badges\n✅ Accuracy: ${acc}%\n${weak.length?'🧠 Practise: '+weak.map(w=>w[0]).join(', '):'👍 No weak words'}\n${S.goal.target?`🎯 Goal: ${wk}/${S.goal.target} ⭐${S.goal.reward?' → '+S.goal.reward:''}`:''}`;
+ $('#wa').href='#';$('#wa').onclick=e=>{e.preventDefault();waOpen('',rep)};$('#shN').onchange=e=>{S.shareName=e.target.checked;save()};storageLine().then(t=>{const el=$('#stP');if(el)el.textContent='💾 '+t});
  $$('.wkS').forEach(b=>b.onclick=()=>speak(b.dataset.w,.7));$('#micT').onchange=e=>{S.noMic=!e.target.checked;save()};bkBind();
  $('#lng').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();dash()};famBind();lgBind();
- $('#cpin').onclick=()=>{S.pin='';save();parent()};
+ $('#cpin').onclick=()=>pinSetup(()=>dash());
  $('#rst').onclick=()=>{const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><div style="font-size:50px">⚠️</div><h2 style="color:#5a2a82">${tx('تمسحوا كل شي؟','Erase everything?')}</h2><div>${tx('كل النجوم واللبسات والأوسمة بتنمسح.','All stars, items and badges will be deleted.')}</div><div class="row2" style="margin-top:12px"><button class="btn gy" id="n">${tx('لا','No')}</button><button class="btn" id="y" style="background:#e04a5a;box-shadow:0 5px 0 #a02a3a">${tx('إيه، امسح','Yes, erase')}</button></div></div>`;document.body.append(d);d.querySelector('#n').onclick=()=>d.remove();d.querySelector('#y').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}location.reload()}};
  if(focusGoal)setTimeout(()=>{$('#goalCard').scrollIntoView({block:'start',behavior:'smooth'})},200);
 }
@@ -1368,9 +1594,9 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/
 const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 function appUrl(){try{const u=location.href.split('#')[0];if(/^https?:/.test(u)&&!/claudeusercontent|localhost|127\.0/.test(u))return u}catch(e){}return''}
 function famLink(p,s){const code='SH1.'+b64e({p,s});const u=appUrl();return{code,link:u?u+'#'+code:''}}
-function parseFam(txt){const m=(txt||'').match(/SH1\.([A-Za-z0-9_-]+)/);if(!m)return null;try{return b64d(m[1])}catch(e){return null}}
+function parseFam(txt){if(typeof txt!=='string'||txt.length>20000)return null;const m=txt.match(/SH1\.([A-Za-z0-9_-]+)/);if(!m)return null;let o;try{o=b64d(m[1])}catch(e){return null}return famValid(o)?o:null}
 const waNum=n=>(n||'').replace(/[^0-9]/g,'').replace(/^00/,'').replace(/^0(9\d{8})$/,'218$1');
-function waOpen(num,text){const u='https://wa.me/'+(num?waNum(num):'')+'?text='+encodeURIComponent(text);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+function waOpen(num,text){parentGate('whatsapp',()=>extPreview(tx('هذا اللي بيتبعث على واتساب','This will be sent on WhatsApp'),text,()=>openExternal('https://wa.me/'+(num?waNum(num):'')+'?text='+encodeURIComponent(text))))}
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}ta.remove();return ok}}
 const RELS=[['👨','بابا','Dad'],['👩','ماما','Mum'],['👵','جدتي','Grandma'],['👴','جدي','Grandpa'],['👨‍🦱','عمي / خالي','Uncle'],['👩‍🦱','عمتي / خالتي','Aunt'],['🧑','خوي / أختي','Brother / sister']];
 const GTYPES={stars:['⭐','نجوم','stars',[100,200,300,500]],lessons:['📘','دروس يكمّلها','lessons finished',[2,3,5,10]],days:['📅','أيام يتعلّم فيها','days learning',[2,3,5,7]],perfect:['💯','دروس بدون ولا غلطة','perfect lessons',[1,2,3,5]],review:['🔁','أيام مراجعة','days of review',[1,3,5,7]],
@@ -1441,8 +1667,8 @@ function rGoalForm(){
   rSend(rMsg(Object.assign({t:'g',gid:g.gid},f)),`🎯 ${tx('هدف جديد من','New goal from')} ${FR.n}: ${gTxt(g)}${g.rw?' · 🎁 '+g.rw:''}`)}}
 // child phone: parents' own detailed goals
 function lgCard(){const L=(S.lg||[]).filter(g=>g.st==='on'||g.st==='done'||g.st==='late').slice(-8).reverse();
- return`<div class="card" id="lgC" style="margin-bottom:10px;border:3px solid #2fbf74"><div style="font-size:20px;font-weight:700;color:#1f8f55">🎯 ${tx('أهداف مفصّلة','Detailed goals')}</div><div style="font-size:14px;color:#8a7a99;margin:4px 0 6px">${tx('اختاروا انتم: كم نجمة، كم درس، درس معيّن، مدينة كاملة، أو تحدّي ينجح فيه — ولين امتى.','You decide: stars, number of lessons, a specific lesson, a whole city or a challenge to pass — and by when.')}</div>
- ${L.map(g=>{const p=goalProg(g);return`<div class="stat"><span>${g.st==='done'?'✅':g.st==='late'?'⌛':'🎯'} ${gTxt(g)}${g.rw?' · 🎁 '+esc(g.rw):''}<br><small style="color:#8a7a99">${g.st==='done'?tx('وصل!','Done!'):g.st==='late'?tx('خلص الوقت','Time ran out'):`${Math.min(p,g.v)} / ${g.v}`}</small></span>${g.st==='on'?`<button class="say lgDel" data-id="${g.id}" style="background:#ffe3e6">✖</button>`:''}</div>`}).join('')}
+ return`<div class="card" id="lgC" style="margin-bottom:10px;border:3px solid #2fbf74"><div style="font-size:20px;font-weight:700;color:#1f8f55">🎯 ${tx('أهداف مفصّلة','Detailed goals')}</div><div style="font-size:14px;color:#5f4f73;margin:4px 0 6px">${tx('اختاروا انتم: كم نجمة، كم درس، درس معيّن، مدينة كاملة، أو تحدّي ينجح فيه — ولين امتى.','You decide: stars, number of lessons, a specific lesson, a whole city or a challenge to pass — and by when.')}</div>
+ ${L.map(g=>{const p=goalProg(g);return`<div class="stat"><span>${g.st==='done'?'✅':g.st==='late'?'⌛':'🎯'} ${gTxt(g)}${g.rw?' · 🎁 '+esc(g.rw):''}<br><small style="color:#5f4f73">${g.st==='done'?tx('وصل!','Done!'):g.st==='late'?tx('خلص الوقت','Time ran out'):`${Math.min(p,g.v)} / ${g.v}`}</small></span>${g.st==='on'?`<button class="say lgDel" data-id="${g.id}" style="background:#ffe3e6">✖</button>`:''}</div>`}).join('')}
  <button class="btn gr" id="lgNew" style="margin-top:8px">➕ ${tx('هدف جديد','New goal')}</button></div>`}
 function lgBind(){const b=$('#lgNew');if(!b)return;b.onclick=lgForm;$$('.lgDel').forEach(x=>x.onclick=()=>{const g=(S.lg||[]).find(g=>g.id===x.dataset.id);if(g)g.st='x';save();dash();setTimeout(()=>$('#lgC')&&$('#lgC').scrollIntoView({block:'start'}),80)})}
 function lgForm(){window.scrollTo(0,0);$('#app').innerHTML=`<div class="pad"><div class="card" style="margin-top:6px"><div style="font-size:20px;font-weight:700;color:#1f8f55">🎯 ${tx(`هدف جديد لـ ${esc(S.name)}`,`New goal for ${esc(S.name)}`)}</div>${goalFormHTML()}
@@ -1450,7 +1676,7 @@ function lgForm(){window.scrollTo(0,0);$('#app').innerHTML=`<div class="pad"><di
  const get=bindGoalForm();const back=()=>{dash();setTimeout(()=>$('#lgC')&&$('#lgC').scrollIntoView({block:'start'}),80)};$('#gX').onclick=back;
  $('#gGo').onclick=()=>{const f=get();if(!f)return;S.lg=S.lg||[];if(S.lg.filter(g=>g.st==='on').length>=5){alert(tx('أقصى شي 5 أهداف مع بعض','Max 5 goals at once'));return}
   S.lg.push(Object.assign({id:rndCode(8),m:'p',ts:Date.now(),st:'on'},f));save();sWin();confetti(20);checkFam();back()}}
-function lgSend(id){const g=(S.lg||[]).find(g=>g.id===id);const t=`🎉 ${tx(`${S.name} خلّص الهدف في شطور إنجليزي!`,`${S.name} finished a goal in Shatour English!`)}\n🎯 ${g?gTxt(g):''}${g&&g.rw?`\n🎁 ${tx('الجايزة:','Reward:')} ${g.rw}`:''}\n${tx('(تقدروا تتأكدوا من «للوالدين» في اللعبة)','(You can check it in the "Parents" page)')}`;waOpen((S.fam&&S.fam.aph)||'',t)}
+function lgSend(id){const g=(S.lg||[]).find(g=>g.id===id);const t=`🎉 ${tx(`${kidName()} خلّص الهدف في شطور إنجليزي!`,`${kidName()} finished a goal in Shatour English!`)}\n🎯 ${g?gTxt(g):''}${g&&g.rw?`\n🎁 ${tx('الجايزة:','Reward:')} ${g.rw}`:''}\n${tx('(تقدروا تتأكدوا من «للوالدين» في اللعبة)','(You can check it in the "Parents" page)')}`;waOpen((S.fam&&S.fam.aph)||'',t)}
 // --- kid device state ---
 function famS(){if(!S.fam)S.fam=null;return S.fam}
 function famMember(mid){const F=S.fam;if(mid==='p')return{n:tx('ماما وبابا','Mum & Dad'),r:'',ph:(F&&F.aph)||'',rep:'all',max:5};if(!F)return null;if(mid==='a')return{n:F.an||tx('ولي الأمر','Parent'),r:F.ar||'',ph:F.aph||'',rep:'all',max:9,admin:1};return F.m[mid]&&!F.m[mid].off?F.m[mid]:null}
@@ -1485,28 +1711,28 @@ function famApply(o){const F=S.fam;if(!o||!o.p)return{ok:false,msg:tx('الرس�
 
 function famRetire(mid){const F=S.fam,m=famMember(mid);const on=F.g.filter(g=>g.m===mid&&g.st==='on').sort((a,b)=>a.ts-b.ts);while(on.length>=((m&&m.max)||1)){on.shift().st='x'}}
 function famInbox(prefill){const d=document.createElement('div');d.className='modal';
- d.innerHTML=`<div class="card"><div style="font-size:50px">📩</div><h2 style="color:#5a2a82;margin:4px 0">${tx('رسالة من العيلة','Message from family')}</h2><div style="font-size:15px;color:#8a7a99">${tx('الصق الرسالة اللي وصلتك على واتساب (فيها SH1.)','Paste the message you got on WhatsApp (it has SH1.)')}</div>
+ d.innerHTML=`<div class="card"><div style="font-size:50px">📩</div><h2 style="color:#5a2a82;margin:4px 0">${tx('رسالة من العيلة','Message from family')}</h2><div style="font-size:15px;color:#5f4f73">${tx('الصق الرسالة اللي وصلتك على واتساب (فيها SH1.)','Paste the message you got on WhatsApp (it has SH1.)')}</div>
  <textarea class="inp" id="fmT" rows="4" style="margin-top:8px;font-size:14px" dir="ltr">${esc(prefill||'')}</textarea><div id="fmR" style="min-height:24px;margin:6px 0;font-weight:700"></div>
  <div class="row2"><button class="btn gr" id="fmOk">${tx('افتح ✅','Open ✅')}</button><button class="btn gy" id="fmX">${tx('سكّر','Close')}</button></div></div>`;
  document.body.append(d);d.querySelector('#fmX').onclick=()=>{d.remove();home()};
- const go=()=>{const r=famApply(parseFam(d.querySelector('#fmT').value));const el=d.querySelector('#fmR');el.style.color=r.ok?'#1f8f55':'#e04a5a';el.innerHTML=r.msg;if(r.ok){sWin();confetti(25);setTimeout(()=>{d.remove();home()},1600)}};
- d.querySelector('#fmOk').onclick=go;if(prefill)setTimeout(go,300)}
+ const go=()=>{const o=parseFam(d.querySelector('#fmT').value);if(famSensitive(o)&&!gateOpen())return parentGate('family',go);const r=famApply(o);const el=d.querySelector('#fmR');el.style.color=r.ok?'#1f8f55':'#e04a5a';el.innerHTML=r.msg;if(r.ok){sWin();confetti(25);setTimeout(()=>{d.remove();home()},1600)}};
+ d.querySelector('#fmOk').onclick=go}
 
 function famReportText(mid){const m=famMember(mid),F=S.fam;const now=new Date();let wk=0,les=0,sec=0;
  for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-i);const v=S.log[dkey(d)];if(v){wk+=v.pts||0;les+=v.les||0;sec+=v.sec||0}}
  const gs=F.g.filter(g=>(g.st==='on'||g.st==='done'||g.st==='pend')&&(m.rep==='all'||g.m===mid)&&famMember(g.m));
  const gl=gs.map(g=>{const w=famMember(g.m),p=goalProg(g);return`${g.st==='done'?'✅':'🎯'} ${w.n}: ${Math.min(p,g.v)}/${g.v} ${(GTYPES[g.gt]||GTYPES.stars)[1]}${g.rw?' · 🎁 '+g.rw:''}`});
- const p={t:'p',f:F.id,to:mid,id:rndCode(8),ts:Date.now(),k:S.name,g:gs.map(g=>({w:famMember(g.m).n,gt:g.gt,v:g.v,p:Math.min(goalProg(g),g.v),rw:g.rw||'',d:g.st==='done'?1:0}))};
+ const p={t:'p',f:F.id,to:mid,id:rndCode(8),ts:Date.now(),k:kidName(),g:gs.map(g=>({w:famMember(g.m).n,gt:g.gt,v:g.v,p:Math.min(goalProg(g),g.v),rw:g.rw||'',d:g.st==='done'?1:0}))};
  if(m.rep==='all'){Object.assign(p,{wk,les,min:Math.round(sec/60),lv:lvlOf(S.total),st:S.st.streak,bd:Object.keys(S.badges).length})}
  const L=famLink(p,sign(mid==='a'?F.k:memKey(F.k,mid),p));
- let t=`⭐ شطور إنجليزي — تقرير ${S.name}\n📅 آخر 7 أيام:\n`;
+ let t=`⭐ شطور إنجليزي — تقرير ${kidName()}\n📅 آخر 7 أيام:\n`;
  if(m.rep==='all')t+=`• النجوم: ${wk}\n• الدروس: ${les}\n• الوقت: ${p.min} دقيقة\n🏆 المستوى ${p.lv} · 🔥 ${S.st.streak} أيام · 🏅 ${p.bd} وسام\n`;
  t+=gl.length?gl.join('\n'):'🎯 ما فيش أهداف حالياً';
  t+=`\n\n🔒 للتأكد إن التقرير أصلي، افتحه في لوحة العيلة:\n${L.link||L.code}`;return t}
 function famSendReport(){const F=S.fam;const list=[['a',famMember('a')]].concat(Object.entries(F.m).filter(([k,v])=>!v.off&&!F.rev[k])).filter(([k,v])=>v&&v.ph);
  const d=document.createElement('div');d.className='modal';
  d.innerHTML=`<div class="card"><div style="font-size:50px">📲</div><h2 style="color:#5a2a82;margin:4px 0">${tx('لمين تبعث تقريرك؟','Who gets your report?')}</h2>
- <div style="display:grid;gap:8px;margin:10px 0">${list.length?list.map(([k,m])=>`<button class="opt" data-m="${k}" style="font-size:19px">${whoTxt(m)}</button>`).join(''):`<div style="color:#8a7a99">${tx('ولي الأمر لازم يضيف رقم الواتساب أول','A parent needs to add a WhatsApp number first')}</div>`}</div>
+ <div style="display:grid;gap:8px;margin:10px 0">${list.length?list.map(([k,m])=>`<button class="opt" data-m="${k}" style="font-size:19px">${whoTxt(m)}</button>`).join(''):`<div style="color:#5f4f73">${tx('ولي الأمر لازم يضيف رقم الواتساب أول','A parent needs to add a WhatsApp number first')}</div>`}</div>
  <button class="btn gy" id="rpX">${tx('سكّر','Close')}</button></div>`;document.body.append(d);
  d.querySelector('#rpX').onclick=()=>d.remove();
  d.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=famMember(b.dataset.m);sTap();waOpen(m.ph,famReportText(b.dataset.m));d.remove()})}
@@ -1521,10 +1747,10 @@ function famSection(){const F=S.fam;
  const mem=Object.entries(F.m).filter(([k,v])=>!v.off&&!F.rev[k]);const pend=F.g.filter(g=>g.st==='pend'&&famMember(g.m));
  return`<div class="card" id="famC" style="margin-bottom:10px;border:3px solid #7b4bd6"><div style="font-size:22px;font-weight:700;color:#5a2a82">📲 ${tx('العيلة','Family')}</div>
   <div class="stat"><span>👑 ${tx('ولي الأمر (المسؤول)','Admin parent')}</span><b>${esc(F.an||'')}</b></div>
-  ${mem.map(([k,m])=>`<div class="stat"><span>${whoTxt(m)} <small style="color:#8a7a99">${m.rep==='all'?tx('كل التقرير','full report'):tx('أهدافه بس','own goals only')}</small></span><button class="say famDel" data-k="${k}" style="background:#ffe3e6">✖</button></div>`).join('')}
+  ${mem.map(([k,m])=>`<div class="stat"><span>${whoTxt(m)} <small style="color:#5f4f73">${m.rep==='all'?tx('كل التقرير','full report'):tx('أهدافه بس','own goals only')}</small></span><button class="say famDel" data-k="${k}" style="background:#ffe3e6">✖</button></div>`).join('')}
   ${pend.length?`<div style="margin-top:10px;font-weight:700">⏳ ${tx('أهداف تستنى موافقتكم','Goals waiting for approval')}</div>${pend.map(g=>`<div class="stat"><span>${whoTxt(famMember(g.m))}: ${gTxt(g)}${g.rw?' · 🎁 '+esc(g.rw):''}</span><span><button class="say famOk" data-id="${g.id}" style="background:#d9fbe6">✅</button> <button class="say famNo" data-id="${g.id}" style="background:#ffe3e6">✖</button></span></div>`).join('')}`:''}
   <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:16px"><input type="checkbox" id="famAp" ${F.ap?'checked':''} style="width:22px;height:22px"> ${tx('أهداف باقي العيلة تحتاج موافقتي','Other family members\' goals need my approval')}</label>
-  <div style="font-size:14px;color:#8a7a99;margin-top:8px">${tx('تضيفوا حد جديد من تلفونكم، من «لوحة العيلة».','Add new people from your own phone, in the "Family panel".')}</div>
+  <div style="font-size:14px;color:#5f4f73;margin-top:8px">${tx('تضيفوا حد جديد من تلفونكم، من «لوحة العيلة».','Add new people from your own phone, in the "Family panel".')}</div>
   <button class="btn gy" id="famCode" style="margin-top:8px;font-size:16px">🔑 ${tx('ورّيني كود الربط مرة ثانية','Show the connect code again')}</button>
   <button class="btn gy" id="famOff" style="margin-top:8px;font-size:16px;background:#ff7a8a;box-shadow:0 5px 0 #c94a5a">${tx('فك ربط العيلة','Disconnect family')}</button></div>`}
 function famCodeModal(){const F=S.fam;const d=document.createElement('div');d.className='modal';
@@ -1555,22 +1781,22 @@ function rShell(inner){$('#app').innerHTML=`<div class="pad"><div style="display
 function remote(){if(!FR)return rSetup();window.scrollTo(0,0);
  const kid=esc(FR.kid||tx('الطفل','the child'));const adm=FR.role==='admin';
  const gl=(FR.goals||[]).filter(g=>!g.x);
- rShell(`<div class="card" style="margin:12px 0 10px;text-align:center"><div style="font-size:18px">${tx('أهلاً','Hi')} <b>${esc(FR.n)}</b> ${adm?'👑':''}</div><div style="color:#8a7a99;font-size:15px">${tx(`لوحة أهداف ${kid}`,`${kid}'s goals`)}</div></div>
+ rShell(`<div class="card" style="margin:12px 0 10px;text-align:center"><div style="font-size:18px">${tx('أهلاً','Hi')} <b>${esc(FR.n)}</b> ${adm?'👑':''}</div><div style="color:#5f4f73;font-size:15px">${tx(`لوحة أهداف ${kid}`,`${kid}'s goals`)}</div></div>
  <div class="card" style="margin-bottom:10px;border:3px solid #2fbf74"><div style="font-size:20px;font-weight:700;color:#1f8f55">🎯 ${tx('أهدافي','My goals')}</div>
-  ${gl.length?gl.map(g=>`<div class="stat"><span>${gTxt(g)}${g.rw?' · 🎁 '+esc(g.rw):''}</span><button class="say rgDel" data-id="${g.gid}" style="background:#ffe3e6">✖</button></div>`).join(''):`<div style="color:#8a7a99;margin:6px 0">${tx('ما حطيتش أهداف لسه','No goals yet')}</div>`}
+  ${gl.length?gl.map(g=>`<div class="stat"><span>${gTxt(g)}${g.rw?' · 🎁 '+esc(g.rw):''}</span><button class="say rgDel" data-id="${g.gid}" style="background:#ffe3e6">✖</button></div>`).join(''):`<div style="color:#5f4f73;margin:6px 0">${tx('ما حطيتش أهداف لسه','No goals yet')}</div>`}
   <button class="btn gr" id="rgNew" style="margin-top:8px">➕ ${tx('هدف جديد','New goal')}</button></div>
  ${adm?`<div class="card" style="margin-bottom:10px;border:3px solid #7b4bd6"><div style="font-size:20px;font-weight:700;color:#5a2a82">👨‍👩‍👧 ${tx('العيلة','Family')}</div>
-  ${Object.entries(FR.mem).filter(([k,m])=>!m.off).map(([k,m])=>`<div class="stat" style="flex-wrap:wrap;gap:6px"><span>${whoTxt(m)}<br><small style="color:#8a7a99">${m.rep==='all'?tx('يوصله كل التقرير','gets the full report'):tx('يوصله تقرير أهدافه بس','gets only their goals')} · ${tx('أقصى أهداف:','max goals:')} ${m.max}</small></span><span><button class="say rmInv" data-k="${k}">📨</button> <button class="say rmEd" data-k="${k}">✏️</button> <button class="say rmDel" data-k="${k}" style="background:#ffe3e6">✖</button></span></div>`).join('')||`<div style="color:#8a7a99;margin:6px 0">${tx('ما فيش حد غيرك لسه','Nobody else yet')}</div>`}
+  ${Object.entries(FR.mem).filter(([k,m])=>!m.off).map(([k,m])=>`<div class="stat" style="flex-wrap:wrap;gap:6px"><span>${whoTxt(m)}<br><small style="color:#5f4f73">${m.rep==='all'?tx('يوصله كل التقرير','gets the full report'):tx('يوصله تقرير أهدافه بس','gets only their goals')} · ${tx('أقصى أهداف:','max goals:')} ${m.max}</small></span><span><button class="say rmInv" data-k="${k}">📨</button> <button class="say rmEd" data-k="${k}">✏️</button> <button class="say rmDel" data-k="${k}" style="background:#ffe3e6">✖</button></span></div>`).join('')||`<div style="color:#5f4f73;margin:6px 0">${tx('ما فيش حد غيرك لسه','Nobody else yet')}</div>`}
   <button class="btn" id="rmAdd" style="margin-top:8px">➕ ${tx('أضف فرد من العيلة','Add a family member')}</button>
   <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:16px"><input type="checkbox" id="rAp" ${FR.ap?'checked':''} style="width:22px;height:22px"> ${tx('أهدافهم تحتاج موافقتي','Their goals need my approval')}</label>
   <button class="btn wh" id="rSync" style="margin-top:8px;font-size:16px">🔄 ${tx('حدّث تلفون الطفل','Update the child\'s phone')}</button></div>`:''}
- <div class="card" style="margin-bottom:10px"><div style="font-size:20px;font-weight:700;color:#5a2a82">📊 ${tx('افتح تقرير','Open a report')}</div><div style="font-size:14px;color:#8a7a99">${tx('الصق التقرير اللي وصلك على واتساب باش تتأكد إنه أصلي','Paste the report you got on WhatsApp to check it is genuine')}</div><textarea class="inp" id="rRep" rows="3" dir="ltr" style="margin-top:6px;font-size:14px"></textarea><button class="btn wh" id="rRepGo" style="margin-top:6px">${tx('افتح','Open')}</button><div id="rRepOut"></div></div>
+ <div class="card" style="margin-bottom:10px"><div style="font-size:20px;font-weight:700;color:#5a2a82">📊 ${tx('افتح تقرير','Open a report')}</div><div style="font-size:14px;color:#5f4f73">${tx('الصق التقرير اللي وصلك على واتساب باش تتأكد إنه أصلي','Paste the report you got on WhatsApp to check it is genuine')}</div><textarea class="inp" id="rRep" rows="3" dir="ltr" style="margin-top:6px;font-size:14px"></textarea><button class="btn wh" id="rRepGo" style="margin-top:6px">${tx('افتح','Open')}</button><div id="rRepOut"></div></div>
  <button class="btn gy" id="rOut" style="font-size:15px;background:#ff7a8a;box-shadow:0 5px 0 #c94a5a">${tx('اخرج من لوحة العيلة في هذا التلفون','Leave the family panel on this phone')}</button>`);
  $('#rgNew').onclick=rGoalForm;
  $$('.rgDel').forEach(b=>b.onclick=()=>{const g=FR.goals.find(x=>x.gid===b.dataset.id);g.x=1;rSave();rSend(rMsg({t:'x',gid:g.gid}),tx('شيل الهدف','Remove goal'))});
- $('#rRepGo').onclick=()=>{const o=parseFam($('#rRep').value),out=$('#rRepOut');if(!o||!o.p||o.p.t!=='p'){out.innerHTML=`<div style="color:#e04a5a;font-weight:700">${tx('هذا مش تقرير','This is not a report')}</div>`;return}
+ $('#rRepGo').onclick=()=>{const o=parseFam($('#rRep').value),out=$('#rRepOut');if(!o||!o.p||o.p.t!=='p'){out.innerHTML=`<div style="color:#b3261e;font-weight:700">${tx('هذا مش تقرير','This is not a report')}</div>`;return}
   const p=o.p,ok=p.f===FR.f&&p.to===FR.mid&&sign(rKey(),p)===o.s;
-  out.innerHTML=ok?`<div style="background:#eafff2;border-radius:14px;padding:10px;margin-top:8px;line-height:1.7"><b style="color:#1f8f55">✅ ${tx('تقرير أصلي','Genuine report')}</b> · ${new Date(p.ts).toLocaleString(AR()?'ar-LY':'en-GB')}<br>👦 ${esc(p.k)}${p.lv!=null?` · 🏆 ${tx('المستوى','Level')} ${p.lv}<br>⭐ ${p.wk} · 📘 ${p.les} · ⏱️ ${p.min} ${tx('دقيقة','min')}<br>🔥 ${p.st} · 🏅 ${p.bd}`:''}<br>${(p.g||[]).map(g=>`${g.d?'✅':'🎯'} ${esc(g.w)}: ${g.p}/${g.v} ${(GTYPES[g.gt]||GTYPES.stars)[0]}${g.rw?' · 🎁 '+esc(g.rw):''}`).join('<br>')}</div>`:`<div style="color:#e04a5a;font-weight:700;margin-top:8px">❌ ${tx('التقرير مش أصلي أو مش ليك','Report is not genuine or not for you')}</div>`};
+  out.innerHTML=ok?`<div style="background:#eafff2;border-radius:14px;padding:10px;margin-top:8px;line-height:1.7"><b style="color:#1f8f55">✅ ${tx('تقرير أصلي','Genuine report')}</b> · ${new Date(p.ts).toLocaleString(AR()?'ar-LY':'en-GB')}<br>👦 ${esc(p.k)}${p.lv!=null?` · 🏆 ${tx('المستوى','Level')} ${p.lv}<br>⭐ ${p.wk} · 📘 ${p.les} · ⏱️ ${p.min} ${tx('دقيقة','min')}<br>🔥 ${p.st} · 🏅 ${p.bd}`:''}<br>${(p.g||[]).map(g=>`${g.d?'✅':'🎯'} ${esc(g.w)}: ${g.p}/${g.v} ${(GTYPES[g.gt]||GTYPES.stars)[0]}${g.rw?' · 🎁 '+esc(g.rw):''}`).join('<br>')}</div>`:`<div style="color:#b3261e;font-weight:700;margin-top:8px">❌ ${tx('التقرير مش أصلي أو مش ليك','Report is not genuine or not for you')}</div>`};
  $('#rOut').onclick=()=>{if(confirm(tx('متأكد؟','Are you sure?'))){FR=null;try{localStorage.removeItem(RK)}catch(e){}remote()}};
  if(!adm)return;
  $('#rmAdd').onclick=()=>rMemForm();
@@ -1610,11 +1836,11 @@ function rSetup(){window.scrollTo(0,0);let mode='';
  rShell(`<div class="card" style="margin-top:12px;text-align:center"><div style="font-size:50px">👨‍👩‍👦</div><div style="font-size:17px;line-height:1.6">${tx('من هنا تحطوا أهداف وجوايز لطفلكم من تلفونكم، وتوصلكم تقاريره.','From here you set goals and rewards for your child from your own phone, and get their reports.')}</div>
  <div style="display:grid;gap:8px;margin-top:12px"><button class="opt" id="sA" style="font-size:18px">🔑 ${tx('عندي كود ربط (ولي الأمر المسؤول)','I have a connect code (admin parent)')}</button><button class="opt" id="sI" style="font-size:18px">📨 ${tx('عندي دعوة من العيلة','I have an invite from the family')}</button></div><div id="sF"></div></div>
  <div style="font-size:14px;color:#fff;opacity:.85;margin-top:10px;text-align:center">${tx('ما عندكش كود؟ على تلفون الطفل: «للوالدين» ← «أهداف من تلفوناتكم» ← «اربط تلفوني».','No code? On the child\'s phone: "Parents" → "Goals from your phones" → "Connect my phone".')}</div>`);
- $('#sA').onclick=()=>{$('#sF').innerHTML=`<input class="inp" id="sC" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX" style="margin-top:10px;font-size:22px;text-align:center;letter-spacing:2px"><input class="inp" id="sN" placeholder="${tx('اسمك (مثلاً: بابا)','Your name (e.g. Dad)')}" style="margin-top:6px"><input class="inp" id="sK" placeholder="${tx('اسم الطفل','Child\'s name')}" style="margin-top:6px"><input class="inp" id="sKP" inputmode="tel" dir="ltr" placeholder="${tx('رقم واتساب تلفون الطفل (لو عنده)','Child\'s phone WhatsApp (if any)')}" style="margin-top:6px"><div id="sE" style="color:#e04a5a;min-height:22px"></div><button class="btn gr" id="sGo">${tx('اربط ✅','Connect ✅')}</button>`;
+ $('#sA').onclick=()=>{$('#sF').innerHTML=`<input class="inp" id="sC" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX" style="margin-top:10px;font-size:22px;text-align:center;letter-spacing:2px"><input class="inp" id="sN" placeholder="${tx('اسمك (مثلاً: بابا)','Your name (e.g. Dad)')}" style="margin-top:6px"><input class="inp" id="sK" placeholder="${tx('اسم الطفل','Child\'s name')}" style="margin-top:6px"><input class="inp" id="sKP" inputmode="tel" dir="ltr" placeholder="${tx('رقم واتساب تلفون الطفل (لو عنده)','Child\'s phone WhatsApp (if any)')}" style="margin-top:6px"><div id="sE" style="color:#b3261e;min-height:22px"></div><button class="btn gr" id="sGo">${tx('اربط ✅','Connect ✅')}</button>`;
   $('#sGo').onclick=()=>{const c=cleanCode($('#sC').value);if(c.length!==16){$('#sE').textContent=tx('الكود لازم يكون 16 حرف','The code must be 16 characters');return}const n=$('#sN').value.trim();if(!n){$('#sN').focus();return}
    FR={role:'admin',ak:c,f:famIdOf(c),mid:'a',n,r:'',ph:'',kid:$('#sK').value.trim(),kph:$('#sKP').value.trim(),mem:{},goals:[],ap:false};rSave();sWin();confetti(30);
    rSend(rMsg({t:'s'}),tx('تأكيد الربط — افتحها على تلفون الطفل باش نتأكدوا إن الكود صح','Confirm connection — open it on the child\'s phone to check the code'))}};
- $('#sI').onclick=()=>{$('#sF').innerHTML=`<textarea class="inp" id="sT" rows="4" dir="ltr" placeholder="${tx('الصق الدعوة هنا','Paste the invite here')}" style="margin-top:10px;font-size:14px"></textarea><div id="sE" style="color:#e04a5a;min-height:22px"></div><button class="btn gr" id="sGo">${tx('ادخل ✅','Join ✅')}</button>`;
+ $('#sI').onclick=()=>{$('#sF').innerHTML=`<textarea class="inp" id="sT" rows="4" dir="ltr" placeholder="${tx('الصق الدعوة هنا','Paste the invite here')}" style="margin-top:10px;font-size:14px"></textarea><div id="sE" style="color:#b3261e;min-height:22px"></div><button class="btn gr" id="sGo">${tx('ادخل ✅','Join ✅')}</button>`;
   $('#sGo').onclick=()=>{const o=parseFam($('#sT').value);const p=o&&o.p;if(!p||p.t!=='i'){$('#sE').textContent=tx('هذي مش دعوة','This is not an invite');return}
    if(Date.now()-p.ts>864e5){$('#sE').textContent=tx('الدعوة خلصت، اطلب دعوة جديدة','The invite expired, ask for a new one');return}
    FR={role:'member',k:p.k,f:p.f,mid:p.mid,n:p.n,r:p.r,kid:p.kid,kph:p.kph,c:p.c,goals:[]};rSave();sWin();confetti(30);remote()}}}
@@ -1642,9 +1868,9 @@ function dqInc(k,n=1){if(!S.tut||!S.name)return;const D=dq();const before=dqDone
 const dqQ=id=>QPOOL.find(q=>q.id===id);
 function dqDone(){const D=S.dq;return D&&D.q.every(id=>(D.c[dqQ(id).k]||0)>=dqQ(id).n)}
 function dqCard(){const D=dq(),all=dqDone();
- return`<div class="card dqc" style="margin-bottom:10px;padding:10px 14px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">📋 ${tx('مهام اليوم','Today\'s quests')}</b><span style="font-size:14px;color:#8a7a99">🔥 ${S.st.streak||0} · 🧊 ${S.st.freeze||0}</span></div>
+ return`<div class="card dqc" style="margin-bottom:10px;padding:10px 14px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">📋 ${tx('مهام اليوم','Today\'s quests')}</b><span style="font-size:14px;color:#5f4f73">🔥 ${S.st.streak||0} · 🧊 ${S.st.freeze||0}</span></div>
   ${D.q.map(id=>{const q=dqQ(id),v=Math.min(D.c[q.k]||0,q.n),ok=v>=q.n;return`<div class="dqr ${ok?'ok':''}"><span>${ok?'✅':q.e}</span><span style="flex:1">${tx(q.ar,q.en)}</span><b dir="ltr">${v}/${q.n}</b></div>`}).join('')}
-  ${D.box?`<div style="text-align:center;color:#8a7a99;font-size:14px;margin-top:6px">🎁 ${tx('فتحت صندوق اليوم! ارجع غدوة لصندوق جديد','You opened today\'s box! Come back tomorrow for a new one')}</div>`:`<button class="btn ${all?'':'gy'}" id="boxB" style="margin-top:8px;${all?'background:linear-gradient(135deg,#ffcf3a,#ff8a3d);box-shadow:0 5px 0 #c0702a':''}">${all?'🎁 '+tx('افتح الصندوق المفاجأة!','Open the mystery box!'):'🔒🎁 '+tx('كمّل المهام وافتح الصندوق','Finish the quests to open the box')}</button>`}</div>`}
+  ${D.box?`<div style="text-align:center;color:#5f4f73;font-size:14px;margin-top:6px">🎁 ${tx('فتحت صندوق اليوم! ارجع غدوة لصندوق جديد','You opened today\'s box! Come back tomorrow for a new one')}</div>`:`<button class="btn ${all?'':'gy'}" id="boxB" style="margin-top:8px;${all?'background:linear-gradient(135deg,#ffcf3a,#ff8a3d);box-shadow:0 5px 0 #c0702a':''}">${all?'🎁 '+tx('افتح الصندوق المفاجأة!','Open the mystery box!'):'🔒🎁 '+tx('كمّل المهام وافتح الصندوق','Finish the quests to open the box')}</button>`}</div>`}
 function openBox(){const D=dq();if(!dqDone()||D.box)return;D.box=1;
  const r=Math.random(),cheap=ITEMS.filter(x=>mine(x)&&!S.owned[x.cat+':'+x.id]&&x.price>0&&x.price<=400&&x.lvl<=lvlOf(S.total)&&!['title','move'].includes(x.cat));
  let prize;if(r<.25&&(S.st.freeze||0)<2){S.st.freeze=(S.st.freeze||0)+1;prize={e:'🧊',t:tx('حامي السلسلة!','Streak saver!'),s:tx('لو فاتك يوم، سلسلتك ما تنقطعش','If you miss a day, your streak won\'t break')}}
@@ -1653,7 +1879,7 @@ function openBox(){const D=dq();if(!dqDone()||D.box)return;D.box=1;
  save();const d=document.createElement('div');d.className='modal';
  d.innerHTML=`<div class="card" style="text-align:center"><div class="boxa" id="bx">🎁</div><div id="bxR" style="min-height:150px"></div><button class="btn gr" id="bxOk" style="visibility:hidden">${tx('روعة! 😍','Awesome! 😍')}</button></div>`;document.body.append(d);sTap();
  setTimeout(()=>{d.querySelector('#bx').style.display='none';sWin();confetti(50);
-  d.querySelector('#bxR').innerHTML=`${prize.item?`<div style="width:120px;height:120px;margin:0 auto;position:relative;overflow:hidden;border-radius:18px;background:#f6f0ff">${miniFor(prize.item)}</div>`:`<div style="font-size:80px">${prize.e}</div>`}<h2 style="color:#5a2a82;margin:4px 0">${prize.t}</h2><div style="color:#8a7a99">${prize.s}</div>`;
+  d.querySelector('#bxR').innerHTML=`${prize.item?`<div style="width:120px;height:120px;margin:0 auto;position:relative;overflow:hidden;border-radius:18px;background:#f6f0ff">${miniFor(prize.item)}</div>`:`<div style="font-size:80px">${prize.e}</div>`}<h2 style="color:#5a2a82;margin:4px 0">${prize.t}</h2><div style="color:#5f4f73">${prize.s}</div>`;
   d.querySelector('#bxOk').style.visibility='visible'},1400);
  d.querySelector('#bxOk').onclick=()=>{d.remove();if(prize.pts)addPts(prize.pts);checkBadges();home()}}
 // streak with saver. returns extra bonus rows
@@ -1661,10 +1887,10 @@ function streakDay(d){const y=new Date();y.setDate(y.getDate()-1);const y2=new D
  if(S.st.last===dkey(y))S.st.streak++;else if(S.st.last===dkey(y2)&&(S.st.freeze||0)>0&&S.st.streak>0){S.st.freeze--;S.st.streak++;note=tx('🧊 حامي السلسلة حمى سلسلتك!','🧊 Your streak saver kept your streak!')}else S.st.streak=1;
  return note}
 // Libya trip: each unit is a city
-const CITIES={days:['درنة','Derna','derna'],numbers2:['سوسة','Susa','susa'],clothes:['اجدابيا','Ajdabiya','ajdabiya'],weather:['غات','Ghat','ghat'],abc:['طرابلس','Tripoli','tripoli'],hello:['زوارة','Zuwara','zuwara'],animals:['صبراتة','Sabratha','sabratha'],colors:['غدامس','Ghadames','ghadames'],numbers:['أكاكوس','Akakus','akakus'],family:['بنغازي','Benghazi','benghazi'],food:['مصراتة','Misrata','misrata'],body:['سبها','Sabha','sabha'],school:['الخمس','Al-Khums','khums'],jobs:['طبرق','Tobruk','tobruk']};
+const CITIES={days:['درنة','Derna','derna'],numbers2:['سوسة','Susa','susa'],clothes:['اجدابيا','Ajdabiya','ajdabiya'],weather:['غات','Ghat','ghat'],abc:['طرابلس','Tripoli','tripoli'],hello:['زوارة','Zuwara','zuwara'],animals:['أكاكوس','Akakus','akakus'],colors:['غدامس','Ghadames','ghadames'],numbers:['صبراتة','Sabratha','sabratha'],family:['بنغازي','Benghazi','benghazi'],food:['مصراتة','Misrata','misrata'],body:['سبها','Sabha','sabha'],school:['الخمس','Al-Khums','khums'],jobs:['طبرق','Tobruk','tobruk']};
 const topicDone=t=>(S.lessons[t.id+t.seq[t.seq.length-1]]||0)>0;
 function tripBar(){const n=TOPICS.filter(topicDone).length,cur=TOPICS.findIndex(t=>!topicDone(t));
- return`<div class="card" style="margin-bottom:12px;padding:10px 12px"><div style="display:flex;justify-content:space-between"><b>🚗 ${tx('رحلتك في ليبيا','Your trip across Libya')}</b><span dir="ltr" style="color:#8a7a99">${n}/${TOPICS.length} 🏙️</span></div>
+ return`<div class="card" style="margin-bottom:12px;padding:10px 12px"><div style="display:flex;justify-content:space-between"><b>🚗 ${tx('رحلتك في ليبيا','Your trip across Libya')}</b><span dir="ltr" style="color:#5f4f73">${n}/${TOPICS.length} 🏙️</span></div>
  <div class="trip" dir="${AR()?'rtl':'ltr'}">${TOPICS.map((t,i)=>{const c=CITIES[t.id]||[t.ar,t.n];return`<div class="tc ${topicDone(t)?'ok':i===cur?'cur':''}"><i>${topicDone(t)?'✅':i===cur?'🚗':'📍'}</i><small>${AR()?c[0]:c[1]}</small></div>`}).join('<b class="tl"></b>')}</div></div>`}
 const CITYFB={derna:'tobruk',susa:'khums',ajdabiya:'desert',ghat:'akakus'};
 function cityBanner(t,i,un){const c=CITIES[t.id]||[t.ar,t.n,null];const bg=c[2]&&ART.bg&&(ART.bg[c[2]]||ART.bg[CITYFB[c[2]]]);
@@ -1718,33 +1944,57 @@ function gSpd(){let sc=0,t=45,tm,target;
 
 /* ================= BACKUP ================= */
 const BKK='shatour-backup-v1';
-function bkMake(){const o=JSON.parse(JSON.stringify(S));delete o.fam;const d=b64e(o);return'SHB1.'+d+'.'+SHA.hmac(BKK,d).slice(0,10)}
-function bkRead(t){const m=(t||'').replace(/\s/g,'').match(/SHB1\.([A-Za-z0-9_-]+)\.([0-9a-f]{10})/);if(!m)return{err:tx('هذا مش كود نسخة احتياطية','This is not a backup code')};
- if(SHA.hmac(BKK,m[1]).slice(0,10)!==m[2])return{err:tx('الكود ناقص أو متغيّر — انسخوه كامل','The code is incomplete or changed — copy all of it')};try{return{o:b64d(m[1])}}catch(e){return{err:tx('الكود خربان','The code is broken')}}}
-function bkText(){return`💾 ${tx('نسخة احتياطية — شطور إنجليزي','Backup — Shatour English')}\n👦 ${S.name} · ${tx('المستوى','Level')} ${lvlOf(S.total)} · ⭐ ${S.total}\n${new Date().toLocaleDateString(AR()?'ar-LY':'en-GB')}\n${tx('خلّوا هذي الرسالة عندكم. باش ترجعوا التقدّم: افتحوا اللعبة ← «عندي نسخة احتياطية» والصقوها.','Keep this message. To restore: open the game → "I have a backup" and paste it.')}\n\n${bkMake()}`}
+/* The backup code carries no device identity, so it restores on any phone. The checksum only catches copy mistakes;
+   it is not a security seal (anyone can make a code), so imported data is always checked by normState. */
+function bkMake(){const o=JSON.parse(JSON.stringify(S));delete o.fam;delete o.pin;o.bk={t:Date.now(),sv:SV};const d=b64e(o);return'SHB1.'+d+'.'+SHA.hmac(BKK,d).slice(0,10)}
+function bkRead(t){if(typeof t!=='string'||t.length>400000)return{err:tx('الكود كبير برشا — هذا مش كود نسخة احتياطية','This is too long to be a backup code')};const m=t.replace(/\s/g,'').match(/SHB1\.([A-Za-z0-9_-]+)\.([0-9a-f]{10})/);if(!m)return{err:tx('هذا مش كود نسخة احتياطية','This is not a backup code')};
+ if(SHA.hmac(BKK,m[1]).slice(0,10)!==m[2])return{err:tx('الكود ناقص أو متغيّر — انسخوه كامل','The code is incomplete or changed — copy all of it')};let o;try{o=b64d(m[1])}catch(e){return{err:tx('الكود خربان','The code is broken')}}
+ if(!isObj(o)||(o.g!=='boy'&&o.g!=='girl')||!isObj(o.look))return{err:tx('الكود ما فيهش تقدّم لعبة','This code has no game progress in it')};
+ const r=normState(o);return{o:r.s,rep:r.rep}}
+function bkText(){return`💾 ${tx('نسخة احتياطية — شطور إنجليزي','Backup — Shatour English')}\n👦 ${kidName()} · ${tx('المستوى','Level')} ${lvlOf(S.total)} · ⭐ ${S.total}\n${new Date().toLocaleDateString(AR()?'ar-LY':'en-GB')}\n${tx('خلّوا هذي الرسالة عندكم. باش ترجعوا التقدّم: افتحوا اللعبة ← «عندي نسخة احتياطية» والصقوها.','Keep this message. To restore: open the game → "I have a backup" and paste it.')}\n\n${bkMake()}`}
 function bkBind(){const W=$('#bkWa');if(!W)return;
  W.onclick=()=>{S.bkAt=Date.now();save();waOpen((S.fam&&S.fam.aph)||'',bkText())};
  $('#bkCp').onclick=async()=>{const ok=await copyTxt(bkText());if(ok){S.bkAt=Date.now();save()}$('#bkCp').textContent=ok?'✅':'❌'};
  $('#bkIn').onclick=()=>bkRestore()}
 function bkRestore(){const d=document.createElement('div');d.className='modal';
- d.innerHTML=`<div class="card"><div style="font-size:50px">♻️</div><h2 style="color:#5a2a82;margin:4px 0">${tx('رجّع من نسخة احتياطية','Restore a backup')}</h2><div style="font-size:15px;color:#8a7a99">${tx('الصقوا رسالة النسخة الاحتياطية (فيها SHB1.)','Paste the backup message (it has SHB1.)')}</div>
+ d.innerHTML=`<div class="card"><div style="font-size:50px">♻️</div><h2 style="color:#5a2a82;margin:4px 0">${tx('رجّع من نسخة احتياطية','Restore a backup')}</h2><div style="font-size:15px;color:#5f4f73">${tx('الصقوا رسالة النسخة الاحتياطية (فيها SHB1.)','Paste the backup message (it has SHB1.)')}</div>
  <textarea class="inp" id="bkT" rows="4" dir="ltr" style="margin-top:8px;font-size:13px"></textarea><div id="bkR" style="min-height:22px;margin:6px 0;font-weight:700"></div>
  <div class="row2"><button class="btn gr" id="bkGo">${tx('رجّع ✅','Restore ✅')}</button><button class="btn gy" id="bkX">${tx('سكّر','Close')}</button></div></div>`;document.body.append(d);
  d.querySelector('#bkX').onclick=()=>d.remove();
- d.querySelector('#bkGo').onclick=()=>{const r=bkRead(d.querySelector('#bkT').value),el=d.querySelector('#bkR');if(r.err){el.style.color='#e04a5a';el.textContent=r.err;return}
-  const o=r.o;el.style.color='#5a2a82';el.innerHTML=`${tx('هذي نسخة','Backup of')} <b>${esc(o.name||'')}</b> · ⭐ ${o.total||0}<br>${tx('التقدّم اللي في هذا التلفون بيتبدّل بيها. متأكدين؟','The progress on this phone will be replaced. Are you sure?')}`;
-  const b=d.querySelector('#bkGo');b.textContent=tx('ايه، رجّع','Yes, restore');b.onclick=()=>{const fam=S.fam;S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);if(fam&&!S.fam)S.fam=fam;S.bkAt=Date.now();save();d.remove();sWin();setTimeout(()=>location.reload(),300)}}}
+ d.querySelector('#bkGo').onclick=()=>{const r=bkRead(d.querySelector('#bkT').value),el=d.querySelector('#bkR');if(r.err){el.style.color='#b3261e';el.textContent=r.err;return}
+  const o=r.o,rep=r.rep||[],bt=o.bk&&o.bk.t?new Date(o.bk.t).toLocaleDateString(AR()?'ar-LY':'en-GB'):tx('مش معروف','unknown');el.style.color='#2b1d3a';
+  el.innerHTML=`<div id="bkPrev" style="background:#f4eeff;border-radius:14px;padding:10px;text-align:start;font-weight:600;font-size:15px">${tx('نسخة','Backup of')} <b>${esc(o.name||'')}</b> · ${tx('تاريخها','made on')} ${bt}<br>⭐ ${o.total||0} · ${tx('المستوى','Level')} ${lvlOf(o.total||0)} · 📚 ${Object.keys(o.lessons||{}).length} ${tx('دروس','lessons')} · 👕 ${Object.keys(o.owned||{}).length} ${tx('حاجات','items')} · 🏅 ${Object.keys(o.badges||{}).length} ${tx('أوسمة','badges')}</div>${rep.length?`<div id="bkRep" style="color:#b3261e;margin-top:6px">⚠️ ${tx('أجزاء خربانة في النسخة وبترجع للبداية','Damaged parts that will be reset')}: ${esc(rep.map(repName).join(AR()?'، ':', '))}</div>`:''}<div style="margin-top:6px;color:#5a2a82">${tx('التقدّم اللي في هذا التلفون بيتبدّل بيها (وبنحتفظو بنسخة منه). متأكدين؟','The progress on this phone will be replaced (a copy of it is kept). Are you sure?')}</div>`;
+  const b=d.querySelector('#bkGo');b.textContent=tx('ايه، رجّع','Yes, restore');b.onclick=()=>{const fam=S.fam,pin=S.pin;try{keepRecovery(localStorage.getItem(SK),'before restoring a backup')}catch(e){}S=o;S.sv=SV;delete S.bk;if(fam&&!S.fam)S.fam=fam;S.pin=pin||'';S.bkAt=Date.now();if(!save()){el.style.color='#b3261e';el.textContent=tx('ما قدرناش نحفظو — ذاكرة التلفون مليانة','Could not save — the phone storage is full');return}d.remove();sWin();setTimeout(()=>location.reload(),300)}}}
+
+/* ================= ESSENTIAL ACCESSIBILITY (Phase 1A.4) =================
+   1) icon-only buttons get a spoken label; 2) on small screens the corner guide steps aside
+   instead of covering a button (it comes back on the next screen where it fits). */
+const ICONLBL={'✖':['سكّر','Close'],'✕':['سكّر','Close'],'×':['سكّر','Close'],'→':['التالي','Next'],'←':['رجوع','Back'],'⬅':['رجوع','Back'],'➡':['التالي','Next'],'⌫':['امسح','Delete'],'↺':['عاود','Start again'],'🔊':['اسمع','Listen'],'🐢':['اسمع بالشوية','Listen slowly'],'⏭️':['فوّت','Skip'],'🎤':['قول الكلمة','Say the word'],'✔':['تأكيد','OK'],'⭐':['النجوم','Stars'],'🏠':['الرئيسية','Home']};
+function a11yFix(){document.querySelectorAll('button:not([aria-label]),a.btn:not([aria-label])').forEach(b=>{const t=(b.innerText||'').trim();
+  if(t&&/[A-Za-z؀-ۿ0-9]/.test(t))return;if(b.dataset&&b.dataset.a){b.setAttribute('aria-label',b.dataset.a);return}const k=Object.keys(ICONLBL).find(x=>t.includes(x))||(b.id==='back'?'←':b.classList.contains('x')?'✖':'');
+  if(k)b.setAttribute('aria-label',tx(ICONLBL[k][0],ICONLBL[k][1]))});
+ document.querySelectorAll('#app img:not([alt])').forEach(i=>i.setAttribute('alt',''))}
+function miniFit(){const m=document.querySelector('.mini');const mb=document.getElementById('mgB');if(!m)return;m.style.visibility='';
+ const r=m.getBoundingClientRect();if(!r.width)return;const hit=[...document.querySelectorAll('#app button,#app .tile,#app .opt,#app input,#app textarea,#app .mi')].some(b=>{if(m.contains(b))return false;const q=b.getBoundingClientRect();return q.width>0&&q.right>r.left+4&&q.left<r.right-4&&q.bottom>r.top+4&&q.top<r.bottom-4});
+ m.style.visibility=hit?'hidden':'';if(mb)mb.style.visibility=hit?'hidden':''}
+let a11yQ=0;const a11yRun=()=>{if(a11yQ)return;a11yQ=requestAnimationFrame(()=>{a11yQ=0;try{a11yFix();miniFit()}catch(e){}})};
+new MutationObserver(a11yRun).observe(document.body,{childList:true,subtree:true});addEventListener('resize',a11yRun);addEventListener('scroll',a11yRun,{passive:true});
 
 /* ================= START ================= */
+/* load the bundled fonts up front so the first screen never shows a stand-in font */
+try{['500','600','700'].forEach(w=>document.fonts.load(w+' 20px Fredoka','a'));['500','700','800'].forEach(w=>document.fonts.load(w+' 20px Tajawal','ب'))}catch(e){}
 loadArt().then(()=>{
 if(famHash()){}else if((!S.g||!S.name||!S.look)&&FR)remote();else
 if(!S.g||!S.name||!S.look)onboard();else{
  // remove items from the other gender if an old save has them on
- const D0=DEFLOOK(S.g);Object.keys(D0).forEach(k=>{const x=ITEM[k+':'+S.look[k]];if(x&&!mine(x))S.look[k]=D0[k]});S.look.g=S.g;
+ const D0=DEFLOOK(S.g);CATS_ALL.forEach(([k])=>{const x=ITEM[k+':'+S.look[k]];if(!x||!mine(x))S.look[k]=D0[k]});if(typeof S.look.skin!=='number')S.look.skin=D0.skin;S.look.g=S.g;
  Object.keys(D0).forEach(k=>{const x=ITEM[k+':'+S.look[k]];if(x&&!hasArt(x))S.look[k]=D0[k]});
- freeOwn();save();if(!S.tut)tutorial(true);else home()}
+ freeOwn();save();if(!S.tut)tutorial(true);else{home();if(S.cur&&S.cur.i>0)setTimeout(()=>{if(!document.querySelector('.modal'))resumeAsk()},700)}}
+ /* ask the browser to keep our storage; nothing depends on it being granted */
+ try{if(S.tut&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 });
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js')}</script>
+<script>/* offline copy: a new version is fetched in full in the background and used from the next launch (sw.js) */
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 </body>
 </html>

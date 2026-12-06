@@ -99,7 +99,7 @@
 .av .skm{position:absolute;width:3%;aspect-ratio:1;margin:-1.5% 0 0 -1.5%;border-radius:50%;border:2px solid #000;display:none;z-index:9;box-sizing:border-box}
 .skdbg .skm{display:block}.av .ms{background:#ff3030}.av .me{background:#ffe100}.av .mw{background:#00e5ff}
 /* thumbs-up: skeletal arm (left of screen) */
-[class*="mv-"] .sk{display:block}[class*="mv-"] .armL>:not(.sk),[class*="mv-"] .armR>:not(.sk){visibility:hidden}
+[class*="mv-"] .sk{display:block}[class*="mv-"] .armL:has(>.sk)>:not(.sk),[class*="mv-"] .armR:has(>.sk)>:not(.sk){visibility:hidden}
 .mv-thumbs .armL{animation:skThU 2s both}.mv-thumbs .armL .skf{animation:skThF 2s both}
 .mv-thumbs .armL .sko{animation:skThO 2s steps(1,end) both}.mv-thumbs .armL .skh-thumb{animation:skThT 2s steps(1,end) both}
 @keyframes skThO{0%{opacity:1}16%{opacity:0}80%{opacity:1}}@keyframes skThT{0%{opacity:0}16%{opacity:1}80%{opacity:0}}

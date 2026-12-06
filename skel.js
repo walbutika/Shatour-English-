@@ -169,7 +169,8 @@ function animDebug(){if(!ADBG.g){ADBG.g=ART[S.g]?S.g:'boy';ADBG.look=Object.assi
 
 /* build skeletal arms only when a move that uses them is played */
 const SK_ALL=true; /* every move uses skeletal arms */
-(function(){const go=()=>{if(typeof playMove!=='function'||playMove.sk)return;const pm=playMove;playMove=function(el,move,L){SKNEED=SK_ALL&&!!move;try{return pm.apply(this,arguments)}finally{SKNEED=false}};playMove.sk=1};
+(function(){const go=()=>{if(typeof avW==='function'&&!avW.sk){const aw=avW;avW=function(L,move){SKNEED=!!move;try{return aw.apply(this,arguments)}finally{SKNEED=false}};avW.sk=1}
+ if(typeof playMove!=='function'||playMove.sk)return;const pm=playMove;playMove=function(el,move,L){SKNEED=SK_ALL&&!!move;try{return pm.apply(this,arguments)}finally{SKNEED=false}};playMove.sk=1};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 
 /* ---------- POSE SOLVER (2-bone IK) ----------

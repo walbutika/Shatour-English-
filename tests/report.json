@@ -1,0 +1,204 @@
+{
+ "when": "2026-12-04 16:32",
+ "browser": "Chromium 158.0.8127.88 headless (Linux)",
+ "results": [
+  {
+   "category": "startup",
+   "test": "Game boots with no JavaScript errors",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "category": "startup",
+   "test": "Startup size and memory (measured)",
+   "status": "PASS",
+   "detail": "index.html 7.4 MB, 284 embedded pictures, JS heap 22 MB, local load 1.3s (local disk, no network)"
+  },
+  {
+   "category": "lessons",
+   "test": "Every lesson can be generated and completed with all-correct answers (59 lessons)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "category": "lessons",
+   "test": "No JavaScript errors while playing every lesson",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "category": "answers",
+   "test": "Wrong answer is counted and the word comes back later in the lesson",
+   "status": "PASS",
+   "detail": "wrong run: mistakes=1, questions=14 vs perfect 13"
+  },
+  {
+   "category": "answers",
+   "test": "Matching: a wrong pair is rejected and counted; a right pair is accepted",
+   "status": "PASS",
+   "detail": "{\"afterBad\": 1, \"done\": true}"
+  },
+  {
+   "category": "answers",
+   "test": "Spelling: a wrong spelling (\"banana\" reversed) is marked wrong and re-asked",
+   "status": "PASS",
+   "detail": "{\"m\": 1, \"requeued\": true}"
+  },
+  {
+   "category": "rewards",
+   "test": "Lesson rewards are paid (first play)",
+   "status": "PASS",
+   "detail": "first play +103 stars"
+  },
+  {
+   "category": "rewards",
+   "test": "Repeating the same finished lesson keeps paying full stars (farming exploit)",
+   "status": "DEFECT",
+   "detail": "stars per play of the same lesson: [103, 63, 43, 43]"
+  },
+  {
+   "category": "rewards",
+   "test": "Level progress bar stays within 0-100%",
+   "status": "PASS",
+   "detail": "total->level,bar%: 0->L1,0%, 59->L1,49%, 60->L1,50%, 100->L1,83%, 119->L1,99%, 120->L2,0%, 300->L2,75%, 359->L2,100%, 360->L3,0%"
+  },
+  {
+   "category": "shop",
+   "test": "Cannot buy without enough stars",
+   "status": "PASS",
+   "detail": "{\"id\": \"tee_white\", \"price\": 40, \"poorAfter\": false, \"owned\": true, \"ptsAfter\": 60, \"spent\": 40, \"worn\": true}"
+  },
+  {
+   "category": "shop",
+   "test": "Buying deducts the exact price, adds the item and wears it",
+   "status": "PASS",
+   "detail": "tee_white price 40: charged 40, stars left 60 (includes a badge bonus)"
+  },
+  {
+   "category": "shop",
+   "test": "Shatoura never sees boys-only items",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "category": "shop",
+   "test": "Level-locked items cannot be bought early",
+   "status": "PASS",
+   "detail": "{\"id\": \"white\", \"lvl\": 5, \"bought\": false}"
+  },
+  {
+   "category": "progression",
+   "test": "Cities unlock in order (first two open; finishing one opens the next)",
+   "status": "PASS",
+   "detail": "{\"a\": [true, true, false, false, false, false, false, false, false, false, false, false, false, false], \"b\": [true, true, true, true, false, false, false, false, false, false, false, false, false, false]}"
+  },
+  {
+   "category": "save",
+   "test": "Progress, stars, owned items and outfit survive a reload",
+   "status": "PASS",
+   "detail": "{\"pts\": 401, \"total\": 1079, \"owned\": true, \"top\": \"libya\", \"les\": 3, \"pts_minus_badges\": 321} (badges earned on reload explain extra stars)"
+  },
+  {
+   "category": "save",
+   "test": "Recovers from invalid saved data: broken JSON",
+   "status": "PASS",
+   "detail": "errors=[] state={'pts': 0, 'ptsType': 'number', 'app': 152, 'nan': False}"
+  },
+  {
+   "category": "save",
+   "test": "Recovers from invalid saved data: wrong types (pts as text, owned null, lessons array)",
+   "status": "PASS",
+   "detail": "errors=[] state={'pts': 0, 'ptsType': 'number', 'app': 152, 'nan': False}"
+  },
+  {
+   "category": "save",
+   "test": "Recovers from invalid saved data: outfit item that no longer exists",
+   "status": "PASS",
+   "detail": "errors=[] state={'pts': 0, 'ptsType': 'number', 'app': 152, 'nan': False}"
+  },
+  {
+   "category": "save",
+   "test": "Backup code round-trips and rejects a damaged code",
+   "status": "PASS",
+   "detail": "{\"round\": true, \"tamperRejected\": true, \"forgedAccepted\": true}"
+  },
+  {
+   "category": "save",
+   "test": "Backup code cannot be forged (the signing key is inside the public game file)",
+   "status": "ACCEPTED RISK",
+   "detail": "a hand-made backup with 999,999 stars was accepted; accepted risk D10a since Phase 1A (stars are cosmetic, no server)"
+  },
+  {
+   "category": "daily",
+   "test": "Daily quests complete and the reward box opens only once per day",
+   "status": "PASS",
+   "detail": "{\"quests\": [\"l1\", \"gm\", \"st60\"], \"done\": true, \"changed\": true, \"secondBoxBlocked\": true}"
+  },
+  {
+   "category": "daily",
+   "test": "Streak: continues, uses a streak saver for one missed day, resets after two",
+   "status": "PASS",
+   "detail": "{\"yesterday\": 5, \"missedOneWithSaver\": [5, 0], \"missedTwo\": 1}"
+  },
+  {
+   "category": "avatar",
+   "test": "Avatar renders with both skeletal arms for every top (39 boy+girl combinations)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "category": "avatar",
+   "test": "Every wearable item renders on both characters without errors",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "category": "avatar",
+   "test": "After every move the character returns to a clean idle pose (no extra hands)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "category": "audio",
+   "test": "Lessons keep working when the phone has no voice engine (and say so)",
+   "status": "PASS",
+   "detail": "{\"err\": \"\", \"progressed\": true, \"msg\": true}"
+  },
+  {
+   "category": "audio",
+   "test": "A crashing voice engine does not crash the game",
+   "status": "PASS",
+   "detail": "{\"err\": \"\"}[]"
+  },
+  {
+   "category": "audio",
+   "test": "Lesson waits for the spoken word to finish before moving on",
+   "status": "PASS",
+   "detail": "moved on after 2795 ms with speech lasting 2500 ms"
+  },
+  {
+   "category": "privacy",
+   "test": "Parent PIN locks after repeated wrong guesses",
+   "status": "PASS",
+   "detail": "locked after 5 wrong tries"
+  },
+  {
+   "category": "privacy",
+   "test": "A child name containing HTML/script is shown as text, never run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "category": "offline",
+   "test": "After one online visit the game opens with no internet",
+   "status": "PASS",
+   "detail": "cached files ok=True, reload offline alive=True, Fredoka font available offline=True"
+  },
+  {
+   "category": "offline",
+   "test": "Offline worker registers on plain http (localhost)",
+   "status": "SKIP",
+   "detail": "game registers it only on https; tested by registering manually"
+  }
+ ]
+}

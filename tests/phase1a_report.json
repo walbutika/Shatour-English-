@@ -1,0 +1,431 @@
+{
+ "when": "2026-12-04 16:37",
+ "browser": "Chromium 158.0.8127.88 headless",
+ "seeds": [
+  11,
+  222,
+  3333
+ ],
+ "results": [
+  {
+   "package": "1A.1",
+   "test": "Existing save \"boy_family_goal\" loads with nothing lost or repaired",
+   "status": "PASS",
+   "detail": "lost=[] repaired=[] format v2->v3"
+  },
+  {
+   "package": "1A.1",
+   "test": "Existing save \"girl_4_lessons_pin_goal\" loads with nothing lost or repaired",
+   "status": "PASS",
+   "detail": "lost=[] repaired=[] format v2->v3"
+  },
+  {
+   "package": "1A.1",
+   "test": "Existing save \"legacy_before_v2\" loads with nothing lost or repaired",
+   "status": "PASS",
+   "detail": "lost=[] repaired=[] format v1->v3 goal 200->100 (v2 rule halves old goals), freeze=1"
+  },
+  {
+   "package": "1A.1",
+   "test": "Existing save \"onboarding_gender_chosen\" loads with nothing lost or repaired",
+   "status": "PASS",
+   "detail": "lost=[] repaired=[] format v2->vNone"
+  },
+  {
+   "package": "1A.1",
+   "test": "Generated broken saves (seed 11, 400 cases): repaired, other fields kept, stars kept, no crash",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "package": "1A.1",
+   "test": "Generated broken saves (seed 222, 400 cases): repaired, other fields kept, stars kept, no crash",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "package": "1A.1",
+   "test": "Generated broken saves (seed 3333, 400 cases): repaired, other fields kept, stars kept, no crash",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "package": "1A.1",
+   "test": "Game opens normally after 12 different broken saves, and keeps an untouched copy of each original",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "package": "1A.1",
+   "test": "Unreadable save (cut off half way): last good copy is used and the broken one is kept",
+   "status": "PASS",
+   "detail": "{'from': 'lastgood', 'rep': [], 'ver': 3} recovery=['unreadable save']"
+  },
+  {
+   "package": "1A.1",
+   "test": "Unreadable save (not JSON at all): last good copy is used and the broken one is kept",
+   "status": "PASS",
+   "detail": "{'from': 'lastgood', 'rep': [], 'ver': 3} recovery=['unreadable save']"
+  },
+  {
+   "package": "1A.1",
+   "test": "Unreadable save (empty text): last good copy is used and the broken one is kept",
+   "status": "PASS",
+   "detail": "{'from': 'lastgood', 'rep': [], 'ver': 3} recovery=['unreadable save']"
+  },
+  {
+   "package": "1A.1",
+   "test": "Storage full: child is warned at once, progress stays in memory",
+   "status": "PASS",
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (04:16 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+  },
+  {
+   "package": "1A.1",
+   "test": "Storage works again: the game saves by itself and the warning goes away",
+   "status": "PASS",
+   "detail": "{\"warn\": false, \"disk\": 954}"
+  },
+  {
+   "package": "1A.1",
+   "test": "Reloaded before storage recovered: the unsaved stars come back in the same tab",
+   "status": "PASS",
+   "detail": "{\"pts\": 1030, \"from\": \"pending\", \"disk\": 954}"
+  },
+  {
+   "package": "1A.1",
+   "test": "Game fully closed before storage recovered: the last saved progress loads intact (only the unsaved part is lost)",
+   "status": "PASS",
+   "detail": "{\"pts\": 974, \"from\": \"main\", \"rep\": []}"
+  },
+  {
+   "package": "1A.1",
+   "test": "Backup made on one phone restores fully on a new phone (no device lock)",
+   "status": "PASS",
+   "detail": "stars 282->282, lessons 4, PIN not carried over: True"
+  },
+  {
+   "package": "1A.1",
+   "test": "Bad or hostile backup codes are refused or repaired; reading one never changes the saved game",
+   "status": "PASS",
+   "detail": "{\"tooLong\": {\"refused\": true, \"rep\": null, \"pts\": null, \"proto\": false, \"lessonsObj\": null}, \"notBackup\": {\"refused\": true, \"rep\": null, \"pts\": null, \"proto\": false, \"lessonsObj\": null}, \"arrayInside\": {\"refused\": true, \"rep\": null, \"pts\": null, \"proto\": false, \"lessonsObj\": null}, \"prototype\": {\"refused\": false, \"rep\": [\"pts\"], \"pts\": 162, \"proto\": false, \"lessonsObj\": true}, \"scriptName\": {\"refused\": false, \"rep\": [], \"pts\": 162, \"proto\": false, \"lessonsObj\": true}, \"wrongTypes\": {\"refused\": false, \"rep\": [\"owned\", \"lessons\", \"st\", \"total\"], \"pts\": 162, \"proto\": false, \"lessonsObj\": true}, \"storageUnchanged\": true}"
+  },
+  {
+   "package": "1A.1",
+   "test": "Restoring keeps a copy of the replaced progress, and a script hidden in the name never runs",
+   "status": "PASS",
+   "detail": "{\"xss\": false, \"rec\": [\"before restoring a backup\"], \"xssAfterHome\": false}"
+  },
+  {
+   "package": "1A.1",
+   "test": "Accepted risk (D10a): a hand-edited backup with extra stars is accepted, because the game has no server; stars are cosmetic",
+   "status": "ACCEPTED RISK",
+   "detail": "documented in the issue register"
+  },
+  {
+   "package": "1A.2",
+   "test": "All 13 adult-only paths stop at the grown-up gate (PIN set)",
+   "status": "PASS",
+   "detail": "{}"
+  },
+  {
+   "package": "1A.2",
+   "test": "After the PIN, the exact message is shown before anything is sent, without the child's name",
+   "status": "PASS",
+   "detail": "preview starts: 'هذا اللي بيتبعث على واتساب\\n🎉 بطلنا الصغير وصل للهدف الأسبوعي في شطور إنجليزي!\\n⭐ '; sent to https://wa.me/218912345678?text=%F0%9F%8"
+  },
+  {
+   "package": "1A.2",
+   "test": "Name is left out of share cards and reports by default, and only included when a parent turns it on",
+   "status": "PASS",
+   "detail": "card name off/on: {'off': False, 'on': True}; report off/on: [False, True]"
+  },
+  {
+   "package": "1A.2",
+   "test": "Share card: preview first, the share menu opens only on \"Share\"",
+   "status": "PASS",
+   "detail": "before=0 after=1"
+  },
+  {
+   "package": "1A.2",
+   "test": "Tapping a locked button 6 times quickly opens one gate, not six",
+   "status": "PASS",
+   "detail": "gates open: 1"
+  },
+  {
+   "package": "1A.3",
+   "test": "Fonts load from the game itself with the internet blocked",
+   "status": "PASS",
+   "detail": "{\"700 20px Tajawal\": true, \"800 20px Tajawal\": true, \"500 20px Tajawal\": true, \"600 20px Fredoka\": true}"
+  },
+  {
+   "package": "1A.3",
+   "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
+   "status": "PASS",
+   "detail": "14 requests, all to the game itself; outside hosts: []"
+  },
+  {
+   "package": "1A.3",
+   "test": "Speaking practice never starts speech recognition or the microphone; the child repeats and confirms",
+   "status": "PASS",
+   "detail": "speaking questions met: 6, completed by listen-and-repeat: 6, microphone/recognition calls: 0"
+  },
+  {
+   "package": "1A.3",
+   "test": "Privacy policy (Arabic and English) matches what the game actually does",
+   "status": "PASS",
+   "detail": "{\"contact email (twice: Arabic and English)\": true, \"no placeholder left\": true, \"says the microphone is not used\": true, \"names WhatsApp and the share menu\": true, \"mentions GitHub Pages for the web version\": true, \"no Google Fonts left in any file\": true}"
+  },
+  {
+   "package": "1A.3",
+   "test": "Font licence notices are shipped with the fonts",
+   "status": "PASS",
+   "detail": "fonts/OFL-Fredoka.txt, fonts/OFL-Tajawal.txt, fonts/README.md"
+  },
+  {
+   "package": "1A.4",
+   "test": "Level bar at every level boundary 1-30 (150 points): never over 100%, never full before the level is reached",
+   "status": "PASS",
+   "detail": "over 100%: 0, premature 100%: 0, wrong start: []; on screen at 359 stars: 99% (was 249%)"
+  },
+  {
+   "package": "1A.4",
+   "test": "Level numbers are unchanged for every star total (0-60,000 checked)",
+   "status": "PASS",
+   "detail": "lvlOf formula untouched; only the bar was corrected"
+  },
+  {
+   "package": "1A.4",
+   "test": "Pinch-zoom is allowed",
+   "status": "PASS",
+   "detail": "width=device-width,initial-scale=1,viewport-fit=cover"
+  },
+  {
+   "package": "1A.4",
+   "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 0 after",
+   "status": "PASS",
+   "detail": "remaining: {}; on pictures or gradients (need a person to judge): 50 text items"
+  },
+  {
+   "package": "1A.4",
+   "test": "Buttons without a spoken label: 11 before, 0 after",
+   "status": "PASS",
+   "detail": "{}"
+  },
+  {
+   "package": "1A.4",
+   "test": "Tap targets smaller than 44 px: 35 before, 0 after ",
+   "status": "PASS",
+   "detail": "{}"
+  },
+  {
+   "package": "1A.4",
+   "test": "Corner guide never covers a button (320, 360, 390 px); it steps aside only where it would",
+   "status": "PASS",
+   "detail": "{\"letter lesson@320\": \"stepped aside\", \"word quiz@320\": \"shown\", \"spelling@320\": \"stepped aside\", \"letter lesson@360\": \"stepped aside\", \"word quiz@360\": \"shown\", \"spelling@360\": \"stepped aside\", \"letter lesson@390\": \"shown\", \"word quiz@390\": \"shown\", \"spelling@390\": \"shown\"}"
+  },
+  {
+   "package": "1A.5",
+   "test": "Game closed after each of the 12 steps in turn: the lesson continues and ends with exactly the same stars as without closing",
+   "status": "PASS",
+   "detail": "uninterrupted: {'total': 103, 'pts': 103, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
+  },
+  {
+   "package": "1A.5",
+   "test": "Closed right after answering: continues at the next question, the answer's stars counted once",
+   "status": "PASS",
+   "detail": "before answer {'i': 4, 'earned': 2}, after answer {'i': 4, 'earned': 4}, after reopening {'i': 5, 'earned': 4}"
+  },
+  {
+   "package": "1A.5",
+   "test": "Wrong answers, then closed: mistakes and the questions to try again are kept",
+   "status": "PASS",
+   "detail": "before {'n': 19, 'mistakes': 6, 'retries': 6, 'i': 12} after {'n': 19, 'mistakes': 6, 'retries': 6, 'i': 12}"
+  },
+  {
+   "package": "1A.5",
+   "test": "An unfinished lesson is still offered 40 days later, and \"Later\" keeps it",
+   "status": "PASS",
+   "detail": "offered=True kept after Later=True"
+  },
+  {
+   "package": "1A.5",
+   "test": "An old copy of a lesson that was already finished cannot pay its stars again",
+   "status": "PASS",
+   "detail": "total after finishing 66; after replaying the old copy 66 (offered again: True)"
+  },
+  {
+   "package": "1A.5",
+   "test": "Tapping \"Continue\" 5 times starts the lesson once",
+   "status": "PASS",
+   "detail": "{\"modals\": 0, \"i\": 4}"
+  },
+  {
+   "package": "1A.5",
+   "test": "sw.js version matches the game files (a forgotten version change fails the tests)",
+   "status": "PASS",
+   "detail": "sw.js up to date"
+  },
+  {
+   "package": "1A.5",
+   "test": "Interrupted update (a file failed to download): the game keeps running the old complete version",
+   "status": "PASS",
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-49d3e2c3f8c9']"
+  },
+  {
+   "package": "1A.5",
+   "test": "Update: page and helper files always come from the same version; the new one takes over on the next launch",
+   "status": "PASS",
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '3', 'helper': '3'}, {'page': '3', 'helper': '3'}]"
+  },
+  {
+   "package": "1A.5",
+   "test": "Files changed without rebuilding sw.js: still no mixture (and test above catches the mistake)",
+   "status": "PASS",
+   "detail": "seen {'page': '3', 'helper': '3'}"
+  },
+  {
+   "package": "1A.5",
+   "test": "Web version: after one online visit the game opens and runs with no internet, fonts included",
+   "status": "PASS",
+   "detail": "{\"app\": 152, \"font\": true, \"pics\": 284}"
+  },
+  {
+   "package": "1A.5",
+   "test": "Store app: first launch in airplane mode, never online since install",
+   "status": "NOT YET TESTABLE",
+   "detail": "mandatory release test; needs the installed Android/iOS package (Phase 1B packaging evaluation, Phase 6 release)"
+  },
+  {
+   "package": "1A.6",
+   "test": "All 59 lessons play to the end (seed 11, speaking practice on)",
+   "status": "PASS",
+   "detail": "question types seen: {\"aL\": 26, \"aS\": 32, \"aP\": 10, \"aF\": 30, \"match\": 57, \"mpI\": 2, \"mp\": 10, \"learn\": 104, \"say\": 52, \"pic\": 68, \"word\": 77, \"listen\": 90, \"cI\": 6, \"cv\": 12, \"sb\": 51, \"spell\": 96, \"sI\": 24, \"sl\": 36, \"sr\": 24}; problems: []; page errors: []"
+  },
+  {
+   "package": "1A.6",
+   "test": "All 59 lessons play to the end (seed 222, speaking practice on)",
+   "status": "PASS",
+   "detail": "question types seen: {\"aL\": 26, \"aS\": 32, \"aP\": 10, \"aF\": 30, \"match\": 57, \"mpI\": 2, \"mp\": 10, \"learn\": 104, \"pic\": 68, \"say\": 52, \"word\": 77, \"listen\": 90, \"cI\": 6, \"cv\": 12, \"sb\": 51, \"spell\": 96, \"sI\": 24, \"sl\": 36, \"sr\": 24}; problems: []; page errors: []"
+  },
+  {
+   "package": "1A.6",
+   "test": "All 59 lessons play to the end (seed 3333, speaking practice on)",
+   "status": "PASS",
+   "detail": "question types seen: {\"aL\": 26, \"aS\": 32, \"aP\": 10, \"aF\": 30, \"match\": 57, \"mpI\": 2, \"mp\": 10, \"learn\": 104, \"pic\": 68, \"say\": 52, \"word\": 77, \"listen\": 90, \"cI\": 6, \"cv\": 12, \"sb\": 51, \"spell\": 96, \"sI\": 24, \"sl\": 36, \"sr\": 24}; problems: []; page errors: []"
+  },
+  {
+   "package": "1A.6",
+   "test": "E3 follow-up at 320 px: off-screen items explained (sideways-scrolling rows or clipped decoration) vs real overflow",
+   "status": "PASS",
+   "detail": "{\"map\": {\"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"shop\": {\"inScrollRow\": 12, \"clipped\": 224, \"real\": []}} — screenshots tests/evidence/e3_*_320.png for a person to confirm"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
+   "status": "PASS",
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (04:27 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 4\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+  },
+  {
+   "package": "1A-fix",
+   "test": "While locked there is no \"Forgot PIN\" and no keypad, and reopening the gate stays locked",
+   "status": "PASS",
+   "detail": "{'lock': True, 'forgot': False, 'keys': 0} {'lock': True, 'forgot': False}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Wrong answers in \"Forgot PIN\" count towards the lock-out; the lock survives a restart and the PIN is unchanged",
+   "status": "PASS",
+   "detail": "{'lock': True, 'left': 60} after restart {'lock': True, 'pin': '4821'}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Lock-out holds when the phone storage is failing (kept for the session as well)",
+   "status": "PASS",
+   "detail": "{\"lock\": true, \"storedInMainStorage\": false} — limit: with all storage failing AND the game fully closed, the lock count restarts"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Every first-time route (7) asks the adult question; the parents routes then require a PIN",
+   "status": "PASS",
+   "detail": "{\"parents button\": \"adult question -> must choose a PIN\", \"tutorial goal button\": \"adult question -> must choose a PIN\", \"direct call to parents page\": \"adult question -> must choose a PIN\", \"home share card\": \"adult question -> continues\", \"send report\": \"adult question -> continues\", \"new phone: I am a parent\": \"adult question -> continues\", \"emergency backup\": \"adult question -> continues\"}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Level bar as drawn on screen, 150 boundary points: never full or over 100% before the next level",
+   "status": "PASS",
+   "detail": "at 359 stars the bar is 99% (المستوى 2: 239 من 240 نجمة); problems: []"
+  },
+  {
+   "package": "1A-fix",
+   "test": "At 320 px every screen was really reached (parents through the gate), and no item spills off-screen except inside sideways-scrolling rows or clipped pictures",
+   "status": "PASS",
+   "detail": "{\"home\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"map\": {\"reached\": true, \"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"lesson\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"shop\": {\"reached\": true, \"inScrollRow\": 12, \"clipped\": 224, \"real\": []}, \"parents\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"finished\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Pronunciation is reported separately from the game working offline: the parents page shows whether this phone has an offline English voice, and an on-device voice is chosen first",
+   "status": "PASS",
+   "detail": "{\"offline\": {\"status\": \"offline\", \"line\": \"🔊 النطق: صوت إنجليزي في التلفون يخدم بدون نت ✅\", \"chosen\": \"Local EN\"}, \"online\": {\"status\": \"online\", \"line\": \"🔊 النطق: الصوت الإنجليزي في هذا التلفون يحتاج نت ⚠️\", \"chosen\": \"Net EN\"}, \"noEnglish\": {\"status\": \"noEnglish\", \"line\": \"🔊 النطق: ما فيش صوت إنجليزي في هذا التلفون ❌ (نزّلوه من إعدادات التلفون: تحويل النص إلى كلام)\", \"chosen\": null}}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Real English audio in airplane mode",
+   "status": "NOT YET TESTABLE",
+   "detail": "this headless browser has 0 speech voices ([]), so no sound can be produced here; must be heard on real phones (device script), and bundled recorded audio is a release requirement"
+  },
+  {
+   "package": "1A-fix",
+   "test": "Before restoring, the backup is previewed in full, with its damaged parts listed; nothing changes until \"Yes, restore\"",
+   "status": "PASS",
+   "detail": "{\"prev\": \"نسخة Mona · تاريخها 1‏/12‏/2026\\n⭐ 900 · المستوى 4 · 📚 0 دروس · 👕 0 حاجات · 🏅 0 أوسمة\", \"rep\": \"⚠️ أجزاء خربانة في النسخة وبترجع للبداية: الحاجات المشرية، الدروس\", \"total\": 50}"
+  },
+  {
+   "package": "1A-fix",
+   "test": "R2: the game asks the browser to protect its storage and tells the parent the answer; backups remain the safety net",
+   "status": "PASS",
+   "detail": "{\"asked\": 1, \"line\": \"💾 حماية التخزين: المتصفح ما وافقش — اعملوا نسخة احتياطية بشكل دوري\"}"
+  },
+  {
+   "package": "1A.2",
+   "test": "5 wrong PINs lock the gate for 1 minute; the lock survives closing the game; the next wrong try locks for 2 minutes",
+   "status": "PASS",
+   "detail": "{'locked': True, 'keys': 0, 'left': 60} after reload {'locked': True, 'left': 58} next {'locked': True, 'left': 120}"
+  },
+  {
+   "package": "1A.2",
+   "test": "First visit with no PIN: an adult question, then a PIN must be chosen before the parents page opens",
+   "status": "PASS",
+   "detail": "question: 'سؤال للكبار: قدّاش ثمنطاش ضرب تسعة؟'; {'pin': '1357', 'dash': True}"
+  },
+  {
+   "package": "1A.2",
+   "test": "Leaving the parents page locks it again; 2 minutes idle closes it",
+   "status": "PASS",
+   "detail": "after home: {'gate': True, 'dash': False}; after idle: {'dash': False, 'open': False}"
+  },
+  {
+   "package": "1A.2",
+   "test": "Forgot PIN: two adult questions, a new PIN, progress untouched",
+   "status": "PASS",
+   "detail": "{\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true}"
+  },
+  {
+   "package": "1A.2/N6",
+   "test": "Family messages are checked: only well-formed, unused messages carrying this family's check code change anything (the check code proves the sender had the family invite, not who they are)",
+   "status": "PASS",
+   "detail": "{\"goodGoal\": {\"parsed\": true, \"ok\": true}, \"numberIsScript\": {\"parsed\": false, \"ok\": null}, \"textHasTags\": {\"parsed\": false, \"ok\": null}, \"unknownType\": {\"parsed\": false, \"ok\": null}, \"protoKey\": {\"parsed\": false, \"ok\": null}, \"huge\": {\"parsed\": false, \"ok\": null}, \"notJson\": {\"parsed\": false, \"ok\": null}, \"deep\": {\"parsed\": false, \"ok\": null}, \"wrongFamily\": {\"parsed\": true, \"ok\": false}, \"replay\": {\"parsed\": true, \"ok\": false}, \"goals\": [\"gx\"], \"xss\": false}"
+  },
+  {
+   "package": "1A.2/N6",
+   "test": "A family link never applies by itself; removing a person or changing the report number needs the parent gate",
+   "status": "PASS",
+   "detail": "opened: {'gate': False, 'removed': False}; tapped Open: {'gate': True, 'removed': False}; after PIN: {'removed': True}; number change: {'gate': True, 'aph': '0912345678'}"
+  },
+  {
+   "package": "1A.2/N6",
+   "test": "Opening a family link shows it for confirmation; nothing changes until someone taps Open",
+   "status": "PASS",
+   "detail": "{\"inbox\": true, \"applied\": false, \"hash\": \"\"}"
+  }
+ ]
+}
