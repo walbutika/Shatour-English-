@@ -1,0 +1,18 @@
+{
+ "when": "2026-12-06 23:39",
+ "browser": "Chromium 158.0.8127.88 headless",
+ "results": [
+  {
+   "package": "UI-1",
+   "test": "Maths question: typing and deleting digits changes only the answer; window, question and keypad stay the same elements and the opening animation does not replay",
+   "status": "FAIL",
+   "detail": "question '14 × 5 = \\xa0'; answer shown '13'; same elements {'card': False, 'pad': False, 'key': False, 'title': False}; animation starts 1->4"
+  },
+  {
+   "package": "ui1",
+   "test": "harness error",
+   "status": "ERROR",
+   "detail": "Page.evaluate: TypeError: Cannot read properties of null (reading 'innerText')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:41)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  }
+ ]
+}

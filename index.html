@@ -1511,6 +1511,11 @@ setInterval(()=>{if(GATE_UNTIL&&!gateOpen()){GATE_UNTIL=0;if(document.getElement
 const WHY={parents:['صفحة الوالدين','Parents page'],share:['مشاركة كرت الطفل','Sharing your child\'s card'],whatsapp:['إرسال رسالة على واتساب','Sending a WhatsApp message'],link:['فتح رابط برّا اللعبة','Opening a link outside the game'],family:['إعدادات العيلة','Family settings'],pin:['تغيير الرقم السري','Changing the PIN'],backup:['نسخة احتياطية للتقدّم','Backing up progress']};
 const padHTML=()=>`<div class="pad3" dir="ltr">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" aria-label="${k==='⌫'?tx('امسح','Delete'):k}">${k}</button>`).join('')}</div>`;
 const dotsHTML=n=>`<div class="pin">${[0,1,2,3].map(i=>`<i class="${n>i?'f':''}"></i>`).join('')}</div>`;
+/* UI-1 (6 Dec 2026): typing a digit changes only the dots, the answer or the message; the window, its keypad and
+   the question stay the same elements. A window that must show a different step is redrawn without replaying its
+   opening animation, which only plays once, when the window first appears. */
+const padDots=(d,n)=>d.querySelectorAll('.pin i').forEach((e,i)=>e.classList.toggle('f',n>i));
+const noPop=d=>{const c=d.querySelector('.card');if(c&&d._mounted)c.style.animation='none';d._mounted=1};
 const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 /* parentGate(why, onPass): runs onPass only after an adult passes. */
 function parentGate(why,onPass){if(gateOpen()){GATE_ACT=Date.now();return onPass()}
@@ -1531,17 +1536,18 @@ function parentGate(why,onPass){if(gateOpen()){GATE_ACT=Date.now();return onPass
    <button class="btn gy" id="gForgot" style="margin-top:8px;font-size:15px">${rl>=0?tx('طلب رقم جديد','New PIN request'):tx('نسيت الرقم السري','Forgot PIN')}</button>`;
   d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔒</div><h2 style="margin:2px 0;color:#5a2a82">${tx('للكبار فقط','Grown-ups only')}</h2>
   <div style="font-size:15px;color:#5f4f73">${tx(w[0],w[1])}</div>${body}<button class="btn gy" id="gX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
-  d.querySelector('#gX').onclick=close;
+  noPop(d);d.querySelector('#gX').onclick=close;
   if(lock){setTimeout(()=>{if(d.isConnected)draw()},1000);return}
   const on=(id,f)=>{const e=d.querySelector('#'+id);if(e)e.onclick=f};
   on('gForgot',()=>{view='forgot';draw()});on('gBackPin',()=>{view='pin';draw()});
   on('gRq',()=>{const o=gGet();o.rr=Date.now();gPut(o);draw()});
   on('gNew',()=>{if(gResetLeft()!==0)return draw();close();pinSetup(()=>onPass(),'pin',true)});
   if(view==='forgot'&&rl>0)setTimeout(()=>{if(d.isConnected&&view==='forgot')draw()},15000);
+  const paint=()=>{padDots(d,entry.length);const m=d.querySelector('#gMsg');if(m)m.textContent=msg};
   d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(gLockLeft()){entry='';return draw()}
-   if(k==='⌫'){entry=entry.slice(0,-1);return draw()}
-   if(entry.length<4)entry+=k;if(entry.length<4)return draw();
-   if(entry===S.pin){close();gPass();return onPass()}gFail();entry='';msg=tx('الرقم غلط','Wrong PIN');draw()})};
+   if(k==='⌫'){entry=entry.slice(0,-1);return paint()}
+   if(entry.length<4)entry+=k;if(entry.length<4)return paint();
+   if(entry===S.pin){close();gPass();return onPass()}gFail();entry='';msg=tx('الرقم غلط','Wrong PIN');if(gLockLeft())return draw();paint()})};
  document.body.append(d);draw()}
 /* choose a PIN. Creating the first PIN, or a new one after a finished reset request, starts with ONE easy grown-up
    maths question (e.g. 12 × 3) so a young child cannot set the PIN alone (owner decision, 6 Dec 2026). Changing an
@@ -1555,18 +1561,23 @@ function pinSetup(done,why,reset){if(reset&&gResetLeft()!==0)reset=false;if(S.pi
  const drawQ=()=>{const lock=gLockLeft();d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔒</div><h2 style="margin:2px 0;color:#5a2a82">${tx('للكبار فقط','Grown-ups only')}</h2>
   <div style="font-size:15px;color:#5f4f73;line-height:1.6">${tx('قبل ما تختاروا الرقم السري، جاوبوا على السؤال هذا:','Before choosing the PIN, answer this:')}</div>
   ${lock?`<div id="gLock" role="status" style="margin:14px 0;font-size:18px;font-weight:700;color:#b3261e">${tx(`استنّوا ${Math.ceil(lock/1000)} ثانية`,`Wait ${Math.ceil(lock/1000)} seconds`)}</div>`:`<div id="gMq" dir="ltr" style="font-size:30px;font-weight:700;margin:10px 0">${mq.a} × ${mq.b} = <span id="gMa" style="display:inline-block;min-width:2.2em;border-bottom:3px solid #5a2a82">${ma||'&nbsp;'}</span></div>
-  <div role="alert" style="color:#b3261e;min-height:22px">${msg}</div>${padHTML()}<button class="btn gr" id="gMok" style="margin-top:8px">${tx('تمام','OK')}</button>`}
+  <div id="gMm" role="alert" style="color:#b3261e;min-height:22px">${msg}</div>${padHTML()}<button class="btn gr" id="gMok" style="margin-top:8px">${tx('تمام','OK')}</button>`}
   <button class="btn gy" id="psX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
-  d.querySelector('#psX').onclick=()=>d.remove();if(lock){setTimeout(()=>{if(d.isConnected&&mq)drawQ()},1000);return}
-  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(k==='⌫')ma=ma.slice(0,-1);else if(ma.length<3)ma+=k;drawQ()});
-  d.querySelector('#gMok').onclick=()=>{sTap();if(+ma===mq.ans&&ma!==''){mq=null;msg='';return draw()}gFail();ma='';mq=gMath();msg=tx('مش صحيحة، جرّبوا هذي','Not right, try this one');drawQ()}};
- const draw=()=>{if(mq)return drawQ();d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔑</div><h2 style="margin:2px 0;color:#5a2a82">${first?tx('عاودوا نفس الأرقام','Type the same 4 numbers again'):first0&&!reset?tx('للكبار: اختاروا رقم سري','Grown-ups: choose a PIN'):tx('اختاروا رقم سري جديد','Choose a new PIN')}</h2>
-  <div id="psInfo" style="font-size:15px;color:#5f4f73;line-height:1.6;margin:4px 0">${first?'':tx('اختاروا 4 أرقام تتفكّروها وما يعرفهاش الطفل. الرقم هذا يحمي صفحة الوالدين والمشاركة والواتساب والفيسبوك. تقدروا تغيّروه بعدين من صفحة الوالدين.','Choose 4 numbers you will remember and your child doesn\'t know. This PIN protects the parents page, sharing, WhatsApp and Facebook. You can change it later on the parents page.')}${w&&first0&&!first?'<br><b>'+tx('بعدها نكمّلو: ','Then we continue: ')+tx(w[0],w[1])+'</b>':''}</div>
-  ${dotsHTML(entry.length)}<div role="alert" style="color:#b3261e;min-height:22px">${msg}</div>${padHTML()}
+  noPop(d);d.querySelector('#psX').onclick=()=>d.remove();if(lock){setTimeout(()=>{if(d.isConnected&&mq)drawQ()},1000);return}
+  const paintQ=()=>{const a=d.querySelector('#gMa');if(a)a.innerHTML=ma?esc(ma):'&nbsp;';const m=d.querySelector('#gMm');if(m)m.textContent=msg;
+   const q=d.querySelector('#gMq');if(q&&q.firstChild)q.firstChild.textContent=`${mq.a} × ${mq.b} = `};
+  d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(k==='⌫')ma=ma.slice(0,-1);else if(ma.length<3)ma+=k;paintQ()});
+  d.querySelector('#gMok').onclick=()=>{sTap();if(+ma===mq.ans&&ma!==''){mq=null;msg='';return draw()}gFail();ma='';mq=gMath();msg=tx('مش صحيحة، جرّبوا هذي','Not right, try this one');if(gLockLeft())return drawQ();paintQ()}};
+ const title=()=>first?tx('عاودوا نفس الأرقام','Type the same 4 numbers again'):first0&&!reset?tx('للكبار: اختاروا رقم سري','Grown-ups: choose a PIN'):tx('اختاروا رقم سري جديد','Choose a new PIN');
+ const info=()=>`${first?'':tx('اختاروا 4 أرقام تتفكّروها وما يعرفهاش الطفل. الرقم هذا يحمي صفحة الوالدين والمشاركة والواتساب والفيسبوك. تقدروا تغيّروه بعدين من صفحة الوالدين.','Choose 4 numbers you will remember and your child doesn\'t know. This PIN protects the parents page, sharing, WhatsApp and Facebook. You can change it later on the parents page.')}${w&&first0&&!first?'<br><b>'+tx('بعدها نكمّلو: ','Then we continue: ')+tx(w[0],w[1])+'</b>':''}`;
+ const draw=()=>{if(mq)return drawQ();d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔑</div><h2 style="margin:2px 0;color:#5a2a82">${title()}</h2>
+  <div id="psInfo" style="font-size:15px;color:#5f4f73;line-height:1.6;margin:4px 0">${info()}</div>
+  ${dotsHTML(entry.length)}<div id="psMsg" role="alert" style="color:#b3261e;min-height:22px">${msg}</div>${padHTML()}
   <button class="btn gy" id="psX" style="margin-top:8px">${tx('رجوع','Back')}</button></div>`;
-  d.querySelector('#psX').onclick=()=>d.remove();
+  noPop(d);d.querySelector('#psX').onclick=()=>d.remove();
+  const paint=()=>{padDots(d,entry.length);d.querySelector('#psMsg').textContent=msg;const h=d.querySelector('h2'),t=title(),f=d.querySelector('#psInfo'),fi=info();if(h.textContent!==t)h.textContent=t;if(f.innerHTML!==fi)f.innerHTML=fi};
   d.querySelectorAll('.pad3 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sTap();msg='';if(k==='⌫')entry=entry.slice(0,-1);else if(entry.length<4)entry+=k;
-   if(entry.length===4){if(!first){first=entry;entry=''}else if(entry===first){S.pin=entry;save();d.remove();gPass();return done&&done()}else{first='';entry='';msg=tx('الرقمين مش زي بعض، عاودوا','The PINs did not match, try again')}}draw()})};
+   if(entry.length===4){if(!first){first=entry;entry=''}else if(entry===first){S.pin=entry;save();d.remove();gPass();return done&&done()}else{first='';entry='';msg=tx('الرقمين مش زي بعض، عاودوا','The PINs did not match, try again')}}paint()})};
  document.body.append(d);draw()}
 /* every link that leaves the game goes through here */
 function openExternal(url){if(!EXT_OK.test(url))return false;if(!gateOpen())return parentGate('link',()=>openExternal(url));
