@@ -1,7 +1,9 @@
 # Native save storage and APK updates (confirmed 6 Dec 2026)
 
 The child's progress survives closing the app, restarting the phone and installing a new test APK over the old one.
-This was tested by installing a copy of the exact code of the APK now on the owner's S25 (b52d1bc), playing,
+**Note (6 Dec):** b52d1bc itself cannot be updated in place: it was signed with a one-off key (see SIGNING.md). On the S25 the move is the backup code (tested in `1B-update`, below). From the milestone APK on, updates install in place.
+
+The storage update was tested by running a copy of the exact code of b52d1bc, playing,
 then opening the current code on the same storage (test `1B-update`). The phone test (B8) is still to be done.
 
 ## What is saved, and where
@@ -35,7 +37,7 @@ copy because Android may clear it; Preferences is the app's own data and is kept
 | Item | Value | Must not change |
 |---|---|---|
 | Package id | `ly.jawna.shatour.dev` | Yes — a new id is a different app with empty storage |
-| Signing certificate | Development key from the owner's secret phrase; SHA-256 `2D:45:F7:21:CA:A9:AA:37:C5:54:79:A2:08:25:78:40:99:23:2D:7C:AC:D9:95:A5:F8:6C:17:74:69:56:A2:93` | Yes — Android refuses an update signed differently |
+| Signing certificate | Development key from the owner's secret phrase; SHA-256 `2D:45:F7:21:CA:A9:AA:37:C5:54:79:A2:08:25:78:40:99:23:2D:7C:AC:D9:95:A5:F8:6C:17:74:69:56:A2:93` | Yes — Android refuses an update signed differently. (b52d1bc used a one-off key by mistake; the milestone APK is the first with this certificate, checked in the APK itself) |
 | versionCode | 1000 + GitHub run number (b52d1bc = 1017) | Must only go up |
 | Web view origin | Capacitor default (`https://localhost`) | Yes — the web view storage belongs to the origin |
 
@@ -43,5 +45,6 @@ copy because Android may clear it; Preferences is the app's own data and is kept
 
 `1B-update` (new): install over b52d1bc keeps every saved field (stars 697, 197 total, 3 lessons done, 1 lesson
 half done and offered for resume, 21 items owned and the outfit worn, 4 badges, PIN, English, family goal, 2 wrong
-PIN tries) — also when Android cleared the web view storage. `1B-native`: copies to Preferences, ordered writes,
+PIN tries) — also when Android cleared the web view storage — and moving from b52d1bc by backup code into a fresh
+install keeps the same fields except the PIN and family numbers, which the code leaves out by design. `1B-native`: copies to Preferences, ordered writes,
 web view wiped, newer web view copy wins, failed writes, older save format, PIN lock-out kept.

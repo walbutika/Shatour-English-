@@ -31,18 +31,19 @@ Open the test link in the phone's own browser (Chrome on Android, Safari on iPho
 | A14 | Turn on "Reduce motion" and open the game. | Known open issue (Phase 3). Just note how it looks. |
 | A15 | Play for 20 minutes without closing the app: lessons, shop, games. | No reload, crash or slowdown. If the phone gets hot or slow, note the minute. |
 
-## Part C — milestone APK, installed OVER b52d1bc (Samsung Galaxy S25 Ultra) — about 40 minutes
+## Part C — milestone APK on the Samsung Galaxy S25 Ultra — about 40 minutes
 
 Already passed on 6 Dec with b52d1bc: B1 airplane-mode first launch, B2 offline sound, B2b optional PIN step, B4 resume.
-This test is about the update and everything not yet tried on the phone. Do not uninstall the old app.
+**b52d1bc cannot be updated in place** (it was signed with a one-off key by mistake; fixed). Move its progress once
+with the backup code. From this APK on, every new test APK installs over the previous one.
 
 | # | Do this | Expected |
 |---|---|---|
-| C0 | **Before updating:** open the game, take a screenshot of the home screen and of the parents page (stars, level, outfit, lessons). | — |
-| C1 | **Update:** download the new APK and install it **over** the old one (do not uninstall). Open it. | Same stars, level, finished lessons, outfit, badges and language as the screenshots. Parents page (bottom) shows the new version. |
+| C0 | **In the old app:** take screenshots of home and the parents page (stars, level, outfit, lessons). Parents page → 💾 Backup → 📋 copy (or send to yourself on WhatsApp). Paste it somewhere safe, e.g. a note. | You have a message starting `SHB1.` |
+| C1 | Uninstall the old Shatour Dev. Install the new APK and open it. On the first screen tap "♻️ I have a backup", paste, confirm. | Same stars, level, finished lessons, outfit, badges and language as the screenshots. No PIN yet (set a new one in the parents page). Parents page (bottom) shows the new version. |
 | C2 | Start a lesson, answer 2 questions, swipe the app away, reopen. | It offers to continue at the same question. |
 | C3 | Turn **airplane mode on** for the rest of the test. Play a letter lesson and a sentence lesson; tap 🔊 several times quickly, then 🐢. | Sound every time, from the game's own voice; fast taps do not overlap; 🐢 is slower. |
-| C4 | Open the parents page with your PIN. | Your old PIN works; no maths question (maths is only for creating or resetting a PIN). |
+| C4 | Parents page → set a PIN (one easy maths question first). Close it and open the parents page again with the PIN. | Maths only when creating the PIN; afterwards the PIN alone opens it. |
 | C5 | (Optional, takes 30 minutes) Parents page → "Forgot PIN" → "I need a new PIN"; come back after 30 minutes → "Choose a new PIN". | One easy maths question (e.g. 12 × 3), then choose the new PIN twice. Progress unchanged. |
 | C6 | Turn airplane mode **off**. Share card from home; then parents page → send the report on WhatsApp. | PIN first, preview, then Samsung's share sheet / WhatsApp opens with the text. (Checks that links and sharing work now that the app has no internet permission.) |
 | C7 | Android **Back**: with a window open, inside a lesson, then on home. | Closes the window, leaves the lesson, then sends the app to the background. |
@@ -50,7 +51,9 @@ This test is about the update and everything not yet tried on the phone. Do not 
 | C9 | Cold start: swipe the app away and open it, 5 times. Write down the seconds. | About 1–2 s each. |
 | C10 | Play for 20 minutes in airplane mode: lessons, shop, closet, games. | No crash, reload or slowdown. Note the minute if the phone gets hot. |
 
-Send the results as a short list (C1 … C10: OK / problem + what you saw), with screenshots of any problem.
+| C11 | **Later, with the next test APK:** install it over this one without uninstalling. | It installs as an update; everything is still there, PIN included. |
+
+Send the results as a short list (C1 … C11: OK / problem + what you saw), with screenshots of any problem.
 
 ## Part B — native Android app on the Samsung Galaxy S25 Ultra (development build, Phase 1B)
 

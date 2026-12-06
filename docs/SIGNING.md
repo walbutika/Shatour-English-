@@ -7,7 +7,24 @@ owner typed into GitHub), using `tools/dev_key_from_seed.py`. The same phrase al
 the same self-signed certificate, so each test APK installs over the previous one and keeps progress.
 
 Certificate SHA-256 (public): `2D:45:F7:21:CA:A9:AA:37:C5:54:79:A2:08:25:78:40:99:23:2D:7C:AC:D9:95:A5:F8:6C:17:74:69:56:A2:93`
-(first used by b52d1bc; every later development APK is checked against it in the build).
+(every development APK is checked against it after the build).
+
+### Correction (6 Dec 2026): b52d1bc was not signed with this key
+
+The build made this key, but Gradle 8 reads the debug key from `~/.config/.android/debug.keystore` (not
+`~/.android`), found none there and made its own one-off key. The old check only looked at the key file, not at the
+finished APK, so the mismatch went unnoticed. The new check reads the APK's real certificate with `apksigner`; it
+stopped the milestone build (APK certificate `A2:CF:69:9A:…`), and the build's signing report then showed the wrong
+key file. That one-off key was thrown away with the build machine, so **no later APK can update b52d1bc**.
+
+Fix: the build now puts the key in both places, sets `ANDROID_USER_HOME`, prints the Gradle signing report and
+fails if the APK certificate is not the one above. From the milestone APK on, every development APK updates the
+previous one.
+
+Moving the S25's progress once: in b52d1bc, parents page → Backup → copy/send the code; uninstall; install the
+milestone APK; on the first screen choose "I have a backup" and paste it. The code carries stars, lessons
+(also the unfinished one), outfits, badges and settings; it deliberately leaves out the PIN and family phone
+numbers, which are set again.
 
 The key file exists only on the build machine while it builds (`~/.android/debug.keystore`, permissions 600) and is
 discarded with it. It is never in the repository, a chat, a log or an artifact; the build prints only the

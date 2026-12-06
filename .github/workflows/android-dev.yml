@@ -115,13 +115,16 @@ jobs:
       - name: Development signing key (made from the owner's secret phrase; never stored or uploaded)
         env:
           ANDROID_DEV_KEY_SEED: ${{ secrets.ANDROID_DEV_KEY_SEED }}
-          # the certificate of the APK installed on the owner's S25 (b52d1bc); a different key stops the build
+          # the shared development certificate; a different key stops the build. (b52d1bc was NOT signed with it:
+          # Gradle 8 reads ~/.config/.android/debug.keystore, so it made a one-off key. Fixed 6 Dec, see docs/SIGNING.md)
           EXPECTED_CERT_SHA256: "2D:45:F7:21:CA:A9:AA:37:C5:54:79:A2:08:25:78:40:99:23:2D:7C:AC:D9:95:A5:F8:6C:17:74:69:56:A2:93"
         run: |
           mkdir -p ~/.android
           if [ -n "$ANDROID_DEV_KEY_SEED" ]; then
             pip install "cryptography==44.0.0" >/dev/null
             python3 tools/dev_key_from_seed.py ~/.android/debug.keystore
+            # Gradle 8 looks in ~/.config/.android (XDG) unless ANDROID_USER_HOME is set: put the key in both places
+            mkdir -p ~/.config/.android && cp ~/.android/debug.keystore ~/.config/.android/debug.keystore
             echo "::notice title=Signing::Signed with the shared development key (later test builds install over this one and keep progress)"
           else
             echo "::warning title=Signing::Secret ANDROID_DEV_KEY_SEED is not set. This APK uses a one-off key, so a later build cannot update it (uninstall first, which deletes progress)."
@@ -129,6 +132,7 @@ jobs:
       - name: Build APK
         run: |
           set -o pipefail
+          export ANDROID_USER_HOME="$HOME/.android"
           cd android && ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee ../gradle.log
       - name: Signing details (public certificate information only)
         run: |
@@ -136,7 +140,7 @@ jobs:
           echo "ANDROID_USER_HOME=${ANDROID_USER_HOME:-} ANDROID_SDK_HOME=${ANDROID_SDK_HOME:-} ANDROID_PREFS_ROOT=${ANDROID_PREFS_ROOT:-} HOME=$HOME"
           "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -v "DN:" || true
           [ -f ~/.android/debug.keystore ] && keytool -list -v -keystore ~/.android/debug.keystore -storepass android 2>/dev/null | grep -E "Alias|SHA256:" || true
-          cd android && ./gradlew :app:signingReport --no-daemon -q 2>/dev/null | grep -E "Variant|Store|SHA-256|Alias|Error" | head -20 || true
+          cd android && ANDROID_USER_HOME="$HOME/.android" ./gradlew :app:signingReport --no-daemon -q 2>/dev/null | grep -E "Variant|Store|SHA-256|Alias|Error" | head -20 || true
       - name: Name and check the APK
         id: apk
         env:

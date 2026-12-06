@@ -362,6 +362,7 @@ async def b4(b):
     before = await pg.evaluate("()=>JSON.parse(localStorage.getItem(SK))")
     gk_before = await pg.evaluate("()=>gGet()")
     pref_ok = await pg.evaluate("()=>localStorage.getItem('__PREF__'+SK)===localStorage.getItem(SK)")
+    bk_code = await pg.evaluate("()=>bkMake()")   # the parents page 'Backup' code, made by the old version
     await pg.close()
     def compare(after):
         diffs = []
@@ -382,7 +383,7 @@ async def b4(b):
                'owned': [len(before['owned']), len(after['owned'])], 'look_same': before.get('look') == after.get('look'), 'badges': [len(before['badges']), len(after['badges'])],
                'pin_same': before['pin'] == after['pin'] == '4826', 'lang': after['lang'], 'goal': after['goal'], 'unfinished_lesson': resume, 'wrong_pin_count': [gk_before.get('n'), gk_after.get('n')]}
     d1 = compare(after)
-    rec(P, f'Installing this version over {OLD_REF} (the APK on the S25) keeps everything: stars, completed and unfinished lessons, clothes owned and worn, badges, PIN, language, family goal, settings',
+    rec(P, f'Updating from {OLD_REF} to this version on the same storage (a same-key APK update) keeps everything: stars, completed and unfinished lessons, clothes owned and worn, badges, PIN, language, family goal, settings',
         pref_ok and not d1 and resume['cur'] and gk_after.get('n') == 2 and len(before['lessons']) >= 3 and len(before['badges']) >= 1 and len(before['owned']) >= 2 and not pg._e, f'changed fields: {d1}; {json.dumps(summary, ensure_ascii=False)}; errors {pg._e[:2]}')
     await pg.close()
     # --- worst case: Android cleared the web view's storage during the update; the app store (Preferences) restores it
@@ -392,6 +393,17 @@ async def b4(b):
     after2 = await pg.evaluate("()=>JSON.parse(JSON.stringify(S))"); d2 = compare(after2)
     rec(P, 'Same update when the phone also cleared the web view storage: everything comes back from the app store', not d2 and after2.get('cur') is not None, f'changed fields: {d2}')
     await ctx.close()
+    # --- b52d1bc was signed with a one-off key (docs/SIGNING.md), so on the S25 the move is: backup code -> uninstall -> new APK -> restore
+    ctx3 = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx3.add_init_script(NATIVE_MOCK); await ctx3.add_init_script(FAST1B)
+    pg = await open_app(ctx3, ROOT)
+    await pg.evaluate("()=>{onboard()}"); await pg.click('#obBk'); await pg.fill('#bkT', bk_code); await pg.click('#bkGo'); await pg.wait_for_timeout(200); await pg.click('#bkGo')
+    await pg.wait_for_timeout(2500)
+    after3 = await pg.evaluate("()=>JSON.parse(JSON.stringify(S))")
+    d3 = [k for k in compare(after3) if k not in ('pin', 'fam', 'bkAt')]
+    resume3 = await pg.evaluate("()=>{const c=S.cur;home();return !!c}")
+    rec(P, f'Moving from {OLD_REF} with the backup code (old app: Backup; uninstall; new APK: "I have a backup") restores stars, completed and unfinished lessons, clothes, badges, language and goal; the PIN is set again by design',
+        not d3 and resume3 and after3.get('pin') == '' and not pg._e, f'changed fields (PIN and family numbers excluded by design): {d3}; unfinished lesson kept: {resume3}; PIN to set again: {after3.get("pin") == ""}; errors {pg._e[:2]}')
+    await ctx3.close()
 
 # ============================================================ website: resumable offline download with a friendly status
 async def b5(b):
