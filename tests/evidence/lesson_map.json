@@ -1,0 +1,1950 @@
+[
+ {
+  "n": 1,
+  "key": "abc0",
+  "city": "Tripoli",
+  "topic": "Letters",
+  "type": "Letters 1",
+  "objective": "Recognise the letters a b c d e: shape, name and sound; link each to a word that starts with it.",
+  "words": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "sentences": [],
+  "prereq": "none",
+  "difficulty_est": 1,
+  "skills": {
+   "intro": 5,
+   "listening": 5,
+   "phonics": 7,
+   "reading": 1
+  },
+  "questions": 18,
+  "revision": "Letters review lesson; letter questions return in later spelling",
+  "audio": {},
+  "pictures": "letter pictures"
+ },
+ {
+  "n": 2,
+  "key": "abc1",
+  "city": "Tripoli",
+  "topic": "Letters",
+  "type": "Letters 2",
+  "objective": "Recognise the letters f g h i j: shape, name and sound; link each to a word that starts with it.",
+  "words": [
+   "f",
+   "g",
+   "h",
+   "i",
+   "j"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 1,
+  "skills": {
+   "intro": 5,
+   "listening": 5,
+   "phonics": 7,
+   "reading": 1
+  },
+  "questions": 18,
+  "revision": "Letters review lesson; letter questions return in later spelling",
+  "audio": {},
+  "pictures": "letter pictures"
+ },
+ {
+  "n": 3,
+  "key": "abc2",
+  "city": "Tripoli",
+  "topic": "Letters",
+  "type": "Letters 3",
+  "objective": "Recognise the letters k l m n o: shape, name and sound; link each to a word that starts with it.",
+  "words": [
+   "k",
+   "l",
+   "m",
+   "n",
+   "o"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 1,
+  "skills": {
+   "intro": 5,
+   "listening": 5,
+   "phonics": 7,
+   "reading": 1
+  },
+  "questions": 18,
+  "revision": "Letters review lesson; letter questions return in later spelling",
+  "audio": {},
+  "pictures": "letter pictures"
+ },
+ {
+  "n": 4,
+  "key": "abc3",
+  "city": "Tripoli",
+  "topic": "Letters",
+  "type": "Letters 4",
+  "objective": "Recognise the letters p q r s t: shape, name and sound; link each to a word that starts with it.",
+  "words": [
+   "p",
+   "q",
+   "r",
+   "s",
+   "t"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 1,
+  "skills": {
+   "intro": 5,
+   "listening": 5,
+   "phonics": 7,
+   "reading": 1
+  },
+  "questions": 18,
+  "revision": "Letters review lesson; letter questions return in later spelling",
+  "audio": {},
+  "pictures": "letter pictures"
+ },
+ {
+  "n": 5,
+  "key": "abc4",
+  "city": "Tripoli",
+  "topic": "Letters",
+  "type": "Letters 5",
+  "objective": "Recognise the letters u v w x y z: shape, name and sound; link each to a word that starts with it.",
+  "words": [
+   "u",
+   "v",
+   "w",
+   "x",
+   "y",
+   "z"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 1,
+  "skills": {
+   "intro": 6,
+   "listening": 7,
+   "phonics": 7,
+   "reading": 1
+  },
+  "questions": 21,
+  "revision": "Letters review lesson; letter questions return in later spelling",
+  "audio": {},
+  "pictures": "letter pictures"
+ },
+ {
+  "n": 6,
+  "key": "abc6",
+  "city": "Tripoli",
+  "topic": "Letters",
+  "type": "Sound pairs (p/b, f/v)",
+  "objective": "Hear the difference between p/b and f/v (sounds Arabic speakers often mix).",
+  "words": [
+   "pizza",
+   "bag",
+   "foot",
+   "father",
+   "pencil",
+   "fox",
+   "panda",
+   "baby",
+   "volcano",
+   "fish"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "phonics": 10
+  },
+  "questions": 12,
+  "revision": "Letters review lesson; letter questions return in later spelling",
+  "audio": {
+   "ai-unreviewed": 10
+  },
+  "pictures": "10/10"
+ },
+ {
+  "n": 7,
+  "key": "abc5",
+  "city": "Tripoli",
+  "topic": "Letters",
+  "type": "Letters review",
+  "objective": "Review all 26 letters: name to shape, and the first sound of a picture.",
+  "words": [
+   "d",
+   "m",
+   "s",
+   "f",
+   "q",
+   "l",
+   "n",
+   "p",
+   "g",
+   "r",
+   "a",
+   "y",
+   "u",
+   "j",
+   "z"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 1,
+  "skills": {
+   "listening": 5,
+   "phonics": 5,
+   "reading": 2
+  },
+  "questions": 12,
+  "revision": "Letters review lesson; letter questions return in later spelling",
+  "audio": {},
+  "pictures": "letter pictures"
+ },
+ {
+  "n": 8,
+  "key": "hello0",
+  "city": "Zuwara",
+  "topic": "Greetings",
+  "type": "Greetings 1",
+  "objective": "Say and recognise basic greetings: hello, goodbye, good morning, good night.",
+  "words": [
+   "hello",
+   "goodbye",
+   "good morning",
+   "good night"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 1,
+  "skills": {
+   "intro": 4,
+   "reading": 6,
+   "speaking": 2,
+   "listening": 2
+  },
+  "questions": 14,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "2/4"
+ },
+ {
+  "n": 9,
+  "key": "hello1",
+  "city": "Zuwara",
+  "topic": "Greetings",
+  "type": "Greetings 2",
+  "objective": "Say and recognise more greetings: thank you, sorry, yes, no.",
+  "words": [
+   "thank you",
+   "sorry",
+   "yes",
+   "no"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "reading": 6,
+   "speaking": 2,
+   "listening": 2
+  },
+  "questions": 14,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "3/4"
+ },
+ {
+  "n": 10,
+  "key": "hello3",
+  "city": "Zuwara",
+  "topic": "Greetings",
+  "type": "Conversations",
+  "objective": "Understand and build short polite exchanges.",
+  "words": [
+   "I'm fine, thank you.",
+   "My name is Shatour.",
+   "I'm six.",
+   "I'm from Libya.",
+   "You're welcome.",
+   "Bye! See you!"
+  ],
+  "sentences": [
+   "I'm fine, thank you.",
+   "I'm from Libya."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 6,
+   "reading": 6,
+   "spelling": 2
+  },
+  "questions": 14,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "0/6"
+ },
+ {
+  "n": 11,
+  "key": "hello2",
+  "city": "Zuwara",
+  "topic": "Greetings",
+  "type": "Greetings test",
+  "objective": "Recall all greetings without the learning cards.",
+  "words": [
+   "My name is Shatour.",
+   "I'm fine, thank you.",
+   "Yes, I do.",
+   "I'm six.",
+   "Good night!",
+   "goodbye",
+   "good morning",
+   "I'm from Libya.",
+   "sorry",
+   "no",
+   "thank you"
+  ],
+  "sentences": [
+   "I'm six."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "reading": 9,
+   "spelling": 1,
+   "listening": 2
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 11,
+   "MISSING": 1
+  },
+  "pictures": "3/11"
+ },
+ {
+  "n": 12,
+  "key": "animals0",
+  "city": "Akakus",
+  "topic": "Animals",
+  "type": "New words 1–4",
+  "objective": "Learn 4 animals words (cat, dog, bird, fish): recognise them by sound and picture; spell two.",
+  "words": [
+   "cat",
+   "dog",
+   "bird",
+   "fish"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 13,
+  "key": "animals1",
+  "city": "Akakus",
+  "topic": "Animals",
+  "type": "New words 5–8",
+  "objective": "Learn 4 animals words (horse, camel, lion, cow): recognise them by sound and picture; spell two.",
+  "words": [
+   "horse",
+   "camel",
+   "lion",
+   "cow"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "speaking": 2,
+   "reading": 5,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 14,
+  "key": "animals3",
+  "city": "Akakus",
+  "topic": "Animals",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the animals words.",
+  "words": [
+   "camel",
+   "bird",
+   "cow",
+   "cat",
+   "lion",
+   "fish",
+   "horse",
+   "dog"
+  ],
+  "sentences": [
+   "It is a camel.",
+   "It is a bird.",
+   "It is a cow.",
+   "It is a cat.",
+   "It is a lion.",
+   "It is a fish.",
+   "It is a horse.",
+   "It is a dog."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 15,
+  "key": "animals2",
+  "city": "Akakus",
+  "topic": "Animals",
+  "type": "City test",
+  "objective": "City test: recall all 8 animals words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "dog",
+   "lion",
+   "horse",
+   "bird",
+   "fish",
+   "camel",
+   "cat",
+   "cow"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 16,
+  "key": "colors0",
+  "city": "Ghadames",
+  "topic": "Colours",
+  "type": "New words 1–4",
+  "objective": "Learn 4 colours words (red, blue, green, yellow): recognise them by sound and picture; spell two.",
+  "words": [
+   "red",
+   "blue",
+   "green",
+   "yellow"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 17,
+  "key": "colors1",
+  "city": "Ghadames",
+  "topic": "Colours",
+  "type": "New words 5–8",
+  "objective": "Learn 4 colours words (orange, purple, black, white): recognise them by sound and picture; spell two.",
+  "words": [
+   "orange",
+   "purple",
+   "black",
+   "white"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 18,
+  "key": "colors3",
+  "city": "Ghadames",
+  "topic": "Colours",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the colours words.",
+  "words": [
+   "green",
+   "orange",
+   "yellow",
+   "purple",
+   "red",
+   "black",
+   "white",
+   "blue"
+  ],
+  "sentences": [
+   "It is green.",
+   "It is orange.",
+   "It is yellow.",
+   "It is purple.",
+   "It is red.",
+   "It is black.",
+   "It is white.",
+   "It is blue."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 19,
+  "key": "colors2",
+  "city": "Ghadames",
+  "topic": "Colours",
+  "type": "City test",
+  "objective": "City test: recall all 8 colours words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "purple",
+   "black",
+   "yellow",
+   "orange",
+   "blue",
+   "green",
+   "red",
+   "white"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 20,
+  "key": "numbers0",
+  "city": "Sabratha",
+  "topic": "Numbers",
+  "type": "New words 1–4",
+  "objective": "Learn 4 numbers words (one, two, three, four): recognise them by sound and picture; spell two.",
+  "words": [
+   "one",
+   "two",
+   "three",
+   "four"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 21,
+  "key": "numbers1",
+  "city": "Sabratha",
+  "topic": "Numbers",
+  "type": "New words 5–8",
+  "objective": "Learn 4 numbers words (five, six, seven, eight): recognise them by sound and picture; spell two.",
+  "words": [
+   "five",
+   "six",
+   "seven",
+   "eight"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 22,
+  "key": "numbers3",
+  "city": "Sabratha",
+  "topic": "Numbers",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the numbers words.",
+  "words": [
+   "three",
+   "two",
+   "one",
+   "eight",
+   "six",
+   "five",
+   "four",
+   "seven"
+  ],
+  "sentences": [
+   "I see three stars.",
+   "I see two stars.",
+   "I see one star.",
+   "I see eight stars.",
+   "I see six stars.",
+   "I see five stars.",
+   "I see four stars.",
+   "I see seven stars."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 23,
+  "key": "numbers2",
+  "city": "Sabratha",
+  "topic": "Numbers",
+  "type": "City test",
+  "objective": "City test: recall all 8 numbers words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "eight",
+   "four",
+   "one",
+   "five",
+   "seven",
+   "six",
+   "two",
+   "three"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 24,
+  "key": "family0",
+  "city": "Benghazi",
+  "topic": "Family",
+  "type": "New words 1–4",
+  "objective": "Learn 4 family words (mother, father, sister, brother): recognise them by sound and picture; spell two.",
+  "words": [
+   "mother",
+   "father",
+   "sister",
+   "brother"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "speaking": 2,
+   "reading": 5,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 25,
+  "key": "family1",
+  "city": "Benghazi",
+  "topic": "Family",
+  "type": "New words 5–8",
+  "objective": "Learn 4 family words (grandmother, grandfather, baby, family): recognise them by sound and picture; spell two.",
+  "words": [
+   "grandmother",
+   "grandfather",
+   "baby",
+   "family"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "speaking": 2,
+   "reading": 5,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 26,
+  "key": "family3",
+  "city": "Benghazi",
+  "topic": "Family",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the family words.",
+  "words": [
+   "baby",
+   "grandmother",
+   "grandfather",
+   "father",
+   "sister",
+   "mother",
+   "brother",
+   "family"
+  ],
+  "sentences": [
+   "This is my baby.",
+   "This is my grandmother.",
+   "This is my grandfather.",
+   "This is my father.",
+   "This is my sister.",
+   "This is my mother.",
+   "This is my brother.",
+   "This is my family."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 27,
+  "key": "family2",
+  "city": "Benghazi",
+  "topic": "Family",
+  "type": "City test",
+  "objective": "City test: recall all 8 family words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "mother",
+   "brother",
+   "family",
+   "sister",
+   "father",
+   "baby",
+   "grandfather",
+   "grandmother"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 28,
+  "key": "food0",
+  "city": "Misrata",
+  "topic": "Food",
+  "type": "New words 1–4",
+  "objective": "Learn 4 food words (apple, bread, milk, egg): recognise them by sound and picture; spell two.",
+  "words": [
+   "apple",
+   "bread",
+   "milk",
+   "egg"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 29,
+  "key": "food1",
+  "city": "Misrata",
+  "topic": "Food",
+  "type": "New words 5–8",
+  "objective": "Learn 4 food words (banana, water, cake, rice): recognise them by sound and picture; spell two.",
+  "words": [
+   "banana",
+   "water",
+   "cake",
+   "rice"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 30,
+  "key": "food3",
+  "city": "Misrata",
+  "topic": "Food",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the food words.",
+  "words": [
+   "bread",
+   "egg",
+   "milk",
+   "apple",
+   "water",
+   "rice",
+   "cake",
+   "banana"
+  ],
+  "sentences": [
+   "I eat bread.",
+   "I eat an egg.",
+   "I drink milk.",
+   "I like apples.",
+   "I drink water.",
+   "I eat rice.",
+   "I like cake.",
+   "I like bananas."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 31,
+  "key": "food2",
+  "city": "Misrata",
+  "topic": "Food",
+  "type": "City test",
+  "objective": "City test: recall all 8 food words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "milk",
+   "rice",
+   "cake",
+   "egg",
+   "bread",
+   "banana",
+   "apple",
+   "water"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 32,
+  "key": "body0",
+  "city": "Sabha",
+  "topic": "My body",
+  "type": "New words 1–4",
+  "objective": "Learn 4 my body words (eye, ear, nose, mouth): recognise them by sound and picture; spell two.",
+  "words": [
+   "eye",
+   "ear",
+   "nose",
+   "mouth"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "speaking": 2,
+   "reading": 5,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 33,
+  "key": "body1",
+  "city": "Sabha",
+  "topic": "My body",
+  "type": "New words 5–8",
+  "objective": "Learn 4 my body words (hand, foot, hair, tooth): recognise them by sound and picture; spell two.",
+  "words": [
+   "hand",
+   "foot",
+   "hair",
+   "tooth"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 2,
+  "skills": {
+   "intro": 4,
+   "speaking": 2,
+   "reading": 5,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 34,
+  "key": "body3",
+  "city": "Sabha",
+  "topic": "My body",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the my body words.",
+  "words": [
+   "foot",
+   "tooth",
+   "hand",
+   "ear",
+   "hair",
+   "nose",
+   "eye",
+   "mouth"
+  ],
+  "sentences": [
+   "This is my foot.",
+   "This is my tooth.",
+   "This is my hand.",
+   "This is my ear.",
+   "This is my hair.",
+   "This is my nose.",
+   "This is my eye.",
+   "This is my mouth."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 35,
+  "key": "body2",
+  "city": "Sabha",
+  "topic": "My body",
+  "type": "City test",
+  "objective": "City test: recall all 8 my body words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "foot",
+   "eye",
+   "nose",
+   "hand",
+   "ear",
+   "mouth",
+   "tooth",
+   "hair"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 36,
+  "key": "school0",
+  "city": "Al-Khums",
+  "topic": "School",
+  "type": "New words 1–4",
+  "objective": "Learn 4 school words (book, pen, pencil, bag): recognise them by sound and picture; spell two.",
+  "words": [
+   "book",
+   "pen",
+   "pencil",
+   "bag"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 37,
+  "key": "school1",
+  "city": "Al-Khums",
+  "topic": "School",
+  "type": "New words 5–8",
+  "objective": "Learn 4 school words (chair, teacher, ruler, school): recognise them by sound and picture; spell two.",
+  "words": [
+   "chair",
+   "teacher",
+   "ruler",
+   "school"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 38,
+  "key": "school3",
+  "city": "Al-Khums",
+  "topic": "School",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the school words.",
+  "words": [
+   "chair",
+   "teacher",
+   "pencil",
+   "ruler",
+   "bag",
+   "pen",
+   "school",
+   "book"
+  ],
+  "sentences": [
+   "This is a chair.",
+   "This is my teacher.",
+   "This is a pencil.",
+   "This is a ruler.",
+   "This is my bag.",
+   "This is a pen.",
+   "This is my school.",
+   "This is a book."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 39,
+  "key": "school2",
+  "city": "Al-Khums",
+  "topic": "School",
+  "type": "City test",
+  "objective": "City test: recall all 8 school words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "teacher",
+   "pen",
+   "chair",
+   "school",
+   "ruler",
+   "bag",
+   "book",
+   "pencil"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 40,
+  "key": "jobs0",
+  "city": "Tobruk",
+  "topic": "Jobs",
+  "type": "New words 1–4",
+  "objective": "Learn 4 jobs words (doctor, farmer, pilot, cook): recognise them by sound and picture; spell two.",
+  "words": [
+   "doctor",
+   "farmer",
+   "pilot",
+   "cook"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 41,
+  "key": "jobs1",
+  "city": "Tobruk",
+  "topic": "Jobs",
+  "type": "New words 5–8",
+  "objective": "Learn 4 jobs words (police, driver, firefighter, nurse): recognise them by sound and picture; spell two.",
+  "words": [
+   "police",
+   "driver",
+   "firefighter",
+   "nurse"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 42,
+  "key": "jobs3",
+  "city": "Tobruk",
+  "topic": "Jobs",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the jobs words.",
+  "words": [
+   "pilot",
+   "nurse",
+   "firefighter",
+   "doctor",
+   "police",
+   "driver",
+   "farmer",
+   "cook"
+  ],
+  "sentences": [
+   "I want to be a pilot.",
+   "I want to be a nurse.",
+   "I want to be a firefighter.",
+   "I want to be a doctor.",
+   "I want to be a police officer.",
+   "I want to be a driver.",
+   "I want to be a farmer.",
+   "I want to be a cook."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 43,
+  "key": "jobs2",
+  "city": "Tobruk",
+  "topic": "Jobs",
+  "type": "City test",
+  "objective": "City test: recall all 8 jobs words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "nurse",
+   "farmer",
+   "pilot",
+   "firefighter",
+   "driver",
+   "cook",
+   "police",
+   "doctor"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 44,
+  "key": "days0",
+  "city": "Derna",
+  "topic": "Days of the week",
+  "type": "New words 1–4",
+  "objective": "Learn 4 days of the week words (saturday, sunday, monday, tuesday): recognise them by sound and picture; spell two.",
+  "words": [
+   "saturday",
+   "sunday",
+   "monday",
+   "tuesday"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "speaking": 2,
+   "reading": 5,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "0/4"
+ },
+ {
+  "n": 45,
+  "key": "days1",
+  "city": "Derna",
+  "topic": "Days of the week",
+  "type": "New words 5–8",
+  "objective": "Learn 4 days of the week words (wednesday, thursday, friday, week): recognise them by sound and picture; spell two.",
+  "words": [
+   "wednesday",
+   "thursday",
+   "friday",
+   "week"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "0/4"
+ },
+ {
+  "n": 46,
+  "key": "days3",
+  "city": "Derna",
+  "topic": "Days of the week",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the days of the week words.",
+  "words": [
+   "monday",
+   "week",
+   "sunday",
+   "saturday",
+   "tuesday",
+   "thursday",
+   "wednesday",
+   "friday"
+  ],
+  "sentences": [
+   "Today is Monday.",
+   "A week has seven days.",
+   "Today is Sunday.",
+   "Today is Saturday.",
+   "Today is Tuesday.",
+   "Today is Thursday.",
+   "Today is Wednesday.",
+   "Today is Friday."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "0/8"
+ },
+ {
+  "n": 47,
+  "key": "days2",
+  "city": "Derna",
+  "topic": "Days of the week",
+  "type": "City test",
+  "objective": "City test: recall all 8 days of the week words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "tuesday",
+   "saturday",
+   "week",
+   "monday",
+   "thursday",
+   "sunday",
+   "wednesday",
+   "friday"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "0/8"
+ },
+ {
+  "n": 48,
+  "key": "numbers20",
+  "city": "Susa",
+  "topic": "Numbers 9–20",
+  "type": "New words 1–4",
+  "objective": "Learn 4 numbers 9–20 words (nine, ten, eleven, twelve): recognise them by sound and picture; spell two.",
+  "words": [
+   "nine",
+   "ten",
+   "eleven",
+   "twelve"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "0/4"
+ },
+ {
+  "n": 49,
+  "key": "numbers21",
+  "city": "Susa",
+  "topic": "Numbers 9–20",
+  "type": "New words 5–8",
+  "objective": "Learn 4 numbers 9–20 words (thirteen, fourteen, fifteen, twenty): recognise them by sound and picture; spell two.",
+  "words": [
+   "thirteen",
+   "fourteen",
+   "fifteen",
+   "twenty"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "0/4"
+ },
+ {
+  "n": 50,
+  "key": "numbers23",
+  "city": "Susa",
+  "topic": "Numbers 9–20",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the numbers 9–20 words.",
+  "words": [
+   "twenty",
+   "nine",
+   "ten",
+   "twelve",
+   "eleven",
+   "fourteen",
+   "thirteen",
+   "fifteen"
+  ],
+  "sentences": [
+   "I can count to twenty.",
+   "I can count to nine.",
+   "I can count to ten.",
+   "I can count to twelve.",
+   "I can count to eleven.",
+   "I can count to fourteen.",
+   "I can count to thirteen.",
+   "I can count to fifteen."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "0/8"
+ },
+ {
+  "n": 51,
+  "key": "numbers22",
+  "city": "Susa",
+  "topic": "Numbers 9–20",
+  "type": "City test",
+  "objective": "City test: recall all 8 numbers 9–20 words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "fifteen",
+   "twenty",
+   "thirteen",
+   "eleven",
+   "twelve",
+   "ten",
+   "nine",
+   "fourteen"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "0/8"
+ },
+ {
+  "n": 52,
+  "key": "clothes0",
+  "city": "Ajdabiya",
+  "topic": "Clothes",
+  "type": "New words 1–4",
+  "objective": "Learn 4 clothes words (shirt, dress, shoes, socks): recognise them by sound and picture; spell two.",
+  "words": [
+   "shirt",
+   "dress",
+   "shoes",
+   "socks"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "speaking": 2,
+   "reading": 5,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 53,
+  "key": "clothes1",
+  "city": "Ajdabiya",
+  "topic": "Clothes",
+  "type": "New words 5–8",
+  "objective": "Learn 4 clothes words (jacket, trousers, scarf, cap): recognise them by sound and picture; spell two.",
+  "words": [
+   "jacket",
+   "trousers",
+   "scarf",
+   "cap"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "speaking": 2,
+   "reading": 5,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 54,
+  "key": "clothes3",
+  "city": "Ajdabiya",
+  "topic": "Clothes",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the clothes words.",
+  "words": [
+   "scarf",
+   "dress",
+   "cap",
+   "trousers",
+   "shoes",
+   "shirt",
+   "socks",
+   "jacket"
+  ],
+  "sentences": [
+   "I wear a scarf.",
+   "I wear a dress.",
+   "I wear a cap.",
+   "I wear my trousers.",
+   "I wear my shoes.",
+   "I wear a shirt.",
+   "I wear my socks.",
+   "I wear a jacket."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 55,
+  "key": "clothes2",
+  "city": "Ajdabiya",
+  "topic": "Clothes",
+  "type": "City test",
+  "objective": "City test: recall all 8 clothes words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "dress",
+   "scarf",
+   "shirt",
+   "socks",
+   "cap",
+   "jacket",
+   "shoes",
+   "trousers"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 56,
+  "key": "weather0",
+  "city": "Ghat",
+  "topic": "Weather & feelings",
+  "type": "New words 1–4",
+  "objective": "Learn 4 weather & feelings words (sunny, rainy, windy, cloudy): recognise them by sound and picture; spell two.",
+  "words": [
+   "sunny",
+   "rainy",
+   "windy",
+   "cloudy"
+  ],
+  "sentences": [],
+  "prereq": "Letters lessons (spelling uses a–z)",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 57,
+  "key": "weather1",
+  "city": "Ghat",
+  "topic": "Weather & feelings",
+  "type": "New words 5–8",
+  "objective": "Learn 4 weather & feelings words (hot, cold, happy, sad): recognise them by sound and picture; spell two.",
+  "words": [
+   "hot",
+   "cold",
+   "happy",
+   "sad"
+  ],
+  "sentences": [],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 4,
+   "reading": 5,
+   "speaking": 2,
+   "listening": 2,
+   "spelling": 2
+  },
+  "questions": 15,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 4
+  },
+  "pictures": "4/4"
+ },
+ {
+  "n": 58,
+  "key": "weather3",
+  "city": "Ghat",
+  "topic": "Weather & feelings",
+  "type": "Sentences",
+  "objective": "Understand, read and build simple sentences with the weather & feelings words.",
+  "words": [
+   "cold",
+   "rainy",
+   "cloudy",
+   "windy",
+   "sunny",
+   "happy",
+   "sad",
+   "hot"
+  ],
+  "sentences": [
+   "I am cold.",
+   "It is rainy.",
+   "It is cloudy.",
+   "It is windy.",
+   "It is sunny.",
+   "I am happy.",
+   "I am sad.",
+   "I am hot."
+  ],
+  "prereq": "previous lesson in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "intro": 2,
+   "listening": 3,
+   "spelling": 4,
+   "reading": 2
+  },
+  "questions": 11,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 16
+  },
+  "pictures": "8/8"
+ },
+ {
+  "n": 59,
+  "key": "weather2",
+  "city": "Ghat",
+  "topic": "Weather & feelings",
+  "type": "City test",
+  "objective": "City test: recall all 8 weather & feelings words by listening, reading and spelling, without learning cards.",
+  "words": [
+   "sunny",
+   "windy",
+   "sad",
+   "hot",
+   "happy",
+   "cloudy",
+   "rainy",
+   "cold"
+  ],
+  "sentences": [],
+  "prereq": "all lessons in this city",
+  "difficulty_est": 3,
+  "skills": {
+   "listening": 3,
+   "reading": 5,
+   "spelling": 4
+  },
+  "questions": 12,
+  "revision": "City test revisits all 8 words; daily review brings back due words",
+  "audio": {
+   "ai-unreviewed": 8
+  },
+  "pictures": "8/8"
+ }
+]
