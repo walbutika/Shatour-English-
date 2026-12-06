@@ -72,7 +72,13 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, 'wb') as f: f.write(data)
-    print('Development signing certificate SHA-256: ' + cert.fingerprint(hashes.SHA256()).hex(':').upper())
+    fp = cert.fingerprint(hashes.SHA256()).hex(':').upper()
+    print('Development signing certificate SHA-256: ' + fp)
+    exp = os.environ.get('EXPECTED_CERT_SHA256', '').strip().upper()
+    if exp and exp != fp:
+        os.remove(out)
+        sys.exit('STOP: this phrase makes a DIFFERENT key from the one on the test phone (' + exp + '). An APK signed with it '
+                 'could not update the installed app. The secret was changed or mistyped. Nothing was built.')
 
 if __name__ == '__main__':
     main()

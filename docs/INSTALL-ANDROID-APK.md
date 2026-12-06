@@ -27,7 +27,7 @@ saved in the test app).
 1. On the phone or a computer, open github.com → **walbutika/Shatour-English-** → **Actions** → **Android development build**.
 2. Open the newest run with a green tick on branch **phase1b**.
 3. Under **Artifacts**, download **shatour-dev-apk-…**. It is a .zip that contains one `.apk` file. **Artifacts are kept for 2 days only**: download it soon after Claude says it is ready. An APK is built only at milestones.
-   - The run page also shows the version, commit and permissions in its summary.
+   - The run page also shows the version, commit, signing certificate and permissions in its summary. The app requests no permissions.
    - Downloading artifacts requires being signed in to GitHub.
 
 ## Install on the S25 Ultra

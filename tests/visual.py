@@ -6,7 +6,10 @@
                                         writes diff images to tests/visual/diff/ and a summary
 
 Screens x phone sizes. Random parts (shuffled answers, animations) are frozen:
-Math.random is seeded and animations are paused at time 0, so the same build gives the same pixels.
+Math.random is seeded, the clock is frozen (FROZEN) and animations are paused at time 0, so the same build gives
+the same pixels on any day. Baseline history: baseline-phase0 (Phase 0), baseline-phase1a (approved Phase 1A
+candidate, unfrozen clock), baseline (6 Dec 2026, frozen clock; taken after confirming that the only differences
+from baseline-phase1a were the date-dependent daily tasks and time-of-day badge).
 """
 import asyncio, os, sys, json
 from playwright.async_api import async_playwright
@@ -19,6 +22,9 @@ OUT = os.path.join(ROOT, 'tests', 'visual')
 HELPERS = open(os.path.join(ROOT, 'tests', 'helpers.js')).read()
 SIZES = {'small-360x640': (360, 640), 'phone-390x844': (390, 844), 'large-412x915': (412, 915), 'tablet-768x1024': (768, 1024)}
 SEED = "(()=>{let s=12345;Math.random=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}})();"
+# the clock is frozen too: daily tasks, the time-of-day badge and greetings depend on the date and hour
+FROZEN = "2026-12-02T10:00:00"   # a Wednesday morning
+CLOCK = "(()=>{const T=new Date('%s').getTime(),D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T)}static now(){return T}}window.Date=F})();" % FROZEN
 SCREENS = {
   'home': "QA.fresh('boy');home()",
   'home-girl': "QA.fresh('girl');home()",
@@ -40,7 +46,7 @@ async def shoot(dest):
         b = await p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
         for sname, (w, h) in SIZES.items():
             ctx = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1)
-            await ctx.add_init_script(SEED)
+            await ctx.add_init_script(SEED); await ctx.add_init_script(CLOCK)
             pg = await ctx.new_page(); await pg.goto(URL)
             await pg.wait_for_function('typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(1500)
             await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")

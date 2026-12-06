@@ -1,12 +1,12 @@
 {
- "when": "2026-12-05 23:54",
+ "when": "2026-12-06 21:03",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
    "package": "1B.1",
    "test": "All 434 pictures are separate files, byte-identical to the originals, and every reference in the game points at one",
    "status": "PASS",
-   "detail": "index.html 0.32 MB (was 7.6 MB), embedded pictures left: 0, checksum mismatches: 0, missing references: []"
+   "detail": "index.html 0.33 MB (was 7.6 MB), embedded pictures left: 0, checksum mismatches: 0, missing references: []"
   },
   {
    "package": "1B.1",
@@ -24,7 +24,7 @@
    "package": "1B.1",
    "test": "Web: data loaded before the first usable screen is at most 1.5 MB",
    "status": "PASS",
-   "detail": "851 KB in 39 files (was 7,594 KB in one file)"
+   "detail": "855 KB in 39 files (was 7,594 KB in one file)"
   },
   {
    "package": "1B.1",
@@ -172,7 +172,7 @@
   },
   {
    "package": "1B-audio",
-   "test": "Playing all 59 lessons (plus greetings as Shatoura, 63 plays): 2329 speech requests (383 different), none without a recording",
+   "test": "Playing all 59 lessons (plus greetings as Shatoura, 63 plays): 2340 speech requests (383 different), none without a recording",
    "status": "PASS",
    "detail": "[]"
   },
@@ -217,6 +217,30 @@
    "test": "The teacher review tool (recording page, importer) is not in the app build or the offline copy",
    "status": "PASS",
    "detail": "unexpected files in app build: []"
+  },
+  {
+   "package": "1B-update",
+   "test": "Installing this version over b52d1bc (the APK on the S25) keeps everything: stars, completed and unfinished lessons, clothes owned and worn, badges, PIN, language, family goal, settings",
+   "status": "PASS",
+   "detail": "changed fields: []; {\"stars\": [717, 717], \"total\": [217, 217], \"lessons_done\": [3, 3], \"owned\": [21, 21], \"look_same\": true, \"badges\": [5, 5], \"pin_same\": true, \"lang\": \"en\", \"goal\": {\"target\": 200, \"reward\": \"Ice cream\"}, \"unfinished_lesson\": {\"cur\": true, \"offer\": true}, \"wrong_pin_count\": [2, 2]}; errors []"
+  },
+  {
+   "package": "1B-update",
+   "test": "Same update when the phone also cleared the web view storage: everything comes back from the app store",
+   "status": "PASS",
+   "detail": "changed fields: []"
+  },
+  {
+   "package": "1B-offline-web",
+   "test": "Website offline download: interrupted (sounds unavailable) it pauses and says so; when the signal returns it continues by itself without downloading saved files again, then says the game is ready offline",
+   "status": "PASS",
+   "detail": "saved before the pause: 171 of 172 files; saved files fetched again after resuming: 0; messages: ['⏸️ التجهيز وقف عند N%. نكمّلو وحدنا لما يرجع النت', '✅ اللعبة جاهزة تخدم بدون نت', '📥 نجهّزو اللعبة تخدم بدون نت N%']"
+  },
+  {
+   "package": "1B-offline-web",
+   "test": "With the server off, the website opens, shows the avatar pictures and plays the built-in sounds from its offline copy (served from the two pack files); the status does not show again once ready",
+   "status": "PASS",
+   "detail": "{\"audio\": true, \"how\": \"clip\", \"clips\": 333, \"pictures\": 28, \"broken\": 0, \"avatar_parts_loaded\": 128}"
   }
  ]
 }

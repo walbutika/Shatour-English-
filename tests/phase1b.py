@@ -333,13 +333,113 @@ async def b3(b):
     rec(P, 'The teacher review tool (recording page, importer) is not in the app build or the offline copy', r.returncode == 0 and not found and 'review' not in sw, f'unexpected files in app build: {found[:5]}')
     shutil.rmtree(www, ignore_errors=True)
 
+# ============================================================ real update: the installed APK's code (b52d1bc) -> this code
+OLD_REF = os.environ.get('UPGRADE_FROM', 'b52d1bc')
+async def b4(b):
+    P = '1B-update'
+    old = os.path.join(tempfile.gettempdir(), 'shatour-old-' + OLD_REF)
+    if not os.path.exists(os.path.join(old, 'index.html')):
+        os.makedirs(old, exist_ok=True)
+        subprocess.run(f'git -C "{ROOT}" archive {OLD_REF} index.html sw.js rig.js moves.css privacy.html assets fonts *.css *.js 2>/dev/null | tar -x -C "{old}"', shell=True)
+        if not os.path.exists(os.path.join(old, 'index.html')):
+            subprocess.run(f'git -C "{ROOT}" archive {OLD_REF} | tar -x -C "{old}"', shell=True)
+    async def open_app(ctx, root):
+        pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto('file://' + os.path.join(root, 'index.html'))
+        await pg.wait_for_function("typeof S!=='undefined'&&typeof TOPICS!=='undefined'&&document.getElementById('app').innerText.length>10", timeout=30000)
+        await pg.wait_for_timeout(700); await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm"); pg._e = errs; return pg
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(NATIVE_MOCK); await ctx.add_init_script(FAST1B)
+    # --- version b52d1bc: a child plays, buys and wears clothes, earns badges, leaves a lesson half done; a parent sets things up
+    pg = await open_app(ctx, old)
+    await pg.evaluate("""async()=>{QA.fresh('girl');S.name='Mona';S.tut=1;save();
+      const run=async(ti,j,steps)=>{lesson(ti,j);for(let k=0;k<steps&&LS&&LS.i<LS.q.length&&!document.getElementById('again');k++){const i0=LS.i;try{QA.act(true)}catch(e){}for(let w=0;w<40&&LS&&LS.i===i0;w++)await new Promise(r=>setTimeout(r,25))}};
+      const ti=TOPICS.findIndex(t=>t.id==='food');await run(0,0,400);home();await run(ti,0,400);home();await run(ti,1,400);home();
+      S.pts+=500;save();const it=ITEMS.filter(x=>x.cost>0&&!S.owned[x.id]).slice(0,2);it.forEach(x=>{S.owned[x.id]=1;S.pts-=x.cost});save();if(it[0])wear(it[0]);
+      S.pin='4826';S.lang='en';S.goal={target:200,reward:'Ice cream'};save();applyLang();
+      home();await run(ti,2,3);home();save()}""")
+    await pg.wait_for_timeout(800)
+    await pg.evaluate("()=>{const o=gGet();o.n=2;gPut(o)}"); await pg.wait_for_timeout(300)
+    before = await pg.evaluate("()=>JSON.parse(localStorage.getItem(SK))")
+    gk_before = await pg.evaluate("()=>gGet()")
+    pref_ok = await pg.evaluate("()=>localStorage.getItem('__PREF__'+SK)===localStorage.getItem(SK)")
+    await pg.close()
+    def compare(after):
+        diffs = []
+        for k, v in before.items():
+            if k in ('seq',): continue
+            if k == 'ts': continue   # time of the last save: changes on every save by design
+            if k == 'log':           # today's play time keeps counting while the new version is open; points and lessons must match
+                a2 = after.get(k, {})
+                if all(a2.get(d, {}).get('pts') == x.get('pts') and a2.get(d, {}).get('les') == x.get('les') and a2.get(d, {}).get('sec', 0) >= x.get('sec', 0) for d, x in v.items()): continue
+            if after.get(k) != v: diffs.append(k + ('' if k != 'log' else ' ' + json.dumps({d: [v.get(d), after.get(k, {}).get(d)] for d in set(v) | set(after.get(k, {})) if v.get(d) != after.get(k, {}).get(d)})[:300]))
+        return diffs
+    # --- update installed: the new code starts on the same phone storage
+    pg = await open_app(ctx, ROOT)
+    after = await pg.evaluate("()=>JSON.parse(JSON.stringify(S))")
+    resume = await pg.evaluate("()=>{const c=S.cur;home();return {cur:!!c,offer:/continue|كمّل|نكمّلو/i.test(document.body.innerText)}}")
+    gk_after = await pg.evaluate("()=>gGet()")
+    summary = {'stars': [before['pts'], after['pts']], 'total': [before['total'], after['total']], 'lessons_done': [len(before['lessons']), len(after['lessons'])],
+               'owned': [len(before['owned']), len(after['owned'])], 'look_same': before.get('look') == after.get('look'), 'badges': [len(before['badges']), len(after['badges'])],
+               'pin_same': before['pin'] == after['pin'] == '4826', 'lang': after['lang'], 'goal': after['goal'], 'unfinished_lesson': resume, 'wrong_pin_count': [gk_before.get('n'), gk_after.get('n')]}
+    d1 = compare(after)
+    rec(P, f'Installing this version over {OLD_REF} (the APK on the S25) keeps everything: stars, completed and unfinished lessons, clothes owned and worn, badges, PIN, language, family goal, settings',
+        pref_ok and not d1 and resume['cur'] and gk_after.get('n') == 2 and len(before['lessons']) >= 3 and len(before['badges']) >= 1 and len(before['owned']) >= 2 and not pg._e, f'changed fields: {d1}; {json.dumps(summary, ensure_ascii=False)}; errors {pg._e[:2]}')
+    await pg.close()
+    # --- worst case: Android cleared the web view's storage during the update; the app store (Preferences) restores it
+    pg = await open_app(ctx, ROOT)
+    await pg.evaluate("()=>{save=()=>true;Object.keys(localStorage).filter(k=>!k.startsWith('__PREF__')).forEach(k=>window.__rawRemove(k))}"); await pg.close()
+    pg = await open_app(ctx, ROOT)
+    after2 = await pg.evaluate("()=>JSON.parse(JSON.stringify(S))"); d2 = compare(after2)
+    rec(P, 'Same update when the phone also cleared the web view storage: everything comes back from the app store', not d2 and after2.get('cur') is not None, f'changed fields: {d2}')
+    await ctx.close()
+
+# ============================================================ website: resumable offline download with a friendly status
+async def b5(b):
+    P = '1B-offline-web'
+    state = {'fail_audio': True, 'down': False, 'hits': {}}
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def end_headers(self): self.send_header('Cache-Control', 'no-store'); super().end_headers()
+        def do_GET(self):
+            path = self.path.split('?')[0]; state['hits'][path] = state['hits'].get(path, 0) + 1
+            if state['down'] or (state['fail_audio'] and ('/assets/audio/en/' in path or 'pack-audio' in path)):
+                self.close_connection = True; return   # like losing the signal: the connection ends with no answer
+            return super().do_GET()
+    srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start(); url = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page()
+    await pg.add_init_script("""window.__pill=[];new MutationObserver(()=>{const p=document.getElementById('offPill');if(p){const t=p.innerText.trim();if(window.__pill[window.__pill.length-1]!==t)window.__pill.push(t)}}).observe(document,{subtree:true,childList:true,characterData:true})""")
+    await pg.goto(url); await pg.wait_for_function("typeof S!=='undefined'&&document.getElementById('app').innerText.length>10")
+    # 1. the sounds cannot be fetched (bad signal): the download stops, says so, and keeps what it saved
+    try: await pg.wait_for_function("()=>window.__pill.some(t=>t.includes('⏸️'))", timeout=120000)
+    except Exception: print('DEBUG pill', await pg.evaluate("()=>window.__pill"), len(state['hits']), flush=True); raise
+    saved1 = await pg.evaluate("async()=>{const k=await caches.keys();const c=k.find(x=>x.startsWith('shatour-'));return c?(await (await caches.open(c)).keys()).length:0}")
+    hits_pic = state['hits'].get('/assets/words/apple.webp', 0)
+    # 2. signal back: it continues by itself, without downloading the saved files again, and says when it is ready
+    state['fail_audio'] = False
+    await pg.evaluate("()=>dispatchEvent(new Event('online'))")
+    await pg.wait_for_function("()=>window.__pill.some(t=>t.includes('✅'))", timeout=180000)
+    pills = await pg.evaluate("()=>window.__pill.map(t=>t.replace(/\\d+%/,'N%').slice(0,60))")
+    again_pic = state['hits'].get('/assets/words/apple.webp', 0) - hits_pic
+    total = await pg.evaluate("async()=>{const t=await (await fetch('sw.js')).text();return JSON.parse(t.match(/F=(\\[[^\\]]*\\])/)[1]).length}")
+    rec(P, 'Website offline download: interrupted (sounds unavailable) it pauses and says so; when the signal returns it continues by itself without downloading saved files again, then says the game is ready offline',
+        saved1 > 100 and again_pic == 0 and any('⏸️' in t for t in pills) and any('📥' in t for t in pills) and any('✅' in t for t in pills),
+        f'saved before the pause: {saved1} of {total} files; saved files fetched again after resuming: {again_pic}; messages: {sorted(set(pills))}')
+    # 3. server switched off: the game opens and plays a lesson with sound files from the offline copy
+    state['down'] = True
+    await pg.reload(); await pg.wait_for_function("typeof S!=='undefined'&&document.getElementById('app').innerText.length>10", timeout=20000)
+    off = await pg.evaluate("async()=>{await new Promise(r=>setTimeout(r,800));const a=await AUDIO.say('apple');await artAll(S.g||'boy');const im=[...document.images];const av=Object.values(ART_P||{}).length;return {audio:a.ok,how:a.how,clips:Object.keys(AUDIO.clips).length,pictures:im.length,broken:im.filter(i=>i.complete&&!i.naturalWidth).length,avatar_parts_loaded:av}}")
+    pill2 = await pg.evaluate("()=>!!document.getElementById('offPill')")
+    rec(P, 'With the server off, the website opens, shows the avatar pictures and plays the built-in sounds from its offline copy (served from the two pack files); the status does not show again once ready', off['audio'] and off['clips'] >= 333 and off['broken'] == 0 and off['avatar_parts_loaded'] > 50 and not pill2, json.dumps(off))
+    await ctx.close(); srv.shutdown()
+
 async def seed_and_restart(pg, app_copy, web_copy):
     """restart the app with given copies in the app store and in the web view store (set before the game starts)"""
     await pg.evaluate("([a,w])=>{save=()=>true;sessionStorage.setItem('__seed',JSON.stringify({a,w}))}", [app_copy, web_copy])
     await pg.reload(); await pg.wait_for_function("typeof S!=='undefined'&&document.getElementById('app').innerText.length>10", timeout=30000); await pg.wait_for_timeout(800)
     await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")
 
-PKG = {'b1': b1, 'b2': b2, 'b3': b3}
+PKG = {'b1': b1, 'b2': b2, 'b3': b3, 'b4': b4, 'b5': b5}
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
     async with async_playwright() as p:

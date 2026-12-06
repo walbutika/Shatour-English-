@@ -1,5 +1,5 @@
 {
- "when": "2026-12-05 23:42",
+ "when": "2026-12-06 20:45",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -77,7 +77,7 @@
    "package": "1A.1",
    "test": "Storage full: child is warned at once, progress stays in memory",
    "status": "PASS",
-   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (11:24 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (08:33 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
   },
   {
    "package": "1A.1",
@@ -159,9 +159,9 @@
   },
   {
    "package": "1A.2",
-   "test": "First visit with no PIN: no maths question; a grown-up chooses a 4-digit PIN (with an explanation), then the parents page opens",
+   "test": "First visit with no PIN: one easy grown-up maths question (a wrong answer gives a new one), then a grown-up chooses a 4-digit PIN (with an explanation), then the parents page opens",
    "status": "PASS",
-   "detail": "explanation: 'اختاروا 4 أرقام تتفكّروها وما يعرفهاش الطفل. الرقم هذا يحمي صفحة الوالدين والمشاركة والوات'; {'pin': '1357', 'dash': True}"
+   "detail": "question [11, 3] (after a wrong answer to [15, 5]); explanation: 'اختاروا 4 أرقام تتفكّروها وما يعرفهاش الطفل. الرقم هذا يحمي صفحة الوالدين والمشاركة والوات'; {'pin': '1357', 'dash': True}"
   },
   {
    "package": "1A.2",
@@ -177,9 +177,9 @@
   },
   {
    "package": "1A.2",
-   "test": "Forgot PIN: a grown-up asks for a new PIN, can choose it 30 minutes later; backing out keeps the old PIN; progress untouched",
+   "test": "Forgot PIN: a grown-up asks for a new PIN, can choose it 30 minutes later after one maths question; backing out keeps the old PIN; progress untouched",
    "status": "PASS",
-   "detail": "just asked: {'newBtn': False, 'left': 30}; after backing out PIN is 1357; {\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true, \"rr\": 0}"
+   "detail": "maths before new PIN: [15, 3]; just asked: {'newBtn': False, 'left': 30}; after backing out PIN is 1357; {\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true, \"rr\": 0}"
   },
   {
    "package": "1A.2/N6",
@@ -209,7 +209,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "1439 requests, all to the game itself; outside hosts: []"
+   "detail": "495 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -275,7 +275,7 @@
    "package": "1A.5",
    "test": "Game closed after each of the 12 steps in turn: the lesson continues and ends with exactly the same stars as without closing",
    "status": "PASS",
-   "detail": "uninterrupted: {'total': 133, 'pts': 133, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
+   "detail": "uninterrupted: {'total': 83, 'pts': 83, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
   },
   {
    "package": "1A.5",
@@ -299,7 +299,7 @@
    "package": "1A.5",
    "test": "An old copy of a lesson that was already finished cannot pay its stars again",
    "status": "PASS",
-   "detail": "total after finishing 86; after replaying the old copy 86 (offered again: True)"
+   "detail": "total after finishing 46; after replaying the old copy 46 (offered again: True)"
   },
   {
    "package": "1A.5",
@@ -311,13 +311,13 @@
    "package": "1A.5",
    "test": "sw.js version matches the game files (a forgotten version change fails the tests)",
    "status": "PASS",
-   "detail": "sw.js up to date"
+   "detail": "sw.js and packs up to date"
   },
   {
    "package": "1A.5",
-   "test": "Interrupted update (a file failed to download): the game keeps running the old complete version",
+   "test": "Interrupted update (a file failed to download): the game keeps running the old complete version (the partial new download is kept only to continue later, never used)",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches ['shatour-08fcd4cb104f']"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-1c4bb9308257': {'files': 173, 'complete': True}, 'shatour-47d485ee4095': {'files': 171, 'complete': False}}"
   },
   {
    "package": "1A.5",
@@ -371,7 +371,7 @@
    "package": "1A-fix",
    "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
    "status": "PASS",
-   "detail": "banner: '✅ محفوظ: ⭐ 130 (11:41 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 5\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (08:44 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 6\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
   },
   {
    "package": "1A-fix",
@@ -393,9 +393,9 @@
   },
   {
    "package": "1A-fix",
-   "test": "With no PIN, every protected route (7) first asks a grown-up to choose a PIN; nothing opens before that; no maths",
+   "test": "With no PIN, every protected route (7) first asks one grown-up maths question and a new PIN; nothing opens before that",
    "status": "PASS",
-   "detail": "{\"parents button\": \"choose a PIN first -> continues\", \"tutorial goal button\": \"choose a PIN first -> continues\", \"direct call to parents page\": \"choose a PIN first -> continues\", \"home share card\": \"choose a PIN first -> continues\", \"send report\": \"choose a PIN first -> continues\", \"new phone: I am a parent\": \"choose a PIN first -> continues\", \"emergency backup\": \"choose a PIN first -> continues\"}"
+   "detail": "{\"parents button\": \"maths, then choose a PIN -> continues\", \"tutorial goal button\": \"maths, then choose a PIN -> continues\", \"direct call to parents page\": \"maths, then choose a PIN -> continues\", \"home share card\": \"maths, then choose a PIN -> continues\", \"send report\": \"maths, then choose a PIN -> continues\", \"new phone: I am a parent\": \"maths, then choose a PIN -> continues\", \"emergency backup\": \"maths, then choose a PIN -> continues\"}"
   },
   {
    "package": "1A-fix",
@@ -407,13 +407,7 @@
    "package": "1A-fix",
    "test": "At 320 px every screen was really reached (parents through the gate), and no item spills off-screen except inside sideways-scrolling rows or clipped pictures",
    "status": "PASS",
-   "detail": "{\"home\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"map\": {\"reached\": true, \"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"lesson\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"shop\": {\"reached\": true, \"inScrollRow\": 12, \"clipped\": 224, \"real\": []}, \"parents\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"finished\": {\"reached\": true, \"inScrollRow\": 13, \"clipped\": 0, \"real\": []}}"
-  },
-  {
-   "package": "a7",
-   "test": "harness error",
-   "status": "ERROR",
-   "detail": "Page.evaluate: ReferenceError: pickVoice is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:1:129)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+   "detail": "{\"home\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"map\": {\"reached\": true, \"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"lesson\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"shop\": {\"reached\": true, \"inScrollRow\": 12, \"clipped\": 224, \"real\": []}, \"parents\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"finished\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}}"
   },
   {
    "package": "1A-fix",

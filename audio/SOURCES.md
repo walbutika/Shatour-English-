@@ -8,7 +8,7 @@ Every sound the children's game plays is listed in `assets/audio/manifest.json`.
 | Source id (`src`) | What | Licence / permission | Used for | Added |
 |---|---|---|---|---|
 | `ai:kokoro-82m/af_heart` | Kokoro-82M open text-to-speech model, voice af_heart (American English, female), run on GitHub's runners by `tools/audio_gen.py` | Model weights: Apache-2.0 (commercial use allowed). Generated audio is ours to distribute. Model card: https://huggingface.co/hexgrad/Kokoro-82M | All 333 clips (666 files; 3 duplicate sentence clips removed 5 Dec 2026) | 4–5 Dec 2026 |
-| `human:teacher (...)` | Recordings by the English-teacher reviewer, made with the review page | Only with her recorded permission, given to `tools/audio_import.py --consent`; each import is logged below | None yet | — |
+| `human:teacher (consent C-…)` | Recordings by the English-teacher reviewer, made with the review page | Only with her explicit permission covering distribution in the game (`tools/audio_import.py --consent … --commercial-ok`). The consent details are kept privately (`audio/private/`, never committed); only a reference number appears here | None yet | — |
 
 No paid service, voice-cloning service or cloud speech processing has been used. Nothing is downloaded at play time.
 
@@ -27,3 +27,6 @@ No paid service, voice-cloning service or cloud speech processing has been used.
 - 5 Dec 2026: letter sounds H and O replaced by owner-picked AI candidates ("hh" and /ɔ/). The K pick "kuh" was withdrawn after the independent review (no added vowels in letter sounds); K is back to the original /k/ clip.
 
 ## Import log (written by tools/audio_import.py)
+
+
+Educational approval is separate from technical checks: the automated tests prove that every clip exists, decodes and plays; they do not prove the pronunciation is right. Only an English educator's review changes a clip's status to `approved`.

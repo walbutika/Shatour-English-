@@ -2108,6 +2108,23 @@ if(!S.g||!S.name||!S.look)onboard();else{
 </script>
 <script>/* offline copy: a new version is fetched in full in the background and used from the next launch (sw.js) */
 /* not inside the Android/iOS app (it carries its own files), and only after the first screen so the offline download does not slow it */
-if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),3000))}</script>
+/* Website only: save the whole game for offline play in the background, and show a small, friendly status.
+   The Android app has everything inside it, so it never shows this. Updates of an already-saved game are silent. */
+const OFFK='shatour-offline-ready';
+function offPill(m){if(IS_NATIVE)return;let ready=false;try{ready=!!localStorage.getItem(OFFK)}catch(e){}
+ if(m.state==='ready'||m.state==='saved'){if(ready)return;try{localStorage.setItem(OFFK,m.v||'1')}catch(e){}}else if(ready)return;
+ let p=document.getElementById('offPill');if(!p){p=document.createElement('div');p.id='offPill';p.setAttribute('role','status');p.setAttribute('aria-live','polite');
+  p.style.cssText='position:fixed;left:8px;bottom:8px;z-index:60;max-width:calc(100% - 16px);background:rgba(255,255,255,.96);color:#3c2a55;border-radius:14px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18);pointer-events:none';document.body.append(p)}
+ const pct=m.total?Math.floor(100*m.done/m.total):0;
+ p.innerHTML=m.state==='downloading'?`📥 ${tx('نجهّزو اللعبة تخدم بدون نت','Getting the game ready to play offline')} ${pct}%<div style="height:4px;background:#eee;border-radius:3px;margin-top:4px"><div style="height:4px;width:${pct}%;background:#ff9f1c;border-radius:3px"></div></div>`
+  :m.state==='paused'?`⏸️ ${tx(`التجهيز وقف عند ${pct}%. نكمّلو وحدنا لما يرجع النت`,`Paused at ${pct}%. It will continue by itself when you are online`)}`
+  :`✅ ${tx('اللعبة جاهزة تخدم بدون نت','The game is ready to play offline')}`;
+ clearTimeout(p._t);if(m.state==='ready'||m.state==='saved')p._t=setTimeout(()=>p.remove(),5000)}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))&&!IS_NATIVE){
+ navigator.serviceWorker.addEventListener('message',e=>{const m=e.data;if(m&&m.shatourSW)offPill(m)});
+ const reg=()=>navigator.serviceWorker.register('sw.js').then(r=>{if(r.active)r.active.postMessage('status');return r}).catch(()=>{});
+ addEventListener('load',()=>setTimeout(reg,3000));
+ /* an interrupted download continues as soon as the connection is back */
+ addEventListener('online',()=>navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>reg()):reg()))}</script>
 </body>
 </html>

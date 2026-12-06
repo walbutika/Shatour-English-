@@ -1,0 +1,58 @@
+1 9.5 446 535 1 249 33.9 {'browser': 239, 'zygote': 1, 'audio': 97, 'renderer': 163, 'gpu': 70}
+2 9.5 446 535 1 249 33.9 {'browser': 241, 'zygote': 1, 'audio': 97, 'renderer': 218, 'gpu': 70}
+3 9.5 446 535 1 249 33.9 {'browser': 242, 'zygote': 1, 'audio': 97, 'renderer': 273, 'gpu': 70}
+4 9.5 446 535 1 249 33.9 {'browser': 244, 'zygote': 1, 'audio': 97, 'renderer': 328, 'gpu': 70}
+5 9.5 446 535 1 249 33.9 {'browser': 243, 'zygote': 1, 'audio': 96, 'renderer': 376, 'gpu': 70}
+6 9.5 446 535 1 249 33.9 {'browser': 244, 'zygote': 1, 'audio': 96, 'renderer': 428, 'gpu': 70}
+7 9.5 446 535 1 249 33.9 {'browser': 244, 'zygote': 1, 'audio': 96, 'renderer': 509, 'gpu': 70}
+8 9.5 446 535 1 249 33.9 {'browser': 244, 'zygote': 1, 'audio': 96, 'renderer': 520, 'gpu': 70}
+9 9.5 446 535 1 249 33.9 {'browser': 245, 'zygote': 1, 'audio': 96, 'renderer': 522, 'gpu': 70}
+10 9.5 446 535 1 249 33.9 {'browser': 246, 'zygote': 1, 'audio': 96, 'renderer': 531, 'gpu': 70}
+11 9.5 446 535 1 249 33.9 {'browser': 247, 'zygote': 1, 'audio': 96, 'renderer': 532, 'gpu': 70}
+12 9.5 446 535 1 249 33.9 {'browser': 247, 'zygote': 1, 'audio': 96, 'renderer': 530, 'gpu': 70}
+13 9.5 446 535 1 249 33.9 {'browser': 248, 'zygote': 1, 'audio': 96, 'renderer': 535, 'gpu': 70}
+14 9.5 496 534 1 249 33.9 {'browser': 247, 'zygote': 1, 'audio': 96, 'renderer': 538, 'gpu': 70}
+15 9.5 446 534 1 249 33.9 {'browser': 247, 'zygote': 1, 'audio': 96, 'renderer': 545, 'gpu': 70}
+16 9.5 476 534 1 249 33.9 {'browser': 247, 'zygote': 1, 'audio': 96, 'renderer': 552, 'gpu': 70}
+17 9.5 446 534 1 249 33.9 {'browser': 247, 'zygote': 1, 'audio': 96, 'renderer': 552, 'gpu': 70}
+18 9.5 446 534 1 249 33.9 {'browser': 248, 'zygote': 1, 'audio': 96, 'renderer': 561, 'gpu': 70}
+19 9.5 446 534 1 249 33.9 {'browser': 248, 'zygote': 1, 'audio': 96, 'renderer': 563, 'gpu': 70}
+20 9.5 446 534 1 249 33.9 {'browser': 248, 'zygote': 1, 'audio': 96, 'renderer': 562, 'gpu': 70}
+21 9.5 446 534 1 249 33.9 {'browser': 248, 'zygote': 1, 'audio': 96, 'renderer': 558, 'gpu': 70}
+22 9.5 446 534 1 249 33.9 {'browser': 248, 'zygote': 1, 'audio': 96, 'renderer': 561, 'gpu': 70}
+23 9.5 446 534 1 249 33.9 {'browser': 249, 'zygote': 1, 'audio': 96, 'renderer': 570, 'gpu': 70}
+24 9.5 446 534 1 249 33.9 {'browser': 248, 'zygote': 1, 'audio': 96, 'renderer': 570, 'gpu': 70}
+25 9.5 446 534 1 249 33.9 {'browser': 248, 'zygote': 1, 'audio': 96, 'renderer': 575, 'gpu': 70}
+26 9.5 446 534 1 249 33.9 {'browser': 249, 'zygote': 1, 'audio': 96, 'renderer': 586, 'gpu': 71}
+27 9.5 446 534 1 249 33.9 {'browser': 249, 'zygote': 1, 'audio': 96, 'renderer': 590, 'gpu': 70}
+28 9.5 446 534 1 249 33.9 {'browser': 249, 'zygote': 1, 'audio': 96, 'renderer': 594, 'gpu': 70}
+29 9.5 550 535 1 249 33.9 {'browser': 249, 'zygote': 1, 'audio': 96, 'renderer': 596, 'gpu': 70}
+30 9.5 446 534 1 249 33.9 {'browser': 249, 'zygote': 1, 'audio': 96, 'renderer': 598, 'gpu': 70}
+{
+ "cycles": 30,
+ "parts": "lesson,shop,closet,game",
+ "audio": true,
+ "minutes": 6.8,
+ "errors": [],
+ "scope": "desktop Chromium on Linux; per-process USS = memory unique to that process. Not Android app memory.",
+ "growth_first_half": {
+  "js_heap_mb": 0.0,
+  "dom_nodes": 30,
+  "listeners": -1,
+  "decoded_pictures_mb_est": 0.0,
+  "renderer_uss_mb": 389,
+  "gpu_uss_mb": 0,
+  "audio_uss_mb": -1,
+  "browser_uss_mb": 8
+ },
+ "growth_second_half": {
+  "js_heap_mb": 0.0,
+  "dom_nodes": -30,
+  "listeners": 0,
+  "decoded_pictures_mb_est": 0.0,
+  "renderer_uss_mb": -353,
+  "gpu_uss_mb": 0,
+  "audio_uss_mb": 1,
+  "browser_uss_mb": 58
+ }
+}

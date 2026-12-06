@@ -41,10 +41,10 @@ jobs:
         run: |
           set -o pipefail
           CHROME=/usr/bin/google-chrome ONLY="a1 a2 a3 a5 a7" python3 tests/phase1a.py 2>&1 | tee phase1a.log
-      - name: Built-in audio validation (every lesson line has a recording that decodes; no phone speech, no microphone)
+      - name: Built-in audio validation and website offline download (resume, status, offline play)
         run: |
           set -o pipefail
-          CHROME=/usr/bin/google-chrome ONLY="b3" AUDIO_QUICK=1 python3 tests/phase1b.py 2>&1 | tee audio.log
+          CHROME=/usr/bin/google-chrome ONLY="b3 b5" AUDIO_QUICK=1 python3 tests/phase1b.py 2>&1 | tee audio.log
       - name: Original 33-test suite
         run: |
           set -o pipefail
@@ -115,6 +115,8 @@ jobs:
       - name: Development signing key (made from the owner's secret phrase; never stored or uploaded)
         env:
           ANDROID_DEV_KEY_SEED: ${{ secrets.ANDROID_DEV_KEY_SEED }}
+          # the certificate of the APK installed on the owner's S25 (b52d1bc); a different key stops the build
+          EXPECTED_CERT_SHA256: "2D:45:F7:21:CA:A9:AA:37:C5:54:79:A2:08:25:78:40:99:23:2D:7C:AC:D9:95:A5:F8:6C:17:74:69:56:A2:93"
         run: |
           mkdir -p ~/.android
           if [ -n "$ANDROID_DEV_KEY_SEED" ]; then
@@ -130,16 +132,27 @@ jobs:
           cd android && ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee ../gradle.log
       - name: Name and check the APK
         id: apk
+        env:
+          ANDROID_DEV_KEY_SEED_SET: ${{ secrets.ANDROID_DEV_KEY_SEED != '' && '1' || '' }}
         run: |
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           OUT="shatour-dev-${{ steps.v.outputs.name }}.apk"; OUT="${OUT//+/-}"
           cp "$APK" "$OUT"
           SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"; AAPT=$(ls "$SDK"/build-tools/*/aapt 2>/dev/null | sort -V | tail -1)
           PERMS=$("$AAPT" dump permissions "$OUT" | grep -o "name='[^']*'" | tr '\n' ' ')
+          # the game needs no Android permission (no network, no microphone, no storage); only the app's own internal
+          # receiver permission that AndroidX adds (DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, signature-level) may appear
+          if echo "$PERMS" | grep -q "android.permission\."; then echo "::error title=Permissions::unexpected Android permission in the APK: $PERMS"; exit 1; fi
           SHA=$(sha256sum "$OUT" | cut -c1-64); SIZE=$(du -k "$OUT" | cut -f1)
+          # verify the signature really is the development certificate (so it installs over the APK on the phone)
+          APKSIGNER=$(ls "$SDK"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
+          CERT=$("$APKSIGNER" verify --print-certs "$OUT" | grep -m1 "SHA-256 digest" | sed 's/.*: //' | tr 'a-f' 'A-F' | sed 's/../&:/g;s/:$//')
+          SCHEMES=$("$APKSIGNER" verify -v "$OUT" | grep -E "Verified using v[0-9]+ scheme.*true" | sed 's/.*using \(v[0-9]*\) scheme.*/\1/' | tr '\n' ' ')
+          if [ -n "${ANDROID_DEV_KEY_SEED_SET}" ] && [ "$CERT" != "2D:45:F7:21:CA:A9:AA:37:C5:54:79:A2:08:25:78:40:99:23:2D:7C:AC:D9:95:A5:F8:6C:17:74:69:56:A2:93" ]; then
+            echo "::error title=Signing::APK certificate $CERT is not the development certificate"; exit 1; fi
           echo "file=$OUT" >> "$GITHUB_OUTPUT"
-          echo "::notice title=APK built::$OUT  ${SIZE} KB  sha256 ${SHA}  permissions: ${PERMS}"
-          { echo "### Shatour development APK"; echo "- File: \`$OUT\` (${SIZE} KB)"; echo "- Version: ${{ steps.v.outputs.name }} (code ${{ steps.v.outputs.code }})"; echo "- Commit: ${GITHUB_SHA}"; echo "- SHA-256: \`$SHA\`"; echo "- Permissions: $PERMS"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=APK built::$OUT  ${SIZE} KB  sha256 ${SHA}  cert ${CERT}  signature ${SCHEMES} permissions: ${PERMS}"
+          { echo "### Shatour development APK"; echo "- File: \`$OUT\` (${SIZE} KB)"; echo "- Version: ${{ steps.v.outputs.name }} (code ${{ steps.v.outputs.code }})"; echo "- Commit: ${GITHUB_SHA}"; echo "- SHA-256: \`$SHA\`"; echo "- Signing certificate SHA-256: \`$CERT\` (schemes: $SCHEMES)"; echo "- Permissions: $PERMS"; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: shatour-dev-apk-${{ steps.v.outputs.short }}

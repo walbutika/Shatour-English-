@@ -1,0 +1,1431 @@
+{
+ "summary": {
+  "cycles": 30,
+  "parts": "lesson,shop,closet,game",
+  "audio": true,
+  "minutes": 6.8,
+  "errors": [],
+  "scope": "desktop Chromium on Linux; per-process USS = memory unique to that process. Not Android app memory.",
+  "growth_first_half": {
+   "js_heap_mb": 0.0,
+   "dom_nodes": 30,
+   "listeners": -1,
+   "decoded_pictures_mb_est": 0.0,
+   "renderer_uss_mb": 389,
+   "gpu_uss_mb": 0,
+   "audio_uss_mb": -1,
+   "browser_uss_mb": 8
+  },
+  "growth_second_half": {
+   "js_heap_mb": 0.0,
+   "dom_nodes": -30,
+   "listeners": 0,
+   "decoded_pictures_mb_est": 0.0,
+   "renderer_uss_mb": -353,
+   "gpu_uss_mb": 0,
+   "audio_uss_mb": 1,
+   "browser_uss_mb": 58
+  }
+ },
+ "chrome_memory_breakdown": {
+  "start": {
+   "29723": {
+    "global": 20.4
+   },
+   "29809": {
+    "malloc": 5.2,
+    "v8": 2.3
+   },
+   "29811": {
+    "malloc": 18.7,
+    "shared_memory": 10.4,
+    "partition_alloc": 8.8,
+    "cc": 8.4,
+    "discardable": 4.5,
+    "cc/image_memory": 4.4,
+    "v8": 4.2,
+    "web_cache": 4.0,
+    "cc/tile_memory": 4.0,
+    "web_cache/Image_resources": 3.6,
+    "blink_gc": 2.8,
+    "blink_objects": 2.1,
+    "blink_objects/blink_gc": 2.1,
+    "gpu": 1.1,
+    "gpu/command_buffer_memory": 1.0
+   },
+   "29761": {
+    "malloc": 2.2
+   },
+   "29773": {
+    "malloc": 1.7
+   },
+   "29760": {
+    "malloc": 36.1,
+    "shared_memory": 7.6,
+    "gpu": 7.0,
+    "gpu/shared_images": 5.9,
+    "cc": 2.3,
+    "cc/resource_memory": 2.3,
+    "gpu/transfer_memory": 1.1
+   },
+   "29835": {
+    "malloc": 1.6,
+    "shared_memory": 1.2
+   }
+  },
+  "end": {
+   "29809": {
+    "malloc": 4.9,
+    "shared_memory": 4.4,
+    "v8": 2.2
+   },
+   "29723": {
+    "global": 476.8
+   },
+   "29760": {
+    "malloc": 36.2,
+    "shared_memory": 10.7,
+    "gpu": 6.1,
+    "gpu/shared_images": 5.0,
+    "cc": 2.4,
+    "cc/resource_memory": 2.4,
+    "gpu/transfer_memory": 1.1
+   },
+   "29761": {
+    "shared_memory": 4.4,
+    "malloc": 1.9
+   },
+   "29773": {
+    "shared_memory": 4.4,
+    "malloc": 1.6
+   },
+   "29811": {
+    "shared_memory": 417.2,
+    "discardable": 406.8,
+    "cc": 403.1,
+    "cc/image_memory": 398.9,
+    "partition_alloc": 105.9,
+    "malloc": 34.8,
+    "blink_gc": 16.8,
+    "skia": 6.2,
+    "v8": 5.2,
+    "cc/tile_memory": 4.2,
+    "web_cache": 4.1,
+    "web_cache/Image_resources": 3.7,
+    "blink_objects": 3.5,
+    "blink_objects/blink_gc": 3.5,
+    "gpu": 1.1,
+    "gpu/command_buffer_memory": 1.0
+   },
+   "29835": {
+    "shared_memory": 56.9,
+    "malloc": 1.8
+   },
+   "29851": {
+    "malloc": 1.6
+   }
+  },
+  "after_memory_pressure": {
+   "29773": {
+    "shared_memory": 4.4,
+    "malloc": 1.8
+   },
+   "29809": {
+    "malloc": 5.1,
+    "shared_memory": 4.4,
+    "v8": 2.2
+   },
+   "29835": {
+    "shared_memory": 60.9,
+    "malloc": 2.3
+   },
+   "29723": {
+    "global": 76.3
+   },
+   "29760": {
+    "malloc": 36.3,
+    "shared_memory": 10.7,
+    "gpu": 6.1,
+    "gpu/shared_images": 5.0,
+    "cc": 2.4,
+    "cc/resource_memory": 2.4,
+    "gpu/transfer_memory": 1.1
+   },
+   "29761": {
+    "shared_memory": 4.4,
+    "malloc": 2.1
+   },
+   "29811": {
+    "partition_alloc": 105.9,
+    "malloc": 33.4,
+    "blink_gc": 16.8,
+    "shared_memory": 12.8,
+    "cc": 6.6,
+    "v8": 5.2,
+    "cc/tile_memory": 4.2,
+    "web_cache": 4.1,
+    "web_cache/Image_resources": 3.7,
+    "blink_objects": 3.5,
+    "blink_objects/blink_gc": 3.5,
+    "discardable": 2.3,
+    "cc/image_memory": 2.3,
+    "gpu": 1.1,
+    "gpu/command_buffer_memory": 1.0
+   },
+   "29851": {
+    "shared_memory": 4.4,
+    "malloc": 1.8
+   }
+  }
+ },
+ "rows": [
+  {
+   "cycle": 0,
+   "after": "start",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 402,
+   "documents": 1,
+   "listeners": 526,
+   "audio_elements": 0,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 34.3,
+   "processes": {
+    "browser": {
+     "uss_mb": 296,
+     "rss_mb": 433,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 79,
+     "rss_mb": 281,
+     "n": 3
+    },
+    "renderer": {
+     "uss_mb": 73,
+     "rss_mb": 259,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 72,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 1,
+   "after": "lesson 0/0 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 239,
+     "rss_mb": 378,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 97,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 163,
+     "rss_mb": 359,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 155,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 2,
+   "after": "lesson 0/1 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 241,
+     "rss_mb": 380,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 97,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 218,
+     "rss_mb": 411,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 153,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 3,
+   "after": "lesson 0/2 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 242,
+     "rss_mb": 381,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 97,
+     "rss_mb": 377,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 273,
+     "rss_mb": 464,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 4,
+   "after": "lesson 0/3 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 244,
+     "rss_mb": 383,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 97,
+     "rss_mb": 377,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 328,
+     "rss_mb": 519,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 5,
+   "after": "lesson 0/4 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 243,
+     "rss_mb": 383,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 376,
+     "rss_mb": 569,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 6,
+   "after": "lesson 0/6 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 244,
+     "rss_mb": 383,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 428,
+     "rss_mb": 620,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 7,
+   "after": "lesson 0/5 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 244,
+     "rss_mb": 384,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 509,
+     "rss_mb": 706,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 156,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 8,
+   "after": "lesson 1/0 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 244,
+     "rss_mb": 384,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 520,
+     "rss_mb": 712,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 9,
+   "after": "lesson 1/1 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 245,
+     "rss_mb": 384,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 522,
+     "rss_mb": 716,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 154,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 10,
+   "after": "lesson 1/3 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 246,
+     "rss_mb": 385,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 531,
+     "rss_mb": 726,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 155,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 11,
+   "after": "lesson 1/2 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 386,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 532,
+     "rss_mb": 724,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 12,
+   "after": "lesson 2/0 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 387,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 530,
+     "rss_mb": 723,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 13,
+   "after": "lesson 2/1 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 387,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 535,
+     "rss_mb": 731,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 155,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 14,
+   "after": "lesson 2/3 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 496,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 387,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 538,
+     "rss_mb": 738,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 160,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 15,
+   "after": "lesson 2/2 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 545,
+     "rss_mb": 741,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 156,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 16,
+   "after": "lesson 3/0 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 476,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 387,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 552,
+     "rss_mb": 748,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 156,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 17,
+   "after": "lesson 3/1 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 387,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 552,
+     "rss_mb": 748,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 155,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 18,
+   "after": "lesson 3/3 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 561,
+     "rss_mb": 754,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 19,
+   "after": "lesson 3/2 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 563,
+     "rss_mb": 758,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 154,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 20,
+   "after": "lesson 4/0 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 562,
+     "rss_mb": 754,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 21,
+   "after": "lesson 4/1 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 558,
+     "rss_mb": 750,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 22,
+   "after": "lesson 4/3 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 561,
+     "rss_mb": 755,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 153,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 23,
+   "after": "lesson 4/2 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 249,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 570,
+     "rss_mb": 762,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 24,
+   "after": "lesson 5/0 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 570,
+     "rss_mb": 765,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 154,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 25,
+   "after": "lesson 5/1 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 388,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 575,
+     "rss_mb": 770,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 154,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 26,
+   "after": "lesson 5/3 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 249,
+     "rss_mb": 389,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 586,
+     "rss_mb": 781,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 71,
+     "rss_mb": 155,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 27,
+   "after": "lesson 5/2 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 249,
+     "rss_mb": 389,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 590,
+     "rss_mb": 782,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 28,
+   "after": "lesson 6/0 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 249,
+     "rss_mb": 389,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 594,
+     "rss_mb": 787,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 29,
+   "after": "lesson 6/1 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 550,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 249,
+     "rss_mb": 389,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 596,
+     "rss_mb": 791,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 154,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 30,
+   "after": "lesson 6/3 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 249,
+     "rss_mb": 389,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 598,
+     "rss_mb": 790,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 31,
+   "after": "after a critical memory-pressure signal",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 263,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 305,
+     "rss_mb": 449,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 1,
+     "rss_mb": 142,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 97,
+     "rss_mb": 389,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 199,
+     "rss_mb": 392,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 153,
+     "n": 1
+    }
+   }
+  }
+ ]
+}

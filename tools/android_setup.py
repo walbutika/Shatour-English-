@@ -11,8 +11,10 @@ Changes (each one fails loudly if the template no longer matches):
     GitHub secret, so every test APK can update the previous one without losing progress.
   - Version code and name from the CI run (version code always grows, so updates install).
   - Launcher icon from icon-512.png; app label stays "Shatour Dev" for development builds.
-  - No extra permissions are added. The template's only permission is INTERNET (a normal permission, never
-    shown to the user); the game makes no network requests (checked by tools/build_www.py and tests).
+  - NO permissions at all (6 Dec 2026): the template's INTERNET permission is removed, also from every library's
+    manifest when Android merges them (tools:node="remove"). The game makes no network requests (checked by
+    tools/build_www.py and tests); its files load from inside the APK, links and sharing hand over to other apps
+    with Android intents, which need no permission. The CI build lists the final permissions of the APK.
 """
 import os, re, sys, argparse
 from PIL import Image
@@ -44,6 +46,12 @@ def main():
 ''')
     perms = re.findall(r'<uses-permission android:name="([^"]+)"', open(man).read())
     if set(perms) - {'android.permission.INTERNET'}: sys.exit(f'android_setup: unexpected permissions in template: {perms}')
+    t = open(man, encoding='utf-8').read()
+    if 'xmlns:tools=' not in t: t = t.replace('xmlns:android="http://schemas.android.com/apk/res/android"', 'xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:tools="http://schemas.android.com/tools"', 1)
+    t = re.sub(r'\s*<uses-permission android:name="android.permission.INTERNET"\s*/>', '', t)
+    if 'xmlns:tools=' not in t or '</manifest>' not in t: sys.exit('android_setup: could not prepare the manifest for removing INTERNET')
+    t = t.replace('</manifest>', '    <!-- Shatour needs no network: remove INTERNET even if a library asks for it -->\n    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />\n</manifest>', 1)
+    open(man, 'w', encoding='utf-8').write(t); perms = []
     g = os.path.join(A, 'build.gradle')
     sub(g, r'versionCode \d+', f'versionCode {a.version_code}')
     sub(g, r'versionName "[^"]*"', f'versionName "{a.version_name}"')
@@ -54,7 +62,7 @@ def main():
         for n in ('ic_launcher.png', 'ic_launcher_round.png'): im.save(os.path.join(p, n))
         fg = Image.new('RGBA', (px * 108 // 48, px * 108 // 48), (0, 0, 0, 0)); fg.paste(src.resize((px * 72 // 48, px * 72 // 48), Image.LANCZOS), (px * 18 // 48, px * 18 // 48))
         fg.save(os.path.join(p, 'ic_launcher_foreground.png'))
-    print(f'android project ready: version {a.version_name} ({a.version_code}); cloud backup off; permissions: {perms}')
+    print(f'android project ready: version {a.version_name} ({a.version_code}); cloud backup off; permissions requested by the app: none (INTERNET removed)')
 
 if __name__ == '__main__':
     main()

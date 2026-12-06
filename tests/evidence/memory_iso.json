@@ -1,0 +1,227 @@
+{
+ "summary": {
+  "cycles": 4,
+  "parts": "game",
+  "audio": true,
+  "minutes": 0.6,
+  "errors": [],
+  "scope": "desktop Chromium on Linux; per-process USS = memory unique to that process. Not Android app memory.",
+  "growth_first_half": {
+   "js_heap_mb": 0.0,
+   "dom_nodes": 0,
+   "listeners": 0,
+   "decoded_pictures_mb_est": 0.0,
+   "renderer_uss_mb": 2,
+   "gpu_uss_mb": 0,
+   "audio_uss_mb": 0,
+   "browser_uss_mb": 0
+  },
+  "growth_second_half": {
+   "js_heap_mb": 0.0,
+   "dom_nodes": 0,
+   "listeners": 0,
+   "decoded_pictures_mb_est": 0.0,
+   "renderer_uss_mb": 8,
+   "gpu_uss_mb": 0,
+   "audio_uss_mb": 0,
+   "browser_uss_mb": 1
+  }
+ },
+ "rows": [
+  {
+   "cycle": 0,
+   "after": "start",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 402,
+   "documents": 1,
+   "listeners": 526,
+   "audio_elements": 0,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 34.3,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 377,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 20,
+     "rss_mb": 156,
+     "n": 2
+    },
+    "renderer": {
+     "uss_mb": 73,
+     "rss_mb": 241,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 69,
+     "rss_mb": 147,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 1,
+   "after": "lesson 0/0 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 448,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 203,
+     "rss_mb": 336,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 39,
+     "rss_mb": 249,
+     "n": 3
+    },
+    "renderer": {
+     "uss_mb": 90,
+     "rss_mb": 266,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 69,
+     "rss_mb": 149,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 2,
+   "after": "lesson 0/1 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 448,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 203,
+     "rss_mb": 336,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 39,
+     "rss_mb": 250,
+     "n": 3
+    },
+    "renderer": {
+     "uss_mb": 92,
+     "rss_mb": 266,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 69,
+     "rss_mb": 148,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 3,
+   "after": "lesson 0/2 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 450,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 204,
+     "rss_mb": 336,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 39,
+     "rss_mb": 250,
+     "n": 3
+    },
+    "renderer": {
+     "uss_mb": 96,
+     "rss_mb": 269,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 69,
+     "rss_mb": 146,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 4,
+   "after": "lesson 0/3 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 448,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 204,
+     "rss_mb": 337,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 39,
+     "rss_mb": 250,
+     "n": 3
+    },
+    "renderer": {
+     "uss_mb": 100,
+     "rss_mb": 273,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 69,
+     "rss_mb": 146,
+     "n": 1
+    }
+   }
+  }
+ ]
+}

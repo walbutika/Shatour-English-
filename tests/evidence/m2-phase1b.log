@@ -1,0 +1,42 @@
+ok [1B.1] All 434 pictures are separate files, byte-identical to the originals, and every reference in the game points at one -- index.html 0.33 MB (was 7.6 MB), embedded pictures left: 0, checksum mismatches: 0, missing references: []
+ok [1B.1] First screen decodes only the outfit being worn; the rest of that gender follows in the background; the other gender is never decoded -- at first screen: 16 of 284 outfit parts decoded; 4 s later: 138 (girl set ready: True, boy set started: False)
+ok [1B.1] Shop opened straight after start waits for the outfit pictures, then shows them -- {"ready": true, "imgs": 331}
+ok [1B.1] Web: data loaded before the first usable screen is at most 1.5 MB -- 855 KB in 39 files (was 7,594 KB in one file)
+ok [1B.1] Web, offline after the first full visit: every picture, font and screen is available -- 434 pictures served from the offline copy; failures []; lesson/background pictures that failed: []
+ok [1B.1] Without CSS :has() support a dance still shows one set of arms (fallback rule), and the old hidden hand pictures are gone -- {"hasRulesLeft": false, "arms": 2, "withLimbEngine": 2, "oldArmPartsStillVisible": 0, "oldHandPictures": 0}
+ok [1B.1] Picture formats: already compact WebP at sensible sizes; re-encoding was tested and rejected -- re-encoding at WebP quality 85 made word pictures 4% and backgrounds 17% LARGER with visible loss (PSNR 34-39 dB), so the original files are kept byte-for-byte
+ok [1B.2] Inside the app every save is copied to the app's own store (Preferences) -- web view copy and app copy identical
+ok [1B.2] 25 quick saves: app-store writes never overlap, never go backwards, and end with the newest save -- 2 writes for 25 saves, last write = save #28, newest = #28
+ok [1B.2] The phone clears the web view's storage: progress is restored from the app store at the next start -- before 105 stars, after {"pts": 105, "name": "Adam", "home": true}
+ok [1B.2] Two different copies at start: the newer save (higher write counter) wins, and the other is kept as a recovery copy -- {"pts": 777, "seq": 901, "rec": ["web view copy replaced by the app copy"]}
+ok [1B.2] If the app was closed before its store caught up, the newer web-view save wins and is copied back -- {"pts": 999, "app": 999}
+ok [1B.2] Two failed writes to the app store, then a normal one: the app store still ends with the newest save -- {"web": 6004, "app": 6004, "errors": 2}
+ok [1B.2] App update with a save from an older version: loads from the app store, upgraded, nothing lost -- {"pts": 162, "total": 282, "lessons": {"animals0": 3, "food0": 3, "colors0": 3, "family0": 3}, "sv": 3, "rep": [], "goal": 100}
+ok [1B.2] Unfinished lesson is still offered after the phone wipes the web view -- stopped at step 4; after restart {'offered': True, 'i': 4}
+ok [1B.2] PIN lock-out survives the phone wiping the web view (kept in the app store) -- locked after restart: True
+ok [1B.2] Inside the app the web offline copy (service worker) is never started, and the microphone is never used -- bridge calls: []
+ok [1B.2] Even on a phone with text-to-speech voices, the app speaks only from its own recordings and never calls the phone voice -- {"a": {"ok": true, "how": "clip"}, "s": {"ok": true, "how": "clip"}, "tts": 0, "state": "ready"}
+ok [1B.2] Share card inside the app: PIN, preview, then the phone's own share sheet with the picture -- [["writeFile", "shatour-card.png"], ["share", ["file:///cache/shatour-card.png"]]]
+ok [1B.2] Android back button: closes an open window first, leaves a lesson the same way as the in-game button, and on home sends the app to the background -- window open 1 -> 0; in lesson -> {'lesson': False, 'modal': 0}; on home minimised: True
+ok [1B.2] App paused (home button, call): progress is saved
+ok [1B.2] App files = website files (one codebase); no service worker, no remote website address, no live-reload server in the app configuration -- www/ ready: 1123 files, version test (abc1234), no service worker, no remote code; config: appId ly.jawna.shatour.dev, webDir www
+NOT  [1B.2] Real Android device: install, airplane-mode first launch, startup time, save and update -- needs the APK from GitHub Actions on the Samsung S25 Ultra (device script); everything above is a simulation in desktop Chromium
+ok [1B-audio] All 333 required clips are in the game manifest with a normal and a slow file (666 files); no clip missing, none unlisted -- missing from manifest: []; not in script: []; missing files: []
+ok [1B-audio] Every clip records its source and review status (licence register audio/SOURCES.md); the 52 alphabet clips are marked provisional -- sources ['ai:kokoro-82m/af_heart']; statuses ['ai-unreviewed', 'provisional']
+ok [1B-audio] All 666 audio files decode in the browser engine, last 0.08 s or more and are not silent -- {"bad": [], "n": 666, "minDur": 0.19, "maxDur": 2.19}
+ok [1B-audio] Silence trimming kept the start of every sound (no clip begins at full loudness; checks short consonants such as /b/ /k/ /t/ /p/) -- []
+ok [1B-audio] Reconciliation: 754 curriculum mentions = 333 unique clips; the 787 playback requests the lessons can make all resolve, and together use all 333 clips -- missing: []; clips never requested: []
+ok [1B-audio] Playing all 59 lessons (plus greetings as Shatoura, 63 plays): 2340 speech requests (383 different), none without a recording -- []
+ok [1B-audio] Composite sequence: the letter lesson plays "A says /æ/ /æ/ apple" as 5 clips in order, from the game files, no warning, no phone speech -- {"warn": false, "played": ["en/l_a.m4a", "en/p_says.m4a", "en/ph_a.m4a", "en/ph_a.m4a", "en/w_apple.m4a"], "tts": 0, "state": "ready"}
+ok [1B-audio] Normal and slow playback, interrupting a sentence, 6 fast repeated taps (only the last plays to the end), and a missing line (silent, reported, never phone speech) -- {"taps": ["int", "int", "int", "int", "int", "ok"], "busyAfter": false, "miss": {"ok": false, "how": "missing", "error": "no recording: en:zzz not a word"}}
+ok [1B-audio] No microphone and no phone speech anywhere in the children's game -- index.html contains none of getUserMedia, SpeechRecognition, speechSynthesis, MediaRecorder, TextToSpeech
+ok [1B-audio] Parents page says pronunciation comes from the recorded voice built into the game -- النطق: صوت مسجّل داخل اللعبة، يخدم بدون نت ✅
+ok [1B-audio] If the built-in sounds cannot load, lessons still run and a plain message says to reopen or update the game (no phone settings) -- {"state": "failed", "msg": "🔇 أصوات اللعبة ما تحمّلتش\nسكّروا اللعبة وافتحوها من جديد. إذا تمّت المشكلة، حدّثوا اللعبة أو كلّمونا."}
+ok [1B-audio] A Libyan Arabic voice pack plugs in through the same manifest (test line played from the "ar-guide" pack) -- ["ar/guide/ar_badge.m4a"]
+ok [1B-audio] The teacher review tool (recording page, importer) is not in the app build or the offline copy -- unexpected files in app build: []
+ok [1B-update] Installing this version over b52d1bc (the APK on the S25) keeps everything: stars, completed and unfinished lessons, clothes owned and worn, badges, PIN, language, family goal, settings -- changed fields: []; {"stars": [717, 717], "total": [217, 217], "lessons_done": [3, 3], "owned": [21, 21], "look_same": true, "badges": [5, 5], "pin_same": true, "lang": "en", "goal": {"target": 200, "reward": "Ice cream"}, "unfinished_lesson": {"cur": true, "offer": true}, "wrong_pin_count": [2, 2]}
+ok [1B-update] Same update when the phone also cleared the web view storage: everything comes back from the app store -- changed fields: []
+ok [1B-offline-web] Website offline download: interrupted (sounds unavailable) it pauses and says so; when the signal returns it continues by itself without downloading saved files again, then says the game is ready offline -- saved before the pause: 171 of 172 files; saved files fetched again after resuming: 0; messages: ['⏸️ التجهيز وقف عند N%. نكمّلو وحدنا لما يرجع النت', '✅ اللعبة جاهزة تخدم بدون نت', '📥 نجهّزو اللعبة تخدم بدون نت N%']
+ok [1B-offline-web] With the server off, the website opens, shows the avatar pictures and plays the built-in sounds from its offline copy (served from the two pack files); the status does not show again once ready -- {"audio": true, "how": "clip", "clips": 333, "pictures": 28, "broken": 0, "avatar_parts_loaded": 128}
+
+40 tests: 1 NOT YET TESTABLE, 39 PASS — 0 failing

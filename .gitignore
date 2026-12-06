@@ -6,3 +6,4 @@ ios/
 *.keystore
 *.jks
 dist/
+audio/private/

@@ -551,14 +551,15 @@ async def a5(b):
         open(site + '/skel.js', 'a').write(f'\nwindow.__SKEL_V="{tag}";\n')
         h = open(site + '/index.html').read(); h = h.replace('<title>', f'<script>window.__HTML_V="{tag}"</script><title>', 1); open(site + '/index.html', 'w').write(h)
         if rebuild:
-            env = dict(os.environ); subprocess.run([sys.executable, '-c', f"import sys;sys.path.insert(0,{os.path.join(ROOT,'tools')!r});import build_sw as m;m.ROOT={site!r};v,t=m.build();open({site+'/sw.js'!r},'w').write(t)"], check=True)
+            env = dict(os.environ); subprocess.run([sys.executable, '-c', f"import sys;sys.path.insert(0,{os.path.join(ROOT,'tools')!r});import build_sw as m;m.ROOT={site!r};v,t,pk=m.build();open({site+'/sw.js'!r},'w').write(t);[open({site!r}+'/'+n,'wb').write(b) for n,(b,_) in pk.items()]"], check=True)
         if drop: os.rename(site + '/' + drop, site + '/' + drop + '.gone')
     # A) update with a file missing on the server: download fails, the old complete version keeps working
     publish('2', drop='fonts/tajawal-800.woff')
     for _ in range(2):
         await pg.reload(); await pg.wait_for_timeout(2500); seen.append(await version(pg))
-    caches_a = await pg.evaluate("()=>caches.keys()")
-    rec(P, 'Interrupted update (a file failed to download): the game keeps running the old complete version', all(v == {'page': '1', 'helper': '1'} for v in seen) and len(caches_a) == 1, f'versions seen {seen}; caches {caches_a}')
+    caches_a = await pg.evaluate("async()=>{const o={};for(const k of await caches.keys()){const c=await caches.open(k);o[k]={files:(await c.keys()).length,complete:!!(await c.match('__complete__'))}}return o}")
+    complete = [k for k, v in caches_a.items() if v['complete']]
+    rec(P, 'Interrupted update (a file failed to download): the game keeps running the old complete version (the partial new download is kept only to continue later, never used)', all(v == {'page': '1', 'helper': '1'} for v in seen) and len(complete) == 1, f'versions seen {seen}; caches {caches_a}')
     os.rename(site + '/fonts/tajawal-800.woff.gone', site + '/fonts/tajawal-800.woff')
     # B) proper update: old version until the next launch, then the whole new version; never a mixture
     publish('3')

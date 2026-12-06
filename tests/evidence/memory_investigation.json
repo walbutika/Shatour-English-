@@ -1,0 +1,651 @@
+{
+ "summary": {
+  "cycles": 10,
+  "parts": "lesson,shop,closet,game",
+  "audio": true,
+  "minutes": 2.3,
+  "errors": [],
+  "scope": "desktop Chromium on Linux; per-process USS = memory unique to that process. Not Android app memory.",
+  "growth_first_half": {
+   "js_heap_mb": 0.0,
+   "dom_nodes": 0,
+   "listeners": 0,
+   "decoded_pictures_mb_est": 0.0,
+   "renderer_uss_mb": 249,
+   "gpu_uss_mb": 0,
+   "audio_uss_mb": -2,
+   "browser_uss_mb": 3
+  },
+  "growth_second_half": {
+   "js_heap_mb": 0.0,
+   "dom_nodes": 0,
+   "listeners": -1,
+   "decoded_pictures_mb_est": 0.0,
+   "renderer_uss_mb": -287,
+   "gpu_uss_mb": 0,
+   "audio_uss_mb": 1,
+   "browser_uss_mb": 52
+  }
+ },
+ "chrome_memory_breakdown": {
+  "start": {
+   "3603": {
+    "global": 19.4
+   },
+   "3690": {
+    "malloc": 5.2,
+    "v8": 2.2
+   },
+   "3646": {
+    "malloc": 2.2
+   },
+   "3691": {
+    "malloc": 18.0,
+    "shared_memory": 10.4,
+    "partition_alloc": 9.4,
+    "cc": 8.4,
+    "discardable": 4.5,
+    "cc/image_memory": 4.4,
+    "v8": 4.1,
+    "web_cache": 4.0,
+    "cc/tile_memory": 4.0,
+    "web_cache/Image_resources": 3.6,
+    "blink_gc": 2.8,
+    "blink_objects": 2.1,
+    "blink_objects/blink_gc": 2.1,
+    "gpu": 1.1,
+    "gpu/command_buffer_memory": 1.0
+   },
+   "3676": {
+    "malloc": 1.7
+   },
+   "3643": {
+    "malloc": 36.1,
+    "shared_memory": 7.1,
+    "gpu": 6.5,
+    "gpu/shared_images": 5.4,
+    "cc": 2.3,
+    "cc/resource_memory": 2.3,
+    "gpu/transfer_memory": 1.1
+   },
+   "3715": {
+    "malloc": 1.6,
+    "shared_memory": 1.1
+   }
+  },
+  "end": {
+   "3603": {
+    "global": 479.0
+   },
+   "3643": {
+    "malloc": 36.1,
+    "shared_memory": 11.8,
+    "gpu": 7.2,
+    "gpu/shared_images": 6.2,
+    "cc": 2.3,
+    "cc/resource_memory": 2.3,
+    "gpu/transfer_memory": 1.1
+   },
+   "3691": {
+    "shared_memory": 418.3,
+    "discardable": 406.7,
+    "cc": 400.0,
+    "cc/image_memory": 394.7,
+    "partition_alloc": 30.3,
+    "malloc": 30.2,
+    "skia": 12.1,
+    "blink_gc": 9.0,
+    "cc/tile_memory": 5.3,
+    "v8": 4.9,
+    "web_cache": 4.1,
+    "web_cache/Image_resources": 3.7,
+    "blink_objects": 3.0,
+    "blink_objects/blink_gc": 3.0,
+    "gpu": 1.1,
+    "gpu/command_buffer_memory": 1.0
+   },
+   "3646": {
+    "shared_memory": 4.4,
+    "malloc": 2.0
+   },
+   "3676": {
+    "shared_memory": 4.4,
+    "malloc": 1.7
+   },
+   "3690": {
+    "malloc": 4.9,
+    "shared_memory": 4.4,
+    "v8": 2.2
+   },
+   "3715": {
+    "shared_memory": 56.9,
+    "malloc": 1.9
+   },
+   "3731": {
+    "malloc": 1.5
+   }
+  },
+  "after_memory_pressure": {
+   "3715": {
+    "shared_memory": 60.9,
+    "malloc": 2.3
+   },
+   "3603": {
+    "global": 78.1
+   },
+   "3643": {
+    "malloc": 36.2,
+    "shared_memory": 11.6,
+    "gpu": 7.0,
+    "gpu/shared_images": 5.9,
+    "cc": 2.3,
+    "cc/resource_memory": 2.3,
+    "gpu/transfer_memory": 1.1
+   },
+   "3646": {
+    "shared_memory": 4.4,
+    "malloc": 2.1
+   },
+   "3676": {
+    "shared_memory": 4.4,
+    "malloc": 1.8
+   },
+   "3690": {
+    "malloc": 5.2,
+    "shared_memory": 4.4,
+    "v8": 2.2
+   },
+   "3691": {
+    "partition_alloc": 30.3,
+    "malloc": 28.6,
+    "shared_memory": 13.6,
+    "blink_gc": 9.0,
+    "cc": 7.4,
+    "cc/tile_memory": 5.1,
+    "v8": 4.9,
+    "web_cache": 4.1,
+    "web_cache/Image_resources": 3.7,
+    "blink_objects": 3.0,
+    "blink_objects/blink_gc": 3.0,
+    "discardable": 2.3,
+    "cc/image_memory": 2.3,
+    "gpu": 1.1,
+    "gpu/command_buffer_memory": 1.0
+   },
+   "3731": {
+    "shared_memory": 4.4,
+    "malloc": 1.7
+   }
+  }
+ },
+ "rows": [
+  {
+   "cycle": 0,
+   "after": "start",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 402,
+   "documents": 1,
+   "listeners": 526,
+   "audio_elements": 0,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 34.3,
+   "processes": {
+    "browser": {
+     "uss_mb": 301,
+     "rss_mb": 435,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 79,
+     "rss_mb": 281,
+     "n": 3
+    },
+    "renderer": {
+     "uss_mb": 72,
+     "rss_mb": 257,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 150,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 1,
+   "after": "lesson 0/0 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 244,
+     "rss_mb": 381,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 98,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 151,
+     "rss_mb": 343,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 2,
+   "after": "lesson 0/1 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 244,
+     "rss_mb": 382,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 98,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 206,
+     "rss_mb": 398,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 3,
+   "after": "lesson 0/2 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 384,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 98,
+     "rss_mb": 377,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 258,
+     "rss_mb": 449,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 4,
+   "after": "lesson 0/3 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 827,
+   "documents": 1,
+   "listeners": 568,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 385,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 98,
+     "rss_mb": 377,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 348,
+     "rss_mb": 546,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 158,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 5,
+   "after": "lesson 0/4 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 246,
+     "rss_mb": 384,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 349,
+     "rss_mb": 541,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 6,
+   "after": "lesson 0/6 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 384,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 400,
+     "rss_mb": 590,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 150,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 7,
+   "after": "lesson 0/5 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 247,
+     "rss_mb": 384,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 451,
+     "rss_mb": 643,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 152,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 8,
+   "after": "lesson 1/0 + shop + closet + gSpd",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 535,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 386,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 499,
+     "rss_mb": 690,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 9,
+   "after": "lesson 1/1 + shop + closet + gMem",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 522,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 249,
+     "rss_mb": 387,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 509,
+     "rss_mb": 707,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 158,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 10,
+   "after": "lesson 1/3 + shop + closet + gPop",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 249,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 248,
+     "rss_mb": 386,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 96,
+     "rss_mb": 376,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 514,
+     "rss_mb": 706,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  },
+  {
+   "cycle": 11,
+   "after": "after a critical memory-pressure signal",
+   "js_heap_mb": 9.5,
+   "dom_nodes": 446,
+   "documents": 1,
+   "listeners": 534,
+   "audio_elements": 1,
+   "img_elements": 263,
+   "audio_buffers": 0,
+   "decoded_pictures_mb_est": 33.9,
+   "processes": {
+    "browser": {
+     "uss_mb": 299,
+     "rss_mb": 441,
+     "n": 3
+    },
+    "zygote": {
+     "uss_mb": 2,
+     "rss_mb": 141,
+     "n": 2
+    },
+    "audio": {
+     "uss_mb": 97,
+     "rss_mb": 387,
+     "n": 4
+    },
+    "renderer": {
+     "uss_mb": 113,
+     "rss_mb": 304,
+     "n": 2
+    },
+    "gpu": {
+     "uss_mb": 70,
+     "rss_mb": 151,
+     "n": 1
+    }
+   }
+  }
+ ]
+}

@@ -81,7 +81,8 @@ async def offline_ready(b, url, net=None):
     """web version: seconds from opening the page until the WHOLE game (pictures, sounds, code) is stored for offline use"""
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page(); cdp = await ctx.new_cdp_session(pg)
     t0 = time.time(); await pg.goto(url); await pg.wait_for_function(READY, timeout=300000); first = time.time() - t0
-    CHECK = """async()=>{try{const t=await (await fetch('sw.js',{cache:'no-store'})).text();const F=JSON.parse(t.match(/F=(\\[[^\\]]*\\])/)[1]),V=t.match(/V='([^']+)'/)[1];
+    # read the file list once (fetching sw.js on every poll would itself use the slow line)
+    CHECK = """async()=>{try{const t=window.__swt||(window.__swt=await (await fetch('sw.js',{cache:'no-store'})).text());const F=JSON.parse(t.match(/F=(\\[[^\\]]*\\])/)[1]),V=t.match(/V='([^']+)'/)[1];
       if(!(await caches.has('shatour-'+V)))return 0;const c=await caches.open('shatour-'+V);return (await c.keys()).length/F.length}catch(e){return -1}}"""
     while time.time() - t0 < 600:   # a plain poll: an async check must be awaited, not taken as "truthy"
         if await pg.evaluate(CHECK) >= 1: break

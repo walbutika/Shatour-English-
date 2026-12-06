@@ -81,7 +81,7 @@ A new `say()` interrupts the one playing: the old promise resolves as interrupte
 
 ## Permissions
 
-The development build requests **no runtime permissions**: no microphone, camera, location or contacts. The Capacitor template includes only `INTERNET`, which is a normal permission that is never shown to users. The game makes no network requests. Removing `INTERNET` entirely is a later step, tested on the phone first, because some web view versions behave differently without it. The build summary lists every permission in the APK.
+The app requests **no permissions at all** (since 6 Dec 2026): the template's `INTERNET` permission is removed, also from any library manifest (`tools:node="remove"`), and the build fails if any `android.permission.*` appears in the final APK. Files load from inside the APK; external links, WhatsApp and the share sheet hand over to other apps with Android intents, which need no permission. Only AndroidX's internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (signature-level, the app's own) remains.
 
 ## Plugins (exact versions)
 
