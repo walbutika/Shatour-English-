@@ -1,0 +1,11 @@
+{"note": "Sounds 1 prototype (s a t p i n): PROVISIONAL words, same voice as the game (af_heart). Not educationally reviewed.",
+ "items": [
+  {"id": "w_ant", "kind": "word", "say": "ant"}, {"id": "w_pan", "kind": "word", "say": "pan"},
+  {"id": "w_pin", "kind": "word", "say": "pin"}, {"id": "w_tin", "kind": "word", "say": "tin"},
+  {"id": "w_tap", "kind": "word", "say": "tap"}, {"id": "w_nap", "kind": "word", "say": "nap"},
+  {"id": "w_sit", "kind": "word", "say": "sit"}, {"id": "w_sip", "kind": "word", "say": "sip"},
+  {"id": "w_sat", "kind": "word", "say": "sat"}, {"id": "w_pat", "kind": "word", "say": "pat"},
+  {"id": "w_tip", "kind": "word", "say": "tip"}, {"id": "w_pit", "kind": "word", "say": "pit"},
+  {"id": "w_at", "kind": "word", "say": "at"}, {"id": "w_in", "kind": "word", "say": "in"},
+  {"id": "w_it", "kind": "word", "say": "it"}, {"id": "w_an", "kind": "word", "say": "an"}
+ ]}
