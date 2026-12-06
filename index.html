@@ -752,6 +752,9 @@ TOPICS.forEach(t=>t.w=t.w.map(([e1,e,ar])=>({en:e1,e,ar,t:t.id})));
 /* ================= LEARNING: letters, sentences, mastery & daily review ================= */
 const ABC_DATA=[['a','إيه','apple','🍎'],['b','بي','ball','⚽'],['c','سي','cat','🐱'],['d','دي','dog','🐶'],['e','إي','egg','🥚'],['f','إف','fish','🐟'],['g','جي','goat','🐐'],['h','إتش','hat','🎩'],['i','آي','insect','🐞'],['j','جيه','juice','🧃'],['k','كيه','kite','🪁'],['l','إل','lion','🦁'],['m','إم','moon','🌙'],['n','إن','nose','👃'],['o','أو','octopus','🐙'],['p','پي','pizza','🍕'],['q','كيو','queen','👸'],['r','آر','rabbit','🐰'],['s','إس','sun','☀️'],['t','تي','tree','🌳'],['u','يو','umbrella','☂️'],['v','ڤي','van','🚐'],['w','دبليو','watch','⌚'],['x','إكس','fox','🦊'],['y','واي','yo-yo','🪀'],['z','زد','zebra','🦓']];
 const PH={a:'ah',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fuh',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'luh',m:'muh',n:'nuh',o:'aw',p:'puh',q:'kwuh',r:'ruh',s:'suh',t:'tuh',u:'uh',v:'vuh',w:'wuh',x:'eks',y:'yuh',z:'zuh'};
+/* example word with the lesson letter coloured wherever it is (x is at the end of fox) */
+const startsWith=w=>w.ex[0]===w.en;
+const hiL=w=>{const i=Math.max(0,w.ex.indexOf(w.en));return`${w.ex.slice(0,i)}<b style="color:#ff6a3d">${w.ex[i]}</b>${w.ex.slice(i+1)}`};
 const PHD=l=>({c:'k',q:'kw',x:'ks'})[l]||l;
 const sayPh=w=>`${PH[w.en]}... ${PH[w.en]}... ${w.ex}`;
 const MP={p:[['pen'],['pencil'],['pilot'],['police'],['pizza','🍕','بيتزا'],['panda','🐼','باندا']],b:[['bag'],['banana'],['bird'],['book'],['bread'],['baby'],['ball','⚽','كورة'],['bus','🚌','باص']],
@@ -816,11 +819,11 @@ function abcPool(w,n=2){return shuffle(ABC.w.filter(x=>x.en!==w.en)).slice(0,n)}
 function sentPool(w,n=2){const T=TOPICS.find(t=>t.id===w.t);return shuffle(T.w.filter(x=>x.en!==w.en)).slice(0,n)}
 // extra question kinds
 const XK={
- aL(q){const w=q.w;xRender(`<div class="learn"><div style="color:#8a7a99;font-size:15px">${tx('حرف جديد! ✨','New letter! ✨')}</div><div class="bigL" dir="ltr">${w.e}<span>${w.en}</span></div><div class="a" style="font-size:20px">${tx('اسمه','Its name:')} <b>${w.ar}</b> · ${tx('صوته','Its sound:')} <b dir="ltr">/${PHD(w.en)}/</b></div><div style="font-size:60px;margin:6px 0">${XP(w)}</div><div class="w" dir="ltr" style="font-size:34px"><b style="color:#ff6a3d">${w.ex[0]}</b>${w.ex.slice(1)}</div><div class="row2" style="justify-content:center;margin:8px 0 12px"><button class="say" id="s1">🔊 ${tx('الاسم','Name')}</button><button class="say" id="s2">🔉 ${tx('الصوت','Sound')}</button><button class="say" id="s3">${w.xe} ${w.ex}</button></div><button class="btn pu" id="nx">${tx('فهمته! ✔','Got it! ✔')}</button></div>`);
-  const say=()=>speak(`${sayL(w)} ${w.e} says ${PH[w.en]}... ${PH[w.en]}... ${w.ex}.`,.65);$('#s1').onclick=()=>speak(sayL(w),.7);$('#s2').onclick=()=>speak(sayPh(w),.6);$('#s3').onclick=()=>speak(w.ex,.7);setTimeout(say,300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قول الحرف معاي! 🗣️','Say the letter with me! 🗣️')),900)},
+ aL(q){const w=q.w;xRender(`<div class="learn"><div style="color:#8a7a99;font-size:15px">${tx('حرف جديد! ✨','New letter! ✨')}</div><div class="bigL" dir="ltr">${w.e}<span>${w.en}</span></div><div class="a" style="font-size:20px">${tx('اسمه','Its name:')} <b>${w.ar}</b> · ${tx('صوته','Its sound:')} <b dir="ltr">/${PHD(w.en)}/</b></div><div style="font-size:60px;margin:6px 0">${XP(w)}</div><div class="w" dir="ltr" style="font-size:34px">${hiL(w)}</div><div class="row2" style="justify-content:center;margin:8px 0 12px"><button class="say" id="s1">🔊 ${tx('الاسم','Name')}</button><button class="say" id="s2">🔉 ${tx('الصوت','Sound')}</button><button class="say" id="s3">${w.xe} ${w.ex}</button></div><button class="btn pu" id="nx">${tx('فهمته! ✔','Got it! ✔')}</button></div>`);
+  const say=()=>speak(`${w.e} says ${PH[w.en]}... ${PH[w.en]}... ${w.ex}.`,.65);$('#s1').onclick=()=>speak(sayL(w),.7);$('#s2').onclick=()=>speak(sayPh(w),.6);$('#s3').onclick=()=>speak(w.ex,.7);setTimeout(say,300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قول الحرف معاي! 🗣️','Say the letter with me! 🗣️')),900)},
  aS(q){const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="qt">${tx('اسمع واختار الحرف 👂','Listen and choose the letter 👂')}</div><button class="bigsay" id="s1">🔊</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
   const say=()=>speak(sayL(w),.6);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(sayL(w),.6))},
- aF(q){const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="emo">${XP(w)}</div><div class="qt">${tx('الصورة هذي تبدا بأي حرف؟','This picture starts with which letter?')}</div><button class="say" id="s1" style="display:block;margin:0 auto 12px">🔊 ${tx('اسمع','Listen')}</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
+ aF(q){if(!startsWith(q.w))return XK.aS(q);const w=q.w,o=shuffle([w,...abcPool(w)]);xRender(`<div class="emo">${XP(w)}</div><div class="qt">${tx('الصورة هذي تبدا بأي حرف؟','This picture starts with which letter?')}</div><button class="say" id="s1" style="display:block;margin:0 auto 12px">🔊 ${tx('اسمع','Listen')}</button><div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}">${ltr(x)}</button>`).join('')}</div>`);
   const say=()=>speak(w.ex,.7);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en,()=>speak(`${sayL(w)} ${w.ex}`,.7))},
  sI(q){const w=q.w,s=sentOf(w);xRender(`<div class="learn"><div style="color:#8a7a99;font-size:15px">${tx('جملة جديدة! 💬','New sentence! 💬')}</div><div class="emo" style="font-size:${s.e.length>4?44:96}px">${SP(w)}</div><div class="w" dir="ltr" style="font-size:30px">${hiSent(s.en,w.en)}</div><div class="a">${s.ar}</div><div class="row2" style="justify-content:center;margin:6px 0 12px"><button class="say" id="s1">🔊 ${tx('اسمع','Listen')}</button><button class="say" id="s2">🐢 ${tx('بالشوية','Slow')}</button></div><button class="btn pu" id="nx">${tx('فهمتها! ✔','Got it! ✔')}</button></div>`);
   $('#s1').onclick=()=>speak(s.en,.8);$('#s2').onclick=()=>speak(s.en,.45);setTimeout(()=>speak(s.en,.8),300);$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(tx('قولها معاي! 🗣️','Say it with me! 🗣️')),900)},
@@ -1194,7 +1197,7 @@ function step(){
  if(q.k==='word'){const o=shuffle([w,...distract(w)]);body=`<div class="emo">${WP(w)}</div><div class="qt">${tx('شن هذا بالإنجليزي؟','What is this?')}</div><div class="opts">${o.map(x=>`<button class="opt" data-a="${x.en}" dir="ltr">${x.en}</button>`).join('')}</div>`}
  if(q.k==='listen'){const o=shuffle([w,...distract(w)]);body=`<div class="qt">${tx('اسمع واختار الصورة 👂','Listen and choose 👂')}</div><button class="bigsay" id="s1">🔊</button><button class="say" id="s2" style="display:block;margin:0 auto 12px">🐢 ${tx('بالشوية','Slow')}</button><div class="opts pics">${o.map(x=>`<button class="opt" data-a="${x.en}">${WP(x)}</button>`).join('')}</div>`}
  if(q.k==='spell'){let ls=shuffle(w.en.split(''));if(ls.join('')===w.en)ls.reverse();body=`<div class="emo">${WP(w)}</div><div class="qt">${tx('اكتبها بالحروف!','Spell it!')}</div>${sayBtns}<div class="slot" id="slot" dir="ltr"></div><div class="tiles" dir="ltr">${ls.map(c=>`<button class="tile">${c}</button>`).join('')}</div><div class="row2"><button class="btn gy" id="clr">↺</button><button class="btn" id="hint">💡 ${tx('ساعدني','Help')}</button></div>`}
- if(q.k==='match'){const L=shuffle(q.ws),R2=shuffle(q.ws);body=`<div class="qt">${tx('وصّل الصورة بالكلمة! 🧩','Match the pairs! 🧩')}</div><div class="mgrid" dir="ltr">${L.map((x,k)=>`<button class="mi e" style="grid-column:1;grid-row:${k+1}" data-m="${x.en}" data-s="e">${WP(x)}</button>`).join('')}${R2.map((x,k)=>`<button class="mi" style="grid-column:2;grid-row:${k+1}" data-m="${x.en}" data-s="w">${x.en}</button>`).join('')}</div>`}
+ if(q.k==='match'){if(q.abc)q.ws=q.ws.filter(startsWith);const L=shuffle(q.ws),R2=shuffle(q.ws);body=`<div class="qt">${q.abc?tx('وصّل الحرف بالصورة اللي تبدا بيه! 🧩','Match each letter to its picture! 🧩'):tx('وصّل الصورة بالكلمة! 🧩','Match the pairs! 🧩')}</div><div class="mgrid" dir="ltr">${L.map((x,k)=>`<button class="mi e" style="grid-column:1;grid-row:${k+1}" data-m="${x.en}" data-s="e" data-x="${q.abc?x.ex:''}">${q.abc?XP(x):WP(x)}</button>`).join('')}${R2.map((x,k)=>`<button class="mi" style="grid-column:2;grid-row:${k+1}" data-m="${x.en}" data-s="w">${x.en}</button>`).join('')}</div>`}
  $('#app').innerHTML=`<div class="pad">${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;
  $('#back').onclick=()=>{endTimer();map()};
  const s1=$('#s1');if(s1)s1.onclick=()=>{S.st.listen++;speak(w.en,.8)};const s2=$('#s2');if(s2)s2.onclick=()=>{S.st.listen++;speak(w.en,.45)};
@@ -1211,7 +1214,7 @@ function step(){
   tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;t.classList.add('used');picked.push(t);sTap(picked.length);speak(t.textContent,.9);draw();if(picked.length===want.length)setTimeout(check,350)});
   $('#clr').onclick=()=>{picked.forEach(t=>t.classList.remove('used'));picked=[];draw()};
   $('#hint').onclick=()=>{q.helped=1;let k=0;while(k<picked.length&&picked[k].textContent===want[k])k++;picked.slice(k).forEach(t=>t.classList.remove('used'));picked=picked.slice(0,k);const t=tiles.find(t=>!t.classList.contains('used')&&t.textContent===want[k]);if(t){t.classList.add('used');picked.push(t);speak(want[k],.9)}draw();if(picked.length===want.length)setTimeout(check,350)}}
- if(q.k==='match'){let sel=null,left=q.ws.length,mis=0;$$('.mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;speak(q.abc?b.dataset.m.toUpperCase()+'.':b.dataset.m,.8);
+ if(q.k==='match'){let sel=null,left=q.ws.length,mis=0;$$('.mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;speak(q.abc?(b.dataset.s==='e'?b.dataset.x:b.dataset.m.toUpperCase()+'.'):b.dataset.m,.8);
   if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');sTap();return}
   sel.classList.remove('sel');if(sel.dataset.m===b.dataset.m){[sel,b].forEach(x=>x.classList.add('done'));sGood();left--;if(left===0){S.st.match++;answer(mis===0,q,true)}}
   else{mis++;LS.mistakes++;[sel,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),400)});sBad()}sel=null})}
@@ -1223,8 +1226,10 @@ function answer(ok,q,matchDone){
  else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
  else{LS.earned+=3;sGood()}
  $('#lsE').textContent=LS.earned;save();
- setTimeout(()=>{LS.i++;step()},ok?1100:1900);
+ afterSpeech(()=>{LS.i++;step()},ok?1100:1900);
 }
+/* wait until the phone has finished saying the word (max 6s) before moving on */
+function afterSpeech(fn,min){const t0=Date.now();const tick=()=>{let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if(Date.now()-t0<min||(busy&&Date.now()-t0<6000))return setTimeout(tick,120);setTimeout(fn,250)};setTimeout(tick,min)}
 function finishLesson(){
  window.__B={b:[]};endTimer();const t=LS.t,key=t.id+LS.j,secs=(Date.now()-LS.start)/1000,isRev=t.id==='review';
  const stars=LS.mistakes===0?3:LS.mistakes<=2?2:1;
@@ -1243,13 +1248,13 @@ function finishLesson(){
  $('#app').innerHTML=`<div class="pad" style="text-align:center"><div class="h2" style="margin-top:10px">${stars===3?tx('ممتاز! 💯','PERFECT! 💯'):stars===2?tx('عفيه عليك! 🎉','Great job! 🎉'):tx('برافو! 👍','Well done! 👍')}</div><div style="font-size:50px">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
  <div style="width:${rewards?38:62}%;margin:0 auto">${avW(S.look,stars===3?(S.look.move||'victory'):'jump')}</div>${rewards}
  <div class="card" style="margin-top:6px"><div class="stat"><span>${tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.earned} ⭐</b></div>${bonus.map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}<div class="stat" style="border:0;font-size:20px"><span>${tx('المجموع','Total')}</span><b style="color:#ff8a3d">+${tot} ⭐</b></div></div>
- <div class="row2" style="margin-top:12px"><button class="btn pu" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn" id="next">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button></div><button class="btn wh" id="shopB" style="margin-top:10px">🛒 ${tx('اصرف نجومي','Spend my stars')}</button></div>`;
+ <div class="row2" style="margin-top:12px"><button class="btn pu" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn" id="next">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button></div><div class="row2" style="margin-top:10px"><button class="btn wh" id="homeB">🏠 ${tx('الرئيسية','Home')}</button><button class="btn wh" id="shopB">🛒 ${tx('اصرف نجومي','Spend my stars')}</button></div></div>`;
  sWin();confetti(stars===3||B.lv||B.b.length?55:25);speakLine(B.lv?tx(`مستوى جديد! برافو ${batal()}!`,`Level up! Level ${B.lv}!`):stars===3?tx(`ممتاز! برافو ${batal()}!`,`Perfect! Bravo!`):tx(`برافو! جمعت ${tot} نجمة!`,`Well done! You earned ${tot} stars!`));
  $$('.rw-b').forEach(x=>x.onclick=()=>{const b=BADGES.find(z=>z.id===x.dataset.b);queueModal(()=>badgeWin(b))});
  const ti=TOPICS.indexOf(t),j=LS.j;
  $('#again').onclick=()=>isRev?map():lesson(ti,j);if(isRev)$('#again').style.display='none';
  $('#next').onclick=()=>{if(isRev)return map();const k=t.seq.indexOf(j);if(k<t.seq.length-1)lesson(ti,t.seq[k+1]);else if(ti+1<TOPICS.length)lesson(ti+1,0);else map()};
- $('#shopB').onclick=()=>shop('hair');
+ $('#shopB').onclick=()=>shop('hair');$('#homeB').onclick=()=>home();
 }
 
 /* ================= SHARE CARD ================= */
@@ -1661,7 +1666,7 @@ function streakDay(d){const y=new Date();y.setDate(y.getDate()-1);const y2=new D
  if(S.st.last===dkey(y))S.st.streak++;else if(S.st.last===dkey(y2)&&(S.st.freeze||0)>0&&S.st.streak>0){S.st.freeze--;S.st.streak++;note=tx('🧊 حامي السلسلة حمى سلسلتك!','🧊 Your streak saver kept your streak!')}else S.st.streak=1;
  return note}
 // Libya trip: each unit is a city
-const CITIES={days:['درنة','Derna','derna'],numbers2:['سوسة','Susa','susa'],clothes:['اجدابيا','Ajdabiya','ajdabiya'],weather:['غات','Ghat','ghat'],abc:['طرابلس','Tripoli','tripoli'],hello:['زوارة','Zuwara','zuwara'],animals:['صبراتة','Sabratha','sabratha'],colors:['غدامس','Ghadames','ghadames'],numbers:['أكاكوس','Akakus','akakus'],family:['بنغازي','Benghazi','benghazi'],food:['مصراتة','Misrata','misrata'],body:['سبها','Sabha','sabha'],school:['الخمس','Al-Khums','khums'],jobs:['طبرق','Tobruk','tobruk']};
+const CITIES={days:['درنة','Derna','derna'],numbers2:['سوسة','Susa','susa'],clothes:['اجدابيا','Ajdabiya','ajdabiya'],weather:['غات','Ghat','ghat'],abc:['طرابلس','Tripoli','tripoli'],hello:['زوارة','Zuwara','zuwara'],animals:['أكاكوس','Akakus','akakus'],colors:['غدامس','Ghadames','ghadames'],numbers:['صبراتة','Sabratha','sabratha'],family:['بنغازي','Benghazi','benghazi'],food:['مصراتة','Misrata','misrata'],body:['سبها','Sabha','sabha'],school:['الخمس','Al-Khums','khums'],jobs:['طبرق','Tobruk','tobruk']};
 const topicDone=t=>(S.lessons[t.id+t.seq[t.seq.length-1]]||0)>0;
 function tripBar(){const n=TOPICS.filter(topicDone).length,cur=TOPICS.findIndex(t=>!topicDone(t));
  return`<div class="card" style="margin-bottom:12px;padding:10px 12px"><div style="display:flex;justify-content:space-between"><b>🚗 ${tx('رحلتك في ليبيا','Your trip across Libya')}</b><span dir="ltr" style="color:#8a7a99">${n}/${TOPICS.length} 🏙️</span></div>
