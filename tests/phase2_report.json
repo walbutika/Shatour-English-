@@ -1,30 +1,90 @@
 {
- "when": "2026-12-06 23:54",
+ "when": "2026-12-07 00:02",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
    "package": "UI-1",
    "test": "Maths question: typing and deleting digits changes only the answer; window, question and keypad stay the same elements and the opening animation does not replay",
-   "status": "FAIL",
-   "detail": "question '14 × 5 = \\xa0'; answer shown '13'; same elements {'card': False, 'pad': False, 'key': False, 'title': False}; animation starts 1->4"
+   "status": "PASS",
+   "detail": "question '15 × 3 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
-   "package": "ui1",
-   "test": "harness error",
-   "status": "ERROR",
-   "detail": "Page.evaluate: TypeError: Cannot read properties of null (reading 'innerText')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:41)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+   "package": "UI-1",
+   "test": "Wrong maths answer: a new question and the message appear in the same window; no flash",
+   "status": "PASS",
+   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '15 × 3 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+  },
+  {
+   "package": "UI-1",
+   "test": "Correct maths answer: the window moves on to choosing the PIN without replaying the opening animation",
+   "status": "PASS",
+   "detail": "PIN step shown True; animation starts 1->1"
+  },
+  {
+   "package": "UI-1",
+   "test": "Choosing the PIN: each digit fills one dot; moving to \"type it again\" and a mismatch only change the words and dots; no flash",
+   "status": "PASS",
+   "detail": "1 digit -> 1 dot; after 4 digits {'h': 'عاودوا نفس الأرقام', 'dots': 0}; after mismatch {'h': 'للكبار: اختاروا رقم سري', 'msg': 'الرقمين مش زي بعض، عاودوا', 'dots': 0}; same elements {'card': True, 'pad': True, 'key': True}; animation starts 1->1"
+  },
+  {
+   "package": "UI-1",
+   "test": "Gate behaviour unchanged: the matching PIN is saved and the window closes",
+   "status": "PASS",
+   "detail": "{\"pin\": \"7291\", \"done\": true, \"open\": false}"
+  },
+  {
+   "package": "UI-1",
+   "test": "Normal access: digits, backspace and a wrong PIN change only the dots and the message; no flash",
+   "status": "PASS",
+   "detail": "after 7,2,⌫: 1 dot; wrong PIN {'msg': 'الرقم غلط', 'dots': 0, 'inside': 0}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 2->2"
+  },
+  {
+   "package": "UI-1",
+   "test": "Correct PIN still opens the protected page",
+   "status": "PASS",
+   "detail": "{\"inside\": 1, \"open\": false}"
+  },
+  {
+   "package": "UI-1",
+   "test": "Cancel (Back) half-way closes the window; reopening starts with no digits; the PIN is unchanged",
+   "status": "PASS",
+   "detail": "closed True; dots on reopening 0"
+  },
+  {
+   "package": "UI-1",
+   "test": "Changing the PIN: no maths question; typing keeps the window and keypad; the new PIN is saved",
+   "status": "PASS",
+   "detail": "same elements {'card': True, 'pad': True, 'key': True}; animation starts 5->5"
+  },
+  {
+   "package": "UI-1",
+   "test": "Recovery after the 30-minute wait: maths then the new PIN, typed without any flash; the new PIN is saved",
+   "status": "PASS",
+   "detail": "same elements while answering {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 6->6"
+  },
+  {
+   "package": "UI-1",
+   "test": "Lock-out after 5 wrong PINs: the waiting message counts down without the window flashing; protection unchanged",
+   "status": "PASS",
+   "detail": "{'lock': True, 'keys': 0, 'pops': 7}; animation starts before 7"
+  },
+  {
+   "package": "UI-1",
+   "test": "Other number fields checked: the family goal amount (+/- buttons and typing) already updates in place; phone-number fields are plain text boxes; no other keypad exists",
+   "status": "PASS",
+   "detail": "code review of every numeric input; the keypad is used only by the PIN and maths windows"
   },
   {
    "package": "D5",
    "test": "First completion pays the full reward; replaying the same finished lesson without improving pays a small practice reward, at most 40 practice stars a day",
    "status": "PASS",
-   "detail": "first play +43; replays [14, 14, 12, 0]; practice used today {'d': '2026-12-6', 'n': 40}"
+   "detail": "first play +63; replays [14, 14, 12, 0]; practice used today {'d': '2026-12-7', 'n': 40}"
   },
   {
    "package": "D5",
-   "test": "After the daily practice stars are used up, practice stays open, pays 0, says so kindly, and still updates word memory",
-   "status": "FAIL",
-   "detail": "gain 10; message ['💪 تدريب — نجوم التدريب خلصت اليوم، والتدريب يقوّي كلماتك!']; word memory changed False"
+   "test": "After the daily practice stars are used up, practice stays open, pays 0 lesson stars, says so kindly, and the answers still count as practice",
+   "status": "PASS",
+   "detail": "lesson stars 0; message ['💪 تدريب — نجوم التدريب خلصت اليوم، والتدريب يقوّي كلماتك!']; right answers counted 45->54"
   },
   {
    "package": "D5",
@@ -57,10 +117,70 @@
    "detail": "{\"ok\": true, \"prev\": 3}"
   },
   {
-   "package": "D5",
-   "test": "After the daily practice stars are used up, practice stays open, pays 0 lesson stars, says so kindly, and the answers still count as practice",
+   "package": "N4",
+   "test": "Normal phone: full movement by default; the parents page \"Less movement\" choice stops moving decorations and confetti and is saved",
    "status": "PASS",
-   "detail": "lesson stars 0; message ['💪 تدريب — نجوم التدريب خلصت اليوم، والتدريب يقوّي كلماتك!']; right answers counted 45->54"
+   "detail": "default {'rm': False, 'looping': 4, 'confetti': 20}; after choosing less {'button': True, 'rm': True, 'looping': 0, 'confetti': 0, 'saved': 'less'}"
+  },
+  {
+   "package": "N4",
+   "test": "With less movement, lessons play normally and answers still give feedback and stars",
+   "status": "PASS",
+   "detail": "{\"i\": 6, \"earned\": 4}"
+  },
+  {
+   "package": "N4",
+   "test": "Phone set to reduce motion: the game follows it by default; no moving decorations (checked on the bubble game), no confetti",
+   "status": "PASS",
+   "detail": "{\"rm\": true, \"looping\": 0, \"confetti\": 0}"
+  },
+  {
+   "package": "N4",
+   "test": "A parent can still choose full movement on a phone that reduces motion",
+   "status": "PASS",
+   "detail": "{\"rm\": false, \"looping\": 4}"
+  },
+  {
+   "package": "Spoken help",
+   "test": "Without Arabic recordings (today): no help button, no Arabic voice, no phone voice; the English word plays as before",
+   "status": "PASS",
+   "detail": "{\"btn\": false, \"said\": [\"cat\"]}"
+  },
+  {
+   "package": "Spoken help",
+   "test": "With a recording: the instruction plays by itself the first time, the English word plays after it (never on top), the 🔁 button replays it, and it is not repeated automatically on the next picture question",
+   "status": "PASS",
+   "detail": "{\"first\": [\"i_q_pic_ar-shatour\", \"cat\"], \"second\": [\"fish\"], \"replay\": [\"i_q_pic_ar-shatour\"]}"
+  },
+  {
+   "package": "Spoken help",
+   "test": "Parents can turn spoken help off: no instruction plays and no help button shows",
+   "status": "PASS",
+   "detail": "{\"said\": [\"fish\"], \"btn\": false}"
+  },
+  {
+   "package": "Spoken help",
+   "test": "While English is playing, an instruction never interrupts it",
+   "status": "PASS",
+   "detail": "{\"cut\": false, \"called\": true, \"english_finished_early\": false}"
+  },
+  {
+   "package": "Progress",
+   "test": "Word progress uses four honest measures: met, recognised without help, remembered on 2 different days, spelled without help (help or mistakes do not count)",
+   "status": "PASS",
+   "detail": "{\"intro\": 6, \"rec\": 4, \"rem\": 1, \"spl\": 1, \"all\": 130}"
+  },
+  {
+   "package": "Progress",
+   "test": "Older saves without day records: review level 1 counts as recognised, level 2 or more as remembered (level 2 needs a correct answer at least a day later)",
+   "status": "PASS",
+   "detail": "{\"intro\": 2, \"rec\": 2, \"rem\": 1, \"spl\": 0, \"all\": 130}"
+  },
+  {
+   "package": "Progress",
+   "test": "The parents page shows the four measures, says pronunciation is not checked, and never says \"mastered\"",
+   "status": "PASS",
+   "detail": "checked the parents page text"
   }
  ]
 }

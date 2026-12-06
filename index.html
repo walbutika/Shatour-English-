@@ -288,6 +288,10 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .conf{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall linear forwards;z-index:30}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 .pop{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-size:40px;font-weight:700;color:#fff;text-shadow:0 4px 0 #25985c,0 0 20px rgba(0,0,0,.25);pointer-events:none;animation:up 1s forwards;z-index:25;white-space:nowrap}
+/* N4 reduced motion: decorative movement stops (dances, floating, sparkles, confetti); answers, feedback and the
+   game itself stay the same. Follows the phone's "remove animations" setting unless a parent chooses otherwise. */
+html.rm *,html.rm *::before,html.rm *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+html.rm .pop{animation:none!important}html.rm .conf{display:none!important}
 @keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-110%)}}
 .pin{display:flex;gap:10px;justify-content:center;margin:12px 0}.pin i{width:18px;height:18px;border-radius:50%;background:#e8def7}.pin i.f{background:#7b4bd6}
 .pad3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:0 auto}
@@ -447,7 +451,12 @@ const STORE={keys:null,P:null,q:new Map(),busy:false,ready:Promise.resolve(),log
 const AR=()=>S.lang!=='en';
 const tx=(ar,en)=>AR()?ar:en;
 const en=w=>`<span dir="ltr" class="en">${w}</span>`;
-function applyLang(){document.documentElement.lang=AR()?'ar':'en';document.documentElement.dir=AR()?'rtl':'ltr';document.title=AR()?'شطور إنجليزي':'Shatour English'}
+/* N4: S.motion = 'auto' (follow the phone) | 'less' | 'full' */
+const RM_Q=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+const lessMotion=()=>S.motion==='less'||(S.motion!=='full'&&!!(RM_Q&&RM_Q.matches));
+function applyMotion(){document.documentElement.classList.toggle('rm',lessMotion())}
+if(RM_Q&&RM_Q.addEventListener)RM_Q.addEventListener('change',()=>applyMotion());
+function applyLang(){applyMotion();document.documentElement.lang=AR()?'ar':'en';document.documentElement.dir=AR()?'rtl':'ltr';document.title=AR()?'شطور إنجليزي':'Shatour English'}
 applyLang();
 
 /* ================= SOUND + VOICE ================= */
@@ -498,6 +507,23 @@ AUDIO.clipsInit();
 /* the game's existing calls keep working: speak(text, rate, lang, ids); rate <= .5 = the slow recording */
 function speak(t,rate=.85,lang='en',ids){AUDIO.say(t,{lang,ids,slow:rate<=.5});}
 
+/* Spoken instructions in Libyan Arabic (Phase 2.0 infrastructure; recordings come in Phase 2.2 after sample approval).
+   Each instruction has an id; its recordings are clips "i_<id>" in a voice pack per character ("ar-shatour",
+   "ar-shatoura"), bundled offline like the English sounds. Rules: an instruction plays by itself the first time it is
+   needed in a session, then only when the child taps 🔁; it never plays over English (the English word waits for it,
+   and anything already playing is never interrupted by it); no recording = silence (no phone voice); parents can turn
+   it off. */
+const INSTR_HEARD=new Set();
+const instrVoice=()=>S.g==='girl'?'ar-shatoura':'ar-shatour';
+function instrClip(id){const a='i_'+id+'_'+instrVoice(),b='i_'+id;return AUDIO.clips[a]?a:AUDIO.clips[b]?b:null}
+function instrOn(){return S.ins!=='off'}
+function instrThen(id,next,force){const c=instrClip(id);next=next||(()=>{});
+ if(!c||!instrOn()||(!force&&INSTR_HEARD.has(id))||(!force&&AUDIO.busy()))return next();
+ INSTR_HEARD.add(id);AUDIO.say('',{ids:[c],lang:'ar'}).then(r=>{if(!r||!r.interrupted)setTimeout(next,250)})}
+const instrBtn=id=>instrClip(id)&&instrOn()?`<div style="text-align:end"><button class="say insB" data-i="${id}" aria-label="${tx('عاود الشرح','Hear the instructions again')}" style="min-width:44px">🔁 ${tx('الشرح','Help')}</button></div>`:'';
+const qHelp=()=>{const q=LS&&LS.q&&LS.q[LS.i];return q?instrBtn('q_'+q.k):''};
+function instrBind(root){(root||document).querySelectorAll('.insB').forEach(b=>b.onclick=()=>{sTap();instrThen(b.dataset.i,null,true)})}
+
 /* the built-in sounds failed to load (a damaged install) */
 function speechOK(){return AUDIO.ok()}
 function noVoiceMsg(){return`<div class="card" id="nvMsg" style="margin:10px 0;border:3px solid #ff7a8a;font-size:15px;line-height:1.6">🔇 <b>${tx('أصوات اللعبة ما تحمّلتش','The game\'s sounds did not load')}</b><br>${tx('سكّروا اللعبة وافتحوها من جديد. إذا تمّت المشكلة، حدّثوا اللعبة أو كلّمونا.','Close the game and open it again. If it continues, update the game or contact us.')}</div>`}
@@ -509,7 +535,7 @@ let unlocked=false;function unlockAudio(){if(unlocked)return;unlocked=true;try{A
 addEventListener('touchend',unlockAudio,{passive:true});addEventListener('click',unlockAudio);
 
 /* ================= FUN FX ================= */
-function confetti(n=40){n=Math.min(Math.round(n*.5),28);for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.textContent=['⭐','🎉','✨','🌟','🎈','💜'][i%6];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.6+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+function confetti(n=40){if(lessMotion())return;n=Math.min(Math.round(n*.5),28);for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.textContent=['⭐','🎉','✨','🌟','🎈','💜'][i%6];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.6+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
 function popText(t){const p=document.createElement('div');p.className='pop';p.textContent=t;document.body.append(p);setTimeout(()=>p.remove(),1000)}
 
 /* ================= AVATAR (drawn in code) ================= */
@@ -976,10 +1002,17 @@ const sentOf=w=>{const f=SENT[w.t];if(!f)return null;const s=f(w);s.e=s.e||w.e;r
 const MINT=[0,1,2,4,7,15];
 const mKey=w=>(w.L?'L:':'')+w.en;
 function mastUpd(q,ok){if(!q.w||!q.w.en)return;S.mast=S.mast||{};const k=mKey(q.w),m=S.mast[k]||{l:0,d:0};
- if(ok&&!q.retry&&!q.helped){if(m.l===0||m.d<=Date.now()){m.l=Math.min(5,m.l+1);m.d=Date.now()+MINT[m.l]*864e5-36e5}}else if(!ok){m.l=Math.max(0,m.l-1);m.d=Date.now()}else if(!m.d)m.d=Date.now()+864e5;S.mast[k]=m}
+ if(ok&&!q.retry&&!q.helped){if(m.l===0||m.d<=Date.now()){m.l=Math.min(5,m.l+1);m.d=Date.now()+MINT[m.l]*864e5-36e5}
+  m.r=1;const dd=today();if(!Array.isArray(m.days))m.days=[];if(!m.days.includes(dd))m.days=m.days.concat(dd).slice(-3);if(m.days.length>=2)m.rm=1;if(q.k==='spell')m.sp=1}else if(!ok){m.l=Math.max(0,m.l-1);m.d=Date.now()}else if(!m.d)m.d=Date.now()+864e5;S.mast[k]=m}
 function allWords(){const o={};TOPICS.forEach(t=>t.w.forEach(w=>o[mKey(w)]=w));return o}
 function dueWords(){const A=allWords(),now=Date.now();return Object.entries(S.mast||{}).filter(([k,m])=>m.d<=now&&A[k]).sort((a,b)=>a[1].d-b[1].d).slice(0,8).map(([k])=>A[k])}
 const mastCount=()=>Object.values(S.mast||{}).filter(m=>m.l>=4).length;
+/* What the game can honestly say about each word (Phase 2.0). introduced: met in a lesson; recognised: chosen or matched
+   correctly without help; remembered: recalled without help on 2 different days (older saves: review level 2+, which
+   needs a correct answer at least a day after the first); spelled: built letter by letter without help.
+   Speaking is listen-and-repeat: the game does not check pronunciation, so it never reports it as learned. */
+function wordStats(){const A=allWords();let intro=0,rec=0,rem=0,spl=0;Object.entries(S.mast||{}).forEach(([k,m])=>{if(!A[k]||!m)return;intro++;
+ if(m.r||m.l>=1)rec++;if(m.rm||(Array.isArray(m.days)&&m.days.length>=2)||m.l>=2)rem++;if(m.sp)spl++});return{intro,rec,rem,spl,all:Object.keys(A).length}}
 const learnCount=()=>Object.values(S.mast||{}).filter(m=>m.l>0&&m.l<4).length;
 function reviewLesson(){const due=shuffle(dueWords());const q=[];due.forEach(w=>{if(w.L){q.push({k:pick(['aS','aF']),w});return}
  const ks=['listen','word','pic'];if(!/ /.test(w.en))ks.push('spell');if(sentOf(w))ks.push('sb','sl');q.push({k:pick(ks),w})});return q}
@@ -1048,7 +1081,7 @@ function sayMatch(t,want){let a=sayNorm(t).split(' ').map(x=>NUMW[x]||x).map(x=>
    outside service, which has not been verified, so speaking practice is listen-and-repeat with no recording. */
 const canTalk=()=>false;
 const hiSent=(s,w)=>s.replace(new RegExp('\\b('+w.replace(/[-]/g,'\\-')+'s?)\\b','i'),'<b style="color:#7b4bd6">$1</b>');
-function xRender(body){$('#app').innerHTML=`<div class="pad">${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;$('#back').onclick=()=>{endTimer();map()}}
+function xRender(body){$('#app').innerHTML=`<div class="pad">${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${qHelp()}${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;$('#back').onclick=()=>{endTimer();map()};instrBind()}
 function xChoose(q,right,after){$$('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.a===right;$$('.opt').forEach(x=>{x.onclick=null;if(x.dataset.a===right)x.classList.add('ok');else if(x!==b)x.classList.add('dim')});if(!ok)b.classList.add('bad');after&&after();answer(ok,q)})}
 
 const topN=t=>AR()?t.ar:t.n;
@@ -1345,14 +1378,14 @@ function unlockedTopic(i){return i<2||(S.lessons[TOPICS[i-1].id+'0']||0)>0||Obje
 function map(){
  window.scrollTo(0,0);
  $('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="h2">🗺️ ${tx('يلا نتعلّم','Learn')}</div><div class="sub">${tx('كل درس = نجوم ⭐ · بدون غلط = +15 زيادة!','Every lesson = stars ⭐ · perfect = +15 bonus!')}</div>
- ${(()=>{const n=dueWords().length;if(!n&&!Object.keys(S.mast||{}).length)return'';return n?`<button class="btn" id="revB" style="margin-bottom:12px;background:linear-gradient(135deg,#ff8a3d,#ff5a7a);box-shadow:0 5px 0 #c0405a">🔁 ${tx(`مراجعة اليوم · ${n} كلمات`,`Daily review · ${n} words`)}${S.revDay!==today()?` <small style="opacity:.9">+20 ⭐</small>`:''}</button>`:`<div class="card" style="margin-bottom:12px;text-align:center;font-size:15px">✅ ${tx('ما فيش مراجعة توا — كلماتك محفوظة!','No review due — your words are safe!')} · 📚 ${mastCount()} ${tx('كلمة أتقنتها','mastered')}</div>`})()}
+ ${(()=>{const n=dueWords().length;if(!n&&!Object.keys(S.mast||{}).length)return'';return n?`<button class="btn" id="revB" style="margin-bottom:12px;background:linear-gradient(135deg,#ff8a3d,#ff5a7a);box-shadow:0 5px 0 #c0405a">🔁 ${tx(`مراجعة اليوم · ${n} كلمات`,`Daily review · ${n} words`)}${S.revDay!==today()?` <small style="opacity:.9">+20 ⭐</small>`:''}</button>`:`<div class="card" style="margin-bottom:12px;text-align:center;font-size:15px">✅ ${tx('ما فيش مراجعة توا — كلماتك محفوظة!','No review due — your words are safe!')} · 📚 ${wordStats().rem} ${tx('كلمة تفكّرتها','words remembered')}</div>`})()}
  ${tripBar()}
  ${TOPICS.map((t,i)=>{const un=unlockedTopic(i);return`${cityBanner(t,i,un)}<div class="path">${t.seq.map((j,k)=>{const s=S.lessons[t.id+j]||0;const avail=un&&(k===0||(S.lessons[t.id+t.seq[k-1]]||0)>0);const last=k===t.seq.length-1;
   const ic=t.abc?(last?'🏆':j===6?'👂':'🔤'):t.id==='hello'&&j===3?'🗣️':['📘','📗','🏆','💬'][j];const lb=last?tx('تحدّي','Challenge'):t.abc?(j===6?'p·b f·v':ABC.w[ABC_GROUPS[j][0]].e+'–'+ABC.w[ABC_GROUPS[j][1]-1].e):j===3?(t.id==='hello'?tx('محادثة','Talk'):tx('جمل','Sentences')):tx('درس','Lesson')+' '+(j+1);
   return`<button class="node ${avail?'':'lock'} ${s?'done':''}" data-t="${i}" data-j="${j}" style="transform:translateX(${[-80,0,80][(i+k)%3]}px)">${avail?ic:'🔒'}<span class="ns" dir="auto">${s?'⭐'.repeat(s):lb}</span></button>`}).join('')}</div>`}).join('')}</div>`;
  $('#back').onclick=home;if($('#revB'))$('#revB').onclick=()=>lesson('review',0);
  $$('.node').forEach(n=>n.onclick=()=>{if(n.classList.contains('lock')){sBad();return}lesson(+n.dataset.t,+n.dataset.j)});
- const nx=$$('.node:not(.lock):not(.done)')[0];if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:'smooth'}),200);
+ const nx=$$('.node:not(.lock):not(.done)')[0];if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:lessMotion()?'auto':'smooth'}),200);
 }
 
 /* ================= LESSON ENGINE ================= */
@@ -1401,10 +1434,10 @@ function step(){
  if(q.k==='listen'){const o=shuffle([w,...distract(w)]);body=`<div class="qt">${tx('اسمع واختار الصورة 👂','Listen and choose 👂')}</div><button class="bigsay" id="s1">🔊</button><button class="say" id="s2" style="display:block;margin:0 auto 12px">🐢 ${tx('بالشوية','Slow')}</button><div class="opts pics">${o.map(x=>`<button class="opt" data-a="${x.en}">${WP(x)}</button>`).join('')}</div>`}
  if(q.k==='spell'){let ls=shuffle(w.en.split(''));if(ls.join('')===w.en)ls.reverse();body=`<div class="emo">${WP(w)}</div><div class="qt">${tx('اكتبها بالحروف!','Spell it!')}</div>${sayBtns}<div class="slot" id="slot" dir="ltr"></div><div class="tiles" dir="ltr">${ls.map(c=>`<button class="tile">${c}</button>`).join('')}</div><div class="row2"><button class="btn gy" id="clr">↺</button><button class="btn" id="hint">💡 ${tx('ساعدني','Help')}</button></div>`}
  if(q.k==='match'){if(q.abc)q.ws=q.ws.filter(startsWith);const L=shuffle(q.ws),R2=shuffle(q.ws);body=`<div class="qt">${q.abc?tx('وصّل الحرف بالصورة اللي تبدا بيه! 🧩','Match each letter to its picture! 🧩'):tx('وصّل الصورة بالكلمة! 🧩','Match the pairs! 🧩')}</div><div class="mgrid" dir="ltr">${L.map((x,k)=>`<button class="mi e" style="grid-column:1;grid-row:${k+1}" data-m="${x.en}" data-s="e" data-x="${q.abc?x.ex:''}">${q.abc?XP(x):WP(x)}</button>`).join('')}${R2.map((x,k)=>`<button class="mi" style="grid-column:2;grid-row:${k+1}" data-m="${x.en}" data-s="w">${x.en}</button>`).join('')}</div>`}
- $('#app').innerHTML=`<div class="pad">${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;
+ $('#app').innerHTML=`<div class="pad">${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${qHelp()}${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;
  $('#back').onclick=()=>{endTimer();map()};
  const s1=$('#s1');if(s1)s1.onclick=()=>{S.st.listen++;speak(w.en,.8)};const s2=$('#s2');if(s2)s2.onclick=()=>{S.st.listen++;speak(w.en,.45)};
- if(w&&q.k!=='word')setTimeout(()=>speak(w.en,.8),300);
+ setTimeout(()=>instrThen('q_'+q.k,()=>{if(w&&q.k!=='word'&&LS&&LS.q[LS.i]===q)speak(w.en,.8)}),300);instrBind();
  if(q.k==='learn'){$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(AR()?pick(['قولها معاي! 🗣️','اسمع وعاود 👂','كلمة حلوة! ✨']):pick(['Say it with me! 🗣️','Listen and repeat 👂'])),700)}
  if(q.k==='pic'||q.k==='word'||q.k==='listen')$$('.opt').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.a===w.en;
@@ -1426,7 +1459,7 @@ function answer(ok,q,matchDone){
  if(!matchDone)mastUpd(q,ok);
  LS.done++;$('.lbar i').style.width=(LS.done/LS.total*100)+'%';
  if(ok){dqInc('correct');if(q.k==='sb')dqInc('sent');if(q.k==='spell')dqInc('spell');if(['listen','sl','aS'].includes(q.k))dqInc('listen');const g=q.retry?0:q.helped?1:2;LS.earned+=g;S.st.correct++;sGood();
-  if(LS.prev!=null){if(q.w&&(LS.due||[]).includes(q.w.en)){LS.pFull+=g;popText('+'+g+' ⭐')}else{const p=g?REWARD.practicePerRight:0;LS.pPrac+=p;popText(pracLeft()>LS.pPrac?'+'+p+' ⭐':'💪')}}else popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
+  if(LS.prev!=null){if(q.w&&(LS.due||[]).includes(mKey(q.w))){LS.pFull+=g;popText('+'+g+' ⭐')}else{const p=g?REWARD.practicePerRight:0;LS.pPrac+=p;popText(pracLeft()>LS.pPrac?'+'+p+' ⭐':'💪')}}else popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
  else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
  else{LS.earned+=3;if(LS.prev!=null)LS.pPrac+=REWARD.practicePerRight;sGood()}
  lsSnap(LS.i+1);$('#lsE').textContent=LS.prev!=null?LS.pFull+Math.min(LS.pPrac,pracLeft()):LS.earned;save();
@@ -1674,7 +1707,7 @@ function dash(focusGoal){
  <div class="card" style="margin-bottom:10px"><b>${tx('هذا الأسبوع','This week')}</b><div class="bars" dir="ltr">${days.map(([n,v])=>`<div><span>${v.pts||''}</span><b style="height:${v.pts/mx*90}%"></b>${n}</div>`).join('')}</div>
   <div class="stat"><span>⭐ ${tx('نجوم هالأسبوع','Stars this week')}</span><b>${wk}</b></div><div class="stat"><span>⏱️ ${tx('وقت التعلّم','Time learning')}</span><b>${mins} ${tx('دقيقة','min')}</b></div><div class="stat" style="border:0"><span>📘 ${tx('دروس هالأسبوع','Lessons this week')}</span><b>${les}</b></div></div>
  <div class="card" style="margin-bottom:10px"><b>📊 ${tx('بشكل عام','Overall')}</b>
-  <div class="stat"><span>${tx('المستوى','Level')}</span><b>${lvlOf(S.total)}</b></div><div class="stat"><span>${tx('كل النجوم اللي جمعها','Total stars earned')}</span><b>${S.total}</b></div><div class="stat"><span>${tx('دروس كمّلها','Lessons finished')}</span><b>${S.st.lessons}</b></div><div class="stat"><span>📚 ${tx('كلمات وحروف أتقنها','Words & letters mastered')}</span><b>${mastCount()}</b></div><div class="stat"><span>🌱 ${tx('قاعد يتعلّم فيها','Still learning')}</span><b>${learnCount()}</b></div><div class="stat"><span>${tx('دروس مختلفة','Different lessons')}</span><b dir="ltr">${Object.keys(S.lessons).length} / 24</b></div><div class="stat"><span>${tx('دروس بدون غلط','Perfect lessons')}</span><b>${S.st.perfect}</b></div><div class="stat"><span>${tx('إجابات صح','Correct answers')}</span><b>${S.st.correct} (${acc}%)</b></div><div class="stat"><span>${tx('أيام ورا بعض','Day streak')}</span><b>🔥 ${S.st.streak} (${tx('أحسن','best')} ${S.st.best})</b></div><div class="stat" style="border:0"><span>${tx('الأوسمة','Badges')}</span><b dir="ltr">🏅 ${Object.keys(S.badges).length}/${BADGES.length}</b></div></div>
+  <div class="stat"><span>${tx('المستوى','Level')}</span><b>${lvlOf(S.total)}</b></div><div class="stat"><span>${tx('كل النجوم اللي جمعها','Total stars earned')}</span><b>${S.total}</b></div><div class="stat"><span>${tx('دروس كمّلها','Lessons finished')}</span><b>${S.st.lessons}</b></div>${(()=>{const W=wordStats();return`<div class="stat"><span>👋 ${tx('كلمات وحروف قابلها','Words & letters met')}</span><b dir="ltr">${W.intro} / ${W.all}</b></div><div class="stat"><span>👀 ${tx('يعرفها لما يشوفها أو يسمعها','Recognises (chooses it right, no help)')}</span><b>${W.rec}</b></div><div class="stat"><span>🧠 ${tx('تفكّرها في يومين مختلفين','Remembered on 2 different days')}</span><b>${W.rec?W.rem:0}</b></div><div class="stat"><span>✏️ ${tx('كتبها بالحروف بروحه','Spelled on their own')}</span><b>${W.spl}</b></div><div style="font-size:13px;color:#5f4f73;margin:2px 0 6px">${tx('النطق: الطفل يسمع ويعاود، واللعبة ما تقيّمش النطق.','Speaking: your child listens and repeats; the game does not check pronunciation.')}</div>`})()}<div class="stat"><span>${tx('دروس مختلفة','Different lessons')}</span><b dir="ltr">${Object.keys(S.lessons).filter(k=>/\d$/.test(k)).length} / ${TOPICS.reduce((a,t)=>a+t.seq.length,0)}</b></div><div class="stat"><span>${tx('دروس بدون غلط','Perfect lessons')}</span><b>${S.st.perfect}</b></div><div class="stat"><span>${tx('إجابات صح','Correct answers')}</span><b>${S.st.correct} (${acc}%)</b></div><div class="stat"><span>${tx('أيام ورا بعض','Day streak')}</span><b>🔥 ${S.st.streak} (${tx('أحسن','best')} ${S.st.best})</b></div><div class="stat" style="border:0"><span>${tx('الأوسمة','Badges')}</span><b dir="ltr">🏅 ${Object.keys(S.badges).length}/${BADGES.length}</b></div></div>
  <div class="card" style="margin-bottom:10px"><b>🧠 ${tx('كلمات يحتاج يراجعها','Words to practise')}</b><div style="margin-top:6px">${weak.length?`<div style="font-size:14px;color:#5f4f73;margin-bottom:4px">${tx('هذي الكلمات اللي يغلط فيها أكثر. اضغطوا 🔊 وقولوها معاه — وهي ترجعله في «مراجعة اليوم».','The words they get wrong most. Tap 🔊 and say them together — they also come back in the daily review.')}</div>`+weak.map(([w,n])=>`<div class="stat"><span style="display:flex;align-items:center;gap:8px">${allW[w]?`<span class="wkp">${WP(allW[w])}</span>`:''}<span><b dir="ltr">${en(w)}</b> <span style="font-size:14px;color:#5f4f73">${allW[w]?allW[w].ar:''}</span></span></span><span><button class="say wkS" data-w="${esc(w)}">🔊</button> <b style="color:#b3261e">✗ ${n}</b></span></div>`).join(''):`<div style="color:#5f4f73">${tx('مافيش كلمات صعبة لين توا 👍','No weak words yet 👍')}</div>`}</div></div>
  <a class="btn gr" id="wa" href="#" style="text-align:center;text-decoration:none;margin-bottom:10px">📲 ${tx('ابعث التقرير على واتساب','Send report on WhatsApp')}</a>
  <div class="card" style="margin-bottom:10px"><b>💾 ${tx('نسخة احتياطية','Backup')}</b><div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('كل تقدّم الطفل محفوظ في هذا التلفون بس. احفظوا نسخة عندكم — لو تمسح اللعبة أو تبدّلوا التلفون، ترجعوه كله.','All progress is saved only on this phone. Keep a copy — if the game is cleared or you change phones, you can bring it all back.')}${S.bkAt?`<br>✅ ${tx('آخر نسخة:','Last backup:')} ${new Date(S.bkAt).toLocaleDateString(AR()?'ar-LY':'en-GB')}`:''}</div>
@@ -1684,6 +1717,9 @@ function dash(focusGoal){
  <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="shN" ${S.shareName?'checked':''} style="width:24px;height:24px"><span>🪪 ${tx('حط اسم الطفل في التقارير والكروت اللي تتبعث','Include the child\'s name in reports and cards that are sent')}</span></label>
  <a href="privacy.html" ${IS_NATIVE?'':'target="_blank" rel="noopener"'} style="display:block;text-align:center;color:#fff;opacity:.85;margin:0 0 10px;font-size:14px">🔒 ${tx('سياسة الخصوصية','Privacy policy')}</a><div id="bldV" style="text-align:center;color:#fff;opacity:.75;font-size:12px;margin:-4px 0 12px" dir="ltr">${esc((document.querySelector('meta[name=shatour-build]')||{}).content||'web')}</div>
  <button class="btn wh" id="lng" style="margin-bottom:10px;font-size:16px">🌐 ${tx('غيّر لغة التطبيق إلى English','Switch app to Arabic (عربي)')}</button>
+ <div class="card" id="setMo" style="margin-bottom:10px"><b>🎞️ ${tx('الحركة في اللعبة','Movement in the game')}</b><div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('«حركة أقل» توقّف الرقص والزينة المتحركة. الدروس تقعد زي ما هي.','"Less movement" stops dancing and moving decorations. Lessons stay the same.')}</div>
+ <div class="row2" role="radiogroup">${[['auto',tx('زي التلفون','Like the phone')],['less',tx('حركة أقل','Less movement')],['full',tx('حركة كاملة','Full movement')]].map(([k,l])=>`<button class="say moB ${(S.motion||'auto')===k?'ok':''}" role="radio" aria-checked="${(S.motion||'auto')===k}" data-m="${k}">${l}</button>`).join('')}</div>
+ ${Object.keys(AUDIO.clips).some(k=>k.startsWith('i_'))?`<div style="margin-top:10px"><b>🗣️ ${tx('الشرح بالليبي','Spoken help in Libyan Arabic')}</b> <button class="say" id="insT">${instrOn()?tx('شغّال ✅','On ✅'):tx('مطفي','Off')}</button></div>`:''}</div>
  <button class="btn gy" id="cpin" style="margin-bottom:10px;font-size:16px">🔑 ${tx('غيّر الرقم السري','Change PIN')}</button>
  <button class="btn gy" id="rst" style="background:#ff7a8a;box-shadow:0 5px 0 #c94a5a;font-size:16px">🗑️ ${tx('امسح كل التقدّم','Reset all progress')}</button></div>`;
  $('#back').onclick=home;
@@ -1696,7 +1732,9 @@ function dash(focusGoal){
   :`⭐ Shatour English — ${kidName()}\n📅 This week:\n• Stars: ${wk}\n• Lessons: ${les}\n• Time: ${mins} min\n🏆 Level ${lvlOf(S.total)} · 🔥 ${S.st.streak} day streak · 🏅 ${Object.keys(S.badges).length} badges\n✅ Accuracy: ${acc}%\n${weak.length?'🧠 Practise: '+weak.map(w=>w[0]).join(', '):'👍 No weak words'}\n${S.goal.target?`🎯 Goal: ${wk}/${S.goal.target} ⭐${S.goal.reward?' → '+S.goal.reward:''}`:''}`;
  $('#wa').href='#';$('#wa').onclick=e=>{e.preventDefault();waOpen('',rep)};$('#shN').onchange=e=>{S.shareName=e.target.checked;save()};storageLine().then(t=>{const el=$('#stP');if(el)el.textContent='💾 '+t});
  $$('.wkS').forEach(b=>b.onclick=()=>speak(b.dataset.w,.7));$('#micT').onchange=e=>{S.noMic=!e.target.checked;save()};bkBind();
- $('#lng').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();dash()};famBind();lgBind();
+ $('#lng').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();dash()};
+ $$('.moB').forEach(b=>b.onclick=()=>{sTap();S.motion=b.dataset.m;save();applyMotion();$$('.moB').forEach(x=>{x.classList.toggle('ok',x===b);x.setAttribute('aria-checked',x===b)})});
+ const it=$('#insT');if(it)it.onclick=()=>{sTap();S.ins=instrOn()?'off':'on';save();it.textContent=instrOn()?tx('شغّال ✅','On ✅'):tx('مطفي','Off')};famBind();lgBind();
  $('#cpin').onclick=()=>pinSetup(()=>dash());
  $('#rst').onclick=()=>{const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><div style="font-size:50px">⚠️</div><h2 style="color:#5a2a82">${tx('تمسحوا كل شي؟','Erase everything?')}</h2><div>${tx('كل النجوم واللبسات والأوسمة بتنمسح.','All stars, items and badges will be deleted.')}</div><div class="row2" style="margin-top:12px"><button class="btn gy" id="n">${tx('لا','No')}</button><button class="btn" id="y" style="background:#e04a5a;box-shadow:0 5px 0 #a02a3a">${tx('إيه، امسح','Yes, erase')}</button></div></div>`;document.body.append(d);d.querySelector('#n').onclick=()=>d.remove();d.querySelector('#y').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}location.reload()}};
  if(focusGoal)setTimeout(()=>{$('#goalCard').scrollIntoView({block:'start',behavior:'smooth'})},200);

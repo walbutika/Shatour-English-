@@ -205,7 +205,87 @@ async def d5(b):
     rec(P, 'An unfinished practice replay resumed after closing the game keeps the practice rules', res['ok'] and res['prev'] is not None, json.dumps(res))
     await pg._c.close()
 
-PKG = {'ui1': ui1, 'd5': d5}
+async def n4(b):
+    P = 'N4'
+    for pref in ('no-preference', 'reduce'):
+        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion=pref)
+        pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_function('typeof S!=="undefined"&&typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(900)
+        await pg.add_script_tag(content=HELPERS)
+        r = await pg.evaluate("""()=>{QA.fresh('girl');S.tut=1;S.name='Mona';save();applyMotion();gPop();
+          const run=[...document.querySelectorAll('body *')].filter(e=>{const c=getComputedStyle(e);return c.animationName!=='none'&&parseFloat(c.animationDuration)>0.01}).length;
+          confetti(40);const conf=document.querySelectorAll('.conf').length;return {rm:document.documentElement.classList.contains('rm'),looping:run,confetti:conf}}""")
+        if pref == 'reduce':
+            rec(P, 'Phone set to reduce motion: the game follows it by default; no moving decorations (checked on the bubble game), no confetti', r['rm'] and r['looping'] == 0 and r['confetti'] == 0 and not errs, json.dumps(r))
+            r2 = await pg.evaluate("""()=>{S.motion='full';applyMotion();gPop();const run=[...document.querySelectorAll('body *')].filter(e=>{const c=getComputedStyle(e);return c.animationName!=='none'&&parseFloat(c.animationDuration)>0.01}).length;return {rm:document.documentElement.classList.contains('rm'),looping:run}}""")
+            rec(P, 'A parent can still choose full movement on a phone that reduces motion', not r2['rm'] and r2['looping'] > 0, json.dumps(r2))
+        else:
+            r2 = await pg.evaluate("""async()=>{document.querySelectorAll('.conf').forEach(c=>c.remove());gPass();dash();await new Promise(z=>setTimeout(z,300));
+              const b=document.querySelector('.moB[data-m="less"]');if(!b)return {button:false};b.click();const rm=document.documentElement.classList.contains('rm');gPop();
+              const run=[...document.querySelectorAll('body *')].filter(e=>{const c=getComputedStyle(e);return c.animationName!=='none'&&parseFloat(c.animationDuration)>0.01}).length;
+              confetti(40);return {button:true,rm,looping:run,confetti:document.querySelectorAll('.conf').length,saved:S.motion}}""")
+            rec(P, 'Normal phone: full movement by default; the parents page "Less movement" choice stops moving decorations and confetti and is saved',
+                not r['rm'] and r['looping'] > 0 and r2.get('button') and r2['rm'] and r2['looping'] == 0 and r2['confetti'] == 0 and r2['saved'] == 'less', f'default {r}; after choosing less {r2}')
+            # a lesson still works with less movement: answer feedback appears
+            fb = await pg.evaluate("""async()=>{lesson(TOPICS.findIndex(t=>t.id==='animals'),0,true);for(let k=0;k<6;k++){QA.act(true);await new Promise(z=>setTimeout(z,1500))}return {i:LS.i,earned:LS.earned}}""")
+            rec(P, 'With less movement, lessons play normally and answers still give feedback and stars', fb['i'] >= 3 and fb['earned'] > 0 and not errs, json.dumps(fb))
+        await ctx.close()
+
+# a tiny Arabic "voice pack" stand-in: one short silent clip registered as an instruction for the picture question
+async def with_fake_instr(pg):
+    await pg.evaluate("""()=>{AUDIO.packs['ar-shatour']={lang:'ar',dir:'assets/audio/en/'};const any=Object.keys(AUDIO.clips).find(k=>k.startsWith('w_'));
+      AUDIO.clips['i_q_pic_ar-shatour']=Object.assign({},AUDIO.clips[any],{p:'ar-shatour'});AUDIO.__real=AUDIO.url;AUDIO.url=function(id,slow){return id.startsWith('i_')?AUDIO.__real(any,slow):AUDIO.__real(id,slow)}}""")
+
+async def ins(b):
+    P = 'Spoken help'
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(URL); await pg.wait_for_function('typeof S!=="undefined"&&typeof TOPICS!=="undefined"&&AUDIO.state==="ready"'); await pg.wait_for_timeout(900)
+    await pg.add_script_tag(content=HELPERS)
+    none = await pg.evaluate("""async()=>{QA.fresh('boy');S.tut=1;S.name='Ali';save();window.__said=[];const say=AUDIO.say.bind(AUDIO);AUDIO.say=(t,o={})=>{window.__said.push((o.ids||[t]).join('+')+'@'+Date.now());return say(t,o)};
+      const ti=TOPICS.findIndex(t=>t.id==='animals');lesson(ti,0,true);for(let k=0;k<30&&LS.q[LS.i].k!=='pic';k++){LS.i++}step();await new Promise(z=>setTimeout(z,1200));
+      return {btn:!!document.querySelector('.insB'),said:window.__said.slice()}}""")
+    none['said'] = [x.split('@')[0] for x in none['said']]
+    rec(P, 'Without Arabic recordings (today): no help button, no Arabic voice, no phone voice; the English word plays as before',
+        not none['btn'] and none['said'] and all(not x.startswith('i_') for x in none['said']), json.dumps(none))
+    await with_fake_instr(pg)
+    r = await pg.evaluate("""async()=>{INSTR_HEARD.clear();window.__said=[];step();await new Promise(z=>setTimeout(z,4000));const first=window.__said.slice();
+      window.__said=[];LS.i++;for(let k=0;k<30&&LS.q[LS.i].k!=='pic';k++){LS.i++}step();await new Promise(z=>setTimeout(z,2500));const second=window.__said.slice();
+      window.__said=[];document.querySelector('.insB').click();await new Promise(z=>setTimeout(z,300));const replay=window.__said.slice();return {first,second,replay,btn:!!document.querySelector('.insB')}}""")
+    f = [x.split('@')[0] for x in r['first']]; tf = [int(x.split('@')[1]) for x in r['first']]
+    order_ok = len(f) >= 2 and f[0].startswith('i_q_pic') and not f[1].startswith('i_') and tf[1] >= tf[0]
+    rec(P, 'With a recording: the instruction plays by itself the first time, the English word plays after it (never on top), the 🔁 button replays it, and it is not repeated automatically on the next picture question',
+        order_ok and not any(x.startswith('i_') for x in [y.split('@')[0] for y in r['second']]) and any(x.startswith('i_q_pic') for x in r['replay']) and r['btn'] and not errs, json.dumps({'first': f, 'second': [x.split('@')[0] for x in r['second']], 'replay': [x.split('@')[0] for x in r['replay']]}))
+    off = await pg.evaluate("""async()=>{S.ins='off';INSTR_HEARD.clear();window.__said=[];step();await new Promise(z=>setTimeout(z,1500));return {said:window.__said.map(x=>x.split('@')[0]),btn:!!document.querySelector('.insB')}}""")
+    rec(P, 'Parents can turn spoken help off: no instruction plays and no help button shows', not any(x.startswith('i_') for x in off['said']) and not off['btn'], json.dumps(off))
+    busy = await pg.evaluate("""async()=>{S.ins='on';INSTR_HEARD.clear();window.__said=[];let fin=false;AUDIO.say('apple').then(()=>fin=true);await new Promise(z=>setTimeout(z,50));const before=window.__said.length;
+      let called=false;instrThen('q_pic',()=>{called=true});return {cut:window.__said.length>before,called,english_finished_early:fin}}""")
+    rec(P, 'While English is playing, an instruction never interrupts it', not busy['cut'] and busy['called'] and not busy['english_finished_early'], json.dumps(busy))
+    await ctx.close()
+
+async def measures(b):
+    P = 'Progress'
+    pg = await page(b, fast=True)
+    r = await pg.evaluate("""()=>{QA.fresh('boy');S.tut=1;S.name='Ali';const w=TOPICS.find(t=>t.id==='animals').w;S.mast={};
+      const q=(k,x,o={})=>Object.assign({k,w:x},o);const D=today;
+      mastUpd(q('pic',w[0]),true);                               // recognised once
+      mastUpd(q('pic',w[1]),true);mastUpd(q('listen',w[1]),true);   // twice the same day: still not "remembered"
+      mastUpd(q('pic',w[2]),true,);S.mast[mKey(w[2])].days=['2026-12-1'];mastUpd(Object.assign(q('pic',w[2])),true); // second day
+      mastUpd(q('spell',w[3]),true);                             // spelled
+      mastUpd(q('pic',w[4],{helped:1}),true);                    // with help: introduced only
+      mastUpd(q('pic',w[5]),false);                              // wrong: introduced only
+      S.mast['old-word-not-in-game']={l:3,d:0};                  // unknown word: ignored
+      return wordStats()}""")
+    rec(P, 'Word progress uses four honest measures: met, recognised without help, remembered on 2 different days, spelled without help (help or mistakes do not count)',
+        r['intro'] == 6 and r['rec'] == 4 and r['rem'] == 1 and r['spl'] == 1, json.dumps(r))
+    old = await pg.evaluate("""()=>{const w=TOPICS.find(t=>t.id==='food').w;S.mast={};S.mast[mKey(w[0])]={l:1,d:0};S.mast[mKey(w[1])]={l:3,d:0};return wordStats()}""")
+    rec(P, 'Older saves without day records: review level 1 counts as recognised, level 2 or more as remembered (level 2 needs a correct answer at least a day later)', old['rec'] == 2 and old['rem'] == 1, json.dumps(old))
+    txt = await pg.evaluate("""async()=>{gPass();dash();await new Promise(z=>setTimeout(z,400));return document.getElementById('app').innerText}""")
+    rec(P, 'The parents page shows the four measures, says pronunciation is not checked, and never says "mastered"',
+        ('Remembered on 2 different days' in txt or 'تفكّرها في يومين مختلفين' in txt) and ('does not check pronunciation' in txt or 'ما تقيّمش النطق' in txt) and 'mastered' not in txt.lower() and 'أتقن' not in txt,
+        'checked the parents page text')
+    await pg._c.close()
+
+PKG = {'ui1': ui1, 'd5': d5, 'n4': n4, 'ins': ins, 'measures': measures}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
