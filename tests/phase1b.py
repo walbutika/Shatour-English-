@@ -182,6 +182,8 @@ async def b2(b):
         await pg.evaluate("()=>QA.act(true)"); await pg.wait_for_timeout(1500)
     i0 = await pg.evaluate("()=>LS.i"); await flushed(pg)
     await restart(pg, wipe_webview=True)
+    try: await pg.wait_for_selector('#rsGo', timeout=5000)   # the game asks 0.7 s after the home screen appears
+    except Exception: pass
     off = await pg.evaluate("()=>({offered:!!document.getElementById('rsGo'),i:S.cur&&S.cur.i})")
     rec(P, 'Unfinished lesson is still offered after the phone wipes the web view', off['offered'] and off['i'] == i0, f'stopped at step {i0}; after restart {off}')
     # 7. the PIN lock survives the wipe too

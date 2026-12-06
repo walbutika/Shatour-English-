@@ -1,0 +1,5 @@
+ok [1B-update] Updating from b52d1bc to this version on the same storage (a same-key APK update) keeps everything: stars, completed and unfinished lessons, clothes owned and worn, badges, PIN, language, family goal, settings -- changed fields: []; {"stars": [717, 717], "total": [217, 217], "lessons_done": [3, 3], "owned": [21, 21], "look_same": true, "badges": [5, 5], "pin_same": true, "lang": "en", "goal": {"target": 200, "reward": "Ice cream"}, "unfinished_lesson": {"cur": true, "offer": true}, "wrong_pin_count": [2, 2]}
+ok [1B-update] Same update when the phone also cleared the web view storage: everything comes back from the app store -- changed fields: []
+ok [1B-update] Moving from b52d1bc with the backup code (old app: Backup; uninstall; new APK: "I have a backup") restores stars, completed and unfinished lessons, clothes, badges, language and goal; the PIN is set again by design -- changed fields (PIN and family numbers excluded by design): []; unfinished lesson kept: True; PIN to set again: True; errors []
+
+3 tests: 3 PASS — 0 failing

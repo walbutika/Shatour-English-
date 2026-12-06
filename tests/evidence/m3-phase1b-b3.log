@@ -1,0 +1,15 @@
+ok [1B-audio] All 333 required clips are in the game manifest with a normal and a slow file (666 files); no clip missing, none unlisted -- missing from manifest: []; not in script: []; missing files: []
+ok [1B-audio] Every clip records its source and review status (licence register audio/SOURCES.md); the 52 alphabet clips are marked provisional -- sources ['ai:kokoro-82m/af_heart']; statuses ['ai-unreviewed', 'provisional']
+ok [1B-audio] All 666 audio files decode in the browser engine, last 0.08 s or more and are not silent -- {"bad": [], "n": 666, "minDur": 0.19, "maxDur": 2.19}
+ok [1B-audio] Silence trimming kept the start of every sound (no clip begins at full loudness; checks short consonants such as /b/ /k/ /t/ /p/) -- []
+ok [1B-audio] Reconciliation: 754 curriculum mentions = 333 unique clips; the 787 playback requests the lessons can make all resolve, and together use all 333 clips -- missing: []; clips never requested: []
+ok [1B-audio] Playing all 59 lessons (plus greetings as Shatoura, 63 plays): 2340 speech requests (383 different), none without a recording -- []
+ok [1B-audio] Composite sequence: the letter lesson plays "A says /æ/ /æ/ apple" as 5 clips in order, from the game files, no warning, no phone speech -- {"warn": false, "played": ["en/l_a.m4a", "en/p_says.m4a", "en/ph_a.m4a", "en/ph_a.m4a", "en/w_apple.m4a"], "tts": 0, "state": "ready"}
+ok [1B-audio] Normal and slow playback, interrupting a sentence, 6 fast repeated taps (only the last plays to the end), and a missing line (silent, reported, never phone speech) -- {"taps": ["int", "int", "int", "int", "int", "ok"], "busyAfter": false, "miss": {"ok": false, "how": "missing", "error": "no recording: en:zzz not a word"}}
+ok [1B-audio] No microphone and no phone speech anywhere in the children's game -- index.html contains none of getUserMedia, SpeechRecognition, speechSynthesis, MediaRecorder, TextToSpeech
+ok [1B-audio] Parents page says pronunciation comes from the recorded voice built into the game -- النطق: صوت مسجّل داخل اللعبة، يخدم بدون نت ✅
+ok [1B-audio] If the built-in sounds cannot load, lessons still run and a plain message says to reopen or update the game (no phone settings) -- {"state": "failed", "msg": "🔇 أصوات اللعبة ما تحمّلتش\nسكّروا اللعبة وافتحوها من جديد. إذا تمّت المشكلة، حدّثوا اللعبة أو كلّمونا."}
+ok [1B-audio] A Libyan Arabic voice pack plugs in through the same manifest (test line played from the "ar-guide" pack) -- ["ar/guide/ar_badge.m4a"]
+ok [1B-audio] The teacher review tool (recording page, importer) is not in the app build or the offline copy -- unexpected files in app build: []
+
+13 tests: 13 PASS — 0 failing

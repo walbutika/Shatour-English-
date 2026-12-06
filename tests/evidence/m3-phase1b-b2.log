@@ -1,0 +1,18 @@
+ok [1B.2] Inside the app every save is copied to the app's own store (Preferences) -- web view copy and app copy identical
+ok [1B.2] 25 quick saves: app-store writes never overlap, never go backwards, and end with the newest save -- 2 writes for 25 saves, last write = save #28, newest = #28
+ok [1B.2] The phone clears the web view's storage: progress is restored from the app store at the next start -- before 105 stars, after {"pts": 105, "name": "Adam", "home": true}
+ok [1B.2] Two different copies at start: the newer save (higher write counter) wins, and the other is kept as a recovery copy -- {"pts": 777, "seq": 901, "rec": ["web view copy replaced by the app copy"]}
+ok [1B.2] If the app was closed before its store caught up, the newer web-view save wins and is copied back -- {"pts": 999, "app": 999}
+ok [1B.2] Two failed writes to the app store, then a normal one: the app store still ends with the newest save -- {"web": 6004, "app": 6004, "errors": 2}
+ok [1B.2] App update with a save from an older version: loads from the app store, upgraded, nothing lost -- {"pts": 162, "total": 282, "lessons": {"animals0": 3, "food0": 3, "colors0": 3, "family0": 3}, "sv": 3, "rep": [], "goal": 100}
+ok [1B.2] Unfinished lesson is still offered after the phone wipes the web view -- stopped at step 4; after restart {'offered': True, 'i': 4}
+ok [1B.2] PIN lock-out survives the phone wiping the web view (kept in the app store) -- locked after restart: True
+ok [1B.2] Inside the app the web offline copy (service worker) is never started, and the microphone is never used -- bridge calls: []
+ok [1B.2] Even on a phone with text-to-speech voices, the app speaks only from its own recordings and never calls the phone voice -- {"a": {"ok": true, "how": "clip"}, "s": {"ok": true, "how": "clip"}, "tts": 0, "state": "ready"}
+ok [1B.2] Share card inside the app: PIN, preview, then the phone's own share sheet with the picture -- [["writeFile", "shatour-card.png"], ["share", ["file:///cache/shatour-card.png"]]]
+ok [1B.2] Android back button: closes an open window first, leaves a lesson the same way as the in-game button, and on home sends the app to the background -- window open 1 -> 0; in lesson -> {'lesson': False, 'modal': 0}; on home minimised: True
+ok [1B.2] App paused (home button, call): progress is saved
+ok [1B.2] App files = website files (one codebase); no service worker, no remote website address, no live-reload server in the app configuration -- www/ ready: 1123 files, version test (abc1234), no service worker, no remote code; config: appId ly.jawna.shatour.dev, webDir www
+NOT  [1B.2] Real Android device: install, airplane-mode first launch, startup time, save and update -- needs the APK from GitHub Actions on the Samsung S25 Ultra (device script); everything above is a simulation in desktop Chromium
+
+16 tests: 1 NOT YET TESTABLE, 15 PASS — 0 failing

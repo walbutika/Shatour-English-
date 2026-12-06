@@ -1,24 +1,18 @@
 {
- "when": "2026-12-06 21:50",
+ "when": "2026-12-06 22:45",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
-   "package": "1B-update",
-   "test": "Installing this version over b52d1bc (the APK on the S25) keeps everything: stars, completed and unfinished lessons, clothes owned and worn, badges, PIN, language, family goal, settings",
+   "package": "1B-offline-web",
+   "test": "Website offline download: interrupted (sounds unavailable) it pauses and says so; when the signal returns it continues by itself without downloading saved files again, then says the game is ready offline",
    "status": "PASS",
-   "detail": "changed fields: []; {\"stars\": [717, 717], \"total\": [217, 217], \"lessons_done\": [3, 3], \"owned\": [21, 21], \"look_same\": true, \"badges\": [5, 5], \"pin_same\": true, \"lang\": \"en\", \"goal\": {\"target\": 200, \"reward\": \"Ice cream\"}, \"unfinished_lesson\": {\"cur\": true, \"offer\": true}, \"wrong_pin_count\": [2, 2]}; errors []"
+   "detail": "saved before the pause: 171 of 172 files; saved files fetched again after resuming: 0; messages: ['⏸️ التجهيز وقف عند N%. نكمّلو وحدنا لما يرجع النت', '✅ اللعبة جاهزة تخدم بدون نت', '📥 نجهّزو اللعبة تخدم بدون نت N%']"
   },
   {
-   "package": "1B-update",
-   "test": "Same update when the phone also cleared the web view storage: everything comes back from the app store",
+   "package": "1B-offline-web",
+   "test": "With the server off, the website opens, shows the avatar pictures and plays the built-in sounds from its offline copy (served from the two pack files); the status does not show again once ready",
    "status": "PASS",
-   "detail": "changed fields: []"
-  },
-  {
-   "package": "1B-update",
-   "test": "Moving from b52d1bc with the backup code (old app: Backup; uninstall; new APK: \"I have a backup\") restores stars, completed and unfinished lessons, clothes, badges, language and goal; the PIN is set again by design",
-   "status": "PASS",
-   "detail": "changed fields (PIN and family numbers excluded by design): []; unfinished lesson kept: True; PIN to set again: True; errors []"
+   "detail": "{\"audio\": true, \"how\": \"clip\", \"clips\": 333, \"pictures\": 28, \"broken\": 0, \"avatar_parts_loaded\": 128}"
   }
  ]
 }
