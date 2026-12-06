@@ -2,7 +2,16 @@
 
 Only results the owner reported from a real phone are written here. Simulated results live in `tests/evidence/`.
 
-## 6 Dec 2026 — Samsung Galaxy S25 Ultra, APK `shatour-dev-1b-dev.17-b52d1bc` (signed with the shared development key)
+## 6 Dec 2026 (evening) — Samsung Galaxy S25 Ultra, APK `shatour-dev-1b-dev.21-1f60982` (first APK with the shared development key)
+
+| Step | Result | Owner's words |
+|---|---|---|
+| C0–C1 Move progress from b52d1bc by backup code (uninstall, install, restore) | **Pass** | "I used the backup code to restore my previous game progress, and everything returned without issues." |
+| C11 Install the next APK **over** this one (in-place update) | **Not yet tested** — needs the next APK | |
+| Other Part C steps | Not reported | |
+| New defect **UI-1** (medium): the screen flashes on every digit in the maths question and the PIN keypad | Fixed in code 6 Dec (tests/phase2.py, 12 tests); to be checked on the phone with the next APK | "the screen flashes every time I press a number" |
+
+## 6 Dec 2026 — Samsung Galaxy S25 Ultra, APK `shatour-dev-1b-dev.17-b52d1bc` (signed, by mistake, with a one-off build key: see SIGNING.md)
 
 | Step (tests/DEVICE-TEST-SCRIPT.md) | Result | Owner's words |
 |---|---|---|

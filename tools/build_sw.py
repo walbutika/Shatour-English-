@@ -28,8 +28,12 @@ async function fromPack(c,rel){const [pk,off,len,type]=M[rel];
  return new Response(packCache[pk].slice(off,off+len,type),{status:200,headers:{'Content-Type':type,'Content-Length':String(len)}})}
 const tell=m=>self.clients.matchAll({includeUncontrolled:true}).then(cs=>cs.forEach(c=>c.postMessage(Object.assign({shatourSW:1,v:V},m))));
 /* one file: up to 3 tries; a try that hangs is given up after 20 s (a stalled connection must not freeze the download) */
-async function getOne(c,f){for(let t=0;t<3;t++){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
-  try{const r=await fetch(new Request(f,{cache:'reload',signal:ac.signal}));if(r.ok){const b=await r.blob();clearTimeout(to);await c.put(f,new Response(b,{headers:r.headers}));return true}}catch(e){}
+/* a try is stopped only when NO data arrives for 20 s (connecting or mid-file); a slow but moving download of a large
+   pack is never cut off, however long it takes */
+async function getOne(c,f){for(let t=0;t<3;t++){const ac=new AbortController();let to=setTimeout(()=>ac.abort(),20000);const kick=()=>{clearTimeout(to);to=setTimeout(()=>ac.abort(),20000)};
+  try{const r=await fetch(new Request(f,{cache:'reload',signal:ac.signal}));kick();if(r.ok){const parts=[];
+    if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);kick()}}else parts.push(await r.arrayBuffer());
+    clearTimeout(to);const h=new Headers(r.headers);h.delete('content-encoding');h.delete('content-length');await c.put(f,new Response(new Blob(parts),{headers:h}));return true}}catch(e){}
   clearTimeout(to);await new Promise(z=>setTimeout(z,400*(t+1)))}return false}
 async function fill(){const c=await caches.open(C);if(await c.match(DONE)){tell({state:'ready',done:F.length,total:F.length});return}
  const have=new Set((await c.keys()).map(r=>new URL(r.url).pathname));const base=new URL(self.registration.scope).pathname;

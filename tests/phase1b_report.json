@@ -1,5 +1,5 @@
 {
- "when": "2026-12-06 22:45",
+ "when": "2026-12-06 23:46",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
@@ -13,6 +13,12 @@
    "test": "With the server off, the website opens, shows the avatar pictures and plays the built-in sounds from its offline copy (served from the two pack files); the status does not show again once ready",
    "status": "PASS",
    "detail": "{\"audio\": true, \"how\": \"clip\", \"clips\": 333, \"pictures\": 28, \"broken\": 0, \"avatar_parts_loaded\": 128}"
+  },
+  {
+   "package": "1B-offline-web",
+   "test": "Slow connection (120 KB/s per file): the 4.3 MB sound pack takes about 35 s, longer than the 20 s no-data limit, and still downloads completely",
+   "status": "PASS",
+   "detail": "whole game stored offline: True after 38.4 s"
   }
  ]
 }

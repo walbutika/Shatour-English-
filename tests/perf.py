@@ -104,7 +104,7 @@ async def main():
                     for _ in range(RUNS):  # same number of runs for every case
                         t, hp, kb = await one(b, url, cpu, net, warm); ts.append(t); heaps.append(hp); kbs.append(kb)
                     key = f"{name} | CPU {cpu}x | {'warm' if warm else 'cold'}"
-                    out['startup'][key] = dict(summary(ts), js_heap_mb=statistics.median(heaps), bytes_loaded_by_first_screen_kb=statistics.median(kbs) if net else None); print(key, out['startup'][key]['median_s'], out['startup'][key]['p90_s'], out['startup'][key]['worst_s'], flush=True)
+                    out['startup'][key] = dict(summary(ts), js_heap_mb=statistics.median(heaps), bytes_loaded_by_first_screen_kb=statistics.median(kbs) if net else None); print(key, 'median', out['startup'][key]['median_s'], 'P90', out['startup'][key]['p90_s'], 'worst', out['startup'][key]['worst_s'], flush=True)
         # complete offline readiness of the web version (all pictures + all 666 sound files + code), simulated 4G, cold
         sw = open(os.path.join(ROOT, 'sw.js')).read(); F = json.loads(re.search(r'F=(\[[^\]]*\])', sw).group(1))
         total = sum(os.path.getsize(os.path.join(ROOT, f)) for f in F if f not in ('./',) and os.path.exists(os.path.join(ROOT, f)))
@@ -116,7 +116,7 @@ async def main():
         tsrv.shutdown()
         out['web_offline_readiness_4g'] = {'first_usable_screen': summary(fs), 'whole_game_stored_offline': summary(rs), 'files': len(F), 'bytes_total_mb': round(total / 1e6, 2), 'of_which_audio_mb': round(audio / 1e6, 2),
             'note': 'server-side 4 Mbit/s line shared by all requests (incl. the service worker), 60 ms per request; offline download starts 3 s after the first screen, in the background; the child can play meanwhile'}
-        print('offline readiness', out['web_offline_readiness_4g']['first_usable_screen']['median_s'], out['web_offline_readiness_4g']['whole_game_stored_offline']['median_s'], round(total / 1e6, 2), 'MB', flush=True)
+        print('offline readiness (medians): first usable screen', out['web_offline_readiness_4g']['first_usable_screen']['median_s'], 's; whole game stored', out['web_offline_readiness_4g']['whole_game_stored_offline']['median_s'], 's;', round(total / 1e6, 2), 'MB', flush=True)
         if os.environ.get('ONLY_OFFLINE'):
             await b.close(); srv.shutdown(); prev = json.load(open(os.path.join(OUTDIR, f'perf_{LABEL}.json'))); prev['web_offline_readiness_4g'] = out['web_offline_readiness_4g']
             json.dump(prev, open(os.path.join(OUTDIR, f'perf_{LABEL}.json'), 'w'), indent=1); return

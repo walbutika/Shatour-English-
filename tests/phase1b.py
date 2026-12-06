@@ -447,13 +447,42 @@ async def b5(b):
     rec(P, 'With the server off, the website opens, shows the avatar pictures and plays the built-in sounds from its offline copy (served from the two pack files); the status does not show again once ready', off['audio'] and off['clips'] >= 333 and off['broken'] == 0 and off['avatar_parts_loaded'] > 50 and not pill2, json.dumps(off))
     await ctx.close(); srv.shutdown()
 
+async def b6(b):
+    """slow line: the two large pack files take longer than 20 s each, but data keeps arriving"""
+    P = '1B-offline-web'
+    RATE = int(os.environ.get('SLOW_KBPS', '120')) * 1024   # bytes per second per connection
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def end_headers(self): self.send_header('Cache-Control', 'no-store'); super().end_headers()
+        def copyfile(self, src, dst):
+            if 'pack-' not in self.path: return super().copyfile(src, dst)
+            while True:
+                chunk = src.read(RATE // 10)
+                if not chunk: break
+                try: dst.write(chunk); dst.flush()
+                except Exception: return
+                time.sleep(0.1)
+    srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start(); url = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page()
+    t0 = time.time(); await pg.goto(url); await pg.wait_for_function("typeof S!=='undefined'&&document.getElementById('app').innerText.length>10")
+    big = os.path.getsize(os.path.join(ROOT, 'assets', 'pack-audio.bin'))
+    ok = False   # (an async function given to wait_for_function counts as true at once, so poll from here)
+    while time.time() - t0 < 240 and not ok:
+        await asyncio.sleep(1)
+        ok = await pg.evaluate("async()=>{const k=await caches.keys();for(const n of k){if(n.startsWith('shatour-')&&await (await caches.open(n)).match('__complete__'))return true}return false}")
+    secs = round(time.time() - t0, 1)
+    rec(P, f'Slow connection ({RATE // 1024} KB/s per file): the {big / 1e6:.1f} MB sound pack takes about {big / RATE:.0f} s, longer than the 20 s no-data limit, and still downloads completely',
+        ok and secs > 20, f'whole game stored offline: {ok} after {secs} s')
+    await ctx.close(); srv.shutdown()
+
 async def seed_and_restart(pg, app_copy, web_copy):
     """restart the app with given copies in the app store and in the web view store (set before the game starts)"""
     await pg.evaluate("([a,w])=>{save=()=>true;sessionStorage.setItem('__seed',JSON.stringify({a,w}))}", [app_copy, web_copy])
     await pg.reload(); await pg.wait_for_function("typeof S!=='undefined'&&document.getElementById('app').innerText.length>10", timeout=30000); await pg.wait_for_timeout(800)
     await pg.add_script_tag(content=HELPERS); await pg.evaluate("()=>window.__artWarm")
 
-PKG = {'b1': b1, 'b2': b2, 'b3': b3, 'b4': b4, 'b5': b5}
+PKG = {'b1': b1, 'b2': b2, 'b3': b3, 'b4': b4, 'b5': b5, 'b6': b6}
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
     async with async_playwright() as p:
