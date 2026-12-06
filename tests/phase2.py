@@ -266,23 +266,25 @@ async def measures(b):
     P = 'Progress'
     pg = await page(b, fast=True)
     r = await pg.evaluate("""()=>{QA.fresh('boy');S.tut=1;S.name='Ali';const w=TOPICS.find(t=>t.id==='animals').w;S.mast={};
-      const q=(k,x,o={})=>Object.assign({k,w:x},o);const D=today;
+      const q=(k,x,o={})=>Object.assign({k,w:x},o);
       mastUpd(q('pic',w[0]),true);                               // recognised once
-      mastUpd(q('pic',w[1]),true);mastUpd(q('listen',w[1]),true);   // twice the same day: still not "remembered"
-      mastUpd(q('pic',w[2]),true,);S.mast[mKey(w[2])].days=['2026-12-1'];mastUpd(Object.assign(q('pic',w[2])),true); // second day
-      mastUpd(q('spell',w[3]),true);                             // spelled
-      mastUpd(q('pic',w[4],{helped:1}),true);                    // with help: introduced only
-      mastUpd(q('pic',w[5]),false);                              // wrong: introduced only
+      mastUpd(q('pic',w[1]),true);mastUpd(q('listen',w[1]),true);   // twice the same day: not "2 days"
+      mastUpd(q('pic',w[2]),true);S.mast[mKey(w[2])].days=['2026-12-1',today()];  // right on two different days
+      mastUpd(q('spell',w[3]),true);                             // spelled with tiles
+      mastUpd(q('pic',w[4],{helped:1}),true);                    // with help: met only
+      mastUpd(q('pic',w[5]),false);                              // wrong: met only
       S.mast['old-word-not-in-game']={l:3,d:0};                  // unknown word: ignored
       return wordStats()}""")
-    rec(P, 'Word progress uses four honest measures: met, recognised without help, remembered on 2 different days, spelled without help (help or mistakes do not count)',
-        r['intro'] == 6 and r['rec'] == 4 and r['rem'] == 1 and r['spl'] == 1, json.dumps(r))
-    old = await pg.evaluate("""()=>{const w=TOPICS.find(t=>t.id==='food').w;S.mast={};S.mast[mKey(w[0])]={l:1,d:0};S.mast[mKey(w[1])]={l:3,d:0};return wordStats()}""")
-    rec(P, 'Older saves without day records: review level 1 counts as recognised, level 2 or more as remembered (level 2 needs a correct answer at least a day later)', old['rec'] == 2 and old['rem'] == 1, json.dumps(old))
+    rec(P, 'Word progress: met, recognised without help, recognised on 2 different days (delayed recognition), spelled with letter tiles without help; help and mistakes do not count',
+        r['intro'] == 6 and r['rec'] == 4 and r['rec2'] == 1 and r['spl'] == 1 and r['old'] == 0, json.dumps(r))
+    old = await pg.evaluate("""()=>{const w=TOPICS.find(t=>t.id==='food').w;S.mast={};S.mast[mKey(w[0])]={l:1,d:0};S.mast[mKey(w[1])]={l:4,d:0};return wordStats()}""")
+    rec(P, 'Older saves (only a review level stored): shown as "earlier practice", not turned into recognised or 2-day measures; the levels are kept',
+        old['old'] == 2 and old['rec'] == 0 and old['rec2'] == 0 and await pg.evaluate("()=>Object.values(S.mast).map(m=>m.l).join()") == '1,4', json.dumps(old))
     txt = await pg.evaluate("""async()=>{gPass();dash();await new Promise(z=>setTimeout(z,400));return document.getElementById('app').innerText}""")
-    rec(P, 'The parents page shows the four measures, says pronunciation is not checked, and never says "mastered"',
-        ('Remembered on 2 different days' in txt or 'تفكّرها في يومين مختلفين' in txt) and ('does not check pronunciation' in txt or 'ما تقيّمش النطق' in txt) and 'mastered' not in txt.lower() and 'أتقن' not in txt,
-        'checked the parents page text')
+    rec(P, 'The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says "mastered" or "remembered"',
+        ('Recognised on 2 different days' in txt or 'عرفها في يومين مختلفين' in txt) and ('does not check pronunciation' in txt or 'ما تقيّمش النطق' in txt)
+        and ('not that they can recall it alone' in txt or 'مش إنه يتفكّرها لحاله' in txt) and 'mastered' not in txt.lower() and 'remembered' not in txt.lower() and 'أتقن' not in txt,
+        'checked the parents page text (old save shown: earlier practice line present: ' + str('Earlier practice' in txt or 'تدريب قبل التحديث' in txt) + ')')
     await pg._c.close()
 
 # moves the game's clock (Date.now and new Date()) without touching timers
