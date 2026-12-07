@@ -2,7 +2,7 @@
 
 Each change to `tests/visual/baseline/` is made on purpose, after looking at the new screens, and listed here.
 
-## 7 Dec 2026 — Storybook Libya, first screens (1b-dev.31)
+## 7 Dec 2026 — Storybook Libya, first screens (1b-dev.35)
 
 Changed: 16 screenshots, all intended. Every other screen is pixel-identical.
 
