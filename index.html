@@ -2128,21 +2128,32 @@ function arriveCity(ti){if(window.__B){window.__B.city=ti;return}const t=TOPICS[
 /* ================= MINI-GAMES ================= */
 function gWords(n){const un=TOPICS.filter((t,i)=>!t.abc&&unlockedTopic(i));let pool=[].concat(...un.map(t=>t.w));
  const known=pool.filter(w=>S.mast&&S.mast[mKey(w)]);if(known.length>=n)pool=known.concat(shuffle(pool.filter(w=>!known.includes(w))).slice(0,2));
- const seen={};pool=pool.filter(w=>!seen[w.en]&&(seen[w.en]=1));return shuffle(pool).slice(0,n)}
+ const seen={};pool=pool.filter(w=>!seen[w.en]&&(seen[w.en]=1));
+ /* words due for revision come first (up to half the round), so the games help the spaced review */
+ const now=Date.now(),isDue=w=>S.mast&&S.mast[mKey(w)]&&S.mast[mKey(w)].d<=now,due=shuffle(pool.filter(isDue)).slice(0,Math.ceil(n/2));
+ return shuffle(due.concat(shuffle(pool.filter(w=>!due.includes(w))).slice(0,n-due.length)))}
 function gDay(){const d=today();if(!S.gd||S.gd.d!==d)S.gd={d,n:0};return S.gd}
 function gReward(n){const G=gDay();dqInc('games');if(G.n>=3)return 0;G.n++;save();return n}
 function gShell(title,inner){window.scrollTo(0,0);$('#app').innerHTML=`<div class="pad"><div class="tb"><button class="x" id="back">✖</button><div style="flex:1;text-align:center;color:#fff;font-weight:700;font-size:20px">${title}</div><div class="chip" id="gS">⭐ 0</div></div>${inner}</div>`;$('#back').onclick=games}
 function games(){window.scrollTo(0,0);const G=gDay(),left=Math.max(0,3-G.n),B=S.gbest||{};
- $('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="h2">🎮 ${tx('ألعاب','Games')}</div><div class="sub">${left?tx(`العب واجمع نجوم — باقي ${left} ألعاب بنجوم اليوم`,`Play and earn stars — ${left} star games left today`):tx('خلصت نجوم الألعاب اليوم، تقدر تلعب للمتعة 😄','No more game stars today, play just for fun 😄')}</div>
+ $('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="h2">🎮 ${tx('ألعاب','Games')}</div><button class="say" id="gRel" role="switch" aria-checked="${!!S.gRelax}" style="margin:4px 0 8px">${S.gRelax?'🐢 '+tx('هادي: بدون وقت ولا قلوب ✅','Relaxed: no timer, no hearts ✅'):'🐢 '+tx('نبي نلعب بالهداوة (بدون وقت)','Play relaxed (no timer)')}</button><div class="sub">${left?tx(`العب واجمع نجوم — باقي ${left} ألعاب بنجوم اليوم`,`Play and earn stars — ${left} star games left today`):tx('خلصت نجوم الألعاب اليوم، تقدر تلعب للمتعة 😄','No more game stars today, play just for fun 😄')}</div>
  ${[['mem','🃏',tx('لعبة الذاكرة','Memory cards'),tx('قلّب الكروت ولقى الصورة وكلمتها','Flip cards and match picture to word'),B.mem?tx(`أحسن: ${B.mem} حركة`,`Best: ${B.mem} moves`):''],
    ['pop','🫧',tx('فقّع الفقاعة','Bubble pop'),tx('اسمع الكلمة وفقّع الفقاعة الصح','Listen and pop the right bubble'),B.pop?tx(`أحسن: ${B.pop}/10`,`Best: ${B.pop}/10`):''],
    ['spd','⚡',tx('تحدّي السرعة','Speed challenge'),tx('اقرا الكلمة واختار الصورة بسرعة!','Read the word and tap the picture fast!'),B.spd?tx(`أحسن: ${B.spd}`,`Best: ${B.spd}`):'']]
   .map(([id,ic,n,d,b])=>`<button class="gcard" data-g="${id}"><span class="gic">${ic}</span><span style="flex:1;text-align:start"><b style="font-size:20px">${n}</b><br><small>${d}</small>${b?`<br><small style="color:#ff8a3d">🏆 ${b}</small>`:''}</span><span style="font-size:26px">${AR()?'◀':'▶'}</span></button>`).join('')}</div>`;
- $('#back').onclick=home;$$('.gcard').forEach(b=>b.onclick=()=>{sTap();({mem:gMem,pop:gPop,spd:gSpd})[b.dataset.g]()})}
+ $('#back').onclick=home;$$('.gcard').forEach(b=>b.onclick=()=>{sTap();({mem:gMem,pop:gPop,spd:gSpd})[b.dataset.g]()});$('#gRel').onclick=()=>{sTap();S.gRelax=!S.gRelax;save();games()}}
 function gEnd(title,lines,stars,again){const got=gReward(stars);if(got)addPts(got);checkBadges();
  const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><div style="font-size:60px">🎉</div><h2 style="color:#5a2a82;margin:4px 0">${title}</h2><div style="font-size:18px;line-height:1.6">${lines}</div><div style="font-size:22px;margin:8px 0;color:#ff8a3d">${got?`+${got} ⭐`:tx('(للمتعة — بدون نجوم)','(just for fun — no stars)')}</div><div class="row2"><button class="btn" id="ga">🔄 ${tx('مرة ثانية','Again')}</button><button class="btn gy" id="gb">${tx('ألعاب','Games')}</button></div></div>`;
  document.body.append(d);sWin();confetti(30);d.querySelector('#ga').onclick=()=>{d.remove();again()};d.querySelector('#gb').onclick=()=>{d.remove();games()}}
 const gBest=(k,v,lower)=>{S.gbest=S.gbest||{};const o=S.gbest[k];if(o==null||(lower?v<o:v>o)){S.gbest[k]=v;save();return true}return false};
+/* the speed game without a clock, for younger children: 12 words, a 🔊 button, a wrong tap just says the word again */
+function gSpdRelax(){let sc=0,n=0,target;const N=12;
+ gShell('🐢 '+tx('اقرا واختار','Read and choose'),`<div style="text-align:center;color:#fff;margin:8px 0" id="sn"></div><div class="qcard"><div class="sent" id="sw" dir="ltr" style="font-size:40px"></div><button class="say" id="sh" style="display:block;margin:0 auto 8px">🔊 ${tx('اسمع','Listen')}</button><div class="opts pics" id="so"></div></div>`);
+ $('#sh').onclick=()=>target&&speak(target.en,.75);
+ const next=()=>{if(n>=N){const nb=gBest('spdR',sc);return gEnd(tx('برافو!','Bravo!'),`${tx('صح من أول مرة','Right first time')}: <b>${sc}/${N}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}`,Math.round(sc*1.5),gSpd)}
+  n++;$('#sn').textContent=`${n}/${N}`;let first=true;const o=gWords(4);target=pick(o);$('#sw').textContent=target.en;$('#so').innerHTML=o.map(w=>`<button class="opt" data-a="${w.en}">${WP(w)}</button>`).join('');
+  $$('#so .opt').forEach(b=>b.onclick=()=>{if(b.dataset.a===target.en){if(first)sc++;sGood();$('#gS').textContent='⭐ '+sc;b.classList.add('ok');$$('#so .opt').forEach(x=>x.onclick=null);speak(target.en,.8);setTimeout(next,900)}else{first=false;sBad();b.classList.add('bad');speak(target.en,.75)}})};
+ next()}
 // 1) memory
 function gMem(){const ws=gWords(6),cards=shuffle([].concat(...ws.map(w=>[{w,t:'p'},{w,t:'w'}])));let open=[],moves=0,found=0,lock=false;
  gShell('🃏 '+tx('لعبة الذاكرة','Memory'),`<div style="text-align:center;color:#fff;margin:8px 0" id="mv">${tx('حركات','Moves')}: 0</div><div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}"><span class="mf">⭐</span><span class="mk">${c.t==='p'?WP(c.w):`<b dir="ltr">${c.w.en}</b>`}</span></button>`).join('')}</div>`);
@@ -2153,16 +2164,16 @@ function gMem(){const ws=gWords(6),cards=shuffle([].concat(...ws.map(w=>[{w,t:'p
    else{lock=true;sBad();setTimeout(()=>{b1.classList.remove('on');b2.classList.remove('on');lock=false},900)}}})}
 // 2) bubble pop
 function gPop(){let r=0,ok=0,lives=3;const R=10;
- gShell('🫧 '+tx('فقّع الفقاعة','Bubble pop'),`<div style="display:flex;justify-content:space-between;color:#fff;margin:8px 4px"><span id="pl">❤️❤️❤️</span><span id="pr"></span></div><button class="bigsay" id="ps" style="margin:4px auto 8px">🔊</button><div class="pond" id="pond"></div>`);
+ gShell('🫧 '+tx('فقّع الفقاعة','Bubble pop'),`<div style="display:flex;justify-content:space-between;color:#fff;margin:8px 4px"><span id="pl">${S.gRelax?'🐢':'❤️❤️❤️'}</span><span id="pr"></span></div><button class="bigsay" id="ps" style="margin:4px auto 8px">🔊</button><div class="pond" id="pond"></div>`);
  let target;const round=()=>{if(r>=R||lives<=0){const nb=gBest('pop',ok);return gEnd(lives>0?tx('برافو!','Bravo!'):tx('خلصت القلوب!','Out of hearts!'),`${tx('صح','Correct')}: <b>${ok}/${R}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}`,ok+(lives===3?5:0),gPop)}
   r++;$('#pr').textContent=`${r}/${R}`;const o=gWords(4);target=pick(o);const pond=$('#pond');
   pond.innerHTML=o.map((w,i)=>`<button class="bub" data-a="${w.en}" style="left:${[6,52,8,54][i]}%;top:${[4,10,52,58][i]}%;animation-delay:${i*.4}s">${WP(w)}</button>`).join('');
   setTimeout(()=>speak(target.en,.8),300);
   pond.querySelectorAll('.bub').forEach(b=>b.onclick=()=>{if(b.dataset.a===target.en){b.classList.add('popd');sGood();ok++;$('#gS').textContent='⭐ '+ok;pond.querySelectorAll('.bub').forEach(x=>x.onclick=null);setTimeout(round,700)}
-   else{b.classList.add('bad');sBad();lives--;$('#pl').textContent='❤️'.repeat(lives)+'🤍'.repeat(3-lives);setTimeout(()=>b.classList.remove('bad'),400);if(lives<=0){pond.querySelectorAll('.bub').forEach(x=>x.onclick=null);setTimeout(round,700)}}})};
+   else{b.classList.add('bad');sBad();if(S.gRelax){speak(target.en,.75);setTimeout(()=>b.classList.remove('bad'),400);return}lives--;$('#pl').textContent='❤️'.repeat(lives)+'🤍'.repeat(3-lives);setTimeout(()=>b.classList.remove('bad'),400);if(lives<=0){pond.querySelectorAll('.bub').forEach(x=>x.onclick=null);setTimeout(round,700)}}})};
  $('#ps').onclick=()=>target&&speak(target.en,.7);round()}
 // 3) speed
-function gSpd(){let sc=0,t=45,tm,target;
+function gSpd(){if(S.gRelax)return gSpdRelax();let sc=0,t=45,tm,target;
  gShell('⚡ '+tx('تحدّي السرعة','Speed'),`<div class="lvbar" style="height:12px;margin:8px 0"><i id="st" style="width:100%;background:linear-gradient(90deg,#ffcf3a,#ff5a7a)"></i></div><div class="qcard"><div class="sent" id="sw" dir="ltr" style="font-size:40px"></div><div class="opts pics" id="so" style="grid-template-columns:repeat(2,1fr)"></div></div>`);
  const next=()=>{const o=gWords(4);target=pick(o);$('#sw').textContent=target.en;$('#so').innerHTML=o.map(w=>`<button class="opt" data-a="${w.en}">${WP(w)}</button>`).join('');
   $$('#so .opt').forEach(b=>b.onclick=()=>{if(b.dataset.a===target.en){sc++;sGood();$('#gS').textContent='⭐ '+sc;b.classList.add('ok');setTimeout(next,250)}else{sBad();b.classList.add('bad');t=Math.max(0,t-3);speak(target.en,.8)}})};

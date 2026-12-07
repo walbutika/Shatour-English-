@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 02:02",
+ "when": "2026-12-07 02:11",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -265,6 +265,30 @@
    "test": "Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row",
    "status": "PASS",
    "detail": "{\"good\": [\"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\"], \"oops\": [\"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\"]}"
+  },
+  {
+   "package": "Games",
+   "test": "Words due for revision come first in mini-games (at least 2 of 4 in most rounds)",
+   "status": "PASS",
+   "detail": "{\"dueFirstRounds\": 20, \"toggle\": true, \"relaxedSpeed\": true, \"noClockAfter3s\": true, \"round\": \"1/12\", \"hearts\": \"\\ud83d\\udc22\"}"
+  },
+  {
+   "package": "Games",
+   "test": "Relaxed mode for younger children: one tap on the games screen; the speed game then has no clock (nothing ends on time), a Listen button, and a wrong tap just says the word again; bubble pop shows no hearts",
+   "status": "PASS",
+   "detail": "{\"dueFirstRounds\": 20, \"toggle\": true, \"relaxedSpeed\": true, \"noClockAfter3s\": true, \"round\": \"1/12\", \"hearts\": \"\\ud83d\\udc22\"} errors []"
+  },
+  {
+   "package": "Games",
+   "test": "Without relaxed mode the games stay as they were (speed game timed)",
+   "status": "PASS",
+   "detail": "{\"timed\": true}"
+  },
+  {
+   "package": "Games",
+   "test": "Relaxed bubble pop: wrong taps never cost a heart or end the game",
+   "status": "PASS",
+   "detail": "{\"ended\": false, \"hearts\": \"\\ud83d\\udc22\"}"
   }
  ]
 }

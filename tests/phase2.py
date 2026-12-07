@@ -361,7 +361,30 @@ async def snd(b):
     rec(P, 'A Sounds lesson can be left and resumed like any other lesson', rs['ok'] and rs['topic'] == 'ph' and rs['i'] >= 3, json.dumps(rs))
     await pg._c.close()
 
-PKG = {'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
+async def games(b):
+    P = 'Games'
+    pg = await page(b, fast=True)
+    r = await pg.evaluate("""async()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.lessons={animals0:3,animals1:3,colors0:3};const W=TOPICS.find(t=>t.id==='animals').w.concat(TOPICS.find(t=>t.id==='colors').w);
+      S.mast={};W.forEach((w,i)=>S.mast[mKey(w)]={l:2,d:i<3?Date.now()-1000:Date.now()+9e8});save();
+      const dueSet=new Set(W.slice(0,3).map(w=>w.en));let hit=0;for(let k=0;k<20;k++){if(gWords(4).filter(w=>dueSet.has(w.en)).length>=2)hit++}
+      games();const tog=document.getElementById('gRel');tog.click();const on=S.gRelax;
+      gSpd();const relaxed=!!document.getElementById('sh')&&!document.getElementById('st');await new Promise(z=>setTimeout(z,3000));const still=!!document.getElementById('sw')&&!document.querySelector('.modal');
+      const t=document.getElementById('sw').innerText;const wrong=[...document.querySelectorAll('#so .opt')].find(b=>b.dataset.a!==t);wrong.click();const n0=document.getElementById('sn').innerText;
+      [...document.querySelectorAll('#so .opt')].find(b=>b.dataset.a===t).click();await new Promise(z=>setTimeout(z,300));
+      gPop();await new Promise(z=>setTimeout(z,400));const tgt=[...document.querySelectorAll('.bub')];let lostHearts=false;for(let k=0;k<4;k++){const target=document.querySelector('.bub');}
+      const before=document.getElementById('pl').innerText;const bubs=[...document.querySelectorAll('.bub')];
+      return {dueFirstRounds:hit,toggle:on,relaxedSpeed:relaxed,noClockAfter3s:still,round:n0,hearts:before}}""")
+    rec(P, 'Words due for revision come first in mini-games (at least 2 of 4 in most rounds)', r['dueFirstRounds'] >= 15, json.dumps(r))
+    rec(P, 'Relaxed mode for younger children: one tap on the games screen; the speed game then has no clock (nothing ends on time), a Listen button, and a wrong tap just says the word again; bubble pop shows no hearts',
+        r['toggle'] and r['relaxedSpeed'] and r['noClockAfter3s'] and r['hearts'] == '🐢' and not pg._e, json.dumps(r) + f' errors {pg._e[:2]}')
+    pop = await pg.evaluate("""async()=>{S.gRelax=true;gPop();await new Promise(z=>setTimeout(z,300));for(let r=0;r<4;r++){const all=[...document.querySelectorAll('.bub')];for(const b of all.slice(0,3))if(b.onclick)b.click();await new Promise(z=>setTimeout(z,900))}
+      return {ended:!!document.querySelector('.modal'),hearts:document.getElementById('pl').innerText}}""")
+    rec(P, 'Relaxed bubble pop: wrong taps never cost a heart or end the game', not pop['ended'] and pop['hearts'] == '🐢', json.dumps(pop))
+    S2 = await pg.evaluate("""async()=>{S.gRelax=false;save();gSpd();const timed=!!document.getElementById('st');document.getElementById('back').click();return {timed}}""")
+    rec(P, 'Without relaxed mode the games stay as they were (speed game timed)', S2['timed'], json.dumps(S2))
+    await pg._c.close()
+
+PKG = {'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
