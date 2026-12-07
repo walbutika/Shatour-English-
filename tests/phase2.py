@@ -437,7 +437,46 @@ async def game1(b):
     rec(P, 'Sound pop (Sounds 1 prototype, marked trial): plays a sound and shows 3 pictures that start with different sounds', sp['listed'] and sp['bubbles'] == 3 and sp['distinctFirstSounds'] == 3 and sp['soundPlayed'] and sp['trial'] and not pg._e, json.dumps(sp) + f' errors {pg._e[:2]}')
     await pg._c.close()
 
-PKG = {'game1': game1, 'ui1b': ui1b, 'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
+async def moves(b):
+    """N4 follow-up: movements can be browsed, bought, chosen, played and kept, with and without less movement"""
+    P = 'N4'
+    for pref in ('no-preference', 'reduce'):
+        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion=pref)
+        pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_function('typeof S!=="undefined"&&typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(900)
+        await pg.add_script_tag(content=HELPERS)
+        await pg.evaluate("()=>{QA.fresh('girl');S.tut=1;S.name='Mona';S.pts=3000;S.total=9000;save();applyMotion();home()}"); await pg.wait_for_timeout(2500)
+        label = 'phone set to reduce motion' if pref == 'reduce' else 'normal phone'
+        # shop: browse the moves, open one, buy it
+        await pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());shop('move')}"); await pg.wait_for_timeout(400)
+        shop_items = await pg.evaluate("()=>[...document.querySelectorAll('.it[data-k]')].map(x=>x.dataset.k).filter(x=>x.startsWith('move:'))")
+        target = await pg.evaluate("()=>{const x=ITEMS.find(x=>x.cat==='move'&&!S.owned['move:'+x.id]&&x.price>0&&x.price<=S.pts&&x.lvl<=lvlOf(S.total));return x&&('move:'+x.id)}")
+        clicked = False
+        if target:
+            el = pg.locator(f'.it[data-k="{target}"]').first
+            if await el.count():
+                await el.scroll_into_view_if_needed(); await el.click(); clicked = True; await pg.wait_for_timeout(500)
+        buy = pg.locator('#buy').first
+        bought = False
+        if clicked and await buy.count():
+            await buy.click(); await pg.wait_for_timeout(600); bought = await pg.evaluate(f"()=>!!S.owned['{target}']")
+        await pg.evaluate("()=>document.querySelectorAll('.modal').forEach(m=>m.remove())")
+        # closet: choose the new move with a real tap, check it is worn, played, saved and still there after reload
+        await pg.evaluate("()=>{closet()}"); await pg.wait_for_timeout(300)
+        btn = pg.locator(f'[data-w="{target}"]').first
+        chosen = False
+        if await btn.count():
+            await btn.scroll_into_view_if_needed(); await btn.click(); await pg.wait_for_timeout(400)
+            chosen = await pg.evaluate("()=>S.look.move") == target.split(':')[1]
+        playing = await pg.evaluate("()=>{const a=document.getElementById('csAv');if(!a||!a.className.includes('mv-'))return false;const els=[a,...a.querySelectorAll('*')];return els.some(e=>{const c=getComputedStyle(e);return c.animationName!=='none'&&parseFloat(c.animationDuration)>0.2})}")
+        await pg.reload(); await pg.wait_for_function('typeof S!=="undefined"'); await pg.wait_for_timeout(1500)
+        kept = await pg.evaluate("()=>S.look.move")
+        rec(P, f'Moves ({label}): browse them in the shop, open one, buy it, choose it in the closet with a tap, it visibly plays (animation longer than 0.2 s, also with less movement) and is still chosen after closing the game',
+            len(shop_items) >= 10 and bought and chosen and playing and kept == target.split(':')[1] and not errs,
+            f'moves in shop {len(shop_items)}; bought {target}: {bought}; chosen: {chosen}; plays: {playing}; after restart: {kept}; errors {errs[:2]}')
+        await ctx.close()
+
+PKG = {'moves': moves, 'game1': game1, 'ui1b': ui1b, 'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()

@@ -290,7 +290,9 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .pop{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-size:40px;font-weight:700;color:#fff;text-shadow:0 4px 0 #25985c,0 0 20px rgba(0,0,0,.25);pointer-events:none;animation:up 1s forwards;z-index:25;white-space:nowrap}
 /* N4 reduced motion: decorative movement stops (dances, floating, sparkles, confetti); answers, feedback and the
    game itself stay the same. Follows the phone's "remove animations" setting unless a parent chooses otherwise. */
-html.rm *,html.rm *::before,html.rm *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+/* N4 fix (7 Dec): a move the child chooses or taps is the item itself, so it still plays (once, as the child asked);
+   only decoration stops. Before this, "less movement" cut every move to 1 ms, so choosing a move seemed to do nothing. */
+html.rm :not(.avw[class*="mv-"]):not(.avw[class*="mv-"] *),html.rm :not(.avw[class*="mv-"] *)::before,html.rm :not(.avw[class*="mv-"] *)::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 html.rm .pop{animation:none!important}html.rm .conf{display:none!important}
 @keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-110%)}}
 .pin{display:flex;gap:10px;justify-content:center;margin:12px 0}.pin i{width:18px;height:18px;border-radius:50%;background:#e8def7}.pin i.f{background:#7b4bd6}

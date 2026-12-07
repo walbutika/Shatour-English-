@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 03:51",
+ "when": "2026-12-07 05:33",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -307,6 +307,30 @@
    "test": "The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says \"mastered\" or \"remembered\"",
    "status": "PASS",
    "detail": "checked the parents page text (old save shown: earlier practice line present: True)"
+  },
+  {
+   "package": "N4",
+   "test": "Moves (normal phone): browse them in the shop, open one, buy it, choose it in the closet with a tap, it plays and is still chosen after closing the game",
+   "status": "PASS",
+   "detail": "moves in shop 15; bought move:jump: True; chosen: True; plays: True; after restart: jump; errors []"
+  },
+  {
+   "package": "N4",
+   "test": "Moves (phone set to reduce motion): browse them in the shop, open one, buy it, choose it in the closet with a tap, it plays and is still chosen after closing the game",
+   "status": "PASS",
+   "detail": "moves in shop 15; bought move:jump: True; chosen: True; plays: True; after restart: jump; errors []"
+  },
+  {
+   "package": "N4",
+   "test": "Moves (normal phone): browse them in the shop, open one, buy it, choose it in the closet with a tap, it visibly plays (animation longer than 0.2 s, also with less movement) and is still chosen after closing the game",
+   "status": "PASS",
+   "detail": "moves in shop 15; bought move:jump: True; chosen: True; plays: True; after restart: jump; errors []"
+  },
+  {
+   "package": "N4",
+   "test": "Moves (phone set to reduce motion): browse them in the shop, open one, buy it, choose it in the closet with a tap, it visibly plays (animation longer than 0.2 s, also with less movement) and is still chosen after closing the game",
+   "status": "FAIL",
+   "detail": "moves in shop 15; bought move:jump: True; chosen: True; plays: False; after restart: jump; errors []"
   }
  ]
 }
