@@ -1,6 +1,6 @@
 {
- "version": 2,
- "note": "Phase 2.2 sample script v2 (reviewer's revision, 7 Dec 2026). The child's chosen avatar is the guide: Shatour (voice ar-LY-OmarNeural) speaks the 'boy' line to boys, Shatoura (voice ar-LY-ImanNeural) the 'girl' line to girls. Clip ids are stable: i_<id>_ar-shatour / i_<id>_ar-shatoura; the game never looks these up by Arabic text. Delivery: natural Libyan pronunciation, friendly and energetic, no exaggerated voices.",
+ "version": 2.1,
+ "note": "Phase 2.2 sample script v2 (reviewer's revision, 7 Dec 2026). The child's chosen avatar is the guide: Shatour (voice ar-LY-OmarNeural) speaks the 'boy' line to boys, Shatoura (voice ar-LY-ImanNeural) the 'girl' line to girls. Clip ids are stable: i_<id>_ar-shatour / i_<id>_ar-shatoura; the game never looks these up by Arabic text. Delivery: natural Libyan pronunciation, friendly and energetic, no exaggerated voices. v2.1 (7 Dec): Sounds 1 and mini-game instruction lines added so the final voice inventory is complete; the original 15 lines are the sample set.",
  "lines": [
   {
    "id": "welcome",
@@ -91,6 +91,76 @@
    "kind": "break",
    "boy": "يعطيك الصحة! خلّينا نرتاحوا شوية.",
    "girl": "يعطيك الصحة! خلّينا نرتاحوا شوية."
+  },
+  {
+   "id": "q_phI",
+   "kind": "instruction",
+   "boy": "هذا صوت جديد. اسمعه، وقوله معاي.",
+   "girl": "هذا صوت جديد. اسمعيه، وقوليه معاي.",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "q_phH",
+   "kind": "instruction",
+   "boy": "اسمع الصوت، واختار الحرف متاعه.",
+   "girl": "اسمعي الصوت، واختاري الحرف متاعه.",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "q_phB",
+   "kind": "instruction",
+   "boy": "دوس على كل حرف واسمع صوته، بعدين دوس «مع بعض».",
+   "girl": "دوسي على كل حرف واسمعي صوته، بعدين دوسي «مع بعض».",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "q_phS",
+   "kind": "instruction",
+   "boy": "اسمع الكلمة، وركّبها بالحروف وحدة وحدة.",
+   "girl": "اسمعي الكلمة، وركّبيها بالحروف وحدة وحدة.",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "q_phR",
+   "kind": "instruction",
+   "boy": "اقرا الكلمة، واختار الصورة متاعها.",
+   "girl": "اقري الكلمة، واختاري الصورة متاعها.",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "q_phU",
+   "kind": "instruction",
+   "boy": "هذي كلمة جديدة! اسمعها، واختار كيف تنكتب.",
+   "girl": "هذي كلمة جديدة! اسمعيها، واختاري كيف تنكتب.",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "g_mem",
+   "kind": "game",
+   "boy": "قلّب الكروت ولقى الأزواج اللي زي بعض.",
+   "girl": "قلّبي الكروت ولقي الأزواج اللي زي بعض.",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "g_pop",
+   "kind": "game",
+   "boy": "اسمع الكلمة، وفقّع الفقاعة الصح!",
+   "girl": "اسمعي الكلمة، وفقّعي الفقاعة الصح!",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "g_spd",
+   "kind": "game",
+   "boy": "اقرا الكلمة، ودوس على الصورة بسرعة!",
+   "girl": "اقري الكلمة، ودوسي على الصورة بسرعة!",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+  },
+  {
+   "id": "g_snd",
+   "kind": "game",
+   "boy": "اسمع الصوت، وفقّع الصورة اللي تبدا بيه.",
+   "girl": "اسمعي الصوت، وفقّعي الصورة اللي تبدا بيه.",
+   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
   }
  ]
 }

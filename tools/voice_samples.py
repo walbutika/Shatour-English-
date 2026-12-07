@@ -24,7 +24,7 @@ def main(out):
     jobs = []
     for ch, (voice, form) in VOICES.items():
         for st, pitch in STYLES.items():
-            for ln in script:   # the avatar is the child's guide: Shatour talks to boys, Shatoura to girls
+            for ln in [l for l in script if 'status' not in l]:   # the 15-line sample set only; avatar = guide: Shatour to boys, Shatoura to girls
                 jobs.append((f'i_{ln["id"]}_ar-{ch}__{st}', voice, pitch, ln[form]))
     total = sum(len(j[3]) for j in jobs)
     if total > LIMIT: sys.exit(f'STOP: {total} characters is more than the {LIMIT} safety limit.')
