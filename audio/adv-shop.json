@@ -1,0 +1,18 @@
+{"note": "Everyday English Adventure 1, At the shop: PROVISIONAL prototype lines, same voice as the game (af_heart). Not educationally reviewed.",
+ "items": [
+  {"id": "s_adv_welcome", "kind": "sentence", "say": "Hello! Welcome to my shop!"},
+  {"id": "s_adv_how", "kind": "sentence", "say": "How are you?"},
+  {"id": "s_adv_what", "kind": "sentence", "say": "What do you want?"},
+  {"id": "s_adv_want_bread", "kind": "sentence", "say": "I want bread, please."},
+  {"id": "s_adv_want_milk", "kind": "sentence", "say": "I want milk, please."},
+  {"id": "s_adv_want_apples", "kind": "sentence", "say": "I want apples, please."},
+  {"id": "s_adv_here", "kind": "sentence", "say": "Here you are."},
+  {"id": "s_adv_howmany", "kind": "sentence", "say": "How many apples?"},
+  {"id": "s_adv_three_apples", "kind": "sentence", "say": "Three apples."},
+  {"id": "s_adv_list", "kind": "sentence", "say": "Bread, milk and three apples."},
+  {"id": "s_adv_look", "kind": "sentence", "say": "Look at your list!"},
+  {"id": "s_adv_pay", "kind": "sentence", "say": "That's five dinars, please."},
+  {"id": "s_adv_thanks_bye", "kind": "sentence", "say": "Thank you! Goodbye!"},
+  {"id": "s_adv_bye", "kind": "sentence", "say": "Goodbye! See you soon!"},
+  {"id": "s_adv_great", "kind": "sentence", "say": "Great job!"}
+ ]}
