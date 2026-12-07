@@ -34,7 +34,7 @@ window.QA = {
     }
     const tiles = [...document.querySelectorAll('.tiles .tile')];
     if (tiles.length) {
-      const want = q.k === 'spell' ? q.w.en.split('') : (q.s || sentOf(q.w)).en.replace(/\.$/, '').split(' ');
+      const want = (q.k === 'spell' || q.k === 'phS') ? q.w.en.split('') : (q.s || sentOf(q.w)).en.replace(/\.$/, '').split(' ');
       const order = ok ? want : want.slice().reverse();
       const used = new Set();
       for (const ch of order) { const t = tiles.find((x, i) => !used.has(i) && x.textContent === ch && !x.classList.contains('used')); if (!t) break; used.add(tiles.indexOf(t)); t.click(); }

@@ -1,4 +1,4 @@
-name: Libyan Arabic voice samples (manual, free tier only)
+name: Libyan Arabic voice samples (manual, free tier, internal evaluation only)
 # Runs only when started by hand (Actions -> this workflow -> Run workflow), never on a push.
 # Needs two repository secrets from a FREE (F0) Azure Speech resource: AZURE_SPEECH_KEY, AZURE_SPEECH_REGION.
 on:
@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Make the samples (about 3,000 characters; refuses more than 10,000)
+      - name: Make the samples for internal listening only (about 1,400 characters; refuses more than 10,000)
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}

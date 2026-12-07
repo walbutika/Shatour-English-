@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 01:46",
+ "when": "2026-12-07 02:02",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -223,6 +223,48 @@
    "test": "The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says \"mastered\" or \"remembered\"",
    "status": "PASS",
    "detail": "checked the parents page text (old save shown: earlier practice line present: True)"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "The Sounds 1 card is on the learning map above the cities, marked as a trial; the 59 city lessons and their unlocking are unchanged",
+   "status": "PASS",
+   "detail": "{\"card\": true, \"nodes\": 2, \"trial\": true, \"firstCity\": \"0\", \"unlocked\": 4}"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose",
+   "status": "PASS",
+   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\"], \"stars\": 3, \"earned\": 59, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "Every sound and word in the prototype has a built-in recording, all marked provisional or unreviewed (none marked approved)",
+   "status": "PASS",
+   "detail": "{\"missing\": [], \"status\": [\"provisional\"]}"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "Building a word with a wrong letter counts as a mistake and the word comes back later in the lesson",
+   "status": "PASS",
+   "detail": "{\"mistakes\": 1, \"retry\": true}"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "A Sounds lesson can be left and resumed like any other lesson",
+   "status": "PASS",
+   "detail": "{\"ok\": true, \"topic\": \"ph\", \"i\": 3}"
+  },
+  {
+   "package": "Spoken help",
+   "test": "In a new lesson the instruction plays again the first time its question type appears",
+   "status": "PASS",
+   "detail": "[\"i_q_pic_ar-shatour\", \"apple\"]"
+  },
+  {
+   "package": "Spoken help",
+   "test": "Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row",
+   "status": "PASS",
+   "detail": "{\"good\": [\"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\"], \"oops\": [\"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\"]}"
   }
  ]
 }

@@ -1,20 +1,96 @@
 {
- "note": "Phase 2.2 sample script (Libyan Arabic, to be checked by the owner before any recording). 'm' = said to a boy, 'f' = said to a girl; one text when both are the same. Ids match the game's spoken-instruction ids (clip i_<id>).",
+ "version": 2,
+ "note": "Phase 2.2 sample script v2 (reviewer's revision, 7 Dec 2026). The child's chosen avatar is the guide: Shatour (voice ar-LY-OmarNeural) speaks the 'boy' line to boys, Shatoura (voice ar-LY-ImanNeural) the 'girl' line to girls. Clip ids are stable: i_<id>_ar-shatour / i_<id>_ar-shatoura; the game never looks these up by Arabic text. Delivery: natural Libyan pronunciation, friendly and energetic, no exaggerated voices.",
  "lines": [
-  {"id": "welcome",     "kind": "welcome",       "m": "مرحبا! أنا {name}. يلّا نتعلّمو إنجليزي مع بعض!"},
-  {"id": "q_listen",    "kind": "instruction",   "m": "اسمع الكلمة، واختار الصورة الصح.",            "f": "اسمعي الكلمة، واختاري الصورة الصح."},
-  {"id": "q_pic",       "kind": "instruction",   "m": "وين الصورة متاع الكلمة هذي؟ دوس عليها.",       "f": "وين الصورة متاع الكلمة هذي؟ دوسي عليها."},
-  {"id": "q_spell",     "kind": "instruction",   "m": "رتّب الحروف باش تكتب الكلمة.",                  "f": "رتّبي الحروف باش تكتبي الكلمة."},
-  {"id": "q_match",     "kind": "instruction",   "m": "وصّل كل صورة بكلمتها.",                          "f": "وصّلي كل صورة بكلمتها."},
-  {"id": "q_say",       "kind": "instruction",   "m": "اسمع مزيان، وعاود الكلمة بصوت عالي.",           "f": "اسمعي مزيان، وعاودي الكلمة بصوت عالي."},
-  {"id": "q_aF",        "kind": "instruction",   "m": "شوف الصورة: بأي حرف تبدا؟",                     "f": "شوفي الصورة: بأي حرف تبدا؟"},
-  {"id": "good_1",      "kind": "encouragement", "m": "برافو عليك! كمّل هكي!",                          "f": "برافو عليك! كمّلي هكي!"},
-  {"id": "good_2",      "kind": "encouragement", "m": "عفيه! إجابة صح!"},
-  {"id": "oops_1",      "kind": "mistake",       "m": "ما عليش، الغلطة تعلّمنا. نجرّبو مرة ثانية."},
-  {"id": "oops_2",      "kind": "mistake",       "m": "قريب برشا! اسمع مزيان مرة ثانية.",               "f": "قريب برشا! اسمعي مزيان مرة ثانية."},
-  {"id": "done",        "kind": "celebration",   "m": "ممتاز! كمّلت الدرس كامل!",                       "f": "ممتاز! كمّلتي الدرس كامل!"},
-  {"id": "better",      "kind": "celebration",   "m": "أحسن من المرة اللي فاتت! شفت كيف قاعد تتعلّم؟",  "f": "أحسن من المرة اللي فاتت! شفتي كيف قاعدة تتعلّمي؟"},
-  {"id": "review",      "kind": "instruction",   "m": "عندنا شوية كلمات نراجعوهم اليوم، باش ما ننسوهمش."},
-  {"id": "break",       "kind": "break",         "m": "خدمنا مزيان اليوم! خلّي نرتاحو شوية، ونرجعو بعدين."}
+  {
+   "id": "welcome",
+   "kind": "welcome",
+   "boy": "أهلاً! أنا شطور، يلا نتعلّموا إنجليزي مع بعض!",
+   "girl": "أهلاً! أنا شطورة، يلا نتعلّموا إنجليزي مع بعض!"
+  },
+  {
+   "id": "q_listen",
+   "kind": "instruction",
+   "boy": "اسمع الكلمة واختار الصورة الصح.",
+   "girl": "اسمعي الكلمة واختاري الصورة الصح."
+  },
+  {
+   "id": "q_pic",
+   "kind": "instruction",
+   "boy": "وين الصورة الصح؟ دوس عليها.",
+   "girl": "وين الصورة الصح؟ دوسي عليها."
+  },
+  {
+   "id": "q_spell",
+   "kind": "instruction",
+   "boy": "رتّب الحروف باش تكتب الكلمة.",
+   "girl": "رتّبي الحروف باش تكتبي الكلمة."
+  },
+  {
+   "id": "q_match",
+   "kind": "instruction",
+   "boy": "وصّل كل صورة بالكلمة متاعها.",
+   "girl": "وصّلي كل صورة بالكلمة متاعها."
+  },
+  {
+   "id": "q_say",
+   "kind": "instruction",
+   "boy": "اسمع كويس، وقول الكلمة معاي.",
+   "girl": "اسمعي كويس، وقولي الكلمة معاي."
+  },
+  {
+   "id": "q_aF",
+   "kind": "instruction",
+   "boy": "اسمع الكلمة، بشن صوت تبدأ؟",
+   "girl": "اسمعي الكلمة، بشن صوت تبدأ؟"
+  },
+  {
+   "id": "good_1",
+   "kind": "encouragement",
+   "boy": "برافو عليك! كمّل هكي!",
+   "girl": "برافو عليك! كمّلي هكي!"
+  },
+  {
+   "id": "good_2",
+   "kind": "encouragement",
+   "boy": "عفية عليك يا بطل!",
+   "girl": "عفية عليك يا بطلة!"
+  },
+  {
+   "id": "oops_1",
+   "kind": "mistake",
+   "boy": "مش مشكلة، خلّينا نجرّبوا مرة ثانية.",
+   "girl": "مش مشكلة، خلّينا نجرّبوا مرة ثانية."
+  },
+  {
+   "id": "oops_2",
+   "kind": "mistake",
+   "boy": "حاول مرة ثانية، واسمع كويس.",
+   "girl": "حاولي مرة ثانية، واسمعي كويس."
+  },
+  {
+   "id": "done",
+   "kind": "celebration",
+   "boy": "ممتاز! كمّلت الدرس كله!",
+   "girl": "ممتاز! كمّلتي الدرس كله!"
+  },
+  {
+   "id": "better",
+   "kind": "celebration",
+   "boy": "أحسن من المرة اللي فاتت! برافو عليك!",
+   "girl": "أحسن من المرة اللي فاتت! برافو عليك!"
+  },
+  {
+   "id": "review",
+   "kind": "instruction",
+   "boy": "يلا نراجعوا شوية كلمات باش ما ننسوهمش.",
+   "girl": "يلا نراجعوا شوية كلمات باش ما ننسوهمش."
+  },
+  {
+   "id": "break",
+   "kind": "break",
+   "boy": "يعطيك الصحة! خلّينا نرتاحوا شوية.",
+   "girl": "يعطيك الصحة! خلّينا نرتاحوا شوية."
+  }
  ]
 }

@@ -510,10 +510,15 @@ function speak(t,rate=.85,lang='en',ids){AUDIO.say(t,{lang,ids,slow:rate<=.5});}
 /* Spoken instructions in Libyan Arabic (Phase 2.0 infrastructure; recordings come in Phase 2.2 after sample approval).
    Each instruction has an id; its recordings are clips "i_<id>" in a voice pack per character ("ar-shatour",
    "ar-shatoura"), bundled offline like the English sounds. Rules: an instruction plays by itself the first time it is
-   needed in a session, then only when the child taps 🔁; it never plays over English (the English word waits for it,
+   needed in each new lesson, then only when the child taps 🔁; it never plays over English (the English word waits for it,
    and anything already playing is never interrupted by it); no recording = silence (no phone voice); parents can turn
    it off. */
-const INSTR_HEARD=new Set();
+const INSTR_HEARD=new Set();let PRAISE={good:0,oops:0,last:''};
+/* spoken encouragement, kept rare so it never becomes noise: the first right answer of a lesson, then every 4th; a
+   kind word after every 2nd mistake; never the same line twice in a row; never over other sound */
+function praiseVoice(kind){if(!instrOn())return;const n=++PRAISE[kind];if(kind==='good'?(n-1)%4!==0:n%2!==0)return;
+ const ids=(kind==='good'?['good_1','good_2']:['oops_1','oops_2']).filter(i=>instrClip(i)&&i!==PRAISE.last);if(!ids.length||AUDIO.busy())return;
+ const id=pick(ids);PRAISE.last=id;AUDIO.say('',{ids:[instrClip(id)],lang:'ar'})}
 const instrVoice=()=>S.g==='girl'?'ar-shatoura':'ar-shatour';
 function instrClip(id){const a='i_'+id+'_'+instrVoice(),b='i_'+id;return AUDIO.clips[a]?a:AUDIO.clips[b]?b:null}
 function instrOn(){return S.ins!=='off'}
@@ -1024,6 +1029,22 @@ function abcLesson(j){const W=ABC.w;if(j===6)return mpLesson();if(j===5){const s
  shuffle(g).forEach((w,i)=>q.push({k:['aP','aF','aS'][i%3],w}));q.push({k:'match',ws:shuffle(g).slice(0,4),abc:1});shuffle(g).slice(0,3).forEach(w=>q.push({k:'aF',w}));return q}
 function sentLesson(t){const W=shuffle(t.w);return[{k:'sI',w:W[0]},{k:'sI',w:W[1]},{k:'sl',w:W[0]},{k:'sb',w:W[1]},{k:'sr',w:W[2]},{k:'sb',w:W[3]},{k:'sl',w:W[4]},{k:'sb',w:W[5]},{k:'sr',w:W[6]},{k:'sb',w:W[7]},{k:'sl',w:W[2]}]}
 function abcPool(w,n=2){return shuffle(ABC.w.filter(x=>x.en!==w.en)).slice(0,n)}
+/* ===== SOUNDS TRACK — prototype of Sounds 1: s a t p i n (Phase 2.1, 7 Dec 2026) =====
+   Letter SOUNDS in the order the Libyan school course uses, with blending (tap each sound, then hear the word),
+   segmenting (build the word from letter tiles) and reading (read the word, choose its picture). Everything is tapped:
+   no dragging, no sliders. It sits beside the cities and does not change their lessons, ids or progress.
+   PROVISIONAL: sounds and words use the game's AI voice and are not yet approved by a teacher; the "say it together"
+   button plays the separate sounds and then the word, which is a stand-in until educator-approved blending audio exists.
+   Pictures are emoji stand-ins until the agreed illustrations exist. */
+const SND_L=['s','a','t','p','i','n'];
+const SND_W=[['ant','🐜','نملة'],['pan','🍳','طاسة'],['pin','📌','دبوس'],['tin','🥫','علبة'],['tap','🚰','حنفية'],['nap','😴','نعسة'],['sit','🪑','يقعد'],['sip','🥤','يشرب شوية']].map(([en,e,ar])=>({en,e,ar,t:'ph'}));
+const SND_EX={s:'sit',a:'ant',t:'tap',p:'pan',i:'pin',n:'nap'};
+const SOUNDS={id:'ph',ic:'🔊',n:'Sounds 1',ar:'الأصوات 1',seq:[0,1],w:SND_W,prov:1};
+const sndL=l=>ABC.w.find(x=>x.en===l);
+function soundsLesson(j){const L=SND_L.map(sndL),W=shuffle(SND_W.slice());
+ if(j===0)return[...L.map(w=>({k:'phI',w})),...shuffle(L).map(w=>({k:'phH',w})),...W.slice(0,3).map(w=>({k:'phB',w})),{k:'phR',w:W[3]},{k:'phR',w:W[4]}];
+ return[...W.slice(0,4).map(w=>({k:'phB',w})),...shuffle(SND_W).slice(0,4).map(w=>({k:'phS',w})),...shuffle(SND_W).slice(0,4).map(w=>({k:'phR',w}))]}
+const topicOf=ti=>ti==='review'?reviewTopic():ti==='ph'?SOUNDS:TOPICS[ti];
 function sentPool(w,n=2){const T=TOPICS.find(t=>t.id===w.t);return shuffle(T.w.filter(x=>x.en!==w.en)).slice(0,n)}
 // extra question kinds
 const XK={
@@ -1084,6 +1105,33 @@ function sayMatch(t,want){let a=sayNorm(t).split(' ').map(x=>NUMW[x]||x).map(x=>
 const canTalk=()=>false;
 const hiSent=(s,w)=>s.replace(new RegExp('\\b('+w.replace(/[-]/g,'\\-')+'s?)\\b','i'),'<b style="color:#7b4bd6">$1</b>');
 function xRender(body){$('#app').innerHTML=`<div class="pad">${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${qHelp()}${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;$('#back').onclick=()=>{endTimer();map()};instrBind()}
+Object.assign(XK,{
+ phI(q){const w=q.w,ex=SND_W.find(x=>x.en===SND_EX[w.en]),mid=w.en==='i';xRender(`<div class="learn"><div style="color:#5f4f73;font-size:15px">${tx('صوت جديد! ✨','New sound! ✨')}</div><div class="bigL" dir="ltr">${w.en}</div>
+  <button class="say" id="s1" style="font-size:22px">🔉 ${tx('اسمع الصوت','Hear the sound')}</button>
+  <div style="font-size:56px;margin:8px 0">${WP(ex)}</div><div class="w" dir="ltr">${ex.en.split('').map(c=>c===w.en?`<b style="color:#7b4bd6">${c}</b>`:c).join('')}</div><div class="a">${ex.ar}${mid?' · '+tx('الصوت هذا في نص الكلمة','this sound is in the middle of the word'):''}</div>
+  <button class="say" id="s2">🔊 ${ex.en}</button><button class="btn pu" id="nx" style="margin-top:10px">${tx('فهمته! ✔','Got it! ✔')}</button></div>`);
+  const snd=()=>AUDIO.say('',{ids:['ph_'+w.en,'ph_'+w.en]});$('#s1').onclick=snd;$('#s2').onclick=()=>speak(ex.en,.75);setTimeout(snd,300);$('#nx').onclick=()=>{LS.i++;step()}},
+ phH(q){const w=q.w,o=shuffle([w,...shuffle(SND_L.filter(l=>l!==w.en)).slice(0,2).map(sndL)]);xRender(`<div class="qt">${tx('اسمع الصوت واختار الحرف 🔉','Hear the sound, choose the letter 🔉')}</div><button class="bigsay" id="s1">🔉</button>
+  <div class="opts pics" dir="ltr">${o.map(x=>`<button class="opt lopt" data-a="${x.en}" style="font-size:44px">${x.en}</button>`).join('')}</div>`);
+  const snd=()=>AUDIO.say('',{ids:['ph_'+w.en,'ph_'+w.en]});$('#s1').onclick=snd;setTimeout(snd,300);xChoose(q,w.en,snd)},
+ phB(q){const w=q.w,L=w.en.split(''),o=shuffle([w,...shuffle(SND_W.filter(x=>x.en!==w.en)).slice(0,2)]);
+  xRender(`<div class="qt">${tx('دوس على كل حرف واسمع صوته، بعدين دوس «مع بعض»','Tap each letter to hear its sound, then tap "Together"')}</div>
+  <div dir="ltr" style="display:flex;gap:8px;justify-content:center;margin:8px 0">${L.map((l,i)=>`<button class="say phb" data-i="${i}" style="font-size:36px;min-width:64px;min-height:64px">${l}</button>`).join('')}</div>
+  <button class="say" id="phAll" style="display:block;margin:6px auto 10px;font-size:20px">🔗 ${tx('مع بعض','Together')}</button>
+  <div class="qt" style="font-size:17px">${tx('شن الكلمة؟ اختار صورتها','Which word is it? Choose its picture')}</div><div class="opts pics">${o.map(x=>`<button class="opt" data-a="${x.en}">${WP(x)}</button>`).join('')}</div>`);
+  $$('.phb').forEach(b=>b.onclick=()=>{b.classList.add('ok');AUDIO.say('',{ids:['ph_'+L[+b.dataset.i]]})});
+  $('#phAll').onclick=()=>AUDIO.say('',{ids:[...L.map(l=>'ph_'+l),...idW(w.en)]});xChoose(q,w.en,()=>speak(w.en,.8))},
+ phS(q){const w=q.w,L=w.en.split(''),extra=shuffle(SND_L.filter(l=>!L.includes(l))).slice(0,2),T=shuffle([...L,...extra]);let got=[];
+  xRender(`<div class="qt">${tx('اسمع الكلمة وركّبها بالحروف 🧩','Hear the word and build it with letters 🧩')}</div><div style="font-size:56px">${WP(w)}</div><button class="say" id="s1">🔊 ${tx('اسمع','Listen')}</button>
+  <div class="slot" id="slot" dir="ltr"></div><div class="tiles" dir="ltr">${T.map((c,i)=>`<button class="tile" data-i="${i}">${c}</button>`).join('')}</div><button class="say" id="undo" style="margin-top:8px">⌫ ${tx('امسح','Undo')}</button>`);
+  const say=()=>speak(w.en,.75);$('#s1').onclick=say;setTimeout(say,300);const slot=$('#slot');
+  const draw=()=>{slot.textContent=got.map(i=>T[i]).join('');$$('.tiles .tile').forEach(t=>t.classList.toggle('used',got.includes(+t.dataset.i)))};
+  $('#undo').onclick=()=>{got.pop();draw()};
+  $$('.tiles .tile').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(got.includes(i)||got.length>=L.length)return;AUDIO.say('',{ids:['ph_'+T[i]]});got.push(i);draw();
+   if(got.length===L.length){const ok=got.map(i=>T[i]).join('')===w.en;$$('.tiles .tile').forEach(x=>x.onclick=null);$('#undo').onclick=null;slot.classList.add(ok?'ok':'bad');if(!ok)$('#feed').innerHTML=`🧩 <b dir="ltr">${w.en}</b>`;setTimeout(()=>{if(slot.isConnected){speak(w.en,.8);answer(ok,q)}},500)}})},
+ phR(q){const w=q.w,o=shuffle([w,...shuffle(SND_W.filter(x=>x.en!==w.en)).slice(0,2)]);xRender(`<div class="qt">${tx('اقرا الكلمة واختار صورتها 📖','Read the word, choose its picture 📖')}</div><div class="w" dir="ltr" style="font-size:52px;margin:6px 0 10px">${w.en}</div>
+  <div class="opts pics">${o.map(x=>`<button class="opt" data-a="${x.en}">${WP(x)}</button>`).join('')}</div>`);xChoose(q,w.en,()=>speak(w.en,.8))}
+});
 function xChoose(q,right,after){$$('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.a===right;$$('.opt').forEach(x=>{x.onclick=null;if(x.dataset.a===right)x.classList.add('ok');else if(x!==b)x.classList.add('dim')});if(!ok)b.classList.add('bad');after&&after();answer(ok,q)})}
 
 const topN=t=>AR()?t.ar:t.n;
@@ -1382,18 +1430,22 @@ function map(){
  $('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="h2">🗺️ ${tx('يلا نتعلّم','Learn')}</div><div class="sub">${tx('كل درس = نجوم ⭐ · بدون غلط = +15 زيادة!','Every lesson = stars ⭐ · perfect = +15 bonus!')}</div>
  ${(()=>{const n=dueWords().length;if(!n&&!Object.keys(S.mast||{}).length)return'';return n?`<button class="btn" id="revB" style="margin-bottom:12px;background:linear-gradient(135deg,#ff8a3d,#ff5a7a);box-shadow:0 5px 0 #c0405a">🔁 ${tx(`مراجعة اليوم · ${n} كلمات`,`Daily review · ${n} words`)}${S.revDay!==today()?` <small style="opacity:.9">+20 ⭐</small>`:''}</button>`:`<div class="card" style="margin-bottom:12px;text-align:center;font-size:15px">✅ ${tx('ما فيش مراجعة توا — كلماتك محفوظة!','No review due — your words are safe!')} · 📚 ${wordStats().rec} ${tx('كلمة تعرفها','words you know when you see them')}</div>`})()}
  ${tripBar()}
+ <div class="card" id="sndCard" style="margin-bottom:12px;border:3px solid #7b4bd6"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">🔊 ${tx('الأصوات 1: s a t p i n','Sounds 1: s a t p i n')}</b><small style="background:#fff3c4;border-radius:10px;padding:2px 8px">🧪 ${tx('تجريبي','Trial')}</small></div>
+ <div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('ننصحوا بيها: أصوات الحروف وكيف نركّبوها كلمات، زي المدرسة.','Recommended: letter sounds and how to put them together into words, like at school.')}</div>
+ <div class="row2">${SOUNDS.seq.map(j=>{const st=S.lessons['ph'+j]||0;return`<button class="say snode" data-j="${j}" style="font-size:16px">${j?'🔗 '+tx('ركّب واقرا','Blend & read'):'👂 '+tx('تعرّف على الأصوات','Meet the sounds')} ${st?'⭐'.repeat(st):''}</button>`}).join('')}</div></div>
  ${TOPICS.map((t,i)=>{const un=unlockedTopic(i);return`${cityBanner(t,i,un)}<div class="path">${t.seq.map((j,k)=>{const s=S.lessons[t.id+j]||0;const avail=un&&(k===0||(S.lessons[t.id+t.seq[k-1]]||0)>0);const last=k===t.seq.length-1;
   const ic=t.abc?(last?'🏆':j===6?'👂':'🔤'):t.id==='hello'&&j===3?'🗣️':['📘','📗','🏆','💬'][j];const lb=last?tx('تحدّي','Challenge'):t.abc?(j===6?'p·b f·v':ABC.w[ABC_GROUPS[j][0]].e+'–'+ABC.w[ABC_GROUPS[j][1]-1].e):j===3?(t.id==='hello'?tx('محادثة','Talk'):tx('جمل','Sentences')):tx('درس','Lesson')+' '+(j+1);
   return`<button class="node ${avail?'':'lock'} ${s?'done':''}" data-t="${i}" data-j="${j}" style="transform:translateX(${[-80,0,80][(i+k)%3]}px)">${avail?ic:'🔒'}<span class="ns" dir="auto">${s?'⭐'.repeat(s):lb}</span></button>`}).join('')}</div>`}).join('')}</div>`;
  $('#back').onclick=home;if($('#revB'))$('#revB').onclick=()=>lesson('review',0);
  $$('.node').forEach(n=>n.onclick=()=>{if(n.classList.contains('lock')){sBad();return}lesson(+n.dataset.t,+n.dataset.j)});
+ $$('.snode').forEach(n=>n.onclick=()=>{sTap();lesson('ph',+n.dataset.j)});
  const nx=$$('.node:not(.lock):not(.done)')[0];if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:lessMotion()?'auto':'smooth'}),200);
 }
 
 /* ================= LESSON ENGINE ================= */
 let LS;
-function buildLesson(t,j){const q=buildLesson0(t,j);if(S.noMic||t.id==='abc'||t.id==='review')return q;const ws=q.filter(x=>x.k==='learn').map(x=>x.w);if(!ws.length)return q;shuffle(ws).slice(0,2).forEach(w=>{const k=q.findIndex((x,i)=>i>q.findIndex(y=>y.k==='learn'&&y.w===w)+1);q.splice(k<0?q.length:k,0,{k:'say',w})});return q}
-function buildLesson0(t,j){if(t.id==='abc')return abcLesson(j);if(t.id==='hello')return greetLesson(j);if(t.id==='review')return reviewLesson();if(j===3)return sentLesson(t);const W=t.w,A=W.slice(0,4),Bw=W.slice(4,8);
+function buildLesson(t,j){const q=buildLesson0(t,j);if(S.noMic||t.id==='abc'||t.id==='review'||t.id==='ph')return q;const ws=q.filter(x=>x.k==='learn').map(x=>x.w);if(!ws.length)return q;shuffle(ws).slice(0,2).forEach(w=>{const k=q.findIndex((x,i)=>i>q.findIndex(y=>y.k==='learn'&&y.w===w)+1);q.splice(k<0?q.length:k,0,{k:'say',w})});return q}
+function buildLesson0(t,j){if(t.id==='ph')return soundsLesson(j);if(t.id==='abc')return abcLesson(j);if(t.id==='hello')return greetLesson(j);if(t.id==='review')return reviewLesson();if(j===3)return sentLesson(t);const W=t.w,A=W.slice(0,4),Bw=W.slice(4,8);
  if(j<2){const g=j?Bw:A;return[{k:'learn',w:g[0]},{k:'learn',w:g[1]},{k:'pic',w:g[0]},{k:'learn',w:g[2]},{k:'word',w:g[1]},{k:'learn',w:g[3]},{k:'listen',w:g[2]},{k:'pic',w:g[3]},{k:'spell',w:g[0]},{k:'word',w:g[2]},{k:'match',ws:g},{k:'listen',w:g[1]},{k:'spell',w:g[3]}]}
  const s=shuffle(W);return[{k:'listen',w:s[0]},{k:'word',w:s[1]},{k:'spell',w:s[2]},{k:'pic',w:s[3]},{k:'match',ws:shuffle(W).slice(0,4)},{k:'listen',w:s[4]},{k:'spell',w:s[5]},{k:'word',w:s[6]},{k:'spell',w:s[7]},{k:'match',ws:shuffle(W).slice(0,4)},{k:'listen',w:s[1]},{k:'spell',w:s[0]}]}
 /* ================= INTERRUPTED LESSONS (Phase 1A.5) =================
@@ -1401,21 +1453,21 @@ function buildLesson0(t,j){if(t.id==='abc')return abcLesson(j);if(t.id==='hello'
    answers it belongs to. Closing the game, a phone call or a crash continues from the same question, with no
    time limit. A finished lesson's run id is remembered, so its stars can never be paid twice. */
 const reviewTopic=()=>({id:'review',ic:'🔁',n:'Review',ar:'مراجعة',w:Object.values(allWords()).filter(w=>!w.L)});
-function lsSnap(i){if(!LS||!LS.q||!LS.run)return;S.cur={v:1,run:LS.run,tid:LS.t.id,ti:LS.t.id==='review'?'review':TOPICS.indexOf(LS.t),j:LS.j,q:LS.q,i:i==null?LS.i:i,mistakes:LS.mistakes,earned:LS.earned,total:LS.total,done:LS.done,spent:Date.now()-LS.start,at:Date.now(),prev:LS.prev,due:LS.due,pFull:LS.pFull,pPrac:LS.pPrac}}
+function lsSnap(i){if(!LS||!LS.q||!LS.run)return;S.cur={v:1,run:LS.run,tid:LS.t.id,ti:LS.t.id==='review'?'review':LS.t.id==='ph'?'ph':TOPICS.indexOf(LS.t),j:LS.j,q:LS.q,i:i==null?LS.i:i,mistakes:LS.mistakes,earned:LS.earned,total:LS.total,done:LS.done,spent:Date.now()-LS.start,at:Date.now(),prev:LS.prev,due:LS.due,pFull:LS.pFull,pPrac:LS.pPrac}}
 function lsTimer(){clearInterval(window.LT);window.LT=setInterval(()=>{if(!document.hidden)logDay('sec',1)},1000)}
-function lessonResume(){const c=S.cur;const t=c&&(c.ti==='review'?reviewTopic():TOPICS[c.ti]);
+function lessonResume(){const c=S.cur;const t=c&&topicOf(c.ti);
  if(!c||!t||t.id!==c.tid||!Array.isArray(c.q)||!c.q.length||!(c.i>=0&&c.i<=c.q.length)||(S.doneRuns||[]).includes(c.run)){delete S.cur;save();return false}
  LS={t,j:c.j,q:c.q,i:c.i,mistakes:c.mistakes|0,earned:c.earned|0,total:c.total||c.q.length,done:c.done|0,start:Date.now()-(c.spent||0),run:c.run,prev:c.prev===undefined?null:c.prev,due:Array.isArray(c.due)?c.due:[],pFull:c.pFull|0,pPrac:c.pPrac|0};lsTimer();step();return true}
-function resumeAsk(onLater){const c=S.cur;if(!c)return false;const t=c.ti==='review'?reviewTopic():TOPICS[c.ti];if(!t)return false;
+function resumeAsk(onLater){const c=S.cur;if(!c)return false;const t=topicOf(c.ti);if(!t)return false;
  const d=document.createElement('div');d.className='modal';d.id='resumeM';
  d.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:46px">${t.ic||'📘'}</div><h2 style="color:#5a2a82;margin:4px 0">${tx('عندك درس ما كمّلتهوش','You have an unfinished lesson')}</h2>
  <div style="font-size:17px;margin:6px 0 12px">${esc(topN(t))} · ${tx(`وصلت للسؤال ${Math.min(c.i+1,c.q.length)} من ${c.q.length}`,`You were on question ${Math.min(c.i+1,c.q.length)} of ${c.q.length}`)} · ⭐ ${c.earned|0}</div>
  <button class="btn gr" id="rsGo">▶️ ${tx('كمّل من وين وقفت','Continue where I stopped')}</button><button class="btn gy" id="rsNo" style="margin-top:8px">${tx('بعدين','Later')}</button></div>`;
  document.body.append(d);d.querySelector('#rsGo').onclick=()=>{d.remove();lessonResume()};d.querySelector('#rsNo').onclick=()=>{d.remove();onLater&&onLater()};return true}
-function lesson(ti,j,fresh){const t=ti==='review'?reviewTopic():TOPICS[ti];
+function lesson(ti,j,fresh){const t=topicOf(ti);
  if(!fresh&&S.cur&&S.cur.tid===t.id&&S.cur.j===j&&S.cur.i>0&&!(S.doneRuns||[]).includes(S.cur.run))return resumeAsk(()=>lesson(ti,j,true));
  LS={t,j,q:buildLesson(t,j).map(x=>Object.assign({},x)),i:0,mistakes:0,earned:0,start:Date.now(),run:rndCode(8)};
- LS.prev=t.id==='review'?null:(S.lessons[t.id+j]==null?null:S.lessons[t.id+j]);LS.due=dueSet();LS.pFull=0;LS.pPrac=0;LS.total=LS.q.filter(x=>x.k!=='learn').length;LS.done=0;
+ INSTR_HEARD.clear();PRAISE={good:0,oops:0,last:''};LS.prev=t.id==='review'?null:(S.lessons[t.id+j]==null?null:S.lessons[t.id+j]);LS.due=dueSet();LS.pFull=0;LS.pPrac=0;LS.total=LS.q.filter(x=>x.k!=='learn'&&x.k!=='phI').length;LS.done=0;
  lsSnap(0);save();lsTimer();step()}
 function endTimer(){clearInterval(window.LT);save()}
 const OK_LINES=()=>AR()?[`برافو ${batal()}!`,'عفيه عليك! 🎉','شطور! ⭐','واو، ذكي!','ممتاز!','صح عليك!','هايل!']:[`Bravo ${batal()}!`,'Super!','Yes! 🎉','Wow, so smart!','Perfect!','You got it!','Amazing!'];
@@ -1460,9 +1512,9 @@ function step(){
 function answer(ok,q,matchDone){
  if(!matchDone)mastUpd(q,ok);
  LS.done++;$('.lbar i').style.width=(LS.done/LS.total*100)+'%';
- if(ok){dqInc('correct');if(q.k==='sb')dqInc('sent');if(q.k==='spell')dqInc('spell');if(['listen','sl','aS'].includes(q.k))dqInc('listen');const g=q.retry?0:q.helped?1:2;LS.earned+=g;S.st.correct++;sGood();
+ if(ok){dqInc('correct');if(q.k==='sb')dqInc('sent');if(q.k==='spell')dqInc('spell');if(['listen','sl','aS'].includes(q.k))dqInc('listen');const g=q.retry?0:q.helped?1:2;LS.earned+=g;S.st.correct++;sGood();praiseVoice('good');
   if(LS.prev!=null){if(q.w&&g&&(LS.due||[]).includes(mKey(q.w))){LS.pFull+=g;LS.due=LS.due.filter(k=>k!==mKey(q.w));popText('+'+g+' ⭐')}else{const p=g?REWARD.practicePerRight:0;LS.pPrac+=p;popText(pracLeft()>LS.pPrac?'+'+p+' ⭐':'💪')}}else popText('+'+g+' ⭐');if(Math.random()<.6)guideSay(pick(OK_LINES()),Math.random()<.35?'jump':null);if(q.w)S.weak[q.w.en]=Math.max(0,(S.weak[q.w.en]||0)-1)}
- else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
+ else if(!matchDone&&!q.noRetry){LS.mistakes++;S.st.wrong++;sBad();praiseVoice('oops');guideSay(pick(BAD_LINES()));if(q.w){S.weak[q.w.en]=(S.weak[q.w.en]||0)+1;LS.q.push(Object.assign({},q,{helped:0,retry:1}));LS.total++}}
  else{LS.earned+=3;if(LS.prev!=null)LS.pPrac+=REWARD.practicePerRight;sGood()}
  lsSnap(LS.i+1);$('#lsE').textContent=LS.prev!=null?LS.pFull+Math.min(LS.pPrac,pracLeft()):LS.earned;save();
  afterSpeech(()=>{LS.i++;step()},ok?1100:1900);
@@ -1479,7 +1531,7 @@ function finishLesson(){
  const h=new Date().getHours(),dw=new Date().getDay();if(h<8)S.st.early++;if(h>=21)S.st.night++;if(dw===5||dw===6)S.st.weekend++;S.st.pstreak=stars===3?(S.st.pstreak||0)+1:0;S.st.speedy=Math.max(S.st.speedy||0,S.st.pstreak);
  const d=today();let bonus=[[tx('📘 كمّلت الدرس','📘 Lesson done'),10]];
  if(S.st.last!==d){const sn=streakDay(d);if(sn)bonus.push([sn,0]);S.st.last=d;S.st.days++;S.st.best=Math.max(S.st.best,S.st.streak);bonus.push([tx('🌞 أول درس اليوم','🌞 First lesson today'),20]);if(S.st.streak%7===0)bonus.push([tx(`🔥 ${S.st.streak} أيام ورا بعض!`,`🔥 ${S.st.streak}-day streak!`),100])}
- logDay('les',1);if(!isRev&&!wasDone&&topicDone(t)){bonus.push([tx('🏙️ مدينة جديدة!','🏙️ New city!'),50]);arriveCity(TOPICS.indexOf(t))}if(isRev&&S.revDay!==d){S.revDay=d;bonus.push([tx('🔁 مراجعة اليوم','🔁 Daily review'),20])}if(stars===3)bonus.push([tx('💯 بدون ولا غلطة','💯 Perfect lesson'),15]);
+ logDay('les',1);if(!isRev&&t.id!=='ph'&&!wasDone&&topicDone(t)){bonus.push([tx('🏙️ مدينة جديدة!','🏙️ New city!'),50]);arriveCity(TOPICS.indexOf(t))}if(isRev&&S.revDay!==d){S.revDay=d;bonus.push([tx('🔁 مراجعة اليوم','🔁 Daily review'),20])}if(stars===3)bonus.push([tx('💯 بدون ولا غلطة','💯 Perfect lesson'),15]);
  const mode=isRev||LS.prev==null?'full':stars>LS.prev?'better':'practice';let base=LS.earned;LS.mode=mode;
  if(mode==='better')bonus.push([tx('📈 أحسن من المرة اللي فاتت!','📈 Better than last time!'),0]);
  if(mode==='practice'){bonus=bonus.filter(b=>b[0]!==tx('📘 كمّلت الدرس','📘 Lesson done')&&b[0]!==tx('💯 بدون ولا غلطة','💯 Perfect lesson'));const left=pracLeft(),take=Math.min(LS.pPrac+REWARD.practiceDone,left);pracUse(take);base=LS.pFull;
@@ -1497,9 +1549,9 @@ function finishLesson(){
  <div class="row2" style="margin-top:12px"><button class="btn pu" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn" id="next">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button></div><div class="row2" style="margin-top:10px"><button class="btn wh" id="homeB">🏠 ${tx('الرئيسية','Home')}</button><button class="btn wh" id="shopB">🛒 ${tx('اصرف نجومي','Spend my stars')}</button></div></div>`;
  sWin();confetti(stars===3||B.lv||B.b.length?55:25);speakLine(B.lv?tx(`مستوى جديد! برافو ${batal()}!`,`Level up! Level ${B.lv}!`):stars===3?tx(`ممتاز! برافو ${batal()}!`,`Perfect! Bravo!`):tx(`برافو! جمعت ${tot} نجمة!`,`Well done! You earned ${tot} stars!`));
  $$('.rw-b').forEach(x=>x.onclick=()=>{const b=BADGES.find(z=>z.id===x.dataset.b);queueModal(()=>badgeWin(b))});
- const ti=TOPICS.indexOf(t),j=LS.j;
+ const ti=t.id==='ph'?'ph':TOPICS.indexOf(t),j=LS.j;
  $('#again').onclick=()=>isRev?map():lesson(ti,j);if(isRev)$('#again').style.display='none';
- $('#next').onclick=()=>{if(isRev)return map();const k=t.seq.indexOf(j);if(k<t.seq.length-1)lesson(ti,t.seq[k+1]);else if(ti+1<TOPICS.length)lesson(ti+1,0);else map()};
+ $('#next').onclick=()=>{if(isRev)return map();const k=t.seq.indexOf(j);if(k<t.seq.length-1)lesson(ti,t.seq[k+1]);else if(ti==='ph')map();else if(ti+1<TOPICS.length)lesson(ti+1,0);else map()};
  $('#shopB').onclick=()=>shop('hair');$('#homeB').onclick=()=>home();
 }
 

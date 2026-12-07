@@ -30,3 +30,15 @@ No paid service, voice-cloning service or cloud speech processing has been used.
 
 
 Educational approval is separate from technical checks: the automated tests prove that every clip exists, decodes and plays; they do not prove the pronunciation is right. Only an English educator's review changes a clip's status to `approved`.
+
+## Sounds 1 prototype (7 Dec 2026)
+
+8 words for the Sounds 1 prototype (ant, pan, pin, tin, tap, nap, sit, sip): Kokoro-82M, voice af_heart (Apache-2.0),
+the same voice and settings as the other words; made on GitHub's runner from `audio/sounds1.json` (branch
+`audio-sounds1`). Status **provisional**: not reviewed by a teacher, not approved.
+
+## Libyan Arabic voice samples (not in the game)
+
+`tools/voice_samples.py` can make samples with Microsoft Azure's ar-LY voices on a free (F0) resource. Those samples are
+for **internal evaluation only**: Microsoft's product terms grant commercial-use rights for prebuilt neural voice output
+to paid-tier customers only. Nothing made on the free tier is bundled in the game or distributed.

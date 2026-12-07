@@ -250,7 +250,9 @@ async def audio_page(b, voices):
 
 async def b3(b):
     P = '1B-audio'
-    sc = json.load(open(os.path.join(ROOT, 'audio', 'script.json'))); script_ids = {c['id'] for c in sc['clips']}
+    sc = json.load(open(os.path.join(ROOT, 'audio', 'script.json'))); script_ids = {c['id'] for c in sc['clips']}; base_n = len(script_ids)
+    snd_ids = {c['id'] for c in json.load(open(os.path.join(ROOT, 'audio', 'sounds1.json')))['items']} & set(json.load(open(os.path.join(ROOT, 'assets', 'audio', 'manifest.json')))['clips'])
+    script_ids |= snd_ids   # Sounds 1 prototype words (provisional), listed in audio/sounds1.json
     man = json.load(open(os.path.join(ROOT, 'assets', 'audio', 'manifest.json'))); man_ids = set(man['clips'])
     # 1. the files: every clip the curriculum needs is in the game, normal and slow, nothing extra
     miss_files = [f'{i}{t}' for i in sorted(script_ids) for t in ('', '.slow') if not os.path.exists(os.path.join(ROOT, 'assets', 'audio', 'en', f'{i}{t}.m4a'))]
@@ -285,9 +287,10 @@ async def b3(b):
       TOPICS.forEach(t=>{if(t.abc)return;t.w.forEach(w=>{chk('word '+w.en,null,w.en);const s=sentOf(w);if(s){chk('sentence '+s.en,null,s.en);s.en.split(/\\s+/).forEach(tok=>chk('tile '+tok,null,tok))}})});
       const g0=S.g;['boy','girl'].forEach(g=>{S.g=g;CONV.forEach(c=>{chk('question '+c.q,null,c.q);chk('answer '+cA(c),null,cA(c));cA(c).split(/\\s+/).forEach(tok=>chk('answer tile '+tok,null,tok))})});
       ['Hi! I\\'m Shatour!','Hi! I\\'m Shatoura!'].forEach(x=>chk('avatar hello',null,x));S.g=g0;
+      SND_W.forEach(w=>chk('sounds word '+w.en,idW(w.en)));SND_L.forEach(l=>chk('sounds sound '+l,['ph_'+l]));
       return {requests:n,miss:miss.slice(0,20),missing:miss.length,used:[...used]}}""")
     unused = sorted(man_ids - set(cov['used']))
-    rec(P, f"Reconciliation: {sc['summary']['mentions_before_dedup']} curriculum mentions = {len(script_ids)} unique clips; the {cov['requests']} playback requests the lessons can make all resolve, and together use all {len(script_ids)} clips",
+    rec(P, f"Reconciliation: {sc['summary']['mentions_before_dedup']} curriculum mentions ({base_n} clips) + {len(script_ids) - base_n} new Sounds 1 words = {len(script_ids)} unique clips; the {cov['requests']} playback requests the lessons can make all resolve, and together use all {len(script_ids)} clips",
         cov['missing'] == 0 and not unused, f"missing: {cov['miss']}; clips never requested: {unused[:15]}")
     # 4. play all 59 lessons (and the greetings again as Shatoura): nothing the game asks to say is missing
     if os.environ.get('AUDIO_QUICK'): rec(P, 'Playing all 59 lessons', 'NOT YET TESTABLE', 'skipped in quick mode (CI); run without AUDIO_QUICK for the full play-through'); plays = None

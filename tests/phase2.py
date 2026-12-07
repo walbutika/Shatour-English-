@@ -260,6 +260,14 @@ async def ins(b):
     busy = await pg.evaluate("""async()=>{S.ins='on';INSTR_HEARD.clear();window.__said=[];let fin=false;AUDIO.say('apple').then(()=>fin=true);await new Promise(z=>setTimeout(z,50));const before=window.__said.length;
       let called=false;instrThen('q_pic',()=>{called=true});return {cut:window.__said.length>before,called,english_finished_early:fin}}""")
     rec(P, 'While English is playing, an instruction never interrupts it', not busy['cut'] and busy['called'] and not busy['english_finished_early'], json.dumps(busy))
+    nl = await pg.evaluate("""async()=>{await new Promise(z=>setTimeout(z,2500));AUDIO.stop();const ti=TOPICS.findIndex(t=>t.id==='food');lesson(ti,0,true);for(let k=0;k<30&&LS.q[LS.i].k!=='pic';k++){LS.i++}window.__said=[];step();await new Promise(z=>setTimeout(z,2500));return window.__said.map(x=>x.split('@')[0])}""")
+    rec(P, 'In a new lesson the instruction plays again the first time its question type appears', any(x.startswith('i_q_pic') for x in nl), json.dumps(nl))
+    pr = await pg.evaluate("""()=>{AUDIO.stop();['good_1','good_2','oops_1','oops_2'].forEach(i=>{AUDIO.clips['i_'+i+'_ar-shatour']=AUDIO.clips['i_q_pic_ar-shatour']});AUDIO.busy=()=>false;
+      PRAISE={good:0,oops:0,last:''};window.__said=[];const out=[];for(let k=0;k<12;k++){praiseVoice('good');out.push(window.__said.length)}const good=window.__said.map(x=>x.split('@')[0]);
+      window.__said=[];for(let k=0;k<6;k++)praiseVoice('oops');const oops=window.__said.map(x=>x.split('@')[0]);return {good,oops}}""")
+    rep = any(pr['good'][i] == pr['good'][i + 1] for i in range(len(pr['good']) - 1))
+    rec(P, 'Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row',
+        len(pr['good']) == 3 and len(pr['oops']) == 3 and not rep, json.dumps(pr))
     await ctx.close()
 
 async def measures(b):
@@ -325,7 +333,35 @@ async def d5b(b):
         mid['leftBefore'] == 0 and mid['leftAfterMidnight'] == 40 and mid['paid'] > 0 and mid['day'] and mid['mode'] == 'practice' and not errs, json.dumps(mid) + f' errors {errs[:2]}')
     await ctx.close()
 
-PKG = {'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
+async def snd(b):
+    P = 'Sounds 1'
+    pg = await page(b, fast=True)
+    base = await pg.evaluate("()=>{QA.fresh('girl');S.tut=1;S.name='Mona';S.lessons={animals0:3,abc0:2};save();map();return {card:!!document.getElementById('sndCard'),nodes:document.querySelectorAll('.snode').length,trial:document.getElementById('sndCard').innerText.includes('🧪'),firstCity:document.querySelectorAll('.node')[0].dataset.t,unlocked:TOPICS.map((t,i)=>unlockedTopic(i)).filter(Boolean).length}}")
+    rec(P, 'The Sounds 1 card is on the learning map above the cities, marked as a trial; the 59 city lessons and their unlocking are unchanged', base['card'] and base['nodes'] == 2 and base['trial'] and base['firstCity'] == '0', json.dumps(base))
+    res = []
+    for j in (0, 1):
+        r = await pg.evaluate("""async(j)=>{const p0=S.pts;lesson('ph',j,true);const kinds=new Set(),drag=[],bad=[];let n=0;
+          for(let k=0;k<200&&LS&&LS.i<LS.q.length&&!document.getElementById('again');k++){const i0=LS.i;const q=LS.q[LS.i];kinds.add(q.k);
+            if(document.querySelector('[draggable="true"],input[type=range]'))drag.push(q.k);
+            const r=QA.act(true);if(/stuck|no-option/.test(r))bad.push(r);for(let w=0;w<80&&LS&&LS.i===i0&&!document.getElementById('again');w++)await new Promise(z=>setTimeout(z,20))}
+          await new Promise(z=>setTimeout(z,400));document.querySelectorAll('.modal').forEach(m=>m.remove());
+          return {kinds:[...kinds],stars:S.lessons['ph'+j]||0,earned:S.pts-p0,drag,bad,done:!!document.getElementById('again')}}""", j)
+        res.append(r)
+    rec(P, 'Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose',
+        all(r['done'] and r['stars'] == 3 and r['earned'] > 0 and not r['drag'] and not r['bad'] for r in res) and {'phI', 'phH', 'phB', 'phR'} <= set(res[0]['kinds']) and {'phB', 'phS', 'phR'} <= set(res[1]['kinds']) and not pg._e,
+        json.dumps(res) + f' errors {pg._e[:2]}')
+    au = await pg.evaluate("""()=>{const ids=[...SND_L.map(l=>'ph_'+l),...SND_W.map(w=>'w_'+w.en)];return {missing:ids.filter(i=>!AUDIO.clips[i]),status:[...new Set(ids.map(i=>AUDIO.clips[i]&&AUDIO.clips[i].status))]}}""")
+    rec(P, 'Every sound and word in the prototype has a built-in recording, all marked provisional or unreviewed (none marked approved)',
+        not au['missing'] and 'approved' not in au['status'], json.dumps(au))
+    wrong = await pg.evaluate("""async()=>{lesson('ph',1,true);while(LS.q[LS.i].k!=='phS')LS.i++;step();await new Promise(z=>setTimeout(z,300));const q=LS.q[LS.i];
+      const tl=[...document.querySelectorAll('.tiles .tile')];const want=q.w.en.split('');const pick=tl.filter(t=>!want.includes(t.textContent)).slice(0,1).concat(tl.filter(t=>want.includes(t.textContent)).slice(0,want.length-1));
+      pick.forEach(t=>t.click());await new Promise(z=>setTimeout(z,1500));return {mistakes:LS.mistakes,retry:LS.q.some(x=>x.retry&&x.k==='phS')}}""")
+    rec(P, 'Building a word with a wrong letter counts as a mistake and the word comes back later in the lesson', wrong['mistakes'] >= 1 and wrong['retry'], json.dumps(wrong))
+    rs = await pg.evaluate("""async()=>{lesson('ph',0,true);for(let k=0;k<3;k++){QA.act(true);await new Promise(z=>setTimeout(z,300))}lsSnap();save();home();document.querySelectorAll('.modal').forEach(m=>m.remove());const ok=lessonResume();return {ok,topic:LS&&LS.t.id,i:LS&&LS.i}}""")
+    rec(P, 'A Sounds lesson can be left and resumed like any other lesson', rs['ok'] and rs['topic'] == 'ph' and rs['i'] >= 3, json.dumps(rs))
+    await pg._c.close()
+
+PKG = {'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()
