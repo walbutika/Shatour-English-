@@ -1,0 +1,15 @@
+ok [startup] Game boots with no JavaScript errors
+ok [startup] Startup size and memory (measured) -- index.html 0.4 MB, 284 embedded pictures, JS heap 10 MB, local load 1.1s (local disk, no network)
+ok [lessons] Every lesson can be generated and completed with all-correct answers (59 lessons)
+ok [lessons] No JavaScript errors while playing every lesson
+ok [answers] Wrong answer is counted and the word comes back later in the lesson -- wrong run: mistakes=1, questions=14 vs perfect 13
+ok [answers] Matching: a wrong pair is rejected and counted; a right pair is accepted -- {"afterBad": 1, "done": true}
+ok [answers] Spelling: a wrong spelling ("banana" reversed) is marked wrong and re-asked -- {"m": 1, "requeued": true}
+ok [rewards] Lesson rewards are paid (first play) -- first play +103 stars
+ok [rewards] Repeating the same finished lesson keeps paying full stars (farming exploit) -- stars per play of the same lesson: [103, 34, 14, 12]
+ok [rewards] Level progress bar stays within 0-100% -- total->level,bar%: 0->L1,0%, 59->L1,49%, 60->L1,50%, 100->L1,83%, 119->L1,99%, 120->L2,0%, 300->L2,75%, 359->L2,100%, 360->L3,0%
+ok [shop] Cannot buy without enough stars -- {"id": "tee_white", "price": 40, "poorAfter": false, "owned": true, "ptsAfter": 60, "spent": 40, "worn": true}
+ok [shop] Buying deducts the exact price, adds the item and wears it -- tee_white price 40: charged 40, stars left 60 (includes a badge bonus)
+ok [shop] Shatoura never sees boys-only items
+ok [shop] Level-locked items cannot be bought early -- {"id": "white", "lvl": 5, "bought": false}
+ok [progression] Cities unlock in order (first two open; finishing one opens the next) -- {"a": [true, true, false, false, false, false, false, false, false, false, false, false, false, false], "b": [true, true, true, true, false, false, false, false, false, false, false, false, false, false]}

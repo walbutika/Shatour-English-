@@ -293,6 +293,58 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 /* N4 fix (7 Dec): a move the child chooses or taps is the item itself, so it still plays (once, as the child asked);
    only decoration stops. Before this, "less movement" cut every move to 1 ms, so choosing a move seemed to do nothing. */
 html.rm :not(.avw[class*="mv-"]):not(.avw[class*="mv-"] *),html.rm :not(.avw[class*="mv-"] *)::before,html.rm :not(.avw[class*="mv-"] *)::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+/* ===== Storybook Libya (Phase 3, 7 Dec 2026): shared tokens. Text on coral and green uses ink or the dark shade,
+   so every pair passes 4.5:1 (ink on coral 5.9:1; white on palm-dark 5.6:1; ink on sand 12:1). Only screens that
+   opt in with .sb use the new look; the rest change one by one after review. ===== */
+:root{--sea:#1E6FB8;--sea-d:#15508A;--coral:#FF7A59;--coral-d:#C2541E;--gold:#FFC233;--gold-d:#C99100;--palm:#2F9E6B;--palm-d:#1F7550;--sand:#F6E7C8;--sand-d:#EAD9B8;--cream:#FFF8EC;--ink:#2A1E4A;--ink2:#5F4F73;--grape:#7B4BD6;
+ --r1:14px;--r2:20px;--r3:26px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px}
+body:has(.pad.sb),html:has(.pad.sb),#app:has(>.pad.sb){background:var(--cream)}
+.pad.sb{position:relative;min-height:100vh;box-sizing:border-box;background:var(--cream);color:var(--ink);overflow:hidden}
+.sbSky{position:absolute;left:0;right:0;top:0;height:340px;background-size:cover;background-position:50% 35%;z-index:0;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);opacity:.9}
+.pad.sb>*:not(.sbSky){position:relative;z-index:1}
+.sb .h2{color:var(--ink);text-shadow:0 2px 0 #fff}.sb .sub{color:var(--ink2)}
+.sb .card{box-shadow:0 5px 0 var(--sand-d)}
+.sbGo{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:var(--r3);padding:14px 16px;margin:10px 0;background:var(--coral);color:var(--ink);font:inherit;font-size:22px;font-weight:800;text-align:start;box-shadow:0 7px 0 var(--coral-d);cursor:pointer}
+.sbGo .gi{flex:none;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}
+.sbGo small{display:block;font-size:15px;font-weight:700;opacity:.9}
+.sbGo:active,.sbT:active,.sbS:active{transform:translateY(4px);box-shadow:0 3px 0 var(--coral-d)}
+.sbNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+.sbT{border:0;border-radius:var(--r2);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:800;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 var(--sand-d);cursor:pointer;position:relative;min-height:84px}
+.sbT .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.sbT .dot{position:absolute;top:-6px;inset-inline-end:-4px;background:var(--coral);color:var(--ink);border-radius:10px;padding:1px 6px;font-size:12px}
+.sbRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sbS{border:0;border-radius:var(--r1);background:var(--sand);color:var(--ink);font:inherit;font-size:15px;font-weight:800;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 var(--sand-d);cursor:pointer}
+@media (max-width:340px){.sbNav{grid-template-columns:repeat(2,minmax(0,1fr))}.sbGo{font-size:19px}}
+.sb .stage{box-shadow:0 6px 0 var(--sand-d)}
+/* map */
+.cc{background:#fff;border-radius:var(--r3);overflow:hidden;margin:14px 0;box-shadow:0 6px 0 var(--sand-d)}
+.cc .city{margin:0;border-radius:0;box-shadow:none;height:110px}.cc.cur .city{height:150px}
+.cc.lock .city img{filter:saturate(.35) brightness(1.05)}.cc.lock .city{background:var(--sand)}
+.cc .cityT{background:linear-gradient(transparent,rgba(42,30,74,.8))}
+.cc .curTag{position:absolute;top:10px;inset-inline-start:10px;background:var(--coral);color:var(--ink);border-radius:12px;padding:3px 10px;font-size:14px;font-weight:800;z-index:2}
+.cc .lockTag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:12px;padding:3px 10px;font-size:14px;font-weight:800;z-index:2}
+.cc .path{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 8px 14px}
+.cc .node{width:68px;height:68px;font-size:30px;transform:none!important;box-shadow:0 5px 0 var(--sand-d);background:var(--cream)}
+.cc .node.done{background:#E3F5EA;box-shadow:0 5px 0 #BFE3CC}
+.cc .node:not(.lock):not(.done){background:var(--coral);box-shadow:0 5px 0 var(--coral-d)}
+.cc .node.lock{background:#F2EEE6;box-shadow:0 5px 0 var(--sand-d);opacity:.85}
+.cc .node .ns{color:var(--ink);font-size:12px}
+@media (max-width:340px){.cc .node{width:58px;height:58px;font-size:26px}}
+.adv{min-height:100vh}.advSc{position:relative;border-radius:var(--r3);overflow:hidden;height:250px;margin:8px 0;background:linear-gradient(#FFE9C7,#F6E7C8 60%,#E8D3A8);box-shadow:0 6px 0 var(--sand-d)}
+.advAw{position:absolute;top:0;left:0;right:0;height:34px;background:repeating-linear-gradient(90deg,#FF7A59 0 28px,#fff 28px 56px);border-bottom:4px solid #C2541E}
+.advShelf{position:absolute;left:12px;right:12px;height:10px;background:#B5835A;border-radius:4px}
+.advWho{position:absolute;bottom:6px;width:92px;height:92px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:58px;box-shadow:0 4px 0 var(--sand-d)}
+.advKid{position:absolute;bottom:-8px;width:110px}
+.advBub{background:#fff;border-radius:var(--r2);padding:12px 14px;box-shadow:0 5px 0 var(--sand-d);margin:8px 0;display:flex;gap:10px;align-items:center}
+.advBub .en{font-size:24px;font-weight:700;color:var(--sea-d)}.advBub .ar{font-size:16px;color:var(--ink2)}
+.advOpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.advOpt{border:0;border-radius:var(--r2);background:#fff;color:var(--ink);font:inherit;font-size:18px;font-weight:800;min-height:64px;padding:8px;box-shadow:0 5px 0 var(--sand-d);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.advOpt .pv{width:64px;height:64px;display:flex;align-items:center;justify-content:center;overflow:hidden}.advOpt .pv img,.advBask .bi img{width:100%!important;height:100%!important;object-fit:contain;position:static!important}.advOpt .pv>*,.advBask .bi>*{max-width:100%;max-height:100%;font-size:40px}.advOpt.ok{background:#E3F5EA;box-shadow:0 5px 0 #BFE3CC}.advOpt.bad{animation:shake .35s}
+.advBask{display:flex;align-items:center;gap:8px;background:#fff;border-radius:var(--r2);padding:8px 12px;margin-top:10px;min-height:56px;box-shadow:0 5px 0 var(--sand-d)}
+.advBask .bi{width:44px;height:44px;position:relative;display:flex;align-items:center;justify-content:center}.advBask .bi b{position:absolute;bottom:-4px;inset-inline-end:-4px;background:var(--gold);border-radius:10px;padding:0 6px;font-size:13px}
+.advNext{border:0;border-radius:var(--r2);background:var(--coral);color:var(--ink);font:inherit;font-size:20px;font-weight:800;min-height:56px;width:100%;margin-top:10px;box-shadow:0 6px 0 var(--coral-d);cursor:pointer}
+.coin{width:58px;height:58px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 35%,#FFE27A,#E0A800);box-shadow:0 4px 0 #A87A00;font:800 18px Fredoka,sans-serif;color:#5A3D00;cursor:pointer}
+.coin.used{visibility:hidden}
 html.rm .pop{animation:none!important}html.rm .conf{display:none!important}
 @keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-110%)}}
 .pin{display:flex;gap:10px;justify-content:center;margin:12px 0}.pin i{width:18px;height:18px;border-radius:50%;background:#e8def7}.pin i.f{background:#7b4bd6}
@@ -1275,6 +1327,17 @@ function playMove(el,move,L){if(!el)return;clearTimeout(moveT);const a=auraOf(L)
  moveT=setTimeout(()=>{el.className='avw';el.innerHTML=a+avatarSVG(L)},2600)}
 let bubT;function bubble(id,txt,talk=true){const b=$('#'+id+'Bub');if(!b)return;b.innerHTML=txt;b.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>b.classList.remove('on'),3800);if(talk)speakLine(txt)}
 
+/* rounded game-style icons for the Storybook screens (one line style, filled tile behind) */
+const SBI={map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',games:'<rect x="3" y="7" width="18" height="12" rx="4"/><path d="M8 11v4M6 13h4M15 12h.01M18 14h.01"/>',
+ closet:'<path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 6 8 4z"/>',shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
+ badge:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',share:'<path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.7-2.5 2-2.5 4M12 17h.01"/>',parents:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+ play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',send:'<path d="M4 12l16-8-6 16-3-6z"/>'};
+const sbIcon=(n,c='currentColor',sz=26)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SBI[n]}</svg>`;
+/* the next lesson to play: the first available, unfinished lesson on the map (cities in order) */
+function nextLesson(){for(let i=0;i<TOPICS.length;i++){if(!unlockedTopic(i))continue;const t=TOPICS[i];for(let k=0;k<t.seq.length;k++){const j=t.seq[k];if(S.lessons[t.id+j])continue;if(k===0||(S.lessons[t.id+t.seq[k-1]]||0)>0)return{i,j,k,t}}}return null}
+const cityImg=t=>{const c=t&&CITIES[t.id];return c&&c[2]&&ART.bg&&(ART.bg[c[2]]||ART.bg[CITYFB[c[2]]])||''};
+
 /* ================= TOP BAR ================= */
 function topbar(back,lang){const lv=lvlOf(S.total),st=lvlStart(lv),nx=lvlNext(lv),pc=Math.max(0,Math.min(99,Math.floor((S.total-st)/(nx-st)*100))); /* whole percent, never shows full before the level is reached */
  return`<div class="tb">${back?`<button class="x" id="back">${AR()?'→':'←'}</button>`:''}<div class="chip">⭐ <b id="ptsN">${S.pts.toLocaleString('en')}</b></div><div class="chip lv"><div style="font-size:13px;white-space:nowrap">${tx('المستوى','Level')} <b>${lv}</b></div><div class="lvbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="${tx(`المستوى ${lv}: ${S.total-st} من ${nx-st} نجمة`,`Level ${lv}: ${S.total-st} of ${nx-st} stars`)}"><i style="width:${pc}%"></i></div></div><div class="chip">🔥 <b>${S.st.streak}</b></div>${lang?`<button class="x" id="langB" style="font-size:14px;width:auto;padding:0 10px">${AR()?'EN':'عربي'}</button>`:''}</div>`}
@@ -1338,22 +1401,26 @@ function home(){
  gateLock();
  window.scrollTo(0,0);const L=S.look,nb=BADGES.filter(b=>S.badges[b.id]).length;
  const played=S.log[today()]&&S.log[today()].les;const wk=weekPts(),gp=S.goal.target?Math.min(100,wk/S.goal.target*100):0;
- $('#app').innerHTML=`<div class="pad">${topbar(0,1)}${speechOK()?'':noVoiceMsg()}${stageHTML(L)}
+ const NL=nextLesson(),curT=NL?NL.t:TOPICS[TOPICS.length-1],sky=cityImg(curT),cc=CITIES[curT.id]||[curT.ar,curT.n];
+ $('#app').innerHTML=`<div class="pad sb">${sky?`<div class="sbSky" style="background-image:url('${sky}')"></div>`:''}${topbar(0,1)}${speechOK()?'':noVoiceMsg()}${stageHTML(L)}
+ <button class="sbGo" id="hCont">${NL?`<span class="gi">${sbIcon('play','#2A1E4A',28)}</span><span>${tx('كمّل الرحلة','Continue')}<small>${AR()?cc[0]:cc[1]} · ${esc(topN(NL.t))} · ${tx('درس','lesson')} ${NL.k+1}/${NL.t.seq.length}</small></span>`:`<span class="gi">${sbIcon('map','#2A1E4A',28)}</span><span>${tx('الرحلة','Journey')}<small>${tx('كمّلت كل الدروس!','All lessons done!')}</small></span>`}</button>
  ${S.goal.target?`<div class="card" id="goalC" style="margin-bottom:10px;padding:10px 14px"><div style="display:flex;justify-content:space-between;font-size:15px"><b>🎯 ${tx('هدف الأسبوع','Weekly goal')}</b><span dir="ltr">${wk} / ${S.goal.target} ⭐</span></div><div class="lvbar" style="height:12px;margin:6px 0"><i style="width:${gp}%;background:linear-gradient(90deg,#4cd38a,#25b06a)"></i></div>${S.goal.reward?`<div style="font-size:14px;color:#8a5a7a">🎁 ${tx('الجايزة:','Reward:')} ${esc(S.goal.reward)}</div>`:''}</div>`:''}
   ${dqCard()}${famGoalCards()}
- <div class="homegrid">
-  <button class="hb big" id="hLearn"><span>🗺️</span>${tx('يلا نتعلّم','Learn')}${dueWords().length?`<span class="dot" style="position:static;font-size:13px">🔁 ${dueWords().length} ${tx('للمراجعة','to review')}</span>`:played?'':`<span class="dot" style="position:static;font-size:13px">+20 ${tx('اليوم','today')}!</span>`}</button>
-  <button class="hb" id="hShop"><span>🛒</span>${tx('المحل','Shop')}<small>${tx('اشري حاجات حلوة','buy cool stuff')}</small></button>
-  <button class="hb" id="hGames"><span>🎮</span>${tx('ألعاب','Games')}<small>${tx('العب وتعلّم','play & learn')}</small></button>
-  <button class="hb" id="hStyle"><span>👕</span>${tx('ستايلي','My style')}<small>${tx('لبّس بطلك','dress up')}</small></button>
-  <button class="hb" id="hBadge"><span>🏅</span>${tx('أوسمتي','Badges')}<small dir="ltr">${nb} / ${BADGES.length}</small></button>
-  <button class="hb" id="hShare"><span>📤</span>${tx('ورّي صحابك','Show off')}<small>${tx('ابعث كرتك','share my card')}</small></button>
-  <button class="hb" id="hHelp" style="flex-direction:row;justify-content:center;gap:8px;font-size:15px;padding:10px"><span style="font-size:22px">❓</span>${tx('كيف نلعب','How to play')}</button>
-  <button class="hb" id="hParent" style="flex-direction:row;justify-content:center;gap:8px;font-size:15px;padding:10px"><span style="font-size:22px">👨‍👩‍👦</span>${tx('للوالدين','Parents')}</button>
-  ${S.fam?`<button class="hb" id="hInbox" style="flex-direction:row;justify-content:center;gap:8px;font-size:15px;padding:10px"><span style="font-size:22px">📩</span>${tx('رسالة من العيلة','Family message')}</button><button class="hb" id="hRep" style="flex-direction:row;justify-content:center;gap:8px;font-size:15px;padding:10px"><span style="font-size:22px">📲</span>${tx('ابعث تقريري','Send my report')}</button>`:''}
+ <nav class="sbNav" aria-label="${tx('القائمة','Menu')}">
+  <button class="sbT" id="hLearn"><span class="ic" style="background:#EAF4FC">${sbIcon('map','#1E6FB8')}</span>${tx('الرحلة','Journey')}${dueWords().length?`<span class="dot">🔁 ${dueWords().length}</span>`:played?'':`<span class="dot">+20</span>`}</button>
+  <button class="sbT" id="hGames"><span class="ic" style="background:#E3F5EA">${sbIcon('games','#1F7550')}</span>${tx('ألعاب','Games')}</button>
+  <button class="sbT" id="hStyle"><span class="ic" style="background:#FFE9E2">${sbIcon('closet','#C2541E')}</span>${tx('ستايلي','My style')}</button>
+  <button class="sbT" id="hShop"><span class="ic" style="background:#FFF3D1">${sbIcon('shop','#9A6B00')}</span>${tx('المحل','Shop')}</button>
+ </nav>
+ <div class="sbRow">
+  <button class="sbS" id="hBadge">${sbIcon('badge','#7B4BD6',22)}${tx('أوسمتي','Badges')} <small dir="ltr" style="color:var(--ink2)">${nb}/${BADGES.length}</small></button>
+  <button class="sbS" id="hShare">${sbIcon('share','#1E6FB8',22)}${tx('ورّي صحابك','Show off')}</button>
+  <button class="sbS" id="hHelp">${sbIcon('help','#1F7550',22)}${tx('كيف نلعب','How to play')}</button>
+  <button class="sbS" id="hParent">${sbIcon('parents','#2A1E4A',22)}${tx('للوالدين','Parents')}</button>
+  ${S.fam?`<button class="sbS" id="hInbox">${sbIcon('mail','#C2541E',22)}${tx('رسالة من العيلة','Family message')}</button><button class="sbS" id="hRep">${sbIcon('send','#1E6FB8',22)}${tx('ابعث تقريري','Send my report')}</button>`:''}
  </div></div>`;
  const av=$('#stageAv');av.onclick=()=>{S.st.moves++;S.st.tickle++;save();playMove(av,L.move,L);checkBadges()};
- $('#hLearn').onclick=map;$('#hShop').onclick=()=>shop('hair');$('#hStyle').onclick=closet;$('#hBadge').onclick=badges;$('#hParent').onclick=()=>parent();$('#hGames').onclick=()=>{sTap();games()};$$('.ggo').forEach(b=>b.onclick=()=>{sTap();const[a,c]=b.dataset.go.split(',').map(Number);lesson(a,c)});if($('#boxB'))$('#boxB').onclick=()=>{if(dqDone())openBox();else{sBad();guideSay&&0}};if($('#hInbox'))$('#hInbox').onclick=()=>famInbox();if($('#hRep'))$('#hRep').onclick=famSendReport;$('#hShare').onclick=()=>shareCard();$('#hHelp').onclick=()=>tutorial(false);
+ $('#hLearn').onclick=map;$('#hCont').onclick=()=>{sTap();const n=nextLesson();if(n)lesson(n.i,n.j);else map()};$('#hShop').onclick=()=>shop('hair');$('#hStyle').onclick=closet;$('#hBadge').onclick=badges;$('#hParent').onclick=()=>parent();$('#hGames').onclick=()=>{sTap();games()};$$('.ggo').forEach(b=>b.onclick=()=>{sTap();const[a,c]=b.dataset.go.split(',').map(Number);lesson(a,c)});if($('#boxB'))$('#boxB').onclick=()=>{if(dqDone())openBox();else{sBad();guideSay&&0}};if($('#hInbox'))$('#hInbox').onclick=()=>famInbox();if($('#hRep'))$('#hRep').onclick=famSendReport;$('#hShare').onclick=()=>shareCard();$('#hHelp').onclick=()=>tutorial(false);
  $('#langB').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();home()};
  setTimeout(()=>bubble('stage',pick(HELLO()),false),500);
  if(S.gift===1){S.gift=2;save();welcome();addPts(100)}
@@ -1441,20 +1508,21 @@ function badges(){
 /* ================= LEARN MAP ================= */
 function unlockedTopic(i){return i<2||(S.lessons[TOPICS[i-1].id+'0']||0)>0||Object.keys(S.lessons).some(k=>k.startsWith(TOPICS[i].id)&&/\d$/.test(k)&&k.slice(TOPICS[i].id.length).length===1)}
 function map(){
- window.scrollTo(0,0);
- $('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="h2">🗺️ ${tx('يلا نتعلّم','Learn')}</div><div class="sub">${tx('كل درس = نجوم ⭐ · بدون غلط = +15 زيادة!','Every lesson = stars ⭐ · perfect = +15 bonus!')}</div>
+ window.scrollTo(0,0);const NL=nextLesson(),sky=cityImg(NL?NL.t:TOPICS[0]);
+ $('#app').innerHTML=`<div class="pad sb">${sky?`<div class="sbSky" style="background-image:url('${sky}')"></div>`:''}${topbar(1)}<div class="h2">🗺️ ${tx('يلا نتعلّم','Learn')}</div><div class="sub">${tx('كل درس = نجوم ⭐ · بدون غلط = +15 زيادة!','Every lesson = stars ⭐ · perfect = +15 bonus!')}</div>
  ${(()=>{const n=dueWords().length;if(!n&&!Object.keys(S.mast||{}).length)return'';return n?`<button class="btn" id="revB" style="margin-bottom:12px;background:linear-gradient(135deg,#ff8a3d,#ff5a7a);box-shadow:0 5px 0 #c0405a">🔁 ${tx(`مراجعة اليوم · ${n} كلمات`,`Daily review · ${n} words`)}${S.revDay!==today()?` <small style="opacity:.9">+20 ⭐</small>`:''}</button>`:`<div class="card" style="margin-bottom:12px;text-align:center;font-size:15px">✅ ${tx('ما فيش مراجعة توا — كلماتك محفوظة!','No review due — your words are safe!')} · 📚 ${wordStats().rec} ${tx('كلمة تعرفها','words you know when you see them')}</div>`})()}
  ${tripBar()}
- <div class="card" id="sndCard" style="margin-bottom:12px;border:3px solid #7b4bd6"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">🔊 ${tx('الأصوات 1: s a t p i n','Sounds 1: s a t p i n')}</b><small style="background:#fff3c4;border-radius:10px;padding:2px 8px">🧪 ${tx('تجريبي','Trial')}</small></div>
+ <div class="card" id="sndCard" style="margin-bottom:12px;border:3px dashed #7b4bd6"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">🔊 ${tx('الأصوات 1: s a t p i n','Sounds 1: s a t p i n')}</b><small style="background:#fff3c4;border-radius:10px;padding:2px 8px">🧪 ${tx('تجريبي','Trial')}</small></div>
  <div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('ننصحوا بيها: أصوات الحروف وكيف نركّبوها كلمات. (تجريبية، قاعدين نراجعوها مع معلّمة)','Recommended: letter sounds and how to put them together into words. (A trial, being reviewed with a teacher)')}</div>
  <div class="row2">${SOUNDS.seq.map(j=>{const st=S.lessons['ph'+j]||0;return`<button class="say snode" data-j="${j}" style="font-size:16px">${j?'🔗 '+tx('ركّب واقرا','Blend & read'):'👂 '+tx('تعرّف على الأصوات','Meet the sounds')} ${st?'⭐'.repeat(st):''}</button>`}).join('')}</div></div>
- ${TOPICS.map((t,i)=>{const un=unlockedTopic(i);return`${cityBanner(t,i,un)}<div class="path">${t.seq.map((j,k)=>{const s=S.lessons[t.id+j]||0;const avail=un&&(k===0||(S.lessons[t.id+t.seq[k-1]]||0)>0);const last=k===t.seq.length-1;
+ <div class="card" id="advCard" style="margin-bottom:12px;border:3px dashed #1E6FB8;display:flex;align-items:center;gap:12px"><div style="font-size:40px">🛒</div><div style="flex:1"><b style="font-size:18px">${tx('مغامرة: في البقالة','Adventure: At the shop')}</b><div style="font-size:14px;color:#5f4f73">🧪 ${tx('تجريبية · اشري فطور بالإنجليزي','Trial · buy breakfast in English')}${S.adv&&S.adv.shop?' · ✅':''}</div></div><button class="say" id="advGo" style="font-size:16px">${tx('العب','Play')} ▶</button></div>
+ ${TOPICS.map((t,i)=>{const un=unlockedTopic(i),cur=NL&&NL.i===i,pc=i>0&&(CITIES[TOPICS[i-1].id]||[TOPICS[i-1].ar,TOPICS[i-1].n]);return`<section class="cc ${un?'':'lock'} ${cur?'cur':''}" id="cc${i}">${cur?`<span class="curTag">${tx('إنت هنا','You are here')}</span>`:!un&&pc?`<span class="lockTag">🔒 ${tx('بعد','after')} ${AR()?pc[0]:pc[1]}</span>`:''}${cityBanner(t,i,un)}<div class="path">${t.seq.map((j,k)=>{const s=S.lessons[t.id+j]||0;const avail=un&&(k===0||(S.lessons[t.id+t.seq[k-1]]||0)>0);const last=k===t.seq.length-1;
   const ic=t.abc?(last?'🏆':j===6?'👂':'🔤'):t.id==='hello'&&j===3?'🗣️':['📘','📗','🏆','💬'][j];const lb=last?tx('تحدّي','Challenge'):t.abc?(j===6?'p·b f·v':ABC.w[ABC_GROUPS[j][0]].e+'–'+ABC.w[ABC_GROUPS[j][1]-1].e):j===3?(t.id==='hello'?tx('محادثة','Talk'):tx('جمل','Sentences')):tx('درس','Lesson')+' '+(j+1);
-  return`<button class="node ${avail?'':'lock'} ${s?'done':''}" data-t="${i}" data-j="${j}" style="transform:translateX(${[-80,0,80][(i+k)%3]}px)">${avail?ic:'🔒'}<span class="ns" dir="auto">${s?'⭐'.repeat(s):lb}</span></button>`}).join('')}</div>`}).join('')}</div>`;
+  return`<button class="node ${avail?'':'lock'} ${s?'done':''}" data-t="${i}" data-j="${j}" style="transform:translateX(${[-80,0,80][(i+k)%3]}px)" aria-label="${esc(topN(t))} · ${esc(lb)}">${avail?ic:'🔒'}<span class="ns" dir="auto">${s?'⭐'.repeat(s):lb}</span></button>`}).join('')}</div></section>`}).join('')}</div>`;
  $('#back').onclick=home;if($('#revB'))$('#revB').onclick=()=>lesson('review',0);
  $$('.node').forEach(n=>n.onclick=()=>{if(n.classList.contains('lock')){sBad();return}lesson(+n.dataset.t,+n.dataset.j)});
- $$('.snode').forEach(n=>n.onclick=()=>{sTap();lesson('ph',+n.dataset.j)});
- const nx=$$('.node:not(.lock):not(.done)')[0];if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:lessMotion()?'auto':'smooth'}),200);
+ $$('.snode').forEach(n=>n.onclick=()=>{sTap();lesson('ph',+n.dataset.j)});$('#advGo').onclick=()=>{sTap();adventure('shop')};
+ const nx=NL&&$(`.node[data-t="${NL.i}"][data-j="${NL.j}"]`)||$$('.node:not(.lock):not(.done)')[0];if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:lessMotion()?'auto':'smooth'}),200);
 }
 
 /* ================= LESSON ENGINE ================= */
@@ -2139,6 +2207,68 @@ function cityBanner(t,i,un){const c=CITIES[t.id]||[t.ar,t.n,null];const bg=c[2]&
  return`<div class="city ${un?'':'lock'}">${bg?`<img src="${bg}" alt="">`:''}<div class="cityT"><span>📍 ${AR()?c[0]:c[1]}</span><b>${t.ic} ${topN(t)}</b></div></div>`}
 function arriveCity(ti){if(window.__B){window.__B.city=ti;return}const t=TOPICS[ti],nx=TOPICS[ti+1];const c=CITIES[t.id]||[t.ar,t.n],n2=nx&&(CITIES[nx.id]||[nx.ar,nx.n]);
  queueModal(()=>{setTimeout(()=>{sWin();confetti(60)},100);return`<div style="font-size:64px">🏙️</div><h2 style="color:#5a2a82;margin:4px 0">${tx(`خلّصت ${AR()?c[0]:c[1]}!`,`You finished ${c[1]}!`)}</h2><div style="font-size:18px">${n2?tx(`🚗 الرحلة الجاية: <b>${n2[0]}</b>`,`🚗 Next stop: <b>${n2[1]}</b>`):tx('🎉 كمّلت الرحلة كلها!','🎉 You finished the whole trip!')}</div><div style="margin-top:8px;font-size:20px;color:#ff8a3d">+100 ⭐</div>`},tx('يلا! 🚗','Let\'s go! 🚗'))}
+
+/* ===== EVERYDAY ENGLISH ADVENTURES — scene player (Phase 2.4 prototype, 7 Dec 2026) =====
+   An adventure is a list of steps; the player draws the scene, the speaker's line (English with its sound, Libyan
+   Arabic as text until recordings exist), the interaction and the basket. Step types: say, list, choose, model,
+   build, pick, count, pay, home. New adventures (classroom, home…) are new step lists, not new code.
+   Rules: no timers, no failure screens, unlimited retries, gentle replies. Revision credit only for a word's first
+   answer in a run. Placeholder art (emoji people, drawn shop) until the asset list is approved. Audio: provisional. */
+const ADV_FOOD=()=>{const t=TOPICS.find(t=>t.id==='food');const g=k=>t.w.find(w=>w.en===k);return{bread:g('bread'),milk:g('milk'),apple:g('apple'),banana:g('banana'),egg:g('egg')}};
+const ADV={shop:{id:'shop',ic:'🛒',n:'At the shop',ar:'في البقالة',list:[['bread',1],['milk',1],['apple',3]],price:5,steps:[
+ {t:'say',who:'mum',ar:'يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.',arf:'يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.'},
+ {t:'list'},
+ {t:'say',who:'keeper',en:'Hello! Welcome to my shop!'},
+ {t:'choose',who:'keeper',en:'How are you?',opts:["I'm fine, thank you.",'Goodbye!','Three apples.'],right:0},
+ {t:'model',who:'guide',ar:'لما تبي حاجة، قول: I want … , please.',items:['bread','milk']},
+ {t:'say',who:'keeper',en:'What do you want?'},
+ {t:'build',en:'I want milk, please.',words:['I','want','milk,','please.'],extra:'banana'},
+ {t:'pick',want:['bread','milk'],shelf:['bread','milk','banana','egg']},
+ {t:'count',item:'apple',n:3,q:'How many apples?'},
+ {t:'pay',en:"That's five dinars, please."},
+ {t:'choose',who:'keeper',en:'Here you are.',opts:['Thank you! Goodbye!','I want bread, please.','How are you?'],right:0},
+ {t:'home'}]}};
+let AV=null;
+function adventure(id){const A=ADV[id];AV={A,i:0,bask:{},seen:new Set(),wrong:0,first:!S.adv||!S.adv[id]};advStep()}
+function advSay(en,rate){if(en)speak(en,rate||.85)}
+function advCredit(w,ok){if(!w||AV.seen.has(w.en))return;AV.seen.add(w.en);mastUpd({k:'adv',w},ok)}
+function advScene(who){const kid=`<div class="advKid" style="inset-inline-start:12px">${avatarSVG(S.look)}</div>`;
+ const P={keeper:['🧔🏽',tx('عمّي سالم','Uncle Salem')],mum:['👩🏽',tx('ماما','Mum')],guide:[S.g==='girl'?'👧🏽':'👦🏽',S.g==='girl'?tx('شطورة','Shatoura'):tx('شطور','Shatour')]}[who]||['🧔🏽',''];
+ return`<div class="advSc"><div class="advAw"></div><div class="advShelf" style="top:96px"></div><div class="advShelf" style="top:160px"></div><div aria-hidden="true" style="position:absolute;top:60px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:6px">🥫🍞🥛🧃🍊</div><div aria-hidden="true" style="position:absolute;top:124px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:6px">🍎🍌🥚🧀🍚</div>${kid}<div class="advWho" style="inset-inline-end:16px" aria-label="${P[1]}">${P[0]}</div></div>`}
+function advBasket(){const F=ADV_FOOD();const it=Object.entries(AV.bask);return`<div class="advBask" aria-label="${tx('السلة','Basket')}"><b>🧺</b>${it.length?it.map(([k,n])=>`<div class="bi">${WP(F[k])}${n>1?`<b>${n}</b>`:''}</div>`).join(''):`<span style="color:var(--ink2);font-size:15px">${tx('السلة فاضية','The basket is empty')}</span>`}</div>`}
+function advShell(who,body){const A=AV.A,n=A.steps.length;window.scrollTo(0,0);
+ $('#app').innerHTML=`<div class="pad sb adv"><div class="tb"><button class="x" id="back" aria-label="${tx('خروج','Leave')}">${AR()?'→':'←'}</button><div style="flex:1;height:14px;background:#fff;border-radius:8px;overflow:hidden"><div style="height:100%;width:${Math.round(AV.i/n*100)}%;background:var(--palm)"></div></div><b>${A.ic}</b></div>
+ ${advScene(who)}${body}${advBasket()}</div>`;$('#back').onclick=()=>{AV=null;map()}}
+const advNext=()=>{AV.i++;advStep()};
+function advBub(who,en,ar){return`<div class="advBub">${en?`<button class="say" data-say="${esc(en)}" aria-label="${tx('اسمع','Listen')}">🔊</button>`:''}<div>${en?`<div class="en" dir="ltr">${esc(en)}</div>`:''}${ar?`<div class="ar">${esc(ar)}</div>`:''}</div></div>`}
+function advBind(){$$('[data-say]').forEach(b=>b.onclick=()=>advSay(b.dataset.say))}
+function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;const ar=S.g==='girl'&&st.arf?st.arf:st.ar;
+ if(st.t==='say'){advShell(st.who,`${advBub(st.who,st.en,ar)}<button class="advNext" id="an">${tx('يلا ▶','Next ▶')}</button>`);advBind();advSay(st.en);$('#an').onclick=()=>{sTap();advNext()};return}
+ if(st.t==='list'){const heard=new Set();advShell('mum',`${advBub('mum','',tx('دوس على كل حاجة واسمع اسمها بالإنجليزي.','Tap each thing to hear its English name.'))}
+  <div class="advOpts">${A.list.map(([k,n])=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${n>1?n+' ':''}${F[k].en}${n>1?'s':''}</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('يلا للبقالة 🛒','To the shop 🛒')}</button>`);
+  $$('.advOpt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,n=A.list.find(x=>x[0]===k)[1];advSay(n>1?(n===3?'three apples':k):k);b.classList.add('ok');heard.add(k);if(heard.size===A.list.length){$('#an').disabled=false;advSay('Bread, milk and three apples.')}});$('#an').onclick=()=>{sTap();advNext()};return}
+ if(st.t==='choose'){advShell(st.who,`${advBub(st.who,st.en,tx('شن تقول؟ اختار.','What do you say? Choose.'))}<div class="advOpts">${st.opts.map((o,i)=>`<button class="advOpt" data-i="${i}" dir="ltr">${esc(o)}</button>`).join('')}</div>`);advBind();advSay(st.en);
+  $$('.advOpt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===st.right;advSay(st.opts[+b.dataset.i]);if(ok){b.classList.add('ok');sGood();$$('.advOpt').forEach(x=>x.onclick=null);setTimeout(advNext,1400)}else{b.classList.add('bad');sBad();AV.wrong++;setTimeout(()=>b.classList.remove('bad'),400)}});return}
+ if(st.t==='model'){let n=0;advShell('guide',`${advBub('guide','I want … , please.',ar)}<div class="advOpts">${st.items.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">I want ${k}, please.</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('فهمت ✔','Got it ✔')}</button>`);advBind();
+  $$('.advOpt').forEach(b=>b.onclick=()=>{advSay(`I want ${b.dataset.k}, please.`,.8);if(!b.classList.contains('ok')){b.classList.add('ok');n++}if(n===st.items.length)$('#an').disabled=false});$('#an').onclick=()=>{sTap();advNext()};return}
+ if(st.t==='build'){const T=shuffle(st.words.concat(st.extra));let got=[];advShell('keeper',`${advBub('keeper','What do you want?',tx('ركّب الجملة: تبي حليب.','Build the sentence: you want milk.'))}<div class="slot" id="slot" dir="ltr" style="min-height:52px;font-size:22px"></div><div class="tiles" dir="ltr">${T.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div><button class="say" id="undo" style="margin-top:8px">⌫ ${tx('امسح','Undo')}</button>`);advBind();
+  const draw=()=>{$('#slot').textContent=got.map(i=>T[i]).join(' ');$$('.tiles .tile').forEach(t=>t.classList.toggle('used',got.includes(+t.dataset.i)))};$('#undo').onclick=()=>{got.pop();draw()};
+  $$('.tiles .tile').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(got.includes(i))return;got.push(i);draw();if(got.length===st.words.length){const ok=got.map(i=>T[i]).join(' ')===st.words.join(' ');
+   if(ok){sGood();advSay(st.en);$('#slot').classList.add('ok');setTimeout(advNext,1500)}else{sBad();AV.wrong++;$('#slot').classList.add('bad');setTimeout(()=>{got=[];$('#slot').classList.remove('bad');draw();advSay(st.en,.75)},900)}}});return}
+ if(st.t==='pick'){const need=new Set(st.want);advShell('keeper',`${advBub('keeper','Look at your list!',tx('دوس على الحاجات اللي في الورقة باش تحطها في السلة.','Tap the things on your list to put them in the basket.'))}<div class="advOpts">${st.shelf.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${k}</span></button>`).join('')}</div>`);advBind();
+  $$('.advOpt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;advSay(k);const ok=need.has(k);advCredit(F[k],ok);if(ok){need.delete(k);AV.bask[k]=1;sGood();b.disabled=true;b.classList.add('ok');const bk=document.querySelector('.advBask');if(bk)bk.outerHTML=advBasket();if(!need.size)setTimeout(advNext,900)}
+   else{sBad();AV.wrong++;b.classList.add('bad');setTimeout(()=>{b.classList.remove('bad');advSay('Look at your list!')},500)}});return}
+ if(st.t==='count'){let c=0;const w=F[st.item];advShell('keeper',`${advBub('keeper',st.q,tx('حطّ التفاح في السلة، واحدة واحدة.','Put the apples in the basket, one by one.'))}<div class="advOpts" id="apl">${Array.from({length:5},(_,i)=>`<button class="advOpt" data-i="${i}" aria-label="apple"><div class="pv">${WP(w)}</div></button>`).join('')}</div><div id="cnt"></div>`);advBind();advSay(st.q);
+  const NUM=['one','two','three','four','five'];
+  $$('#apl .advOpt').forEach(b=>b.onclick=()=>{if(c>=st.n){sBad();advSay('Three apples.');return}c++;b.style.visibility='hidden';AV.bask[st.item]=c;advSay(NUM[c-1]);const bk=document.querySelector('.advBask');if(bk)bk.outerHTML=advBasket();
+   if(c===st.n){$('#apl').querySelectorAll('.advOpt').forEach(x=>x.onclick=null);setTimeout(()=>{$('#cnt').innerHTML=`<div class="advBub"><div class="en" dir="ltr">${st.q}</div></div><div class="advOpts">${['two','three','four'].map(x=>`<button class="advOpt nOpt" data-a="${x}" dir="ltr">${x}</button>`).join('')}</div>`;
+    $$('.nOpt').forEach(o=>o.onclick=()=>{const ok=o.dataset.a==='three';advSay(o.dataset.a);advCredit(TOPICS.find(t=>t.id==='numbers').w.find(x=>x.en==='three'),ok);if(ok){o.classList.add('ok');sGood();setTimeout(advNext,1100)}else{o.classList.add('bad');sBad();AV.wrong++;setTimeout(()=>o.classList.remove('bad'),400)}})},700)}});return}
+ if(st.t==='pay'){let paid=0;const P=A.price;advShell('keeper',`${advBub('keeper',st.en,tx(`ادفع ${P} دينار: دوس على ${P} قطع، وحدة وحدة.`,`Pay ${P} dinars: tap ${P} coins, one by one.`))}<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center" id="coins">${Array.from({length:7},(_,i)=>`<button class="coin" data-i="${i}" aria-label="1 dinar">1</button>`).join('')}</div><div style="text-align:center;font:700 28px Fredoka,sans-serif;margin-top:8px" dir="ltr" id="paid">0 / ${P}</div>`);advBind();advSay(st.en);
+  const NUM=['one','two','three','four','five','six','seven'];$$('.coin').forEach(c=>c.onclick=()=>{if(paid>=P){sBad();advSay('five');return}paid++;c.classList.add('used');sCoin();advSay(NUM[paid-1]);$('#paid').textContent=`${paid} / ${P}`;if(paid===P){$$('.coin').forEach(x=>x.onclick=null);setTimeout(advNext,1100)}});return}
+ if(st.t==='home'){const first=AV.first;S.adv=S.adv||{};S.adv[A.id]=(S.adv[A.id]||0)+1;let got;if(first)got=30;else{const left=pracLeft();got=Math.min(10,left);pracUse(got)}if(got)addPts(got);save();checkBadges();
+  advShell('mum',`${advBub('mum','Great job!',tx(`جبت كل شي: خبزة، حليب و 3 تفاحات! ${AV.wrong?'':'وبدون ولا غلطة!'}`,`You got everything: bread, milk and 3 apples! ${AV.wrong?'':'No mistakes!'}`))}<div style="text-align:center;font:700 34px Fredoka,sans-serif;color:var(--coral-d)" dir="ltr">${got?`+${got} ⭐`:''}</div>${got||first?'':`<div style="text-align:center;color:var(--ink2)">${tx('نجوم التدريب خلصت اليوم، والمغامرة تقعد مفتوحة.','No practice stars left today; the adventure stays open.')}</div>`}
+  <div class="row2"><button class="advNext" id="ag">🔄 ${tx('مرة ثانية','Again')}</button><button class="advNext" id="am" style="background:#fff;box-shadow:0 6px 0 var(--sand-d)">🗺️ ${tx('الرحلة','Journey')}</button></div>`);advBind();advSay('Great job!');setTimeout(()=>{sWin();confetti(30)},200);
+  $('#ag').onclick=()=>adventure(A.id);$('#am').onclick=()=>{AV=null;map()};return}}
 
 /* ================= MINI-GAMES ================= */
 function gWords(n){const un=TOPICS.filter((t,i)=>!t.abc&&unlockedTopic(i));let pool=[].concat(...un.map(t=>t.w));

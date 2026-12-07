@@ -482,7 +482,41 @@ async def moves(b):
             f'moves in shop {len(shop_items)}; bought {target}: {bought}; chosen: {chosen}; plays: {playing}; after restart: {kept}; errors {errs[:2]}')
         await ctx.close()
 
-PKG = {'moves': moves, 'game1': game1, 'ui1b': ui1b, 'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
+ADV_RUN = """async(wrongs)=>{const W=ms=>new Promise(z=>setTimeout(z,ms));const log=[];const p0=S.pts;adventure('shop');let wrongLeft=wrongs;
+  for(let k=0;k<60&&AV;k++){const st=AV.A.steps[AV.i];if(!st)break;log.push(st.t);
+   if(st.t==='say'||st.t==='model'){if(st.t==='model')document.querySelectorAll('.advOpt').forEach(b=>b.click());await W(50);document.getElementById('an').click()}
+   else if(st.t==='list'){document.querySelectorAll('.advOpt').forEach(b=>b.click());await W(50);document.getElementById('an').click()}
+   else if(st.t==='choose'){const o=[...document.querySelectorAll('.advOpt')];if(wrongLeft>0){o.find(b=>+b.dataset.i!==st.right).click();wrongLeft--;await W(500)}o.find(b=>+b.dataset.i===st.right).click();await W(1600)}
+   else if(st.t==='build'){const T=[...document.querySelectorAll('.tiles .tile')];for(const w of st.words){T.find(t=>t.textContent===w&&!t.classList.contains('used')).click()}await W(1700)}
+   else if(st.t==='pick'){const o=[...document.querySelectorAll('.advOpt')];if(wrongLeft>0){o.find(b=>!st.want.includes(b.dataset.k)).click();wrongLeft--;await W(700)}const basket0=document.querySelector('.advBask').innerHTML;for(const k of st.want){o.find(b=>b.dataset.k===k).click();await W(80)}window.__bask1=Object.assign({},AV.bask);await W(1100)}
+   else if(st.t==='count'){const o=[...document.querySelectorAll('#apl .advOpt')];o.forEach(b=>b.click());window.__apples=AV.bask.apple;await W(900);[...document.querySelectorAll('.nOpt')].find(b=>b.dataset.a==='three').click();await W(1300)}
+   else if(st.t==='pay'){[...document.querySelectorAll('.coin')].forEach(c=>c.click());window.__paid=document.getElementById('paid').innerText;await W(1300)}
+   else if(st.t==='home'){await W(300);break}}
+  const txt=document.getElementById('app').innerText;return {steps:log,basket:AV&&AV.bask,afterPick:window.__bask1,apples:window.__apples,paid:window.__paid,gain:S.pts-p0,wrong:AV&&AV.wrong,ended:AV&&AV.A.steps[AV.i].t==='home',
+   overflow:document.documentElement.scrollWidth>innerWidth+1,timers:!!document.querySelector('.lvbar #st'),fail:/fail|خسرت/i.test(txt)}}"""
+
+async def adv(b):
+    P = 'Adventure'
+    pg = await page(b, fast=True)
+    await pg.evaluate("()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.prac={d:'2000-01-01',n:0};save();map()}")
+    card = await pg.evaluate("()=>{const c=document.getElementById('advCard');return !!c&&c.innerText.includes('🧪')}")
+    r = await pg.evaluate(ADV_RUN, 0)
+    rec(P, 'At the shop plays start to finish: list, shopkeeper greeting, reply, the new pattern taught first (I want … , please) before building it, picking bread and milk into the basket, counting 3 apples, paying 5 coins, goodbye, home ending',
+        card and r['ended'] and r['steps'] == ['say', 'list', 'say', 'choose', 'model', 'say', 'build', 'pick', 'count', 'pay', 'choose', 'home'] and not pg._e, json.dumps(r) + f' errors {pg._e[:2]}')
+    rec(P, 'The story stays consistent: the list (1 bread, 1 milk, 3 apples) is what fills the basket; extra apple or coin taps do not count past 3 apples or 5 dinars',
+        r['basket'] == {'bread': 1, 'milk': 1, 'apple': 3} and r['apples'] == 3 and r['paid'].replace(' ', '') == '5/5', json.dumps({k: r[k] for k in ('basket', 'apples', 'paid')}))
+    rec(P, 'First completion pays 30 stars; no timers, no failure screen, no sideways overflow on a 390 px phone', r['gain'] == 30 and not r['timers'] and not r['fail'] and not r['overflow'], json.dumps({k: r[k] for k in ('gain', 'timers', 'fail', 'overflow')}))
+    r2 = await pg.evaluate(ADV_RUN, 3)
+    rec(P, 'Wrong answers get a gentle reply and unlimited retries (3 wrong taps, the story still ends happily); a replay pays practice stars (at most 10)', r2['ended'] and r2['wrong'] == 3 and 0 <= r2['gain'] <= 10, json.dumps({k: r2[k] for k in ('ended', 'wrong', 'gain')}))
+    await pg._c.close()
+    ctx = await b.new_context(viewport={'width': 320, 'height': 640}); await ctx.add_init_script(FAST); pg = await ctx.new_page(); await pg.goto(URL)
+    await pg.wait_for_function('typeof S!=="undefined"&&typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(900); await pg.add_script_tag(content=HELPERS)
+    await pg.evaluate("()=>{AUDIO.say=async()=>({ok:true,how:'test'});AUDIO.busy=()=>false;QA.fresh('girl');S.tut=1;save()}")
+    r3 = await pg.evaluate(ADV_RUN, 0)
+    rec(P, 'At the shop also works on a 320 px phone (no sideways overflow)', r3['ended'] and not r3['overflow'], json.dumps({k: r3[k] for k in ('ended', 'overflow')}))
+    await ctx.close()
+
+PKG = {'adv': adv, 'moves': moves, 'game1': game1, 'ui1b': ui1b, 'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()

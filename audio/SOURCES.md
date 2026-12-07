@@ -42,3 +42,8 @@ the same voice and settings as the other words; made on GitHub's runner from `au
 `tools/voice_samples.py` can make samples with Microsoft Azure's ar-LY voices on a free (F0) resource. Those samples are
 for **internal evaluation only**: Microsoft's product terms grant commercial-use rights for prebuilt neural voice output
 to paid-tier customers only. Nothing made on the free tier is bundled in the game or distributed.
+
+## Everyday English Adventure prototype: At the shop (7 Dec 2026)
+
+15 English lines (`audio/adv-shop.json`, ids `s_adv_*`): Kokoro-82M af_heart, same voice and settings, made on GitHub's
+runner (branch `audio-adv-shop`). Status **provisional**, not reviewed.
