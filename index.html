@@ -1039,11 +1039,14 @@ function abcPool(w,n=2){return shuffle(ABC.w.filter(x=>x.en!==w.en)).slice(0,n)}
 const SND_L=['s','a','t','p','i','n'];
 const SND_W=[['ant','🐜','نملة'],['pan','🍳','طاسة'],['pin','📌','دبوس'],['tin','🥫','علبة'],['tap','🚰','حنفية'],['nap','😴','نعسة'],['sit','🪑','يقعد'],['sip','🥤','يشرب شوية']].map(([en,e,ar])=>({en,e,ar,t:'ph'}));
 const SND_EX={s:'sit',a:'ant',t:'tap',p:'pan',i:'pin',n:'nap'};
+/* new decodable words the lessons never teach, to check real decoding rather than remembered examples:
+   the child hears one and picks its spelling from words made of the same sounds */
+const SND_NEW=[['sat','sit','pat'],['pat','tap','pit'],['tip','pit','tap'],['pit','pat','tip'],['at','it','an'],['in','it','an'],['it','at','in'],['an','in','at']];
 const SOUNDS={id:'ph',ic:'🔊',n:'Sounds 1',ar:'الأصوات 1',seq:[0,1],w:SND_W,prov:1};
 const sndL=l=>ABC.w.find(x=>x.en===l);
 function soundsLesson(j){const L=SND_L.map(sndL),W=shuffle(SND_W.slice());
  if(j===0)return[...L.map(w=>({k:'phI',w})),...shuffle(L).map(w=>({k:'phH',w})),...W.slice(0,3).map(w=>({k:'phB',w})),{k:'phR',w:W[3]},{k:'phR',w:W[4]}];
- return[...W.slice(0,4).map(w=>({k:'phB',w})),...shuffle(SND_W).slice(0,4).map(w=>({k:'phS',w})),...shuffle(SND_W).slice(0,4).map(w=>({k:'phR',w}))]}
+ return[...W.slice(0,4).map(w=>({k:'phB',w})),...shuffle(SND_W).slice(0,4).map(w=>({k:'phS',w})),...shuffle(SND_W).slice(0,3).map(w=>({k:'phR',w})),...shuffle(SND_NEW).slice(0,3).map(o=>({k:'phU',w:{en:o[0],e:'🔤',ar:'',t:'phU'},o}))]}
 const topicOf=ti=>ti==='review'?reviewTopic():ti==='ph'?SOUNDS:TOPICS[ti];
 function sentPool(w,n=2){const T=TOPICS.find(t=>t.id===w.t);return shuffle(T.w.filter(x=>x.en!==w.en)).slice(0,n)}
 // extra question kinds
@@ -1129,6 +1132,9 @@ Object.assign(XK,{
   $('#undo').onclick=()=>{got.pop();draw()};
   $$('.tiles .tile').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(got.includes(i)||got.length>=L.length)return;AUDIO.say('',{ids:['ph_'+T[i]]});got.push(i);draw();
    if(got.length===L.length){const ok=got.map(i=>T[i]).join('')===w.en;$$('.tiles .tile').forEach(x=>x.onclick=null);$('#undo').onclick=null;slot.classList.add(ok?'ok':'bad');if(!ok)$('#feed').innerHTML=`🧩 <b dir="ltr">${w.en}</b>`;setTimeout(()=>{if(slot.isConnected){speak(w.en,.8);answer(ok,q)}},500)}})},
+ phU(q){const w=q.w,o=shuffle(q.o.slice());xRender(`<div class="qt">${tx('كلمة جديدة! اسمعها واختار كيف تنكتب 🔍','A new word! Hear it and choose how it is written 🔍')}</div><button class="bigsay" id="s1">🔊</button>
+  <div class="opts" dir="ltr">${o.map(x=>`<button class="opt" data-a="${x}" dir="ltr" style="font-size:34px">${x}</button>`).join('')}</div>`);
+  const say=()=>speak(w.en,.7);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en)},
  phR(q){const w=q.w,o=shuffle([w,...shuffle(SND_W.filter(x=>x.en!==w.en)).slice(0,2)]);xRender(`<div class="qt">${tx('اقرا الكلمة واختار صورتها 📖','Read the word, choose its picture 📖')}</div><div class="w" dir="ltr" style="font-size:52px;margin:6px 0 10px">${w.en}</div>
   <div class="opts pics">${o.map(x=>`<button class="opt" data-a="${x.en}">${WP(x)}</button>`).join('')}</div>`);xChoose(q,w.en,()=>speak(w.en,.8))}
 });

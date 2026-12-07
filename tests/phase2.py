@@ -347,10 +347,10 @@ async def snd(b):
           await new Promise(z=>setTimeout(z,400));document.querySelectorAll('.modal').forEach(m=>m.remove());
           return {kinds:[...kinds],stars:S.lessons['ph'+j]||0,earned:S.pts-p0,drag,bad,done:!!document.getElementById('again')}}""", j)
         res.append(r)
-    rec(P, 'Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose',
-        all(r['done'] and r['stars'] == 3 and r['earned'] > 0 and not r['drag'] and not r['bad'] for r in res) and {'phI', 'phH', 'phB', 'phR'} <= set(res[0]['kinds']) and {'phB', 'phS', 'phR'} <= set(res[1]['kinds']) and not pg._e,
+    rec(P, 'Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose, and decode new words never taught (hear one, choose its spelling)',
+        all(r['done'] and r['stars'] == 3 and r['earned'] > 0 and not r['drag'] and not r['bad'] for r in res) and {'phI', 'phH', 'phB', 'phR'} <= set(res[0]['kinds']) and {'phB', 'phS', 'phR', 'phU'} <= set(res[1]['kinds']) and not pg._e,
         json.dumps(res) + f' errors {pg._e[:2]}')
-    au = await pg.evaluate("""()=>{const ids=[...SND_L.map(l=>'ph_'+l),...SND_W.map(w=>'w_'+w.en)];return {missing:ids.filter(i=>!AUDIO.clips[i]),status:[...new Set(ids.map(i=>AUDIO.clips[i]&&AUDIO.clips[i].status))]}}""")
+    au = await pg.evaluate("""()=>{const ids=[...SND_L.map(l=>'ph_'+l),...SND_W.map(w=>'w_'+w.en),...SND_NEW.map(o=>'w_'+o[0])];return {missing:ids.filter(i=>!AUDIO.clips[i]),status:[...new Set(ids.map(i=>AUDIO.clips[i]&&AUDIO.clips[i].status))]}}""")
     rec(P, 'Every sound and word in the prototype has a built-in recording, all marked provisional or unreviewed (none marked approved)',
         not au['missing'] and 'approved' not in au['status'], json.dumps(au))
     wrong = await pg.evaluate("""async()=>{lesson('ph',1,true);while(LS.q[LS.i].k!=='phS')LS.i++;step();await new Promise(z=>setTimeout(z,300));const q=LS.q[LS.i];
@@ -384,7 +384,31 @@ async def games(b):
     rec(P, 'Without relaxed mode the games stay as they were (speed game timed)', S2['timed'], json.dumps(S2))
     await pg._c.close()
 
-PKG = {'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
+async def ui1b(b):
+    """the S25 maths-keypad check that keeps the parent's PIN: request a new PIN, wait 30 min, answer the maths, go Back, enter the old PIN"""
+    P = 'UI-1'
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx.add_init_script(WATCH); await ctx.add_init_script(SHIFT)
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(URL); await pg.wait_for_function('typeof S!=="undefined"&&typeof TOPICS!=="undefined"'); await pg.wait_for_timeout(900)
+    await pg.add_script_tag(content=HELPERS)
+    await pg.evaluate("()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.pin='2580';save();gateLock();parentGate('parents',()=>{window.__in=1})}")
+    await pg.wait_for_timeout(400); await pg.click('#gForgot'); await pg.click('#gRq'); await pg.wait_for_timeout(200)
+    await pg.evaluate("()=>{__shift(31*60e3);document.querySelectorAll('.modal').forEach(m=>m.remove());gateLock();parentGate('parents',()=>{window.__in=1})}")
+    await pg.wait_for_timeout(400); await pg.click('#gForgot'); await pg.wait_for_timeout(200); await pg.click('#gNew'); p0 = await pops_after_open(pg)
+    await tag_all(pg, '.modal.pinS')
+    await press(pg, '.modal.pinS', '19⌫8')
+    a, bb = await pg.evaluate("()=>{const m=document.getElementById('gMq').innerText.match(/(\\d+)\\s*×\\s*(\\d+)/);return [+m[1],+m[2]]}")
+    await pg.click('.modal.pinS #gMok'); await pg.wait_for_timeout(150)                    # wrong answer
+    same = await same_all(pg, '.modal.pinS'); p1 = await pg.evaluate("()=>window.__pops")
+    await pg.click('.modal.pinS #psX'); await pg.wait_for_timeout(150)                       # Back: nothing changes
+    await pg.evaluate("()=>{gateLock();parentGate('parents',()=>{window.__in=1})}"); await pg.wait_for_timeout(400)
+    await press(pg, '.modal.gate', '2580'); await pg.wait_for_timeout(200)
+    r = await pg.evaluate("()=>({pin:S.pin,inside:!!window.__in,request:gGet().rr})")
+    rec(P, 'S25 maths-keypad check without changing the PIN: "Forgot PIN" -> "I need a new PIN" -> after 30 min "Choose a new PIN" shows the maths keypad (no flashing while typing or after a wrong answer) -> Back -> the old PIN still works and cancels the request',
+        all(same.values()) and p1 == p0 and r == {'pin': '2580', 'inside': True, 'request': 0} and not errs, f'same elements {same}; animation starts {p0}->{p1}; after: {r}')
+    await ctx.close()
+
+PKG = {'ui1b': ui1b, 'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()

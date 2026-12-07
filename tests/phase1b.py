@@ -287,7 +287,7 @@ async def b3(b):
       TOPICS.forEach(t=>{if(t.abc)return;t.w.forEach(w=>{chk('word '+w.en,null,w.en);const s=sentOf(w);if(s){chk('sentence '+s.en,null,s.en);s.en.split(/\\s+/).forEach(tok=>chk('tile '+tok,null,tok))}})});
       const g0=S.g;['boy','girl'].forEach(g=>{S.g=g;CONV.forEach(c=>{chk('question '+c.q,null,c.q);chk('answer '+cA(c),null,cA(c));cA(c).split(/\\s+/).forEach(tok=>chk('answer tile '+tok,null,tok))})});
       ['Hi! I\\'m Shatour!','Hi! I\\'m Shatoura!'].forEach(x=>chk('avatar hello',null,x));S.g=g0;
-      SND_W.forEach(w=>chk('sounds word '+w.en,idW(w.en)));SND_L.forEach(l=>chk('sounds sound '+l,['ph_'+l]));
+      SND_W.forEach(w=>chk('sounds word '+w.en,idW(w.en)));SND_NEW.forEach(o=>chk('sounds new word '+o[0],idW(o[0])));SND_L.forEach(l=>chk('sounds sound '+l,['ph_'+l]));
       return {requests:n,miss:miss.slice(0,20),missing:miss.length,used:[...used]}}""")
     unused = sorted(man_ids - set(cov['used']))
     rec(P, f"Reconciliation: {sc['summary']['mentions_before_dedup']} curriculum mentions ({base_n} clips) + {len(script_ids) - base_n} new Sounds 1 words = {len(script_ids)} unique clips; the {cov['requests']} playback requests the lessons can make all resolve, and together use all {len(script_ids)} clips",

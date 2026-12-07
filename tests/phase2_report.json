@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 02:16",
+ "when": "2026-12-07 03:38",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -42,7 +42,7 @@
    "package": "Sounds 1",
    "test": "Every sound and word in the prototype has a built-in recording, all marked provisional or unreviewed (none marked approved)",
    "status": "PASS",
-   "detail": "{\"missing\": [], \"status\": [\"provisional\"]}"
+   "detail": "{\"missing\": [], \"status\": [\"provisional\", \"ai-unreviewed\"]}"
   },
   {
    "package": "Sounds 1",
@@ -271,6 +271,18 @@
    "test": "The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says \"mastered\" or \"remembered\"",
    "status": "PASS",
    "detail": "checked the parents page text (old save shown: earlier practice line present: True)"
+  },
+  {
+   "package": "UI-1",
+   "test": "S25 maths-keypad check without changing the PIN: \"Forgot PIN\" -> \"I need a new PIN\" -> after 30 min \"Choose a new PIN\" shows the maths keypad (no flashing while typing or after a wrong answer) -> Back -> the old PIN still works and cancels the request",
+   "status": "PASS",
+   "detail": "same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 3->3; after: {'pin': '2580', 'inside': True, 'request': 0}"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose, and decode new words never taught (hear one, choose its spelling)",
+   "status": "PASS",
+   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\", \"phU\"], \"stars\": 3, \"earned\": 63, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
   }
  ]
 }
