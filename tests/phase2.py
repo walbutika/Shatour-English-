@@ -408,7 +408,36 @@ async def ui1b(b):
         all(same.values()) and p1 == p0 and r == {'pin': '2580', 'inside': True, 'request': 0} and not errs, f'same elements {same}; animation starts {p0}->{p1}; after: {r}')
     await ctx.close()
 
-PKG = {'ui1b': ui1b, 'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
+async def game1(b):
+    P = 'Games'
+    pg = await page(b, fast=True)
+    lv = await pg.evaluate("""()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.lessons={animals0:3,animals1:3,colors0:3,colors1:3};S.gRelax=false;S.gLv={};S.gHist={};save();const out={};
+      gLearn('pop',[1,1,1,1,1,1,1]);out.after7=gLevel('pop');gLearn('pop',[0]);out.oneMistake=gLevel('pop');
+      S.gHist={};S.gLv={pop:1};gLearn('pop',[1,1,1,1,1,1,1,1]);out.up=gLevel('pop');gLearn('pop',[1,0,0,1,0,0,1,0]);out.down=gLevel('pop');
+      S.gRelax=true;out.easy=gLevel('pop');S.gRelax=false;return out}""")
+    rec(P, 'Adaptive level uses the last 8 first-try answers: no change before 8 answers; one mistake in 8 still moves up; 3 right of 8 moves down; Easy always uses level 1',
+        lv == {'after7': 1, 'oneMistake': 2, 'up': 2, 'down': 1, 'easy': 1}, json.dumps(lv))
+    mem = await pg.evaluate("""()=>{const out={};for(const l of [1,2,3]){S.gLv={mem:l};gMem();const cs=[...document.querySelectorAll('.mc .mk')];out[l]={cards:cs.length,sound:cs.filter(c=>c.innerText.includes('🔊')).length,words:cs.filter(c=>c.querySelector('b')).length}}return out}""")
+    rec(P, 'Memory has three kinds: level 1 picture + picture (3 pairs), level 2 picture + sound (4 pairs), level 3 picture + word (6 pairs)',
+        mem['1']['cards'] == 6 and mem['1']['sound'] == 0 and mem['1']['words'] == 0 and mem['2']['cards'] == 8 and mem['2']['sound'] == 4 and mem['3']['cards'] == 12 and mem['3']['words'] == 6, json.dumps(mem))
+    inf = await pg.evaluate("""async()=>{S.gLv={pop:2};S.mast={};const said=[];const sp=window.speak;window.speak=(t,...a)=>{said.push(t);return sp(t,...a)};
+      gPop();await new Promise(z=>setTimeout(z,600));const target=said[0];const bubs=[...document.querySelectorAll('.bub')];
+      bubs.find(b=>b.dataset.a!==target).click();await new Promise(z=>setTimeout(z,150));bubs.find(b=>b.dataset.a===target).click();await new Promise(z=>setTimeout(z,150));
+      window.speak=sp;const m=S.mast[Object.keys(S.mast).find(x=>x.endsWith(target))];return {target,recordedWords:Object.keys(S.mast).length,recognised:!!(m&&m.r),level:m&&m.l}}""")
+    rec(P, 'Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no "recognised"), and the word counts once',
+        inf['recordedWords'] == 1 and not inf['recognised'] and inf['level'] == 0, json.dumps(inf))
+    end = await pg.evaluate("""async()=>{S.gRelax=false;S.gLv={pop:1};gPop();for(let r=0;r<4;r++){await new Promise(z=>setTimeout(z,450));const said=[];const b=[...document.querySelectorAll('.bub')];
+      if(!b.length)break;const sp=window.speak;let tgt=null;window.speak=(t,...a)=>{tgt=t;return sp(t,...a)};b[0].click();await new Promise(z=>setTimeout(z,50));window.speak=sp;
+      const w=b.find(x=>x.dataset.a!==tgt&&x.onclick);if(w)w.click();await new Promise(z=>setTimeout(z,1000))}
+      await new Promise(z=>setTimeout(z,1500));const m=document.querySelector('.modal');return {title:m?m.querySelector('h2').innerText:null,practise:!!(m&&m.innerText.match(/practise|نتدرّبو/))}}""")
+    rec(P, 'Gentler endings: running out of hearts ends with "Good try!" and a word to practise, not "Out of hearts"', end['title'] is not None and 'Out of hearts' not in end['title'] and 'خلصت القلوب' not in end['title'], json.dumps(end))
+    sp = await pg.evaluate("""async()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());const ids=[];const say=AUDIO.say.bind(AUDIO);AUDIO.say=(t,o={})=>{if(o.ids)ids.push(...o.ids);return say(t,o)};
+      games();const card=[...document.querySelectorAll('.gcard')].find(c=>c.dataset.g==='snd');card.click();await new Promise(z=>setTimeout(z,700));
+      const b=[...document.querySelectorAll('.bub')].map(x=>x.dataset.a);const firsts=new Set(b.map(x=>x[0]));return {listed:!!card,bubbles:b.length,distinctFirstSounds:firsts.size,soundPlayed:ids.filter(i=>i.startsWith('ph_')).length>0,trial:document.getElementById('app').innerText.includes('🧪')}}""")
+    rec(P, 'Sound pop (Sounds 1 prototype, marked trial): plays a sound and shows 3 pictures that start with different sounds', sp['listed'] and sp['bubbles'] == 3 and sp['distinctFirstSounds'] == 3 and sp['soundPlayed'] and sp['trial'] and not pg._e, json.dumps(sp) + f' errors {pg._e[:2]}')
+    await pg._c.close()
+
+PKG = {'game1': game1, 'ui1b': ui1b, 'games': games, 'snd': snd, 'ui1': ui1, 'd5': d5, 'd5b': d5b, 'n4': n4, 'ins': ins, 'measures': measures}
 
 async def main():
     only = os.environ.get('ONLY', ' '.join(PKG)).split()

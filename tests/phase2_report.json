@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 03:38",
+ "when": "2026-12-07 03:40",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -283,6 +283,42 @@
    "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose, and decode new words never taught (hear one, choose its spelling)",
    "status": "PASS",
    "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\", \"phU\"], \"stars\": 3, \"earned\": 63, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
+  },
+  {
+   "package": "Games",
+   "test": "Adaptive level uses the last 8 first-try answers: no change before 8 answers; one mistake in 8 still moves up; 3 right of 8 moves down; Easy always uses level 1",
+   "status": "PASS",
+   "detail": "{\"after7\": 1, \"oneMistake\": 2, \"up\": 2, \"down\": 1, \"easy\": 1}"
+  },
+  {
+   "package": "Games",
+   "test": "Memory has three kinds: level 1 picture + picture (3 pairs), level 2 picture + sound (4 pairs), level 3 picture + word (6 pairs)",
+   "status": "PASS",
+   "detail": "{\"1\": {\"cards\": 6, \"sound\": 0, \"words\": 0}, \"2\": {\"cards\": 8, \"sound\": 4, \"words\": 0}, \"3\": {\"cards\": 12, \"sound\": 0, \"words\": 6}}"
+  },
+  {
+   "package": "game1",
+   "test": "harness error",
+   "status": "ERROR",
+   "detail": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'click')\n    at eval (eval at evaluate (:311:30), <anonymous>:6:28)\n    at async <anonymous>:337:30"
+  },
+  {
+   "package": "Games",
+   "test": "Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no \"recognised\"), and the word counts once",
+   "status": "PASS",
+   "detail": "{\"target\": \"good night\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
+  },
+  {
+   "package": "Games",
+   "test": "Gentler endings: running out of hearts ends with \"Good try!\" and a word to practise, not \"Out of hearts\"",
+   "status": "PASS",
+   "detail": "{\"title\": \"\\u062d\\u0627\\u0648\\u0644\\u062a \\u0645\\u0632\\u064a\\u0627\\u0646! \\ud83d\\udcaa\", \"practise\": true}"
+  },
+  {
+   "package": "Games",
+   "test": "Sound pop (Sounds 1 prototype, marked trial): plays a sound and shows 3 pictures that start with different sounds",
+   "status": "PASS",
+   "detail": "{\"listed\": true, \"bubbles\": 3, \"distinctFirstSounds\": 3, \"soundPlayed\": true, \"trial\": true} errors []"
   }
  ]
 }
