@@ -135,6 +135,13 @@
    "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
   },
   {
+   "id": "q_phV",
+   "kind": "instruction",
+   "boy": "اقرا الكلمة، واسمع الأصوات الثلاثة، واختار الصوت الصح.",
+   "girl": "اقري الكلمة، واسمعي الأصوات الثلاثة، واختاري الصوت الصح.",
+   "status": "draft: added 7 Dec for the new read-without-sound question; needs the owner's dialect check"
+  },
+  {
    "id": "g_mem",
    "kind": "game",
    "boy": "قلّب الكروت ولقى الأزواج اللي زي بعض.",

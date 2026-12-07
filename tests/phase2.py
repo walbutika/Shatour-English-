@@ -486,7 +486,7 @@ ADV_RUN = """async(wrongs)=>{const W=ms=>new Promise(z=>setTimeout(z,ms));const 
   for(let k=0;k<60&&AV;k++){const st=AV.A.steps[AV.i];if(!st)break;log.push(st.t);
    if(st.t==='say'||st.t==='model'){if(st.t==='model')document.querySelectorAll('.advOpt').forEach(b=>b.click());await W(50);document.getElementById('an').click()}
    else if(st.t==='list'){document.querySelectorAll('.advOpt').forEach(b=>b.click());await W(50);document.getElementById('an').click()}
-   else if(st.t==='choose'){const o=[...document.querySelectorAll('.advOpt')];if(wrongLeft>0){o.find(b=>+b.dataset.i!==st.right).click();wrongLeft--;await W(500)}o.find(b=>+b.dataset.i===st.right).click();await W(1600)}
+   else if(st.t==='choose'){const o=[...document.querySelectorAll('.advOpt')];if(wrongLeft>0){o.find(b=>+b.dataset.i!==st.right).click();wrongLeft--;await W(500)}const i0=AV.i;o.find(b=>+b.dataset.i===st.right).click();for(let z=0;z<50&&AV&&AV.i===i0;z++)await W(100)}
    else if(st.t==='build'){const T=[...document.querySelectorAll('.tiles .tile')];for(const w of st.words){T.find(t=>t.textContent===w&&!t.classList.contains('used')).click()}await W(1700)}
    else if(st.t==='pick'){const o=[...document.querySelectorAll('.advOpt')];if(wrongLeft>0){o.find(b=>!st.want.includes(b.dataset.k)).click();wrongLeft--;await W(700)}const basket0=document.querySelector('.advBask').innerHTML;for(const k of st.want){o.find(b=>b.dataset.k===k).click();await W(80)}window.__bask1=Object.assign({},AV.bask);await W(1100)}
    else if(st.t==='count'){const o=[...document.querySelectorAll('#apl .advOpt')];o.forEach(b=>b.click());window.__apples=AV.bask.apple;await W(900);[...document.querySelectorAll('.nOpt')].find(b=>b.dataset.a==='three').click();await W(1300)}

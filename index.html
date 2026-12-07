@@ -300,6 +300,7 @@ html.rm :not(.avw[class*="mv-"]):not(.avw[class*="mv-"] *),html.rm :not(.avw[cla
  --r1:14px;--r2:20px;--r3:26px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px}
 body:has(.pad.sb),html:has(.pad.sb),#app:has(>.pad.sb){background:var(--cream)}
 .pad.sb{position:relative;min-height:100vh;box-sizing:border-box;background:var(--cream);color:var(--ink);overflow:hidden}
+.pad.sb>.h2,.pad.sb>.sub{position:relative;z-index:1;width:fit-content;max-width:100%;margin-inline:auto;background:rgba(255,248,236,.9);border-radius:var(--r1);padding:2px 12px}
 .sbSky{position:absolute;left:0;right:0;top:0;height:340px;background-size:cover;background-position:50% 35%;z-index:0;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);opacity:.9}
 .pad.sb>*:not(.sbSky){position:relative;z-index:1}
 .sb .h2{color:var(--ink);text-shadow:0 2px 0 #fff}.sb .sub{color:var(--ink2)}
@@ -2220,13 +2221,13 @@ const ADV={shop:{id:'shop',ic:'🛒',n:'At the shop',ar:'في البقالة',li
  {t:'list'},
  {t:'say',who:'keeper',en:'Hello! Welcome to my shop!'},
  {t:'choose',who:'keeper',en:'How are you?',opts:["I'm fine, thank you.",'Goodbye!','Three apples.'],right:0},
- {t:'model',who:'guide',ar:'لما تبي حاجة، قول: I want … , please.',items:['bread','milk']},
+ {t:'model',who:'guide',ar:'لما تبي حاجة، قول: I want … , please.',items:['bread','milk','apples']},
  {t:'say',who:'keeper',en:'What do you want?'},
  {t:'build',en:'I want milk, please.',words:['I','want','milk,','please.'],extra:'banana'},
  {t:'pick',want:['bread','milk'],shelf:['bread','milk','banana','egg']},
  {t:'count',item:'apple',n:3,q:'How many apples?'},
  {t:'pay',en:"That's five dinars, please."},
- {t:'choose',who:'keeper',en:'Here you are.',opts:['Thank you! Goodbye!','I want bread, please.','How are you?'],right:0},
+ {t:'choose',who:'keeper',en:'Here you are.',opts:['Thank you! Goodbye!','I want bread, please.','How are you?'],right:0,reply:'Goodbye! See you soon!'},
  {t:'home'}]}};
 let AV=null;
 function adventure(id){const A=ADV[id];AV={A,i:0,bask:{},seen:new Set(),wrong:0,first:!S.adv||!S.adv[id]};advStep()}
@@ -2248,8 +2249,8 @@ function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;cons
   <div class="advOpts">${A.list.map(([k,n])=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${n>1?n+' ':''}${F[k].en}${n>1?'s':''}</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('يلا للبقالة 🛒','To the shop 🛒')}</button>`);
   $$('.advOpt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,n=A.list.find(x=>x[0]===k)[1];advSay(n>1?(n===3?'three apples':k):k);b.classList.add('ok');heard.add(k);if(heard.size===A.list.length){$('#an').disabled=false;advSay('Bread, milk and three apples.')}});$('#an').onclick=()=>{sTap();advNext()};return}
  if(st.t==='choose'){advShell(st.who,`${advBub(st.who,st.en,tx('شن تقول؟ اختار.','What do you say? Choose.'))}<div class="advOpts">${st.opts.map((o,i)=>`<button class="advOpt" data-i="${i}" dir="ltr">${esc(o)}</button>`).join('')}</div>`);advBind();advSay(st.en);
-  $$('.advOpt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===st.right;advSay(st.opts[+b.dataset.i]);if(ok){b.classList.add('ok');sGood();$$('.advOpt').forEach(x=>x.onclick=null);setTimeout(advNext,1400)}else{b.classList.add('bad');sBad();AV.wrong++;setTimeout(()=>b.classList.remove('bad'),400)}});return}
- if(st.t==='model'){let n=0;advShell('guide',`${advBub('guide','I want … , please.',ar)}<div class="advOpts">${st.items.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">I want ${k}, please.</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('فهمت ✔','Got it ✔')}</button>`);advBind();
+  $$('.advOpt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===st.right;advSay(st.opts[+b.dataset.i]);if(ok){b.classList.add('ok');sGood();$$('.advOpt').forEach(x=>x.onclick=null);if(st.reply)setTimeout(()=>advSay(st.reply),1300);setTimeout(advNext,st.reply?3000:1400)}else{b.classList.add('bad');sBad();AV.wrong++;setTimeout(()=>b.classList.remove('bad'),400)}});return}
+ if(st.t==='model'){let n=0;advShell('guide',`${advBub('guide','I want … , please.',ar)}<div class="advOpts">${st.items.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k]||F[k.replace(/s$/,'')])}</div><span dir="ltr">I want ${k}, please.</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('فهمت ✔','Got it ✔')}</button>`);advBind();
   $$('.advOpt').forEach(b=>b.onclick=()=>{advSay(`I want ${b.dataset.k}, please.`,.8);if(!b.classList.contains('ok')){b.classList.add('ok');n++}if(n===st.items.length)$('#an').disabled=false});$('#an').onclick=()=>{sTap();advNext()};return}
  if(st.t==='build'){const T=shuffle(st.words.concat(st.extra));let got=[];advShell('keeper',`${advBub('keeper','What do you want?',tx('ركّب الجملة: تبي حليب.','Build the sentence: you want milk.'))}<div class="slot" id="slot" dir="ltr" style="min-height:52px;font-size:22px"></div><div class="tiles" dir="ltr">${T.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div><button class="say" id="undo" style="margin-top:8px">⌫ ${tx('امسح','Undo')}</button>`);advBind();
   const draw=()=>{$('#slot').textContent=got.map(i=>T[i]).join(' ');$$('.tiles .tile').forEach(t=>t.classList.toggle('used',got.includes(+t.dataset.i)))};$('#undo').onclick=()=>{got.pop();draw()};

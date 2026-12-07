@@ -1,7 +1,37 @@
 {
- "when": "2026-12-07 05:45",
+ "when": "2026-12-07 06:35",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
+  {
+   "package": "Adventure",
+   "test": "At the shop plays start to finish: list, shopkeeper greeting, reply, the new pattern taught first (I want … , please) before building it, picking bread and milk into the basket, counting 3 apples, paying 5 coins, goodbye, home ending",
+   "status": "PASS",
+   "detail": "{\"steps\": [\"say\", \"list\", \"say\", \"choose\", \"model\", \"say\", \"build\", \"pick\", \"count\", \"pay\", \"choose\", \"home\"], \"basket\": {\"bread\": 1, \"milk\": 1, \"apple\": 3}, \"afterPick\": {\"bread\": 1, \"milk\": 1}, \"apples\": 3, \"paid\": \"5 / 5\", \"gain\": 30, \"wrong\": 0, \"ended\": true, \"overflow\": false, \"timers\": false, \"fail\": false} errors []"
+  },
+  {
+   "package": "Adventure",
+   "test": "The story stays consistent: the list (1 bread, 1 milk, 3 apples) is what fills the basket; extra apple or coin taps do not count past 3 apples or 5 dinars",
+   "status": "PASS",
+   "detail": "{\"basket\": {\"bread\": 1, \"milk\": 1, \"apple\": 3}, \"apples\": 3, \"paid\": \"5 / 5\"}"
+  },
+  {
+   "package": "Adventure",
+   "test": "First completion pays 30 stars; no timers, no failure screen, no sideways overflow on a 390 px phone",
+   "status": "PASS",
+   "detail": "{\"gain\": 30, \"timers\": false, \"fail\": false, \"overflow\": false}"
+  },
+  {
+   "package": "Adventure",
+   "test": "Wrong answers get a gentle reply and unlimited retries (3 wrong taps, the story still ends happily); a replay pays practice stars (at most 10)",
+   "status": "PASS",
+   "detail": "{\"ended\": true, \"wrong\": 3, \"gain\": 10}"
+  },
+  {
+   "package": "Adventure",
+   "test": "At the shop also works on a 320 px phone (no sideways overflow)",
+   "status": "PASS",
+   "detail": "{\"ended\": true, \"overflow\": false}"
+  },
   {
    "package": "N4",
    "test": "Moves (normal phone): browse them in the shop, open one, buy it, choose it in the closet with a tap, it visibly plays (animation longer than 0.2 s, also with less movement) and is still chosen after closing the game",
@@ -24,7 +54,7 @@
    "package": "Games",
    "test": "Easiest memory (picture + same picture): the English word is said again when a pair is matched",
    "status": "PASS",
-   "detail": "{\"said\": [\"fish\", \"fish\", \"fish\"], \"matched\": true}"
+   "detail": "{\"said\": [\"seven\", \"seven\", \"seven\"], \"matched\": true}"
   },
   {
    "package": "Games",
@@ -36,7 +66,7 @@
    "package": "Games",
    "test": "Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no \"recognised\"), and the word counts once",
    "status": "PASS",
-   "detail": "{\"target\": \"dog\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
+   "detail": "{\"target\": \"horse\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
   },
   {
    "package": "Games",
@@ -114,13 +144,13 @@
    "package": "UI-1",
    "test": "Maths question: typing and deleting digits changes only the answer; window, question and keypad stay the same elements and the opening animation does not replay",
    "status": "PASS",
-   "detail": "question '15 × 4 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "question '12 × 5 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
    "test": "Wrong maths answer: a new question and the message appear in the same window; no flash",
    "status": "PASS",
-   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '14 × 3 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '15 × 3 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
@@ -325,36 +355,6 @@
    "test": "The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says \"mastered\" or \"remembered\"",
    "status": "PASS",
    "detail": "checked the parents page text (old save shown: earlier practice line present: True)"
-  },
-  {
-   "package": "Adventure",
-   "test": "At the shop plays start to finish: list, shopkeeper greeting, reply, the new pattern taught first (I want … , please) before building it, picking bread and milk into the basket, counting 3 apples, paying 5 coins, goodbye, home ending",
-   "status": "PASS",
-   "detail": "{\"steps\": [\"say\", \"list\", \"say\", \"choose\", \"model\", \"say\", \"build\", \"pick\", \"count\", \"pay\", \"choose\", \"home\"], \"basket\": {\"bread\": 1, \"milk\": 1, \"apple\": 3}, \"afterPick\": {\"bread\": 1, \"milk\": 1}, \"apples\": 3, \"paid\": \"5 / 5\", \"gain\": 30, \"wrong\": 0, \"ended\": true, \"overflow\": false, \"timers\": false, \"fail\": false} errors []"
-  },
-  {
-   "package": "Adventure",
-   "test": "The story stays consistent: the list (1 bread, 1 milk, 3 apples) is what fills the basket; extra apple or coin taps do not count past 3 apples or 5 dinars",
-   "status": "PASS",
-   "detail": "{\"basket\": {\"bread\": 1, \"milk\": 1, \"apple\": 3}, \"apples\": 3, \"paid\": \"5 / 5\"}"
-  },
-  {
-   "package": "Adventure",
-   "test": "First completion pays 30 stars; no timers, no failure screen, no sideways overflow on a 390 px phone",
-   "status": "PASS",
-   "detail": "{\"gain\": 30, \"timers\": false, \"fail\": false, \"overflow\": false}"
-  },
-  {
-   "package": "Adventure",
-   "test": "Wrong answers get a gentle reply and unlimited retries (3 wrong taps, the story still ends happily); a replay pays practice stars (at most 10)",
-   "status": "PASS",
-   "detail": "{\"ended\": true, \"wrong\": 3, \"gain\": 10}"
-  },
-  {
-   "package": "Adventure",
-   "test": "At the shop also works on a 320 px phone (no sideways overflow)",
-   "status": "PASS",
-   "detail": "{\"ended\": true, \"overflow\": false}"
   }
  ]
 }
