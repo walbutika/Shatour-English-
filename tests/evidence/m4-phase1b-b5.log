@@ -1,0 +1,4 @@
+ok [1B-offline-web] Website offline download: interrupted (sounds unavailable) it pauses and says so; when the signal returns it continues by itself without downloading saved files again, then says the game is ready offline -- saved before the pause: 171 of 172 files; saved files fetched again after resuming: 0; messages: ['⏸️ التجهيز وقف عند N%. نكمّلو وحدنا لما يرجع النت', '✅ اللعبة جاهزة تخدم بدون نت', '📥 نجهّزو اللعبة تخدم بدون نت N%']
+ok [1B-offline-web] With the server off, the website opens, shows the avatar pictures and plays the built-in sounds from its offline copy (served from the two pack files); the status does not show again once ready -- {"audio": true, "how": "clip", "clips": 341, "pictures": 28, "broken": 0, "avatar_parts_loaded": 128}
+
+2 tests: 2 PASS — 0 failing

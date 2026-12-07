@@ -1,18 +1,72 @@
 {
- "when": "2026-12-07 02:11",
+ "when": "2026-12-07 02:16",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
+  {
+   "package": "Games",
+   "test": "Words due for revision come first in mini-games (at least 2 of 4 in most rounds)",
+   "status": "PASS",
+   "detail": "{\"dueFirstRounds\": 20, \"toggle\": true, \"relaxedSpeed\": true, \"noClockAfter3s\": true, \"round\": \"1/12\", \"hearts\": \"\\ud83d\\udc22\"}"
+  },
+  {
+   "package": "Games",
+   "test": "Relaxed mode for younger children: one tap on the games screen; the speed game then has no clock (nothing ends on time), a Listen button, and a wrong tap just says the word again; bubble pop shows no hearts",
+   "status": "PASS",
+   "detail": "{\"dueFirstRounds\": 20, \"toggle\": true, \"relaxedSpeed\": true, \"noClockAfter3s\": true, \"round\": \"1/12\", \"hearts\": \"\\ud83d\\udc22\"} errors []"
+  },
+  {
+   "package": "Games",
+   "test": "Relaxed bubble pop: wrong taps never cost a heart or end the game",
+   "status": "PASS",
+   "detail": "{\"ended\": false, \"hearts\": \"\\ud83d\\udc22\"}"
+  },
+  {
+   "package": "Games",
+   "test": "Without relaxed mode the games stay as they were (speed game timed)",
+   "status": "PASS",
+   "detail": "{\"timed\": true}"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "The Sounds 1 card is on the learning map above the cities, marked as a trial; the 59 city lessons and their unlocking are unchanged",
+   "status": "PASS",
+   "detail": "{\"card\": true, \"nodes\": 2, \"trial\": true, \"firstCity\": \"0\", \"unlocked\": 4}"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose",
+   "status": "PASS",
+   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\"], \"stars\": 3, \"earned\": 59, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "Every sound and word in the prototype has a built-in recording, all marked provisional or unreviewed (none marked approved)",
+   "status": "PASS",
+   "detail": "{\"missing\": [], \"status\": [\"provisional\"]}"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "Building a word with a wrong letter counts as a mistake and the word comes back later in the lesson",
+   "status": "PASS",
+   "detail": "{\"mistakes\": 1, \"retry\": true}"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "A Sounds lesson can be left and resumed like any other lesson",
+   "status": "PASS",
+   "detail": "{\"ok\": true, \"topic\": \"ph\", \"i\": 3}"
+  },
   {
    "package": "UI-1",
    "test": "Maths question: typing and deleting digits changes only the answer; window, question and keypad stay the same elements and the opening animation does not replay",
    "status": "PASS",
-   "detail": "question '15 × 3 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "question '13 × 4 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
    "test": "Wrong maths answer: a new question and the message appear in the same window; no flash",
    "status": "PASS",
-   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '15 × 3 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '15 × 4 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
@@ -78,7 +132,7 @@
    "package": "D5",
    "test": "First completion pays the full reward; replaying the same finished lesson without improving pays a small practice reward, at most 40 practice stars a day",
    "status": "PASS",
-   "detail": "first play +63; replays [14, 14, 12, 0]; practice used today {'d': '2026-12-7', 'n': 40}"
+   "detail": "first play +43; replays [14, 14, 12, 0]; practice used today {'d': '2026-12-7', 'n': 40}"
   },
   {
    "package": "D5",
@@ -102,7 +156,7 @@
    "package": "D5",
    "test": "Revision counts: in a replay, words that are due for review pay full stars even when the practice allowance is used up",
    "status": "PASS",
-   "detail": "allowance used, no due words: +0; same with due words: +16"
+   "detail": "allowance used, no due words: +0; same with due words: +8"
   },
   {
    "package": "D5",
@@ -115,6 +169,30 @@
    "test": "An unfinished practice replay resumed after closing the game keeps the practice rules",
    "status": "PASS",
    "detail": "{\"ok\": true, \"prev\": 3}"
+  },
+  {
+   "package": "D5",
+   "test": "Poor first play, then small improvements: each better result (1 -> 2 -> 3 lesson stars) pays in full; once at 3 stars, replays are practice",
+   "status": "PASS",
+   "detail": "lesson stars [1, 2, 3, 3]; kind ['full', 'better', 'better', 'practice']; lesson stars paid [18, 26, 43, 14]; errors []"
+  },
+  {
+   "package": "D5",
+   "test": "The same word due for revision pays full stars once: the next replay (allowance used up) pays nothing for it",
+   "status": "PASS",
+   "detail": "{\"first\": 2, \"second\": 0, \"dueLeft\": true}"
+  },
+  {
+   "package": "D5",
+   "test": "An abandoned lesson pays nothing on the way; resumed and finished it pays once; the same run cannot be paid again",
+   "status": "PASS",
+   "detail": "{\"midway\": 0, \"resumed\": true, \"paid\": 101, \"payAgain\": false}"
+  },
+  {
+   "package": "D5",
+   "test": "A practice replay started before midnight and finished after it: the new day's allowance applies (and the day's first-lesson bonus), nothing breaks",
+   "status": "PASS",
+   "detail": "{\"leftBefore\": 0, \"leftAfterMidnight\": 40, \"paid\": 34, \"day\": true, \"mode\": \"practice\"} errors []"
   },
   {
    "package": "N4",
@@ -165,46 +243,16 @@
    "detail": "{\"cut\": false, \"called\": true, \"english_finished_early\": false}"
   },
   {
-   "package": "Progress",
-   "test": "Word progress uses four honest measures: met, recognised without help, remembered on 2 different days, spelled without help (help or mistakes do not count)",
+   "package": "Spoken help",
+   "test": "In a new lesson the instruction plays again the first time its question type appears",
    "status": "PASS",
-   "detail": "{\"intro\": 6, \"rec\": 4, \"rem\": 1, \"spl\": 1, \"all\": 130}"
+   "detail": "[\"i_q_pic_ar-shatour\", \"apple\"]"
   },
   {
-   "package": "Progress",
-   "test": "Older saves without day records: review level 1 counts as recognised, level 2 or more as remembered (level 2 needs a correct answer at least a day later)",
+   "package": "Spoken help",
+   "test": "Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row",
    "status": "PASS",
-   "detail": "{\"intro\": 2, \"rec\": 2, \"rem\": 1, \"spl\": 0, \"all\": 130}"
-  },
-  {
-   "package": "Progress",
-   "test": "The parents page shows the four measures, says pronunciation is not checked, and never says \"mastered\"",
-   "status": "PASS",
-   "detail": "checked the parents page text"
-  },
-  {
-   "package": "D5",
-   "test": "Poor first play, then small improvements: each better result (1 -> 2 -> 3 lesson stars) pays in full; once at 3 stars, replays are practice",
-   "status": "PASS",
-   "detail": "lesson stars [1, 3, 3, 3]; kind ['full', 'better', 'practice', 'practice']; lesson stars paid [18, 43, 14, 14]; errors []"
-  },
-  {
-   "package": "D5",
-   "test": "The same word due for revision pays full stars once: the next replay (allowance used up) pays nothing for it",
-   "status": "PASS",
-   "detail": "{\"first\": 2, \"second\": 0, \"dueLeft\": true}"
-  },
-  {
-   "package": "D5",
-   "test": "An abandoned lesson pays nothing on the way; resumed and finished it pays once; the same run cannot be paid again",
-   "status": "PASS",
-   "detail": "{\"midway\": 0, \"resumed\": true, \"paid\": 41, \"payAgain\": false}"
-  },
-  {
-   "package": "D5",
-   "test": "A practice replay started before midnight and finished after it: the new day's allowance applies (and the day's first-lesson bonus), nothing breaks",
-   "status": "PASS",
-   "detail": "{\"leftBefore\": 0, \"leftAfterMidnight\": 40, \"paid\": 34, \"day\": true, \"mode\": \"practice\"} errors []"
+   "detail": "{\"good\": [\"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\"], \"oops\": [\"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\"]}"
   },
   {
    "package": "Progress",
@@ -223,72 +271,6 @@
    "test": "The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says \"mastered\" or \"remembered\"",
    "status": "PASS",
    "detail": "checked the parents page text (old save shown: earlier practice line present: True)"
-  },
-  {
-   "package": "Sounds 1",
-   "test": "The Sounds 1 card is on the learning map above the cities, marked as a trial; the 59 city lessons and their unlocking are unchanged",
-   "status": "PASS",
-   "detail": "{\"card\": true, \"nodes\": 2, \"trial\": true, \"firstCity\": \"0\", \"unlocked\": 4}"
-  },
-  {
-   "package": "Sounds 1",
-   "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose",
-   "status": "PASS",
-   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\"], \"stars\": 3, \"earned\": 59, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
-  },
-  {
-   "package": "Sounds 1",
-   "test": "Every sound and word in the prototype has a built-in recording, all marked provisional or unreviewed (none marked approved)",
-   "status": "PASS",
-   "detail": "{\"missing\": [], \"status\": [\"provisional\"]}"
-  },
-  {
-   "package": "Sounds 1",
-   "test": "Building a word with a wrong letter counts as a mistake and the word comes back later in the lesson",
-   "status": "PASS",
-   "detail": "{\"mistakes\": 1, \"retry\": true}"
-  },
-  {
-   "package": "Sounds 1",
-   "test": "A Sounds lesson can be left and resumed like any other lesson",
-   "status": "PASS",
-   "detail": "{\"ok\": true, \"topic\": \"ph\", \"i\": 3}"
-  },
-  {
-   "package": "Spoken help",
-   "test": "In a new lesson the instruction plays again the first time its question type appears",
-   "status": "PASS",
-   "detail": "[\"i_q_pic_ar-shatour\", \"apple\"]"
-  },
-  {
-   "package": "Spoken help",
-   "test": "Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row",
-   "status": "PASS",
-   "detail": "{\"good\": [\"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\"], \"oops\": [\"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\"]}"
-  },
-  {
-   "package": "Games",
-   "test": "Words due for revision come first in mini-games (at least 2 of 4 in most rounds)",
-   "status": "PASS",
-   "detail": "{\"dueFirstRounds\": 20, \"toggle\": true, \"relaxedSpeed\": true, \"noClockAfter3s\": true, \"round\": \"1/12\", \"hearts\": \"\\ud83d\\udc22\"}"
-  },
-  {
-   "package": "Games",
-   "test": "Relaxed mode for younger children: one tap on the games screen; the speed game then has no clock (nothing ends on time), a Listen button, and a wrong tap just says the word again; bubble pop shows no hearts",
-   "status": "PASS",
-   "detail": "{\"dueFirstRounds\": 20, \"toggle\": true, \"relaxedSpeed\": true, \"noClockAfter3s\": true, \"round\": \"1/12\", \"hearts\": \"\\ud83d\\udc22\"} errors []"
-  },
-  {
-   "package": "Games",
-   "test": "Without relaxed mode the games stay as they were (speed game timed)",
-   "status": "PASS",
-   "detail": "{\"timed\": true}"
-  },
-  {
-   "package": "Games",
-   "test": "Relaxed bubble pop: wrong taps never cost a heart or end the game",
-   "status": "PASS",
-   "detail": "{\"ended\": false, \"hearts\": \"\\ud83d\\udc22\"}"
   }
  ]
 }

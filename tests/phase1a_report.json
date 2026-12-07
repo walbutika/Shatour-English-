@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 00:25",
+ "when": "2026-12-07 02:47",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -77,7 +77,7 @@
    "package": "1A.1",
    "test": "Storage full: child is warned at once, progress stays in memory",
    "status": "PASS",
-   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (12:14 ص)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (02:36 ص)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
   },
   {
    "package": "1A.1",
@@ -209,7 +209,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "490 requests, all to the game itself; outside hosts: []"
+   "detail": "539 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -251,7 +251,7 @@
    "package": "1A.4",
    "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 0 after",
    "status": "PASS",
-   "detail": "remaining: {}; on pictures or gradients (need a person to judge): 50 text items"
+   "detail": "remaining: {}; on pictures or gradients (need a person to judge): 44 text items"
   },
   {
    "package": "1A.4",
@@ -317,7 +317,7 @@
    "package": "1A.5",
    "test": "Interrupted update (a file failed to download): the game keeps running the old complete version (the partial new download is kept only to continue later, never used)",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-ede862109511': {'files': 173, 'complete': True}, 'shatour-abdd61442367': {'files': 171, 'complete': False}}"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-4deecfa29813': {'files': 173, 'complete': True}, 'shatour-5ae26392a5eb': {'files': 171, 'complete': False}}"
   },
   {
    "package": "1A.5",
@@ -371,7 +371,7 @@
    "package": "1A-fix",
    "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
    "status": "PASS",
-   "detail": "banner: '✅ محفوظ: ⭐ 130 (12:24 ص)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 7\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (02:46 ص)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 7\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
   },
   {
    "package": "1A-fix",

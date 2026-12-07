@@ -1,0 +1,12 @@
+on-device files (store-app-like) | CPU 1x | cold median 0.14 P90 0.16 worst 0.17
+on-device files (store-app-like) | CPU 1x | warm median 0.11 P90 0.13 worst 0.13
+on-device files (store-app-like) | CPU 4x | cold median 0.46 P90 0.58 worst 0.59
+on-device files (store-app-like) | CPU 4x | warm median 0.41 P90 0.48 worst 0.5
+on-device files (store-app-like) | CPU 6x | cold median 0.73 P90 0.81 worst 0.83
+on-device files (store-app-like) | CPU 6x | warm median 0.47 P90 0.48 worst 0.48
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | cold median 1.99 P90 2.02 worst 2.02
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | warm median 0.16 P90 0.18 worst 0.19
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | cold median 2.2 P90 2.23 worst 2.23
+web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | warm median 0.46 P90 0.55 worst 0.56
+offline readiness (medians): first usable screen 1.9 s; whole game stored 29.01 s; 11.05 MB
+memory {'js_heap_mb': 10, 'browser_rss_mb': 1126, 'decoded_images_mb_est': 33.4} outfit parts decoded at first screen (MB est) 3 sustained growth 0 48

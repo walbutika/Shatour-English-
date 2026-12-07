@@ -1,24 +1,12 @@
 {
- "when": "2026-12-06 23:46",
+ "when": "2026-12-07 02:36",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
    "package": "1B-offline-web",
-   "test": "Website offline download: interrupted (sounds unavailable) it pauses and says so; when the signal returns it continues by itself without downloading saved files again, then says the game is ready offline",
-   "status": "PASS",
-   "detail": "saved before the pause: 171 of 172 files; saved files fetched again after resuming: 0; messages: ['⏸️ التجهيز وقف عند N%. نكمّلو وحدنا لما يرجع النت', '✅ اللعبة جاهزة تخدم بدون نت', '📥 نجهّزو اللعبة تخدم بدون نت N%']"
-  },
-  {
-   "package": "1B-offline-web",
-   "test": "With the server off, the website opens, shows the avatar pictures and plays the built-in sounds from its offline copy (served from the two pack files); the status does not show again once ready",
-   "status": "PASS",
-   "detail": "{\"audio\": true, \"how\": \"clip\", \"clips\": 333, \"pictures\": 28, \"broken\": 0, \"avatar_parts_loaded\": 128}"
-  },
-  {
-   "package": "1B-offline-web",
    "test": "Slow connection (120 KB/s per file): the 4.3 MB sound pack takes about 35 s, longer than the 20 s no-data limit, and still downloads completely",
    "status": "PASS",
-   "detail": "whole game stored offline: True after 38.4 s"
+   "detail": "whole game stored offline: True after 39.4 s"
   }
  ]
 }

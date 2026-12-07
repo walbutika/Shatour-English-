@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 00:12",
+ "when": "2026-12-07 02:19",
  "browser": "Chromium 158.0.8127.88 headless (Linux)",
  "results": [
   {
@@ -162,7 +162,7 @@
    "category": "audio",
    "test": "Lessons keep working when the phone has no voice engine, using the built-in recorded voice (no warning needed)",
    "status": "PASS",
-   "detail": "{\"err\": \"\", \"progressed\": true, \"msg\": false, \"clips\": 333}"
+   "detail": "{\"err\": \"\", \"progressed\": true, \"msg\": false, \"clips\": 341}"
   },
   {
    "category": "audio",

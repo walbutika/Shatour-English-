@@ -31,6 +31,25 @@ Open the test link in the phone's own browser (Chrome on Android, Safari on iPho
 | A14 | Turn on "Reduce motion" and open the game. | Known open issue (Phase 3). Just note how it looks. |
 | A15 | Play for 20 minutes without closing the app: lessons, shop, games. | No reload, crash or slowdown. If the phone gets hot or slow, note the minute. |
 
+## Part D — Phase 2.0 APK, installed OVER 1b-dev.21 (Samsung Galaxy S25 Ultra) — about 30 minutes
+
+Do **not** uninstall. This checks the in-place update (C11) and the keypad fix (UI-1).
+
+| # | Do this | Expected |
+|---|---|---|
+| D0 | Before updating: screenshot home and the parents page. | — |
+| D1 | **C11:** install the new APK **over** the current one (no uninstall). Open it. | It installs as an update. Same stars, lessons, outfit, badges, language, PIN. Parents page shows the new version. |
+| D2 | **UI-1:** open the parents page and type your PIN slowly, then quickly; type a wrong PIN once. | The window does not flash; only the dots and the message change. |
+| D3 | **UI-1:** parents page → change PIN (or "Forgot PIN" if you prefer): type the new PIN twice. | No flash while typing; "type it again" changes only the title. |
+| D4 | Learning map: open **🔊 Sounds 1** (marked 🧪 Trial). Play "Meet the sounds", then "Blend & read". | Letter sounds play; tapping each letter plays its sound; "Together" plays the sounds then the word; building and reading work with taps only. Sounds are provisional (AI voice). |
+| D5 | Replay a lesson you already finished with 3 stars, three times. | First replays give a few "💪 Practice" stars; after 40 practice stars in a day: 0 stars with a kind message; the lesson still plays. |
+| D6 | Games: tap "🐢 Play relaxed", play the speed game and bubble pop. | No clock in the speed game (a Listen button instead); no hearts lost in bubble pop. |
+| D7 | Parents page: "Movement in the game" → "Less movement". Open the games and finish a lesson. | Dancing, floating and confetti stop; everything else works. Set it back if you like. |
+| D8 | Parents page: word progress. | Four lines: met, recognised, recognised on 2 days, spelled with tiles; a line about earlier practice; a note that pronunciation is not checked. |
+| D9 | Airplane mode on: play one lesson and one game. | Works offline with sound. |
+
+Send: D1 … D9 OK / problem + what you saw.
+
 ## Part C — milestone APK on the Samsung Galaxy S25 Ultra — about 40 minutes
 
 Already passed on 6 Dec with b52d1bc: B1 airplane-mode first launch, B2 offline sound, B2b optional PIN step, B4 resume.

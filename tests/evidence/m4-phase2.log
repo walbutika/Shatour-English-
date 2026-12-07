@@ -1,0 +1,47 @@
+ok [Games] Words due for revision come first in mini-games (at least 2 of 4 in most rounds) -- {"dueFirstRounds": 20, "toggle": true, "relaxedSpeed": true, "noClockAfter3s": true, "round": "1/12", "hearts": "\ud83d\udc22"}
+ok [Games] Relaxed mode for younger children: one tap on the games screen; the speed game then has no clock (nothing ends on time), a Listen button, and a wrong tap just says the word again; bubble pop shows no hearts -- {"dueFirstRounds": 20, "toggle": true, "relaxedSpeed": true, "noClockAfter3s": true, "round": "1/12", "hearts": "\ud83d\udc22"} errors []
+ok [Games] Relaxed bubble pop: wrong taps never cost a heart or end the game -- {"ended": false, "hearts": "\ud83d\udc22"}
+ok [Games] Without relaxed mode the games stay as they were (speed game timed) -- {"timed": true}
+ok [Sounds 1] The Sounds 1 card is on the learning map above the cities, marked as a trial; the 59 city lessons and their unlocking are unchanged -- {"card": true, "nodes": 2, "trial": true, "firstCity": "0", "unlocked": 4}
+ok [Sounds 1] Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose -- [{"kinds": ["phI", "phH", "phB", "phR"], "stars": 3, "earned": 117, "drag": [], "bad": [], "done": true}, {"kinds": ["phB", "phS", "phR"], "stars": 3, "earned": 59, "drag": [], "bad": [], "done": true}] errors []
+ok [Sounds 1] Every sound and word in the prototype has a built-in recording, all marked provisional or unreviewed (none marked approved) -- {"missing": [], "status": ["provisional"]}
+ok [Sounds 1] Building a word with a wrong letter counts as a mistake and the word comes back later in the lesson -- {"mistakes": 1, "retry": true}
+ok [Sounds 1] A Sounds lesson can be left and resumed like any other lesson -- {"ok": true, "topic": "ph", "i": 3}
+ok [UI-1] Maths question: typing and deleting digits changes only the answer; window, question and keypad stay the same elements and the opening animation does not replay -- question '13 × 4 = \xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1
+ok [UI-1] Wrong maths answer: a new question and the message appear in the same window; no flash -- {'msg': 'مش صحيحة، جرّبوا هذي', 'q': '15 × 4 = \xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1
+ok [UI-1] Correct maths answer: the window moves on to choosing the PIN without replaying the opening animation -- PIN step shown True; animation starts 1->1
+ok [UI-1] Choosing the PIN: each digit fills one dot; moving to "type it again" and a mismatch only change the words and dots; no flash -- 1 digit -> 1 dot; after 4 digits {'h': 'عاودوا نفس الأرقام', 'dots': 0}; after mismatch {'h': 'للكبار: اختاروا رقم سري', 'msg': 'الرقمين مش زي بعض، عاودوا', 'dots': 0}; same elements {'card': True, 'pad': True, 'key': True}; animation starts 1->1
+ok [UI-1] Gate behaviour unchanged: the matching PIN is saved and the window closes -- {"pin": "7291", "done": true, "open": false}
+ok [UI-1] Normal access: digits, backspace and a wrong PIN change only the dots and the message; no flash -- after 7,2,⌫: 1 dot; wrong PIN {'msg': 'الرقم غلط', 'dots': 0, 'inside': 0}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 2->2
+ok [UI-1] Correct PIN still opens the protected page -- {"inside": 1, "open": false}
+ok [UI-1] Cancel (Back) half-way closes the window; reopening starts with no digits; the PIN is unchanged -- closed True; dots on reopening 0
+ok [UI-1] Changing the PIN: no maths question; typing keeps the window and keypad; the new PIN is saved -- same elements {'card': True, 'pad': True, 'key': True}; animation starts 5->5
+ok [UI-1] Recovery after the 30-minute wait: maths then the new PIN, typed without any flash; the new PIN is saved -- same elements while answering {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 6->6
+ok [UI-1] Lock-out after 5 wrong PINs: the waiting message counts down without the window flashing; protection unchanged -- {'lock': True, 'keys': 0, 'pops': 7}; animation starts before 7
+ok [UI-1] Other number fields checked: the family goal amount (+/- buttons and typing) already updates in place; phone-number fields are plain text boxes; no other keypad exists -- code review of every numeric input; the keypad is used only by the PIN and maths windows
+ok [D5] First completion pays the full reward; replaying the same finished lesson without improving pays a small practice reward, at most 40 practice stars a day -- first play +43; replays [14, 14, 12, 0]; practice used today {'d': '2026-12-7', 'n': 40}
+ok [D5] After the daily practice stars are used up, practice stays open, pays 0 lesson stars, says so kindly, and the answers still count as practice -- lesson stars 0; message ['💪 تدريب — نجوم التدريب خلصت اليوم، والتدريب يقوّي كلماتك!']; right answers counted 45->54
+ok [D5] Next day the practice allowance starts again -- gain 14
+ok [D5] Genuine improvement (fewer mistakes than the best so far) pays the full reward and says "Better than last time" -- with mistakes: 2 stars +24; then perfect: 3 stars +43 (better)
+ok [D5] Revision counts: in a replay, words that are due for review pay full stars even when the practice allowance is used up -- allowance used, no due words: +0; same with due words: +8
+ok [D5] Stars, items and badges already earned are never taken away (the rules only change future earnings) -- {'pts': 0, 'owned': 19, 'badges': 0} -> {'owned': 19, 'badges': 12, 'neg': False}; errors []
+ok [D5] An unfinished practice replay resumed after closing the game keeps the practice rules -- {"ok": true, "prev": 3}
+ok [D5] Poor first play, then small improvements: each better result (1 -> 2 -> 3 lesson stars) pays in full; once at 3 stars, replays are practice -- lesson stars [1, 2, 3, 3]; kind ['full', 'better', 'better', 'practice']; lesson stars paid [18, 26, 43, 14]; errors []
+ok [D5] The same word due for revision pays full stars once: the next replay (allowance used up) pays nothing for it -- {"first": 2, "second": 0, "dueLeft": true}
+ok [D5] An abandoned lesson pays nothing on the way; resumed and finished it pays once; the same run cannot be paid again -- {"midway": 0, "resumed": true, "paid": 101, "payAgain": false}
+ok [D5] A practice replay started before midnight and finished after it: the new day's allowance applies (and the day's first-lesson bonus), nothing breaks -- {"leftBefore": 0, "leftAfterMidnight": 40, "paid": 34, "day": true, "mode": "practice"} errors []
+ok [N4] Normal phone: full movement by default; the parents page "Less movement" choice stops moving decorations and confetti and is saved -- default {'rm': False, 'looping': 4, 'confetti': 20}; after choosing less {'button': True, 'rm': True, 'looping': 0, 'confetti': 0, 'saved': 'less'}
+ok [N4] With less movement, lessons play normally and answers still give feedback and stars -- {"i": 6, "earned": 4}
+ok [N4] Phone set to reduce motion: the game follows it by default; no moving decorations (checked on the bubble game), no confetti -- {"rm": true, "looping": 0, "confetti": 0}
+ok [N4] A parent can still choose full movement on a phone that reduces motion -- {"rm": false, "looping": 4}
+ok [Spoken help] Without Arabic recordings (today): no help button, no Arabic voice, no phone voice; the English word plays as before -- {"btn": false, "said": ["cat"]}
+ok [Spoken help] With a recording: the instruction plays by itself the first time, the English word plays after it (never on top), the 🔁 button replays it, and it is not repeated automatically on the next picture question -- {"first": ["i_q_pic_ar-shatour", "cat"], "second": ["fish"], "replay": ["i_q_pic_ar-shatour"]}
+ok [Spoken help] Parents can turn spoken help off: no instruction plays and no help button shows -- {"said": ["fish"], "btn": false}
+ok [Spoken help] While English is playing, an instruction never interrupts it -- {"cut": false, "called": true, "english_finished_early": false}
+ok [Spoken help] In a new lesson the instruction plays again the first time its question type appears -- ["i_q_pic_ar-shatour", "apple"]
+ok [Spoken help] Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row -- {"good": ["i_good_2_ar-shatour", "i_good_1_ar-shatour", "i_good_2_ar-shatour"], "oops": ["i_oops_1_ar-shatour", "i_oops_2_ar-shatour", "i_oops_1_ar-shatour"]}
+ok [Progress] Word progress: met, recognised without help, recognised on 2 different days (delayed recognition), spelled with letter tiles without help; help and mistakes do not count -- {"intro": 6, "rec": 4, "rec2": 1, "spl": 1, "old": 0, "all": 130}
+ok [Progress] Older saves (only a review level stored): shown as "earlier practice", not turned into recognised or 2-day measures; the levels are kept -- {"intro": 2, "rec": 0, "rec2": 0, "spl": 0, "old": 2, "all": 130}
+ok [Progress] The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says "mastered" or "remembered" -- checked the parents page text (old save shown: earlier practice line present: True)
+
+45 tests: 45 PASS — 0 failing
