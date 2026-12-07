@@ -2,6 +2,20 @@
 
 Only results the owner reported from a real phone are written here. Simulated results live in `tests/evidence/`.
 
+## 7 Dec 2026 (afternoon) — Samsung Galaxy S25 Ultra, APK `shatour-dev-1b-dev.35-231b719`, installed over 1b-dev.30
+
+7 of 7 passed (owner's report). No new issues.
+
+| Step | Result |
+|---|---|
+| Update installed over 1b-dev.30, progress kept | **Pass** |
+| **N4** Choosing a move (with less movement) | **Pass** → N4 closed |
+| New Storybook home screen | **Pass** → approved |
+| New learning map | **Pass** → approved |
+| Mini-games (relaxed and question-level switches, memory says the word) | **Pass** → approved |
+| At the Shop adventure | **Pass** → gameplay prototype approved; final artwork may start |
+| Airplane mode | **Pass** |
+
 ## 7 Dec 2026 — Samsung Galaxy S25 Ultra, APK `shatour-dev-1b-dev.30-dcf65c4` (Part D), installed over 1b-dev.21
 
 9 of 10 passed (owner's report).
