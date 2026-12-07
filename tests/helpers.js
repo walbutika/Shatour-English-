@@ -24,7 +24,7 @@ window.QA = {
     const opts = [...document.querySelectorAll('.opt')];
     if (opts.length) {
       const r = QA.right(q); const b = opts.find(x => ok ? x.dataset.a === r : x.dataset.a !== r);
-      if (!b) return 'no-option:' + q.k; b.click(); return 'opt:' + q.k + ':' + (ok ? 'right' : 'wrong');
+      if (!b) return 'no-option:' + q.k; b.click(); const conf = document.getElementById('phOk'); if (conf) conf.click(); return 'opt:' + q.k + ':' + (ok ? 'right' : 'wrong');
     }
     if (q.k === 'match') {
       const left = [...document.querySelectorAll('.mi[data-s="e"]')];

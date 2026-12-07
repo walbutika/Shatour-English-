@@ -1041,14 +1041,16 @@ function abcPool(w,n=2){return shuffle(ABC.w.filter(x=>x.en!==w.en)).slice(0,n)}
 const SND_L=['s','a','t','p','i','n'];
 const SND_W=[['ant','🐜','نملة'],['pan','🍳','طاسة'],['pin','📌','دبوس'],['tin','🥫','علبة'],['tap','🚰','حنفية'],['nap','😴','نعسة'],['sit','🪑','يقعد'],['sip','🥤','يشرب شوية']].map(([en,e,ar])=>({en,e,ar,t:'ph'}));
 const SND_EX={s:'sit',a:'ant',t:'tap',p:'pan',i:'pin',n:'nap'};
-/* new decodable words the lessons never teach, to check real decoding rather than remembered examples:
-   the child hears one and picks its spelling from words made of the same sounds */
+/* new decodable words the lessons never teach (sat, pat, tip, pit, at, in, it, an). Two complementary checks:
+   phU — hear the word, choose its spelling (sound-to-spelling recognition);
+   phV — read the written word with NO sound, then choose which of three spoken words it is (reading without
+   pronunciation help). Neither alone proves independent reading; together they are a better sign. */
 const SND_NEW=[['sat','sit','pat'],['pat','tap','pit'],['tip','pit','tap'],['pit','pat','tip'],['at','it','an'],['in','it','an'],['it','at','in'],['an','in','at']];
 const SOUNDS={id:'ph',ic:'🔊',n:'Sounds 1',ar:'الأصوات 1',seq:[0,1],w:SND_W,prov:1};
 const sndL=l=>ABC.w.find(x=>x.en===l);
 function soundsLesson(j){const L=SND_L.map(sndL),W=shuffle(SND_W.slice());
  if(j===0)return[...L.map(w=>({k:'phI',w})),...shuffle(L).map(w=>({k:'phH',w})),...W.slice(0,3).map(w=>({k:'phB',w})),{k:'phR',w:W[3]},{k:'phR',w:W[4]}];
- return[...W.slice(0,4).map(w=>({k:'phB',w})),...shuffle(SND_W).slice(0,4).map(w=>({k:'phS',w})),...shuffle(SND_W).slice(0,3).map(w=>({k:'phR',w})),...shuffle(SND_NEW).slice(0,3).map(o=>({k:'phU',w:{en:o[0],e:'🔤',ar:'',t:'phU'},o}))]}
+ return[...W.slice(0,4).map(w=>({k:'phB',w})),...shuffle(SND_W).slice(0,4).map(w=>({k:'phS',w})),...shuffle(SND_W).slice(0,3).map(w=>({k:'phR',w})),...(()=>{const n=shuffle(SND_NEW.slice());return[...n.slice(0,2).map(o=>({k:'phU',w:{en:o[0],e:'🔤',ar:'',t:'phU'},o})),...n.slice(2,4).map(o=>({k:'phV',w:{en:o[0],e:'🔤',ar:'',t:'phU'},o}))]})()]}
 const topicOf=ti=>ti==='review'?reviewTopic():ti==='ph'?SOUNDS:TOPICS[ti];
 function sentPool(w,n=2){const T=TOPICS.find(t=>t.id===w.t);return shuffle(T.w.filter(x=>x.en!==w.en)).slice(0,n)}
 // extra question kinds
@@ -1137,6 +1139,11 @@ Object.assign(XK,{
  phU(q){const w=q.w,o=shuffle(q.o.slice());xRender(`<div class="qt">${tx('كلمة جديدة! اسمعها واختار كيف تنكتب 🔍','A new word! Hear it and choose how it is written 🔍')}</div><button class="bigsay" id="s1">🔊</button>
   <div class="opts" dir="ltr">${o.map(x=>`<button class="opt" data-a="${x}" dir="ltr" style="font-size:34px">${x}</button>`).join('')}</div>`);
   const say=()=>speak(w.en,.7);$('#s1').onclick=say;setTimeout(say,300);xChoose(q,w.en)},
+ phV(q){const w=q.w,o=shuffle(q.o.slice());let sel=null;xRender(`<div class="qt">${tx('اقرا الكلمة بروحك، بعدين اسمع الأصوات واختار اللي تشبهها 📖','Read the word yourself, then listen and choose the one that matches 📖')}</div><div class="w" dir="ltr" style="font-size:56px;margin:4px 0 10px">${w.en}</div>
+  <div class="opts" dir="ltr">${o.map((x,i)=>`<button class="opt" data-a="${x}" aria-label="${tx('صوت','sound')} ${i+1}" style="font-size:26px">🔊 ${i+1}</button>`).join('')}</div><button class="btn pu" id="phOk" disabled style="margin-top:10px">${tx('هذي هي ✔','This one ✔')}</button>`);
+  const ok=$('#phOk');$$('.opts .opt').forEach(b=>b.onclick=()=>{speak(b.dataset.a,.75);sel=b.dataset.a;$$('.opts .opt').forEach(x=>x.classList.toggle('sel',x===b));ok.disabled=false});
+  ok.onclick=()=>{if(!sel)return;$$('.opts .opt').forEach(x=>x.onclick=null);ok.onclick=null;const right=sel===w.en;$$('.opts .opt').forEach(x=>{if(x.dataset.a===w.en)x.classList.add('ok');else if(x.dataset.a===sel)x.classList.add('bad')});
+   setTimeout(()=>{speak(w.en,.8);answer(right,q)},400)}},
  phR(q){const w=q.w,o=shuffle([w,...shuffle(SND_W.filter(x=>x.en!==w.en)).slice(0,2)]);xRender(`<div class="qt">${tx('اقرا الكلمة واختار صورتها 📖','Read the word, choose its picture 📖')}</div><div class="w" dir="ltr" style="font-size:52px;margin:6px 0 10px">${w.en}</div>
   <div class="opts pics">${o.map(x=>`<button class="opt" data-a="${x.en}">${WP(x)}</button>`).join('')}</div>`);xChoose(q,w.en,()=>speak(w.en,.8))}
 });
@@ -1439,7 +1446,7 @@ function map(){
  ${(()=>{const n=dueWords().length;if(!n&&!Object.keys(S.mast||{}).length)return'';return n?`<button class="btn" id="revB" style="margin-bottom:12px;background:linear-gradient(135deg,#ff8a3d,#ff5a7a);box-shadow:0 5px 0 #c0405a">🔁 ${tx(`مراجعة اليوم · ${n} كلمات`,`Daily review · ${n} words`)}${S.revDay!==today()?` <small style="opacity:.9">+20 ⭐</small>`:''}</button>`:`<div class="card" style="margin-bottom:12px;text-align:center;font-size:15px">✅ ${tx('ما فيش مراجعة توا — كلماتك محفوظة!','No review due — your words are safe!')} · 📚 ${wordStats().rec} ${tx('كلمة تعرفها','words you know when you see them')}</div>`})()}
  ${tripBar()}
  <div class="card" id="sndCard" style="margin-bottom:12px;border:3px solid #7b4bd6"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">🔊 ${tx('الأصوات 1: s a t p i n','Sounds 1: s a t p i n')}</b><small style="background:#fff3c4;border-radius:10px;padding:2px 8px">🧪 ${tx('تجريبي','Trial')}</small></div>
- <div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('ننصحوا بيها: أصوات الحروف وكيف نركّبوها كلمات، زي المدرسة.','Recommended: letter sounds and how to put them together into words, like at school.')}</div>
+ <div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('ننصحوا بيها: أصوات الحروف وكيف نركّبوها كلمات. (تجريبية، قاعدين نراجعوها مع معلّمة)','Recommended: letter sounds and how to put them together into words. (A trial, being reviewed with a teacher)')}</div>
  <div class="row2">${SOUNDS.seq.map(j=>{const st=S.lessons['ph'+j]||0;return`<button class="say snode" data-j="${j}" style="font-size:16px">${j?'🔗 '+tx('ركّب واقرا','Blend & read'):'👂 '+tx('تعرّف على الأصوات','Meet the sounds')} ${st?'⭐'.repeat(st):''}</button>`}).join('')}</div></div>
  ${TOPICS.map((t,i)=>{const un=unlockedTopic(i);return`${cityBanner(t,i,un)}<div class="path">${t.seq.map((j,k)=>{const s=S.lessons[t.id+j]||0;const avail=un&&(k===0||(S.lessons[t.id+t.seq[k-1]]||0)>0);const last=k===t.seq.length-1;
   const ic=t.abc?(last?'🏆':j===6?'👂':'🔤'):t.id==='hello'&&j===3?'🗣️':['📘','📗','🏆','💬'][j];const lb=last?tx('تحدّي','Challenge'):t.abc?(j===6?'p·b f·v':ABC.w[ABC_GROUPS[j][0]].e+'–'+ABC.w[ABC_GROUPS[j][1]-1].e):j===3?(t.id==='hello'?tx('محادثة','Talk'):tx('جمل','Sentences')):tx('درس','Lesson')+' '+(j+1);
@@ -2144,24 +2151,25 @@ function gDay(){const d=today();if(!S.gd||S.gd.d!==d)S.gd={d,n:0};return S.gd}
 function gReward(n){const G=gDay();dqInc('games');if(G.n>=3)return 0;G.n++;save();return n}
 function gShell(title,inner){window.scrollTo(0,0);$('#app').innerHTML=`<div class="pad"><div class="tb"><button class="x" id="back">✖</button><div style="flex:1;text-align:center;color:#fff;font-weight:700;font-size:20px">${title}</div><div class="chip" id="gS">⭐ 0</div></div>${inner}</div>`;$('#back').onclick=games}
 function games(){window.scrollTo(0,0);const G=gDay(),left=Math.max(0,3-G.n),B=S.gbest||{};
- $('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="h2">🎮 ${tx('ألعاب','Games')}</div><button class="say" id="gRel" role="switch" aria-checked="${!!S.gRelax}" style="margin:4px 0 8px">${S.gRelax?'🐢 '+tx('سهل وبالهداوة: بدون وقت ولا قلوب ✅','Easy & relaxed: no timer, no hearts ✅'):'🐢 '+tx('نبي نلعب سهل وبالهداوة','Play easy & relaxed')}</button><div class="sub">${left?tx(`العب واجمع نجوم — باقي ${left} ألعاب بنجوم اليوم`,`Play and earn stars — ${left} star games left today`):tx('خلصت نجوم الألعاب اليوم، تقدر تلعب للمتعة 😄','No more game stars today, play just for fun 😄')}</div>
+ $('#app').innerHTML=`<div class="pad">${topbar(1)}<div class="h2">🎮 ${tx('ألعاب','Games')}</div><div class="row2" style="margin:4px 0 8px"><button class="say" id="gRel" role="switch" aria-checked="${!!S.gRelax}">🐢 ${S.gRelax?tx('بالهداوة: بدون وقت ولا قلوب ✅','Relaxed: no timer, no hearts ✅'):tx('العب بالهداوة (بدون وقت)','Play relaxed (no timer)')}</button>
+ <button class="say" id="gEz" role="switch" aria-checked="${!!S.gEasy}">🎯 ${S.gEasy?tx('أسئلة سهلة ✅','Easy questions ✅'):tx('الأسئلة تكبر معاك','Questions grow with you')}</button></div><div class="sub">${left?tx(`العب واجمع نجوم — باقي ${left} ألعاب بنجوم اليوم`,`Play and earn stars — ${left} star games left today`):tx('خلصت نجوم الألعاب اليوم، تقدر تلعب للمتعة 😄','No more game stars today, play just for fun 😄')}</div>
  ${[['mem','🃏',tx('لعبة الذاكرة','Memory cards'),tx('قلّب الكروت ولقى الأزواج: صورة، صوت أو كلمة','Flip cards and find the pairs: picture, sound or word'),B['mem'+gLevel('mem')]?tx(`أحسن: ${B['mem'+gLevel('mem')]} حركة`,`Best: ${B['mem'+gLevel('mem')]} moves`):''],
    ['pop','🫧',tx('فقّع الفقاعة','Bubble pop'),tx('اسمع الكلمة وفقّع الفقاعة الصح','Listen and pop the right bubble'),B.pop?tx(`أحسن: ${B.pop}/10`,`Best: ${B.pop}/10`):''],
    ['spd','⚡',tx('تحدّي السرعة','Speed challenge'),tx('اقرا الكلمة واختار الصورة بسرعة!','Read the word and tap the picture fast!'),B.spd?tx(`أحسن: ${B.spd}`,`Best: ${B.spd}`):''],
    ['snd','🔤',tx('فقّع الصوت 🧪','Sound pop 🧪'),tx('اسمع الصوت وفقّع الصورة اللي تبدا بيه','Hear a sound, pop the picture that starts with it'),B.snd?tx(`أحسن: ${B.snd}/8`,`Best: ${B.snd}/8`):'']]
   .map(([id,ic,n,d,b])=>`<button class="gcard" data-g="${id}"><span class="gic">${ic}</span><span style="flex:1;text-align:start"><b style="font-size:20px">${n}</b><br><small>${d}</small>${b?`<br><small style="color:#ff8a3d">🏆 ${b}</small>`:''}</span><span style="font-size:26px">${AR()?'◀':'▶'}</span></button>`).join('')}</div>`;
- $('#back').onclick=home;$$('.gcard').forEach(b=>b.onclick=()=>{sTap();({mem:gMem,pop:gPop,spd:gSpd,snd:gSnd})[b.dataset.g]()});$('#gRel').onclick=()=>{sTap();S.gRelax=!S.gRelax;save();games()}}
+ $('#back').onclick=home;$$('.gcard').forEach(b=>b.onclick=()=>{sTap();({mem:gMem,pop:gPop,spd:gSpd,snd:gSnd})[b.dataset.g]()});$('#gRel').onclick=()=>{sTap();S.gRelax=!S.gRelax;save();games()};$('#gEz').onclick=()=>{sTap();S.gEasy=!S.gEasy;save();games()}}
 function gEnd(title,lines,stars,again){const got=gReward(stars);if(got)addPts(got);checkBadges();
  const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><div style="font-size:60px">🎉</div><h2 style="color:#5a2a82;margin:4px 0">${title}</h2><div style="font-size:18px;line-height:1.6">${lines}</div><div style="font-size:22px;margin:8px 0;color:#ff8a3d">${got?`+${got} ⭐`:tx('(للمتعة — بدون نجوم)','(just for fun — no stars)')}</div><div class="row2"><button class="btn" id="ga">🔄 ${tx('مرة ثانية','Again')}</button><button class="btn gy" id="gb">${tx('ألعاب','Games')}</button></div></div>`;
  document.body.append(d);sWin();confetti(30);d.querySelector('#ga').onclick=()=>{d.remove();again()};d.querySelector('#gb').onclick=()=>{d.remove();games()}}
 const gBest=(k,v,lower)=>{S.gbest=S.gbest||{};const o=S.gbest[k];if(o==null||(lower?v<o:v>o)){S.gbest[k]=v;save();return true}return false};
 /* the speed game without a clock, for younger children: 12 words, a 🔊 button, a wrong tap just says the word again */
-function gSpdRelax(){let sc=0,n=0,target;const N=12;
+function gSpdRelax(){let sc=0,n=0,target;const N=12,no=gLevel('spd')===1?3:4,seen=new Set(),res=[];
  gShell('🐢 '+tx('اقرا واختار','Read and choose'),`<div style="text-align:center;color:#fff;margin:8px 0" id="sn"></div><div class="qcard"><div class="sent" id="sw" dir="ltr" style="font-size:40px"></div><button class="say" id="sh" style="display:block;margin:0 auto 8px">🔊 ${tx('اسمع','Listen')}</button><div class="opts pics" id="so"></div></div>`);
  $('#sh').onclick=()=>target&&speak(target.en,.75);
- const next=()=>{if(n>=N){const nb=gBest('spdR',sc);return gEnd(tx('برافو!','Bravo!'),`${tx('صح من أول مرة','Right first time')}: <b>${sc}/${N}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}`,Math.round(sc*1.5),gSpd)}
-  n++;$('#sn').textContent=`${n}/${N}`;let first=true;const o=gWords(4);target=pick(o);$('#sw').textContent=target.en;$('#so').innerHTML=o.map(w=>`<button class="opt" data-a="${w.en}">${WP(w)}</button>`).join('');
-  $$('#so .opt').forEach(b=>b.onclick=()=>{if(b.dataset.a===target.en){if(first)sc++;sGood();$('#gS').textContent='⭐ '+sc;b.classList.add('ok');$$('#so .opt').forEach(x=>x.onclick=null);speak(target.en,.8);setTimeout(next,900)}else{first=false;sBad();b.classList.add('bad');speak(target.en,.75)}})};
+ const next=()=>{if(n>=N){const nb=gBest('spdR',sc);gLearn('spd',res);return gEnd(tx('برافو!','Bravo!'),`${tx('صح من أول مرة','Right first time')}: <b>${sc}/${N}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}`,Math.round(sc*1.5),gSpd)}
+  n++;$('#sn').textContent=`${n}/${N}`;let first=true;const o=gWords(no);target=pick(o);$('#sw').textContent=target.en;$('#so').innerHTML=o.map(w=>`<button class="opt" data-a="${w.en}">${WP(w)}</button>`).join('');
+  $$('#so .opt').forEach(b=>b.onclick=()=>{if(first){res.push(b.dataset.a===target.en);gCount(seen,target,b.dataset.a===target.en)}if(b.dataset.a===target.en){if(first)sc++;sGood();$('#gS').textContent='⭐ '+sc;b.classList.add('ok');$$('#so .opt').forEach(x=>x.onclick=null);speak(target.en,.8);setTimeout(next,900)}else{first=false;sBad();b.classList.add('bad');speak(target.en,.75)}})};
  next()}
 /* ===== GAME-1 (Phase 2.4, 7 Dec 2026) =====
    Levels: each game adapts to the last 8 first-try answers (85%+ right: one level up; 50% or less: one level down),
@@ -2169,13 +2177,17 @@ function gSpdRelax(){let sc=0,n=0,target;const N=12;
    Revision: in bubble pop and speed, only the FIRST tap on a word counts toward the word's progress, and each word counts
    at most once per game, so guessing or repeating cannot inflate it. Memory matching is not counted (it tests where a
    card was, not the word). Endings are gentle: a score, encouragement and one word to practise. */
-function gLevel(g){if(S.gRelax)return 1;S.gLv=S.gLv||{};return Math.min(3,Math.max(1,S.gLv[g]||1))}
-function gLearn(g,results){S.gHist=S.gHist||{};const h=(S.gHist[g]||[]).concat(results.map(x=>x?1:0)).slice(-8);S.gHist[g]=h;
- if(!S.gRelax&&h.length>=8){const a=h.reduce((x,y)=>x+y,0)/h.length;S.gLv=S.gLv||{};const lv=gLevel(g);if(a>=.85&&lv<3){S.gLv[g]=lv+1;S.gHist[g]=[]}else if(a<=.5&&lv>1){S.gLv[g]=lv-1;S.gHist[g]=[]}}save()}
+/* Relaxed (S.gRelax: no clock, no hearts) and question level are separate choices (review 7 Dec): a child can play
+   level-3 questions relaxed. Level: S.gEasy keeps level 1; otherwise it adapts. Adapting is deliberately slow: it looks
+   at the first-try answers since the last change, needs at least 12 of them, and changes at most one level per game. */
+const G_MIN=12;
+function gLevel(g){if(S.gEasy)return 1;S.gLv=S.gLv||{};return Math.min(3,Math.max(1,S.gLv[g]||1))}
+function gLearn(g,results){S.gHist=S.gHist||{};const h=(S.gHist[g]||[]).concat(results.map(x=>x?1:0)).slice(-G_MIN);S.gHist[g]=h;
+ if(!S.gEasy&&h.length>=G_MIN){const a=h.reduce((x,y)=>x+y,0)/h.length;S.gLv=S.gLv||{};const lv=gLevel(g);if(a>=.85&&lv<3){S.gLv[g]=lv+1;S.gHist[g]=[]}else if(a<=.5&&lv>1){S.gLv[g]=lv-1;S.gHist[g]=[]}}save()}
 function gCount(seen,w,ok){const k=w.en;if(seen.has(k))return;seen.add(k);mastUpd({k:'game',w},ok)}
 function gCombo(st,ok){st.c=ok?st.c+1:0;if(ok&&st.c>=3&&st.c%3===0){popText('🔥 x'+st.c);sWin()}}
 const gPractise=w=>w?`<div style="margin-top:8px">🔁 ${tx('كلمة نتدرّبو عليها:','A word to practise:')} <button class="say" onclick="speak('${w.en.replace(/'/g,"\\'")}',.75)" dir="ltr">🔊 ${w.en}</button></div>`:'';
-const gLvTag=g=>`<small style="opacity:.9">${S.gRelax?'🐢':'⭐'.repeat(gLevel(g))}</small>`;
+const gLvTag=g=>`<small style="opacity:.9">${'⭐'.repeat(gLevel(g))}${S.gRelax?' 🐢':''}</small>`;
 // 1) memory: level 1 picture↔picture (3 pairs), level 2 picture↔sound (4 pairs), level 3 picture↔word (6 pairs)
 function gMem(){const lv=gLevel('mem'),np=[3,4,6][lv-1],mode=['pp','ps','pw'][lv-1],ws=gWords(np);
  const cards=shuffle([].concat(...ws.map(w=>[{w,t:'p'},{w,t:mode==='pp'?'p':mode==='ps'?'s':'w'}])));let open=[],moves=0,found=0,lock=false;
@@ -2184,8 +2196,8 @@ function gMem(){const lv=gLevel('mem'),np=[3,4,6][lv-1],mode=['pp','ps','pw'][lv
  instrThen('g_mem');
  $$('.mc').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('on'))return;const c=cards[+b.dataset.i];b.classList.add('on');sTap();speak(c.w.en,.8);open.push([b,c]);
   if(open.length===2){moves++;$('#mv').textContent=tx('حركات','Moves')+': '+moves;const[[b1,c1],[b2,c2]]=open;open=[];
-   if(c1.w===c2.w){b1.classList.add('ok');b2.classList.add('ok');sGood();found++;$('#gS').textContent='⭐ '+found;
-    if(found===ws.length)setTimeout(()=>{const nb=gBest('mem'+lv,moves,true);const par=np*2;gLearn('mem',[moves<=par+1,moves<=par+3,moves<=par*2].concat(Array(5).fill(moves<=Math.round(par*1.6))));
+   if(c1.w===c2.w){b1.classList.add('ok');b2.classList.add('ok');sGood();found++;setTimeout(()=>speak(c1.w.en,.8),350);$('#gS').textContent='⭐ '+found;
+    if(found===ws.length)setTimeout(()=>{const nb=gBest('mem'+lv,moves,true);const par=np*2;gLearn('mem',Array(np).fill(moves<=Math.round(par*1.5)));
      gEnd(tx('لقيتهم كلهم!','All found!'),`${tx('الحركات','Moves')}: <b>${moves}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}`,6+np+(moves<=par?4:0),gMem)},700)}
    else{lock=true;setTimeout(()=>{b1.classList.remove('on');b2.classList.remove('on');lock=false},900)}}})}
 // 2) bubble pop: level 1 three bubbles, level 2 four, level 3 five; hearts only above Easy; running out ends gently

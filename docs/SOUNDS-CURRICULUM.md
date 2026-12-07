@@ -51,7 +51,8 @@ Most common words are mostly regular. The game will sound out the regular letter
 | Blend (sound buttons) | yes | Tap each letter to hear its sound, then "Together"; choose the picture |
 | Build (segment) | yes | Hear the word, see its picture, tap letter tiles in order; "Undo" removes the last one |
 | Read and choose | yes | Read the word (no sound), tap its picture; the word is said after the answer |
-| **Decode a new word** | yes | Hear a word the lessons never taught (sat, pat, tip, pit, at, in, it, an) and choose its spelling from words made of the same sounds (tip / pit / tap). Checks real decoding, not remembered examples. Every later group must include such unfamiliar decodable words, built only from sounds already taught |
+| **New word: hear → spelling** | yes | Hear a word the lessons never taught (sat, pat, tip, pit, at, in, it, an) and choose its spelling from words made of the same sounds (tip / pit / tap). This checks sound-to-spelling recognition, not independent reading. |
+| **New word: read → sound** | yes | Read a new written word with no sound, then listen to three spoken words and choose the one it is. Reading without pronunciation help; together with the line above, a better (not conclusive) sign of decoding. Every later group must include such unfamiliar decodable words, built only from sounds already taught |
 | Odd one out | later | Three pictures: tap the one that starts with a different sound |
 | Change one sound | later (older children) | cat → hat → hot: tap one tile to swap a sound |
 | Tricky-part word | later | Sound the regular part; the tricky part is highlighted and explained in Arabic |

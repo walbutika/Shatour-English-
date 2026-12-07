@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 05:33",
+ "when": "2026-12-07 05:35",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -18,7 +18,7 @@
    "package": "Games",
    "test": "Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no \"recognised\"), and the word counts once",
    "status": "PASS",
-   "detail": "{\"target\": \"no\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
+   "detail": "{\"target\": \"camel\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
   },
   {
    "package": "Games",
@@ -331,6 +331,24 @@
    "test": "Moves (phone set to reduce motion): browse them in the shop, open one, buy it, choose it in the closet with a tap, it visibly plays (animation longer than 0.2 s, also with less movement) and is still chosen after closing the game",
    "status": "FAIL",
    "detail": "moves in shop 15; bought move:jump: True; chosen: True; plays: False; after restart: jump; errors []"
+  },
+  {
+   "package": "Sounds 1",
+   "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose, hear a new word and choose its spelling, and read a new written word with no sound and choose which spoken word it is",
+   "status": "PASS",
+   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\", \"phU\", \"phV\"], \"stars\": 3, \"earned\": 65, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
+  },
+  {
+   "package": "Games",
+   "test": "Adaptive level is stable: no change before 12 first-try answers; one mistake in 12 still moves up; the history restarts after a change; one long game moves at most one level; 4 right of 12 moves down; relaxed play keeps the level, \"Easy questions\" keeps level 1",
+   "status": "PASS",
+   "detail": "{\"after11\": 1, \"after12oneMistake\": 2, \"rightAfterChange\": 2, \"oneLongGame\": 2, \"down\": 2, \"relaxedKeepsLevel\": 3, \"easy\": 1}"
+  },
+  {
+   "package": "Games",
+   "test": "Easiest memory (picture + same picture): the English word is said again when a pair is matched",
+   "status": "PASS",
+   "detail": "{\"said\": [\"fish\", \"fish\", \"fish\"], \"matched\": true}"
   }
  ]
 }
