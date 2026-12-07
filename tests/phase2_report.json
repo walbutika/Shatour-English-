@@ -1,7 +1,43 @@
 {
- "when": "2026-12-07 03:40",
+ "when": "2026-12-07 03:51",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
+  {
+   "package": "Games",
+   "test": "Adaptive level uses the last 8 first-try answers: no change before 8 answers; one mistake in 8 still moves up; 3 right of 8 moves down; Easy always uses level 1",
+   "status": "PASS",
+   "detail": "{\"after7\": 1, \"oneMistake\": 2, \"up\": 2, \"down\": 1, \"easy\": 1}"
+  },
+  {
+   "package": "Games",
+   "test": "Memory has three kinds: level 1 picture + picture (3 pairs), level 2 picture + sound (4 pairs), level 3 picture + word (6 pairs)",
+   "status": "PASS",
+   "detail": "{\"1\": {\"cards\": 6, \"sound\": 0, \"words\": 0}, \"2\": {\"cards\": 8, \"sound\": 4, \"words\": 0}, \"3\": {\"cards\": 12, \"sound\": 0, \"words\": 6}}"
+  },
+  {
+   "package": "Games",
+   "test": "Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no \"recognised\"), and the word counts once",
+   "status": "PASS",
+   "detail": "{\"target\": \"no\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
+  },
+  {
+   "package": "Games",
+   "test": "Gentler endings: running out of hearts ends with \"Good try!\" and a word to practise, not \"Out of hearts\"",
+   "status": "PASS",
+   "detail": "{\"title\": \"\\u062d\\u0627\\u0648\\u0644\\u062a \\u0645\\u0632\\u064a\\u0627\\u0646! \\ud83d\\udcaa\", \"practise\": true}"
+  },
+  {
+   "package": "Games",
+   "test": "Sound pop (Sounds 1 prototype, marked trial): plays a sound and shows 3 pictures that start with different sounds",
+   "status": "PASS",
+   "detail": "{\"listed\": true, \"bubbles\": 3, \"distinctFirstSounds\": 3, \"soundPlayed\": true, \"trial\": true} errors []"
+  },
+  {
+   "package": "UI-1",
+   "test": "S25 maths-keypad check without changing the PIN: \"Forgot PIN\" -> \"I need a new PIN\" -> after 30 min \"Choose a new PIN\" shows the maths keypad (no flashing while typing or after a wrong answer) -> Back -> the old PIN still works and cancels the request",
+   "status": "PASS",
+   "detail": "same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 3->3; after: {'pin': '2580', 'inside': True, 'request': 0}"
+  },
   {
    "package": "Games",
    "test": "Words due for revision come first in mini-games (at least 2 of 4 in most rounds)",
@@ -34,9 +70,9 @@
   },
   {
    "package": "Sounds 1",
-   "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose",
+   "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose, and decode new words never taught (hear one, choose its spelling)",
    "status": "PASS",
-   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\"], \"stars\": 3, \"earned\": 59, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
+   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\", \"phU\"], \"stars\": 3, \"earned\": 63, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
   },
   {
    "package": "Sounds 1",
@@ -66,7 +102,7 @@
    "package": "UI-1",
    "test": "Wrong maths answer: a new question and the message appear in the same window; no flash",
    "status": "PASS",
-   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '15 × 4 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '13 × 3 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
@@ -198,7 +234,7 @@
    "package": "N4",
    "test": "Normal phone: full movement by default; the parents page \"Less movement\" choice stops moving decorations and confetti and is saved",
    "status": "PASS",
-   "detail": "default {'rm': False, 'looping': 4, 'confetti': 20}; after choosing less {'button': True, 'rm': True, 'looping': 0, 'confetti': 0, 'saved': 'less'}"
+   "detail": "default {'rm': False, 'looping': 3, 'confetti': 20}; after choosing less {'button': True, 'rm': True, 'looping': 0, 'confetti': 0, 'saved': 'less'}"
   },
   {
    "package": "N4",
@@ -216,7 +252,7 @@
    "package": "N4",
    "test": "A parent can still choose full movement on a phone that reduces motion",
    "status": "PASS",
-   "detail": "{\"rm\": false, \"looping\": 4}"
+   "detail": "{\"rm\": false, \"looping\": 3}"
   },
   {
    "package": "Spoken help",
@@ -271,54 +307,6 @@
    "test": "The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says \"mastered\" or \"remembered\"",
    "status": "PASS",
    "detail": "checked the parents page text (old save shown: earlier practice line present: True)"
-  },
-  {
-   "package": "UI-1",
-   "test": "S25 maths-keypad check without changing the PIN: \"Forgot PIN\" -> \"I need a new PIN\" -> after 30 min \"Choose a new PIN\" shows the maths keypad (no flashing while typing or after a wrong answer) -> Back -> the old PIN still works and cancels the request",
-   "status": "PASS",
-   "detail": "same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 3->3; after: {'pin': '2580', 'inside': True, 'request': 0}"
-  },
-  {
-   "package": "Sounds 1",
-   "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose, and decode new words never taught (hear one, choose its spelling)",
-   "status": "PASS",
-   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\", \"phU\"], \"stars\": 3, \"earned\": 63, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
-  },
-  {
-   "package": "Games",
-   "test": "Adaptive level uses the last 8 first-try answers: no change before 8 answers; one mistake in 8 still moves up; 3 right of 8 moves down; Easy always uses level 1",
-   "status": "PASS",
-   "detail": "{\"after7\": 1, \"oneMistake\": 2, \"up\": 2, \"down\": 1, \"easy\": 1}"
-  },
-  {
-   "package": "Games",
-   "test": "Memory has three kinds: level 1 picture + picture (3 pairs), level 2 picture + sound (4 pairs), level 3 picture + word (6 pairs)",
-   "status": "PASS",
-   "detail": "{\"1\": {\"cards\": 6, \"sound\": 0, \"words\": 0}, \"2\": {\"cards\": 8, \"sound\": 4, \"words\": 0}, \"3\": {\"cards\": 12, \"sound\": 0, \"words\": 6}}"
-  },
-  {
-   "package": "game1",
-   "test": "harness error",
-   "status": "ERROR",
-   "detail": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'click')\n    at eval (eval at evaluate (:311:30), <anonymous>:6:28)\n    at async <anonymous>:337:30"
-  },
-  {
-   "package": "Games",
-   "test": "Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no \"recognised\"), and the word counts once",
-   "status": "PASS",
-   "detail": "{\"target\": \"good night\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
-  },
-  {
-   "package": "Games",
-   "test": "Gentler endings: running out of hearts ends with \"Good try!\" and a word to practise, not \"Out of hearts\"",
-   "status": "PASS",
-   "detail": "{\"title\": \"\\u062d\\u0627\\u0648\\u0644\\u062a \\u0645\\u0632\\u064a\\u0627\\u0646! \\ud83d\\udcaa\", \"practise\": true}"
-  },
-  {
-   "package": "Games",
-   "test": "Sound pop (Sounds 1 prototype, marked trial): plays a sound and shows 3 pictures that start with different sounds",
-   "status": "PASS",
-   "detail": "{\"listed\": true, \"bubbles\": 3, \"distinctFirstSounds\": 3, \"soundPlayed\": true, \"trial\": true} errors []"
   }
  ]
 }

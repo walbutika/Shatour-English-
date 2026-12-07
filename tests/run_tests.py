@@ -267,11 +267,12 @@ async def t_offline(b):
     # the game only registers on https; register manually to test the worker itself
     await pg.evaluate("()=>navigator.serviceWorker.register('sw.js')")
     ok = False
-    for _ in range(80):
+    for _ in range(240):
         await pg.wait_for_timeout(500)
         if await pg.evaluate("()=>caches.keys().then(k=>k.length>0)") and await pg.evaluate("()=>navigator.serviceWorker.controller!==null||true"):
-            n = await pg.evaluate("()=>caches.keys().then(k=>caches.open(k[0])).then(c=>c.keys()).then(r=>r.length)")
-            if n >= 10: ok = True; break
+            # ready offline = the worker's "download complete" marker (since Phase 1B the game never uses a half-saved copy)
+            n = await pg.evaluate("()=>caches.keys().then(k=>caches.open(k[0])).then(c=>c.match('__complete__')).then(m=>!!m)")
+            if n: ok = True; break
     await ctx.set_offline(True)
     try:
         await pg.reload(); await pg.wait_for_timeout(3000)
@@ -300,5 +301,6 @@ async def main():
     c = {}
     for r in RESULTS: c[r['status']] = c.get(r['status'], 0) + 1
     print('\nSUMMARY', c)
+    if c.get('FAIL') or c.get('ERROR'): sys.exit(1)   # a failure must fail the run (CI and local scripts)
 
 asyncio.run(main())
