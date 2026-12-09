@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>تسجيل صوت __NAME__ — شطور إنجليزي</title>
+<style>
+/* Shatour voice recorder. Everything stays on this phone until the person presses Export. No network at all (see the
+   Content-Security-Policy above: the page cannot send or load anything). */
+:root{--ink:#2A1E4A;--ink2:#5F4F73;--cream:#FFF8EC;--sand:#FFF1D6;--sandd:#EAD9B8;--coral:#FF7A59;--corald:#C2541E;--palm:#1F7550;--sea:#15508A;--red:#B4235A;--gold:#FFC233}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Segoe UI",sans-serif}
+button,textarea,input{font:inherit;color:inherit}
+button{border:0;border-radius:16px;min-height:52px;padding:6px 14px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--sandd);background:#fff}
+button:disabled{opacity:.38;cursor:default;box-shadow:none}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 140px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 10px}
+.av{width:58px;height:58px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:32px;flex:none;box-shadow:0 3px 0 var(--sandd)}
+h1{font-size:22px;margin:0;line-height:1.25}.sub{color:var(--ink2);font-size:15px}
+.card{background:#fff;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 4px 0 var(--sandd)}
+details.card>summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.howto li{margin:4px 0}
+.gate{border:3px solid var(--red)}.gate label{display:flex;gap:10px;align-items:flex-start;font-weight:700;min-height:48px}
+.gate input{width:28px;height:28px;flex:none;margin-top:2px}
+.prog{position:sticky;top:0;z-index:5;background:var(--cream);padding:8px 0}
+.bar{height:16px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 2px var(--sandd);overflow:hidden}.bar i{display:block;height:100%;background:var(--palm);border-radius:9px;transition:width .3s}
+.ptxt{display:flex;justify-content:space-between;font-weight:800;margin-top:4px;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chips button{min-height:44px;font-size:15px}.chips button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 3px 0 #120b24}
+h2{font-size:19px;margin:22px 4px 4px}
+.it{background:#fff;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 4px 0 var(--sandd);border-inline-start:8px solid var(--sandd)}
+.it.done{border-inline-start-color:var(--palm)}.it.rec{border-inline-start-color:var(--red)}.it.cut{border-inline-start-color:var(--gold)}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.num{font-weight:800;background:var(--sand);border-radius:10px;padding:0 8px}
+.aid{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink2);overflow-wrap:anywhere}
+.pr{border-radius:10px;padding:0 8px;font-weight:700}.pr-v1{background:#E3F5EA;color:#14533A}.pr-v1s{background:#EFE7FF;color:#4B2A9A}.pr-later{background:#F2EEE6;color:var(--ink2)}.form{background:#E6EEFF;color:#15508A}
+.txt{font-size:28px;font-weight:800;line-height:1.5;margin:8px 0 4px}
+.tip{color:var(--ink2);font-size:16px}
+.st{display:inline-block;margin:8px 0;font-weight:800;font-size:15px;border-radius:12px;padding:3px 10px;background:#F2EEE6}
+.st.ok{background:#E3F5EA;color:#14533A}.st.on{background:#FFE0E6;color:var(--red)}.st.cut{background:#FFF0C2;color:#6b4500}
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.btns button{font-size:15px;padding:6px 4px;line-height:1.2}
+.b-rec{background:var(--red)!important;color:#fff;box-shadow:0 4px 0 #6f1537!important}
+.b-stop{background:var(--ink)!important;color:#fff;box-shadow:0 4px 0 #120b24!important}
+.meter{height:10px;border-radius:5px;background:var(--sand);overflow:hidden;margin-top:8px;display:none}.meter i{display:block;height:100%;width:0;background:var(--red)}
+.rec .meter{display:block}
+.tm{direction:ltr;display:inline-block;font-variant-numeric:tabular-nums;margin-inline-start:6px}
+.more{margin-top:10px}.more>summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--sea)}
+label.lb{display:block;font-weight:800;margin:10px 0 4px}
+textarea{width:100%;min-height:72px;border-radius:14px;border:2px solid var(--sandd);padding:10px;font-size:17px;background:var(--cream)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row button{font-size:15px}
+.saved{color:var(--palm);font-weight:800;font-size:15px}
+.del{background:#fff;color:var(--red);box-shadow:0 3px 0 var(--sandd);font-size:14px;min-height:44px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 0 var(--sandd);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:9}
+.foot .in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.foot .in>div{flex:1;font-weight:800;font-size:15px}
+.exp{background:var(--coral);box-shadow:0 4px 0 var(--corald);font-size:17px}
+.dlg{position:fixed;inset:0;background:rgba(42,30,74,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.dlg.on{display:flex}.dlg .card{max-width:460px;width:100%}
+.warn{background:#FFF0C2;border-radius:14px;padding:10px;font-weight:700}
+.hide{display:none!important}
+@media (max-width:380px){.btns{grid-template-columns:repeat(2,minmax(0,1fr))}.txt{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="av" aria-hidden="true">__ICON__</div><div><h1>تسجيل صوت «__NAME__»</h1><div class="sub">شطور إنجليزي · __WHO__</div></div></header>
+
+<div class="card warn" id="noMic" hidden></div>
+
+<details class="card howto" id="howto">
+<summary>📖 قبل ما تبدا (اقرا مرة وحدة)</summary>
+<ol>
+<li>اقعد في مكان هادي: بعيد عن المكيّف، التلفزيون، والشارع.</li>
+<li>خلّي التلفون قدام فمك بمسافة شبر، وما تحركهوش وانت تتكلم.</li>
+<li>دوس <b>تسجيل</b>، استنى ثانية، قول الجملة بشكل طبيعي، وبعدين دوس <b>إيقاف</b>.</li>
+<li>دوس <b>استماع</b>. إذا ما عجبتكش، دوس <b>إعادة التسجيل</b>.</li>
+<li>إذا عندك كلمة أحسن أو نطق أصح، اكتبها في <b>اقتراح لتغيير الجملة</b>، وتقدر تسجّلها كمان. الجملة الأصلية ما تتبدلش في اللعبة إلا بعد موافقة صاحب اللعبة.</li>
+<li>تقدر توقف وتكمّل بعدين: كل شي يتحفظ في التلفون هذا.</li>
+<li>لما تكمّل (أو آخر كل جلسة) دوس <b>تصدير الملف</b> وابعث الملف لصاحب اللعبة.</li>
+</ol>
+<p class="warn">🔒 التسجيلات تقعد في التلفون هذا بس. الصفحة ما تبعث أي حاجة لأي مكان، ولا فيها حساب ولا إعلانات. الملف يطلع بس لما تدوس «تصدير الملف».</p>
+<p>📱 في الآيفون: صدّر الملف آخر كل جلسة، لأن سفاري ممكن يمسح بيانات المواقع اللي ما تفتحش أسبوع.</p>
+</details>
+
+<div class="card gate __GATECLASS__" id="gate">
+<b>👨‍👩‍👦 التسجيل للأطفال لازم يكون مع ولي الأمر.</b>
+<p>ما تكتبش اسم الطفل ولا عمره ولا أي معلومات عليه في الملاحظات.</p>
+<label><input type="checkbox" id="gateOk"> أنا ولي الأمر، وحاضر مع الطفل طول التسجيل، وموافق على التسجيل.</label>
+</div>
+
+<div class="prog" id="prog">
+<div class="bar"><i id="barI"></i></div>
+<div class="ptxt"><span id="pMain" aria-live="polite"></span><span id="pOpt"></span></div>
+<div class="chips" role="group" aria-label="عرض"><button data-f="all" aria-pressed="true">الكل</button><button data-f="left" aria-pressed="false">الباقي</button><button data-f="done" aria-pressed="false">المسجّل</button></div>
+</div>
+
+<div id="list"></div>
+
+<div class="card">
+<b>🗑️ مسح من الجهاز</b>
+<p class="sub">يمسح كل التسجيلات والملاحظات من التلفون هذا. صدّر الملف قبل، إذا تبيه.</p>
+<button class="del" id="wipe">امسح كل شي من الجهاز</button>
+</div>
+<p class="sub">نسخة الأداة __TOOLV__ · النص __SCRIPTV__ · __COUNT__ تسجيل</p>
+</div>
+
+<div class="foot"><div class="in"><div id="fTxt"></div><button class="exp" id="export">📦 تصدير الملف</button></div></div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card"><b id="dlgT"></b><p id="dlgP"></p><div class="row"><button id="dlgYes" class="b-rec"></button><button id="dlgNo">لا، رجّع</button></div></div></div>
+
+<script>
+{
+const DATA=__DATA__;
+const VOICE=DATA.voice,ITEMS=DATA.items,TOOLV='__TOOLV__';
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const PRN={v1:'أساسي',v1s:'أساسي إذا نزلت «أصوات ١»',later:'اختياري (بعدين)'};
+/* ---------- storage (IndexedDB, this phone only) ---------- */
+let DB=null;const DBN='shatour-voice-'+VOICE.key;
+function idb(){return new Promise((ok,no)=>{let r;try{r=indexedDB.open(DBN,1)}catch(e){return no(e)}
+ r.onupgradeneeded=()=>{const d=r.result;['rec','meta','partial','kv'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s)})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+const tx=(s,m,f)=>new Promise((ok,no)=>{const t=DB.transaction(s,m);const st=t.objectStore(s);let out;Promise.resolve(f(st)).then(v=>out=v);t.oncomplete=()=>ok(out);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)});
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const put=(s,k,v)=>tx(s,'readwrite',st=>{st.put(v,k)});
+const get=(s,k)=>tx(s,'readonly',st=>req(st.get(k)));
+const del=(s,k)=>tx(s,'readwrite',st=>{st.delete(k)});
+const all=s=>tx(s,'readonly',st=>Promise.all([req(st.getAllKeys()),req(st.getAll())]).then(([k,v])=>k.map((x,i)=>[x,v[i]])));
+const clr=s=>tx(s,'readwrite',st=>{st.clear()});
+const REC={},META={};let GATE=!VOICE.child;
+/* ---------- microphone ---------- */
+const MIME=(()=>{if(!window.MediaRecorder)return'';for(const m of['audio/webm;codecs=opus','audio/webm','audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/aac','audio/ogg;codecs=opus'])try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}return''})();
+const EXT=m=>/mp4|aac/.test(m)?'m4a':/ogg/.test(m)?'ogg':'webm';
+let STREAM=null,CUR=null;const MAXS=25;
+function micProblem(){if(!window.isSecureContext)return'المايك ما يخدمش إلا لو الصفحة مفتوحة من رابط آمن يبدا بـ https. افتح الرابط اللي بعتهولك صاحب اللعبة في كروم (أندرويد) أو سفاري (آيفون).';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return'المتصفح هذا ما يقدرش يسجّل. استعمل كروم في أندرويد أو سفاري في الآيفون (نسخة جديدة).';return''}
+async function mic(){if(STREAM&&STREAM.getTracks().some(t=>t.readyState==='live'))return STREAM;
+ STREAM=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});return STREAM}
+function releaseMic(){if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null}}
+async function startRec(id,kind){if(CUR)return;if(VOICE.child&&!GATE){say('لازم ولي الأمر يأكّد فوق قبل التسجيل.');$('#gate').scrollIntoView({block:'center'});return}
+ let s;try{s=await mic()}catch(e){say(e&&e.name==='NotAllowedError'?'ما سمحتش للمايك. من إعدادات المتصفح، اسمح للموقع هذا يستعمل المايك، وعاود.':'المايك ما خدمش: '+(e&&e.name||e));return}
+ const chunks=[];let mr;try{mr=MIME?new MediaRecorder(s,{mimeType:MIME,audioBitsPerSecond:128000}):new MediaRecorder(s)}catch(e){mr=new MediaRecorder(s)}
+ const key=kind==='alt'?id+'#alt':id;const t0=Date.now();
+ CUR={id,kind,key,mr,chunks,t0,mime:mr.mimeType||MIME||'audio/webm'};
+ await put('partial',key,{mime:CUR.mime,t0,chunks:[]}).catch(()=>{});
+ mr.ondataavailable=e=>{if(e.data&&e.data.size){chunks.push(e.data);/* keep what is recorded so far, in case the page closes */get('partial',key).then(p=>{if(p){p.chunks.push(e.data);return put('partial',key,p)}}).catch(()=>{})}};
+ mr.onstop=()=>finish(CUR&&CUR.key===key?CUR:null);
+ meter(s);mr.start(500);CUR.timer=setInterval(()=>{const t=(Date.now()-t0)/1000;const el=document.querySelector(`[data-tm="${key}"]`);if(el)el.textContent=AR(t.toFixed(1))+' ث';if(t>=MAXS)stopRec()},200);
+ render(id)}
+function stopRec(){if(CUR&&CUR.mr.state!=='inactive'){try{CUR.mr.requestData()}catch(e){}CUR.mr.stop()}}
+async function finish(c){if(!c)return;clearInterval(c.timer);stopMeter();const dur=(Date.now()-c.t0)/1000;
+ const blob=new Blob(c.chunks,{type:c.mime});CUR=null;
+ if(blob.size<200||dur<0.4){await del('partial',c.key).catch(()=>{});say('التسجيل قصير بزاف، عاود.');render(c.id);return}
+ const r={blob,mime:c.mime,dur:+dur.toFixed(2),at:new Date().toISOString(),interrupted:false};REC[c.key]=r;
+ await put('rec',c.key,r);await del('partial',c.key).catch(()=>{});render(c.id);progress()}
+/* level meter */
+let AC=null,AN=null,RAF=0;function meter(s){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const src=AC.createMediaStreamSource(s);AN=AC.createAnalyser();AN.fftSize=512;src.connect(AN);const d=new Uint8Array(AN.fftSize);
+ const loop=()=>{AN.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));const el=CUR&&document.querySelector(`[data-mt="${CUR.key}"]`);if(el)el.style.width=Math.min(100,m/1.1)+'%';RAF=requestAnimationFrame(loop)};loop()}catch(e){}}
+function stopMeter(){cancelAnimationFrame(RAF)}
+/* playback */
+let PL=null;function play(key){const r=REC[key];if(!r)return;if(PL){PL.pause();URL.revokeObjectURL(PL.src)}PL=new Audio(URL.createObjectURL(r.blob));PL.play().catch(()=>say('ما قدرتش نشغّل الصوت. جرّب مرة ثانية.'))}
+/* ---------- page ---------- */
+let FILTER='all';
+function itemHTML(it,i){const r=REC[it.id],ra=REC[it.id+'#alt'],m=META[it.id]||{},on=CUR&&CUR.id===it.id;const onMain=on&&CUR.kind==='main',onAlt=on&&CUR.kind==='alt';
+ const st=onMain?'<span class="st on">🔴 قاعد يسجّل…</span>':r?(r.interrupted?'<span class="st cut">⚠️ التسجيل انقطع، اسمعه وعاوده إذا لازم</span>':`<span class="st ok">✅ تسجّل · ${AR(r.dur.toFixed(1))} ث</span>`):'<span class="st">⚪ ما تسجّلش</span>';
+ const lock=!!CUR&&!on;
+ return`<article class="it ${onMain||onAlt?'rec':r?(r.interrupted?'cut':'done'):''}" id="it-${esc(it.id)}" data-i="${i}">
+ <div class="top"><span class="num">${AR(i+1)}</span><span class="pr pr-${it.priority}">${PRN[it.priority]}</span>${it.form?`<span class="pr form">${it.form==='b'?'👦 الكلام لولد':it.form==='g'?'👧 الكلام لبنت':'👦👧 للولد والبنت'}</span>`:''}<span class="aid">${esc(it.id)}</span></div>
+ <div class="txt">${esc(it.text)}</div><div class="tip">💡 ${esc(it.tip)}</div>
+ <div aria-live="polite">${st}${onMain?`<span class="tm" data-tm="${esc(it.id)}">٠٫٠ ث</span>`:''}</div>
+ ${onMain?`<div class="meter" style="display:block"><i data-mt="${esc(it.id)}"></i></div>`:''}
+ <div class="btns">
+  <button class="b-rec" data-a="rec" data-id="${esc(it.id)}" ${r||on||lock?'disabled':''}>🔴 تسجيل</button>
+  <button class="b-stop" data-a="stop" data-id="${esc(it.id)}" ${onMain?'':'disabled'}>⏹ إيقاف</button>
+  <button data-a="play" data-id="${esc(it.id)}" ${r&&!on?'':'disabled'}>▶️ استماع</button>
+  <button data-a="redo" data-id="${esc(it.id)}" ${r&&!on&&!lock?'':'disabled'}>🔁 إعادة التسجيل</button>
+ </div>
+ <details class="more" ${m.notes||m.proposal||ra||onAlt?'open':''}><summary>📝 ملاحظات واقتراح لتغيير الجملة</summary>
+  <label class="lb" for="n-${esc(it.id)}">ملاحظات</label><textarea id="n-${esc(it.id)}" data-n="${esc(it.id)}" placeholder="مثلاً: الكلمة هذي نقولوها بطريقة ثانية في طرابلس">${esc(m.notes)}</textarea>
+  <label class="lb" for="p-${esc(it.id)}">اقتراح لتغيير الجملة</label><textarea id="p-${esc(it.id)}" data-p="${esc(it.id)}" placeholder="اكتب الجملة كيف تقولها انت، إذا عندك أحسن">${esc(m.proposal)}</textarea>
+  <div class="row"><button data-a="save" data-id="${esc(it.id)}">💾 حفظ</button><span class="saved" data-sv="${esc(it.id)}"></span></div>
+  <div class="row"><b>🎙️ تسجيل الاقتراح (اختياري):</b>${onAlt?'<span class="st on">🔴 قاعد يسجّل…</span>':ra?`<span class="st ok">✅ ${AR(ra.dur.toFixed(1))} ث</span>`:''}</div>
+  <div class="btns"><button class="b-rec" data-a="arec" data-id="${esc(it.id)}" ${ra||on||lock?'disabled':''}>🔴 تسجيل</button><button class="b-stop" data-a="astop" data-id="${esc(it.id)}" ${onAlt?'':'disabled'}>⏹ إيقاف</button><button data-a="aplay" data-id="${esc(it.id)}" ${ra&&!on?'':'disabled'}>▶️ استماع</button><button data-a="aredo" data-id="${esc(it.id)}" ${ra&&!on&&!lock?'':'disabled'}>🔁 إعادة التسجيل</button></div>
+  ${r||ra?`<div class="row">${r?`<button class="del" data-a="del" data-id="${esc(it.id)}">🗑️ امسح التسجيل</button>`:''}${ra?`<button class="del" data-a="adel" data-id="${esc(it.id)}">🗑️ امسح تسجيل الاقتراح</button>`:''}</div>`:''}
+ </details></article>`}
+function render(only){if(only){const i=ITEMS.findIndex(x=>x.id===only);const el=document.getElementById('it-'+only);if(el&&i>=0){const keep=saveDrafts(el);el.outerHTML=itemHTML(ITEMS[i],i);restoreDrafts(keep)}else renderAll();
+  /* other cards lock or unlock while one records */ document.querySelectorAll('.it').forEach(a=>{const it=ITEMS[+a.dataset.i];if(it.id!==only){a.querySelectorAll('[data-a=rec],[data-a=redo],[data-a=arec],[data-a=aredo]').forEach(b=>{const k=b.dataset.a;const has=k==='rec'?!REC[it.id]:k==='redo'?!!REC[it.id]:k==='arec'?!REC[it.id+'#alt']:!!REC[it.id+'#alt'];b.disabled=!!CUR||!has})}});return}
+ renderAll()}
+function saveDrafts(el){const o={};el.querySelectorAll('textarea').forEach(t=>o[t.id]=t.value);return o}
+function restoreDrafts(o){for(const k in o){const t=document.getElementById(k);if(t&&t.value!==o[k])t.value=o[k]}}
+function renderAll(){const groups=[];ITEMS.forEach((it,i)=>{const done=!!REC[it.id];if(FILTER==='left'&&done)return;if(FILTER==='done'&&!done)return;let g=groups.find(x=>x.n===it.group);if(!g)groups.push(g={n:it.group,h:[]});g.h.push(itemHTML(it,i))});
+ $('#list').innerHTML=groups.length?groups.map(g=>`<h2>${esc(g.n)}</h2>${g.h.join('')}`).join(''):`<div class="card">${FILTER==='left'?'🎉 كمّلت كل التسجيلات! دوس «تصدير الملف».':'ما فيش تسجيلات هنا للحين.'}</div>`;progress()}
+function progress(){const main=ITEMS.filter(x=>x.priority!=='later'),opt=ITEMS.filter(x=>x.priority==='later');const d=main.filter(x=>REC[x.id]).length,od=opt.filter(x=>REC[x.id]).length;
+ $('#barI').style.width=(main.length?d/main.length*100:0)+'%';$('#pMain').textContent=`سجّلت ${AR(d)} من ${AR(main.length)}`;$('#pOpt').textContent=opt.length?`اختياري: ${AR(od)} من ${AR(opt.length)}`:'';
+ $('#fTxt').textContent=`${AR(d)} من ${AR(main.length)} جاهزين`}
+let sayT;function say(t){const n=$('#noMic');n.hidden=false;n.textContent=t;n.scrollIntoView({block:'nearest'});clearTimeout(sayT);sayT=setTimeout(()=>{if(!micProblem())n.hidden=true},9000)}
+function ask(title,p,yes){return new Promise(ok=>{$('#dlgT').textContent=title;$('#dlgP').textContent=p;$('#dlgYes').textContent=yes;const d=$('#dlg');d.classList.add('on');
+ const done=v=>{d.classList.remove('on');$('#dlgYes').onclick=$('#dlgNo').onclick=null;ok(v)};$('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false);$('#dlgNo').focus()})}
+async function saveMeta(id){const n=document.querySelector(`[data-n="${id}"]`),p=document.querySelector(`[data-p="${id}"]`);const m={notes:n?n.value.trim():'',proposal:p?p.value.trim():'',savedAt:new Date().toISOString()};
+ META[id]=m;await put('meta',id,m);const s=document.querySelector(`[data-sv="${id}"]`);if(s){s.textContent='✓ تحفظ';setTimeout(()=>s.textContent='',2500)}}
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+ if(a==='rec')return startRec(id,'main');if(a==='stop'||a==='astop')return stopRec();if(a==='play')return play(id);if(a==='aplay')return play(id+'#alt');
+ if(a==='arec'){await saveMeta(id);return startRec(id,'alt')}
+ if(a==='redo'||a==='aredo'){const k=a==='redo'?id:id+'#alt';if(await ask('نعاودوا التسجيل؟','التسجيل القديم يتمسح ويتبدل بالجديد.','إيه، عاود')){delete REC[k];await del('rec',k);startRec(id,a==='redo'?'main':'alt')}return}
+ if(a==='del'||a==='adel'){const k=a==='del'?id:id+'#alt';if(await ask('نمسحوا التسجيل؟','يتمسح من التلفون هذا ومايرجعش.','إيه، امسح')){delete REC[k];await del('rec',k);render(id);progress()}return}
+ if(a==='save')return saveMeta(id)});
+$('#list').addEventListener('focusout',e=>{const t=e.target;if(t.matches('textarea')){const id=t.dataset.n||t.dataset.p;if(id)saveMeta(id)}});
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll()});
+$('#gateOk').onchange=async e=>{GATE=e.target.checked;await put('kv','gate',GATE)};
+/* stop safely if the phone locks, a call comes in, or the page is hidden */
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(CUR)stopRec();setTimeout(()=>{if(!CUR)releaseMic()},800)}});
+window.addEventListener('pagehide',()=>{if(CUR)stopRec()});
+$('#wipe').onclick=async()=>{if(CUR)return;if(!await ask('نمسحوا كل شي؟','كل التسجيلات والملاحظات تتمسح من التلفون هذا ومايرجعوش. صدّر الملف قبل، إذا تبيه.','إيه، امسح كل شي'))return;
+ for(const s of['rec','meta','partial'])await clr(s);for(const k in REC)delete REC[k];for(const k in META)delete META[k];renderAll();say('تمسح كل شي من الجهاز.')};
+/* ---------- export: one ZIP with audio named by audio ID, notes, proposals and a manifest ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+async function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+ for(const f of files){const name=enc.encode(f.name),data=f.data instanceof Blob?new Uint8Array(await f.data.arrayBuffer()):enc.encode(f.data),c=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,c,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+  parts.push(h.buffer,name,data);const C=new DataView(new ArrayBuffer(46));C.setUint32(0,0x02014b50,true);C.setUint16(4,20,true);C.setUint16(6,20,true);C.setUint16(8,0x0800,true);C.setUint16(10,0,true);C.setUint16(12,dt,true);C.setUint16(14,dd,true);C.setUint32(16,c,true);C.setUint32(20,data.length,true);C.setUint32(24,data.length,true);C.setUint16(28,name.length,true);C.setUint32(42,off,true);
+  cen.push(C.buffer,name);off+=30+name.length+data.length}
+ const cs=cen.reduce((a,b)=>a+(b.byteLength||b.length),0);const E=new DataView(new ArrayBuffer(22));E.setUint32(0,0x06054b50,true);E.setUint16(8,files.length,true);E.setUint16(10,files.length,true);E.setUint32(12,cs,true);E.setUint32(16,off,true);
+ return new Blob([...parts,...cen,E.buffer],{type:'application/zip'})}
+const csvq=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+async function exportZip(){if(CUR){say('وقّف التسجيل قبل التصدير.');return}
+ document.querySelectorAll('textarea').forEach(t=>{});for(const it of ITEMS){const n=document.querySelector(`[data-n="${it.id}"]`);if(n&&((META[it.id]||{}).notes||'')!==n.value.trim())await saveMeta(it.id);const p=document.querySelector(`[data-p="${it.id}"]`);if(p&&((META[it.id]||{}).proposal||'')!==p.value.trim())await saveMeta(it.id)}
+ const files=[],items=[];
+ for(const it of ITEMS){const r=REC[it.id],ra=REC[it.id+'#alt'],m=META[it.id]||{};
+  const f=r?`audio/${it.id}.${EXT(r.mime)}`:'',fa=ra?`audio-alt/${it.id}.alt.${EXT(ra.mime)}`:'';if(r)files.push({name:f,data:r.blob});if(ra)files.push({name:fa,data:ra.blob});
+  items.push({audio_id:it.id,line:it.line,form:it.form||'',group:it.group,priority:it.priority,original_text:it.text,proposed_text:m.proposal||'',notes:m.notes||'',tip:it.tip,game_use:it.use,expected_game_file:it.game_file,
+   recorded:!!r,file:f,mime:r?r.mime:'',duration_s:r?r.dur:null,recorded_at:r?r.at:null,interrupted:r?!!r.interrupted:false,alt_file:fa,alt_duration_s:ra?ra.dur:null})}
+ const now=new Date(),stamp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+'_'+String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0');
+ const main=ITEMS.filter(x=>x.priority!=='later');
+ const manifest={tool:'Shatour English voice recorder',tool_version:TOOLV,script_version:DATA.script_version,voice:{key:VOICE.key,pack:VOICE.pack,name:VOICE.name_ar},exported_local_time:stamp,
+  note:'original_text is the approved wording. proposed_text is only a suggestion; it is never applied to the game automatically.',
+  counts:{items:ITEMS.length,recorded:items.filter(x=>x.recorded).length,essential:main.length,essential_recorded:main.filter(x=>REC[x.id]).length,proposals:items.filter(x=>x.proposed_text).length,alt_recordings:items.filter(x=>x.alt_file).length},items};
+ files.push({name:'manifest.json',data:JSON.stringify(manifest,null,1)});
+ files.push({name:'notes.csv',data:'﻿'+['audio_id,priority,recorded,original_text,proposed_text,notes,file,alt_file',...items.map(x=>[x.audio_id,x.priority,x.recorded?'yes':'no',x.original_text,x.proposed_text,x.notes,x.file,x.alt_file].map(csvq).join(','))].join('\r\n')});
+ files.push({name:'README.txt',data:`شطور إنجليزي — تسجيلات صوت «${VOICE.name_ar}»\r\nكل ملف صوت اسمه هو رقم التسجيل (audio ID). manifest.json فيه الجملة الأصلية والاقتراح منفصلين.\r\n\r\nShatour English voice recordings for ${VOICE.name_en}. Each audio file is named by its audio ID. manifest.json lists original and proposed wording separately; proposals are never applied automatically.\r\n`});
+ const z=await zip(files);const name=`shatour-voice-${VOICE.key}-${stamp}.zip`;
+ if(navigator.canShare&&/iPhone|iPad|Android/.test(navigator.userAgent)){try{const fl=new File([z],name,{type:'application/zip'});if(navigator.canShare({files:[fl]})&&await ask('الملف جاهز','تبي تبعثه (واتساب أو إيميل) ولا تحفظه في التلفون؟','ابعثه')){await navigator.share({files:[fl],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);say(`✅ تصدّر الملف: ${name}`)}
+$('#export').onclick=exportZip;
+/* ---------- start: load what is saved, recover an interrupted recording ---------- */
+(async()=>{const p=micProblem();if(p){const n=$('#noMic');n.hidden=false;n.textContent='⚠️ '+p}
+ if(!VOICE.child)$('#gate').classList.add('hide');
+ try{DB=await idb();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  for(const[k,v]of await all('rec'))REC[k]=v;for(const[k,v]of await all('meta'))META[k]=v;GATE=!VOICE.child||!!(await get('kv','gate'));$('#gateOk').checked=GATE;
+  for(const[k,v]of await all('partial')){if(v&&v.chunks&&v.chunks.length){const b=new Blob(v.chunks,{type:v.mime});const r={blob:b,mime:v.mime,dur:+Math.max(0,(v.chunks.length*0.5)).toFixed(2),at:new Date(v.t0).toISOString(),interrupted:true};if(!REC[k]){REC[k]=r;await put('rec',k,r)}}await del('partial',k)}
+ }catch(e){say('التلفون ما سمحش نحفظ التسجيلات (ممكن الوضع الخاص/Incognito). افتح الصفحة عادي من غير الوضع الخاص.')}
+ renderAll()})();
+window.__VR={REC,META,ITEMS,exportZip,zip,get CUR(){return CUR}};
+}
+</script>
+</body>
+</html>

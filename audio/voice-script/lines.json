@@ -1,0 +1,533 @@
+{
+ "version": "1.0 — 9 Dec 2026 (V1.0 release inventory)",
+ "note": "Single source for every Libyan Arabic recording. The recording tool pages, the audio inventory and the game's expected file names are all generated from this file by tools/voice_build.py. English educational audio is separate (assets/audio/en). Wording changes proposed by voice actors are reviewed by the owner and then made HERE, never applied automatically.",
+ "voices": {
+  "shatour": {
+   "pack": "ar-shatour",
+   "name_ar": "شطور",
+   "name_en": "Shatour (boy's voice)",
+   "child": true,
+   "forms": false,
+   "who_hears": "boys who play the game"
+  },
+  "shatoura": {
+   "pack": "ar-shatoura",
+   "name_ar": "شطورة",
+   "name_en": "Shatoura (girl's voice)",
+   "child": true,
+   "forms": false,
+   "who_hears": "girls who play the game"
+  },
+  "salem": {
+   "pack": "ar-salem",
+   "name_ar": "عمّي سالم",
+   "name_en": "Uncle Salem (adult male)",
+   "child": false,
+   "forms": true,
+   "who_hears": "every child in the shop adventure (a boy and a girl version of each line)"
+  },
+  "mum": {
+   "pack": "ar-mum",
+   "name_ar": "الأم",
+   "name_en": "Mum (adult female)",
+   "child": false,
+   "forms": true,
+   "who_hears": "every child in the shop adventure (a boy and a girl version of each line)"
+  }
+ },
+ "priorities": {
+  "v1": "Essential for V1.0",
+  "v1s": "Essential for V1.0 only if Sounds 1 (phonics trial) ships in V1.0",
+  "later": "Optional, after V1.0"
+ },
+ "kid_lines": [
+  {
+   "line": "welcome",
+   "group": "ترحيب",
+   "priority": "v1",
+   "use": "Once, on the home screen after the child finishes setting up",
+   "b": "أهلاً! أنا شطور، يلا نتعلّموا إنجليزي مع بعض!",
+   "g": "أهلاً! أنا شطورة، يلا نتعلّموا إنجليزي مع بعض!",
+   "tip": "بفرحة كبيرة، كأنك تسلّم على صاحبك الجديد."
+  },
+  {
+   "line": "q_learn",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "New word card (start of a word lesson)",
+   "b": "كلمة جديدة! اسمعها وقولها معاي.",
+   "g": "كلمة جديدة! اسمعيها وقوليها معاي.",
+   "tip": "متحمّس، وقف شوية بعد «كلمة جديدة!»."
+  },
+  {
+   "line": "q_aL",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "New letter card (alphabet lessons)",
+   "b": "حرف جديد! اسمع اسمه وصوته.",
+   "g": "حرف جديد! اسمعي اسمه وصوته.",
+   "tip": "واضح وهادي."
+  },
+  {
+   "line": "q_sI",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "New sentence card",
+   "b": "جملة جديدة! اسمعها وقولها معاي.",
+   "g": "جملة جديدة! اسمعيها وقوليها معاي.",
+   "tip": "متحمّس، واضح."
+  },
+  {
+   "line": "q_cI",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "New conversation card (greetings)",
+   "b": "محادثة جديدة! اسمعها وقولها معاي.",
+   "g": "محادثة جديدة! اسمعيها وقوليها معاي.",
+   "tip": "بفرحة."
+  },
+  {
+   "line": "q_mpI",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Card that shows two similar sounds (p / b, f / v)",
+   "b": "انتبه للفرق! اسمع الصوتين مزيان.",
+   "g": "انتبهي للفرق! اسمعي الصوتين مزيان.",
+   "tip": "بهدوء، كأنك تقول سر صغير."
+  },
+  {
+   "line": "q_listen",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Hear a word, choose its picture",
+   "b": "اسمع الكلمة واختار الصورة الصح.",
+   "g": "اسمعي الكلمة واختاري الصورة الصح.",
+   "tip": "واضح، مش بسرعة."
+  },
+  {
+   "line": "q_pic",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Where is …? Tap the right picture",
+   "b": "وين الصورة الصح؟ دوس عليها.",
+   "g": "وين الصورة الصح؟ دوسي عليها.",
+   "tip": "سؤال لطيف، صوتك يطلع في «وين»."
+  },
+  {
+   "line": "q_word",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "See a picture, choose the English word",
+   "b": "شن اسم هذا بالإنجليزي؟ اختار الكلمة الصح.",
+   "g": "شن اسم هذا بالإنجليزي؟ اختاري الكلمة الصح.",
+   "tip": "سؤال، بفضول."
+  },
+  {
+   "line": "q_say",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Say the word out loud",
+   "b": "اسمع كويس، وقول الكلمة معاي.",
+   "g": "اسمعي كويس، وقولي الكلمة معاي.",
+   "tip": "تشجيع."
+  },
+  {
+   "line": "q_spell",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Put the letters in order to spell the word",
+   "b": "رتّب الحروف باش تكتب الكلمة.",
+   "g": "رتّبي الحروف باش تكتبي الكلمة.",
+   "tip": "واضح."
+  },
+  {
+   "line": "q_match",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Match pictures to words (also letters to pictures)",
+   "b": "وصّل كل صورة باللي يناسبها.",
+   "g": "وصّلي كل صورة باللي يناسبها.",
+   "tip": "واضح."
+  },
+  {
+   "line": "q_sb",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Put the words in order to build the sentence",
+   "b": "رتّب الكلمات باش تركّب الجملة.",
+   "g": "رتّبي الكلمات باش تركّبي الجملة.",
+   "tip": "واضح."
+  },
+  {
+   "line": "q_sl",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Hear a sentence, choose its picture",
+   "b": "اسمع الجملة واختار الصورة الصح.",
+   "g": "اسمعي الجملة واختاري الصورة الصح.",
+   "tip": "واضح، مش بسرعة."
+  },
+  {
+   "line": "q_sr",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Read a sentence, choose its picture",
+   "b": "اقرا الجملة واختار الصورة الصح.",
+   "g": "اقري الجملة واختاري الصورة الصح.",
+   "tip": "واضح."
+  },
+  {
+   "line": "q_cv",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Conversation question: choose the right answer",
+   "b": "نسألك سؤال، شن تجاوبني؟ اختار الجواب.",
+   "g": "نسألك سؤال، شن تجاوبيني؟ اختاري الجواب.",
+   "tip": "كأنك تلعب مع صاحبك."
+  },
+  {
+   "line": "q_aS",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Hear a letter name, choose the letter",
+   "b": "اسمع الحرف واختاره.",
+   "g": "اسمعي الحرف واختاريه.",
+   "tip": "قصير وواضح."
+  },
+  {
+   "line": "q_aF",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Which letter does this picture start with?",
+   "b": "الصورة هذي تبدا بأي حرف؟ اسمع واختار.",
+   "g": "الصورة هذي تبدا بأي حرف؟ اسمعي واختاري.",
+   "tip": "سؤال."
+  },
+  {
+   "line": "q_mp",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Which sound does the word start with? (p/b, f/v)",
+   "b": "الكلمة تبدا بأي صوت؟ اسمع واختار.",
+   "g": "الكلمة تبدا بأي صوت؟ اسمعي واختاري.",
+   "tip": "سؤال."
+  },
+  {
+   "line": "q_phH",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Hear a sound, choose the letter (alphabet sounds; also Sounds 1)",
+   "b": "اسمع الصوت واختار الحرف متاعه.",
+   "g": "اسمعي الصوت واختاري الحرف متاعه.",
+   "tip": "واضح. الجملة هذي معتمدة من المراجعة (7 ديسمبر)."
+  },
+  {
+   "line": "q_phI",
+   "group": "أصوات ١ (تجريبي)",
+   "priority": "v1s",
+   "use": "Sounds 1: a new sound",
+   "b": "هذا صوت جديد، اسمعه وقوله معاي.",
+   "g": "هذا صوت جديد، اسمعيه وقوليه معاي.",
+   "tip": "متحمّس."
+  },
+  {
+   "line": "q_phB",
+   "group": "أصوات ١ (تجريبي)",
+   "priority": "v1s",
+   "use": "Sounds 1: blend the sounds into a word",
+   "b": "دوس على كل حرف واسمع صوته، وبعدين دوس على «مع بعض».",
+   "g": "دوسي على كل حرف واسمعي صوته، وبعدين دوسي على «مع بعض».",
+   "tip": "بشوية، وقف شوية بعد الفاصلة."
+  },
+  {
+   "line": "q_phS",
+   "group": "أصوات ١ (تجريبي)",
+   "priority": "v1s",
+   "use": "Sounds 1: build the word letter by letter",
+   "b": "اسمع الكلمة وركّبها حرف حرف.",
+   "g": "اسمعي الكلمة وركّبيها حرف حرف.",
+   "tip": "واضح."
+  },
+  {
+   "line": "q_phR",
+   "group": "أصوات ١ (تجريبي)",
+   "priority": "v1s",
+   "use": "Sounds 1: read the word, choose its picture",
+   "b": "اقرا الكلمة واختار الصورة متاعها.",
+   "g": "اقري الكلمة واختاري الصورة متاعها.",
+   "tip": "واضح."
+  },
+  {
+   "line": "q_phU",
+   "group": "أصوات ١ (تجريبي)",
+   "priority": "v1s",
+   "use": "Sounds 1: hear a new word, choose its spelling",
+   "b": "هذي كلمة جديدة! اسمعها واختار كيف تنكتب.",
+   "g": "هذي كلمة جديدة! اسمعيها واختاري كيف تنكتب.",
+   "tip": "متحمّس."
+  },
+  {
+   "line": "q_phV",
+   "group": "أصوات ١ (تجريبي)",
+   "priority": "v1s",
+   "use": "Sounds 1: read a new word without help, choose how it sounds",
+   "b": "اقرا الكلمة، واسمع الاختيارات، واختار النطق الصح.",
+   "g": "اقري الكلمة، واسمعي الاختيارات، واختاري النطق الصح.",
+   "tip": "بشوية، وقف بعد كل فاصلة."
+  },
+  {
+   "line": "g_mem",
+   "group": "الألعاب",
+   "priority": "v1",
+   "use": "Memory game, first time",
+   "b": "قلّب الكروت ودوّر على اللي زي بعض.",
+   "g": "قلّبي الكروت ودوّري على اللي زي بعض.",
+   "tip": "بحماس لعبة."
+  },
+  {
+   "line": "g_pop",
+   "group": "الألعاب",
+   "priority": "v1",
+   "use": "Bubble game, first time",
+   "b": "اسمع الكلمة وفقّع الفقاعة الصح!",
+   "g": "اسمعي الكلمة وفقّعي الفقاعة الصح!",
+   "tip": "بحماس."
+  },
+  {
+   "line": "g_spd",
+   "group": "الألعاب",
+   "priority": "v1",
+   "use": "Speed game, first time",
+   "b": "اقرا الكلمة ودوس على الصورة الصح!",
+   "g": "اقري الكلمة ودوسي على الصورة الصح!",
+   "tip": "بسرعة شوية وحماس."
+  },
+  {
+   "line": "g_snd",
+   "group": "الألعاب",
+   "priority": "v1s",
+   "use": "Sound pop game (trial), first time",
+   "b": "اسمع الصوت وفقّع الفقاعة اللي فيها الصورة اللي تبدأ بيه.",
+   "g": "اسمعي الصوت وفقّعي الفقاعة اللي فيها الصورة اللي تبدأ بيه.",
+   "tip": "واضح، الجملة طويلة شوية: خذ نفس قبلها."
+  },
+  {
+   "line": "good_1",
+   "group": "تشجيع",
+   "priority": "v1",
+   "use": "After the first right answer of a lesson, then every 4th",
+   "b": "برافو عليك! كمّل هكي!",
+   "g": "برافو عليك! كمّلي هكي!",
+   "tip": "فرحان من قلبك."
+  },
+  {
+   "line": "good_2",
+   "group": "تشجيع",
+   "priority": "v1",
+   "use": "Same moments as good_1 (they take turns)",
+   "b": "عفية عليك يا بطل!",
+   "g": "عفية عليك يا بطلة!",
+   "tip": "فخور."
+  },
+  {
+   "line": "oops_1",
+   "group": "تشجيع",
+   "priority": "v1",
+   "use": "After every 2nd mistake",
+   "b": "مش مشكلة، خلّينا نجرّبوا مرة ثانية.",
+   "g": "مش مشكلة، خلّينا نجرّبوا مرة ثانية.",
+   "tip": "حنين وهادي، من غير زعل."
+  },
+  {
+   "line": "oops_2",
+   "group": "تشجيع",
+   "priority": "v1",
+   "use": "Same moments as oops_1 (they take turns)",
+   "b": "حاول مرة ثانية، واسمع كويس.",
+   "g": "حاولي مرة ثانية، واسمعي كويس.",
+   "tip": "حنين."
+  },
+  {
+   "line": "cel_perfect",
+   "group": "احتفالات",
+   "priority": "v1",
+   "use": "Lesson finished with no mistakes",
+   "b": "ممتاز! برافو يا بطل!",
+   "g": "ممتاز! برافو يا بطلة!",
+   "tip": "فرحة كبيرة."
+  },
+  {
+   "line": "done",
+   "group": "احتفالات",
+   "priority": "v1",
+   "use": "Lesson finished (with some mistakes)",
+   "b": "برافو! كمّلت الدرس!",
+   "g": "برافو! كمّلتي الدرس!",
+   "tip": "فرحان."
+  },
+  {
+   "line": "better",
+   "group": "احتفالات",
+   "priority": "v1",
+   "use": "A replay with fewer mistakes than before",
+   "b": "أحسن من المرة اللي فاتت! برافو عليك!",
+   "g": "أحسن من المرة اللي فاتت! برافو عليك!",
+   "tip": "فخور."
+  },
+  {
+   "line": "cel_level",
+   "group": "احتفالات",
+   "priority": "v1",
+   "use": "Level up",
+   "b": "مستوى جديد! برافو يا بطل!",
+   "g": "مستوى جديد! برافو يا بطلة!",
+   "tip": "فرحة كبيرة."
+  },
+  {
+   "line": "badge_new",
+   "group": "احتفالات",
+   "priority": "v1",
+   "use": "A new badge",
+   "b": "وسام جديد!",
+   "g": "وسام جديد!",
+   "tip": "مفاجأة حلوة."
+  },
+  {
+   "line": "adv_model",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "At the shop: Shatour teaches the pattern",
+   "b": "لما تبي حاجة، قول: I want… please.",
+   "g": "لما تبي حاجة، قولي: I want… please.",
+   "tip": "الكلمات الإنجليزية (آي وانت… بليز) بشوية وواضحة."
+  },
+  {
+   "line": "review",
+   "group": "اختياري (بعدين)",
+   "priority": "later",
+   "use": "Start of the daily review (not played in V1.0)",
+   "b": "يلا نراجعوا شوية كلمات باش ما ننسوهمش.",
+   "g": "يلا نراجعوا شوية كلمات باش ما ننسوهمش.",
+   "tip": "هادي."
+  }
+ ],
+ "adult_lines": [
+  {
+   "voice": "mum",
+   "line": "adv_mum",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "At the shop, start: Mum sends the child to the shop",
+   "b": "يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.",
+   "g": "يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.",
+   "tip": "أم حنينة وفخورة."
+  },
+  {
+   "voice": "mum",
+   "line": "adv_list",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "Shopping list: tap each thing",
+   "b": "دوس على كل حاجة واسمع اسمها بالإنجليزي.",
+   "g": "دوسي على كل حاجة واسمعي اسمها بالإنجليزي.",
+   "tip": "واضح وهادي."
+  },
+  {
+   "voice": "mum",
+   "line": "adv_done",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "Back home: everything brought",
+   "b": "جبت كل شي: خبزة، حليب، وثلاث تفاحات!",
+   "g": "جبتي كل شي: خبزة، حليب، وثلاث تفاحات!",
+   "tip": "فرحانة جداً."
+  },
+  {
+   "voice": "mum",
+   "line": "adv_perfect",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "Back home, only when there were no mistakes (plays after adv_done)",
+   "n": "وبدون ولا غلطة!",
+   "tip": "فخر. نفس الجملة للولد والبنت، تتسجّل مرة وحدة."
+  },
+  {
+   "voice": "mum",
+   "line": "ob_gender",
+   "group": "اختياري (بعدين)",
+   "priority": "later",
+   "use": "First launch: boy or girl? (before the game knows)",
+   "n": "انت ولد ولا بنت؟",
+   "tip": "لطيف، سؤال."
+  },
+  {
+   "voice": "mum",
+   "line": "ob_name",
+   "group": "اختياري (بعدين)",
+   "priority": "later",
+   "use": "First launch: what is your name?",
+   "n": "شن اسمك؟",
+   "tip": "لطيف، سؤال."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_choose",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "After Salem's English question: choose your answer (used twice)",
+   "b": "شن تقول؟ اختار.",
+   "g": "شن تقولي؟ اختاري.",
+   "tip": "عمّ حنين، يبتسم."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_build",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "Build the sentence: you want milk",
+   "b": "ركّب الجملة: تبي حليب.",
+   "g": "ركّبي الجملة: تبي حليب.",
+   "tip": "واضح."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_pick",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "Pick the things on the list",
+   "b": "دوس على الحاجات اللي في الورقة باش تحطها في السلة.",
+   "g": "دوسي على الحاجات اللي في الورقة باش تحطيها في السلة.",
+   "tip": "هادي، مساعد."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_count",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "Put the apples in the basket, one by one",
+   "b": "حطّ التفاح في السلة، وحدة وحدة.",
+   "g": "حطّي التفاح في السلة، وحدة وحدة.",
+   "tip": "بشوية، «وحدة وحدة» ببطء."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_pay",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "Pay five dinars",
+   "b": "ادفع خمسة دينار: دوس على خمس قطع، وحدة وحدة.",
+   "g": "ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة.",
+   "tip": "ودود، مش تاجر قاسي."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_give",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1",
+   "use": "Give me the money: what do you say?",
+   "b": "عطيني الفلوس. شن تقول وانت تعطيهالي؟",
+   "g": "عطيني الفلوس. شن تقولي وانتي تعطيهالي؟",
+   "tip": "يبتسم، يمد يده."
+  }
+ ]
+}

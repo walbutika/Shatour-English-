@@ -1,0 +1,112 @@
+[
+ {
+  "test": "Shatour page shows only Shatour lines",
+  "status": "PASS",
+  "detail": "41 lines, first i_welcome_ar-shatour"
+ },
+ {
+  "test": "Progress shown in Arabic",
+  "status": "PASS",
+  "detail": "سجّلت ٠ من ٤٠"
+ },
+ {
+  "test": "Child page: recording waits for the guardian confirmation",
+  "status": "PASS",
+  "detail": "لازم ولي الأمر يأكّد فوق قبل التسجيل."
+ },
+ {
+  "test": "Record, stop, status changes",
+  "status": "PASS",
+  "detail": "{'size': 20293, 'mime': 'audio/webm;codecs=opus', 'dur': 1.79}; while recording: 🔴 قاعد يسجّل…; after: ✅ تسجّل · ١.٨ ث; other lines locked: True"
+ },
+ {
+  "test": "Progress counts the recording",
+  "status": "PASS",
+  "detail": "سجّلت ١ من ٤٠"
+ },
+ {
+  "test": "Playback starts without error",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "test": "Re-record asks first, then replaces the old recording",
+  "status": "PASS",
+  "detail": "old 1.79 s, new {'size': 37969, 'dur': 2.65}"
+ },
+ {
+  "test": "Notes and proposed wording save",
+  "status": "PASS",
+  "detail": "✓ تحفظ"
+ },
+ {
+  "test": "Optional alternative recording is kept apart from the main one",
+  "status": "PASS",
+  "detail": "True"
+ },
+ {
+  "test": "Resume after closing: recordings, notes, proposal and guardian confirmation are still there",
+  "status": "PASS",
+  "detail": "{'main': True, 'alt': True, 'notes': 'نقولوها بشوية', 'prop': 'حرف جديد! اسمع اسمه وصوته مزيان.', 'third': {'size': 22774, 'cut': True}, 'gate': True}"
+ },
+ {
+  "test": "Interrupted recording is recovered (or stopped cleanly) and marked for checking",
+  "status": "PASS",
+  "detail": "{'size': 22774, 'cut': True}"
+ },
+ {
+  "test": "Export: one ZIP, audio named by audio ID, notes, original and proposed wording kept apart",
+  "status": "PASS",
+  "detail": "shatour-voice-shatour-2026-12-09_1627.zip: ['audio/i_welcome_ar-shatour.webm', 'audio-alt/i_q_learn_ar-shatour.alt.webm', 'audio/i_q_aL_ar-shatour.webm', 'manifest.json', 'notes.csv']… ; {'items': 41, 'recorded': 2, 'essential': 40, 'essential_recorded': 2, 'proposals': 1, 'alt_recordings': 1}"
+ },
+ {
+  "test": "Exported audio is a valid audio file",
+  "status": "PASS",
+  "detail": "{     \"programs\": [      ],     \"streams\": [         {             \"codec_name\": \"opus\"         }     ],     \"format\": {      } } "
+ },
+ {
+  "test": "Delete one recording",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Delete everything from the phone",
+  "status": "PASS",
+  "detail": "0"
+ },
+ {
+  "test": "No network: the page loads nothing from anywhere and sends nothing",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "test": "No page errors",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "test": "shatoura-p4x9: only its own lines; guardian box only for children",
+  "status": "PASS",
+  "detail": "{'n': 41, 'own': True, 'gate': 'block'}"
+ },
+ {
+  "test": "salem-r8t3: only its own lines; guardian box only for children",
+  "status": "PASS",
+  "detail": "{'n': 12, 'own': True, 'gate': 'none'}"
+ },
+ {
+  "test": "mum-w5n6: only its own lines; guardian box only for children",
+  "status": "PASS",
+  "detail": "{'n': 9, 'own': True, 'gate': 'none'}"
+ },
+ {
+  "test": "Fits a 320 px phone, buttons at least 44 px",
+  "status": "PASS",
+  "detail": "overflow 0px, small buttons 0"
+ },
+ {
+  "test": "Opened as a downloaded file on a computer (file://): secure context",
+  "status": "PASS",
+  "detail": "phones are a separate check"
+ }
+]

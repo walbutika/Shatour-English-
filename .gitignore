@@ -7,3 +7,9 @@ ios/
 *.jks
 dist/
 audio/private/
+# Real voice-actor recordings and review files never go into this public repository (docs/VOICE-RECORDING-GUIDE.md)
+assets/audio/ar-*/
+assets/pack-voice.bin
+voice/**/*.zip
+voice/**/*.webm
+voice/**/*.m4a

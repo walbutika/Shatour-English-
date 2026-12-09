@@ -781,7 +781,11 @@ function praiseVoice(kind){if(!instrOn())return;const n=++PRAISE[kind];if(kind==
  const ids=(kind==='good'?['good_1','good_2']:['oops_1','oops_2']).filter(i=>instrClip(i)&&i!==PRAISE.last);if(!ids.length||AUDIO.busy())return;
  const id=pick(ids);PRAISE.last=id;AUDIO.say('',{ids:[instrClip(id)],lang:'ar'})}
 const instrVoice=()=>S.g==='girl'?'ar-shatoura':'ar-shatour';
-function instrClip(id){const a='i_'+id+'_'+instrVoice(),b='i_'+id;return AUDIO.clips[a]?a:AUDIO.clips[b]?b:null}
+/* one recording can serve several question types (voice inventory: docs/VOICE-INVENTORY.md) */
+const INSTR_ALIAS={q_aP:'q_phH'};
+function instrClip(id){id=INSTR_ALIAS[id]||id;const a='i_'+id+'_'+instrVoice(),b='i_'+id;return AUDIO.clips[a]?a:AUDIO.clips[b]?b:null}
+/* a short spoken line (celebration, welcome): only if recorded, never over other sound */
+function voiceLine(id,wait){if(!instrOn())return false;const c=instrClip(id);if(!c)return false;setTimeout(()=>{if(!AUDIO.busy())AUDIO.say('',{ids:[c],lang:'ar'})},wait||350);return true}
 function instrOn(){return S.ins!=='off'}
 function instrThen(id,next,force){const c=instrClip(id);next=next||(()=>{});
  if(!c||!instrOn()||(!force&&INSTR_HEARD.has(id))||(!force&&AUDIO.busy()))return next();
@@ -1529,14 +1533,14 @@ function famSendTo(mid,gid){if(mid==='p')return lgSend(gid);const m=famMember(mi
 function checkBadges(){let got=[];/* badges retired in the Phase 3 audit (unreachable targets) are replaced by reachable ones the child earns again */for(const k in S.badges)if(!BADGE_IDS.has(k))delete S.badges[k];BADGES.forEach(b=>{if(!S.badges[b.id]&&b.test()){S.badges[b.id]=Date.now();got.push(b)}});
  if(got.length){got.forEach(b=>{S.pts+=RAR[b.rar].pts;S.total+=RAR[b.rar].pts});save();if(window.__B)window.__B.b.push(...got);else got.forEach(b=>queueModal(()=>badgeWin(b)));
   if(BADGES.some(b=>!S.badges[b.id]&&b.test()))checkBadges()}}
-function badgeWin(b){setTimeout(()=>{sWin();confetti(b.rar==='mythic'?60:b.rar==='legendary'?45:25);speakLine(tx('وسام جديد!','New badge! '+b.name))},150);
+function badgeWin(b){setTimeout(()=>{sWin();confetti(b.rar==='mythic'?60:b.rar==='legendary'?45:25);voiceLine('badge_new')},150);
  return`<div style="font-size:15px;color:${RARC[b.rar]};letter-spacing:1px;text-transform:uppercase">✨ ${tx('وسام '+RAR[b.rar].a+' جديد','New '+RAR[b.rar].n+' badge')} ✨</div>${badgeSVG(b,1)}<h2 style="margin:4px 0;color:#5a2a82">${esc(bN(b))}</h2><div style="color:#5f4f73">${esc(bD(b))}</div><div style="margin:8px 0;font-size:20px;color:#a06a00">+${RAR[b.rar].pts} ⭐</div><button class="btn wh" onclick="shareCard('${b.id}')" style="margin-top:6px">📤 ${tx('ورّي صحابك','Show my friends')}</button>`}
 let MQ=[],MOPEN=false;
 function queueModal(f,btn){MQ.push([f,btn||tx('روعة! 🎉','Awesome!')]);if(!MOPEN)nextModal()}
 function nextModal(){const m=MQ.shift();if(!m){MOPEN=false;if(window.onModalsDone){const f=window.onModalsDone;window.onModalsDone=null;f()}return}MOPEN=true;
  const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card">${m[0]()}<button class="btn mbtn" style="margin-top:12px">${m[1]}</button></div>`;document.body.append(d);
  d.querySelector('.mbtn').onclick=()=>{d.remove();nextModal()}}
-function levelUp(n){if(window.__B){window.__B.lv=n;return}queueModal(()=>{setTimeout(()=>{sWin();confetti(50);speakLine(tx(`مستوى جديد! برافو ${batal()}!`,`Level up! Level ${n}!`))},150);
+function levelUp(n){if(window.__B){window.__B.lv=n;return}queueModal(()=>{setTimeout(()=>{sWin();confetti(50);voiceLine('cel_level')},150);
  const unl=ITEMS.filter(x=>x.lvl===n&&mine(x));return`<div style="font-size:16px;color:#ff8a3d">⬆️ ${tx('مستوى جديد','LEVEL UP')} ⬆️</div><div style="font-size:90px;font-weight:700;color:#7b4bd6;line-height:1">${n}</div><div style="width:150px;margin:0 auto">${avW(S.look,'victory')}</div>${unl.length?`<div style="margin-top:6px">🔓 ${tx('جديد في المحل:','New in the shop:')} <b>${unl.map(x=>esc(itN(x))).join('، ')}</b></div>`:''}`},tx('يلا! 🚀','Yalla! 🚀'))}
 
 /* ================= AVATAR WIDGET ================= */
@@ -1646,6 +1650,7 @@ function home(){
   ${S.fam?`<button class="sbS" id="hInbox">${sbIcon('mail','#C2541E',22)}${tx('رسالة من العيلة','Family message')}</button><button class="sbS" id="hRep">${sbIcon('send','#1E6FB8',22)}${tx('ابعث تقريري','Send my report')}</button>`:''}
  </div></div>`;
  const av=$('#stageAv');av.onclick=()=>{S.st.moves++;S.st.tickle++;save();playMove(av,L.move,L);checkBadges()};
+ if(!S.welcomed&&S.tut&&voiceLine('welcome',900)){S.welcomed=1;save()}
  $('#hLearn').onclick=map;$('#hCont').onclick=()=>{sTap();const n=nextLesson();if(n)lesson(n.i,n.j);else map()};$('#hShop').onclick=()=>shop('hair');$('#hStyle').onclick=closet;$('#hBadge').onclick=badges;$('#hParent').onclick=()=>parent();$('#hGames').onclick=()=>{sTap();games()};$$('.ggo').forEach(b=>b.onclick=()=>{sTap();const[a,c]=b.dataset.go.split(',').map(Number);lesson(a,c)});if($('#boxB'))$('#boxB').onclick=()=>{if(dqDone())openBox();else{sBad();guideSay&&0}};if($('#hInbox'))$('#hInbox').onclick=()=>famInbox();if($('#hRep'))$('#hRep').onclick=famSendReport;$('#hShare').onclick=()=>shareCard();$('#hHelp').onclick=()=>tutorial(false);
  $('#langB').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();home()};
  setTimeout(()=>bubble('stage',pick(HELLO()),false),500);
@@ -1898,7 +1903,7 @@ function finishLesson(){
  <details class="card bdx"><summary><span>${tx('النجوم اللي جمعتها','Stars you earned')}</span><b dir="ltr">+${tot} ⭐</b></summary><div class="stat"><span>${LS.mode==='practice'?tx('🔁 كلمات وقت مراجعتها','🔁 Words due for review'):tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.base} ⭐</b></div>${bonus.filter(x=>!isNote(x)).map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}</details>
  <button class="btn big" id="next" style="margin-top:12px">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button>
  <div class="row3"><button class="btn wh" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn wh" id="homeB">🏠 ${tx('الرئيسية','Home')}</button><button class="btn wh" id="shopB">🛒 ${tx('المحل','Shop')}</button></div></div>`;
- sWin();confetti(stars===3||B.lv||B.b.length?55:25);speakLine(B.lv?tx(`مستوى جديد! برافو ${batal()}!`,`Level up! Level ${B.lv}!`):stars===3?tx(`ممتاز! برافو ${batal()}!`,`Perfect! Bravo!`):tx(`برافو! جمعت ${tot} نجمة!`,`Well done! You earned ${tot} stars!`));
+ sWin();confetti(stars===3||B.lv||B.b.length?55:25);voiceLine(B.lv?'cel_level':stars===3?'cel_perfect':LS&&LS.mode==='better'?'better':'done',500);
  $$('.rw-b').forEach(x=>x.onclick=()=>{const b=BADGES.find(z=>z.id===x.dataset.b);queueModal(()=>badgeWin(b))});
  const ti=t.id==='ph'?'ph':TOPICS.indexOf(t),j=LS.j;
  $('#again').onclick=()=>isRev?map():lesson(ti,j);if(isRev)$('#again').style.display='none';
@@ -2494,13 +2499,19 @@ const ADV={shop:{id:'shop',ic:'🛒',n:'At the shop',ar:'في البقالة',li
  {t:'pick',want:['bread','milk'],shelf:['bread','milk','banana','egg']},
  {t:'count',item:'apple',n:3,q:'How many apples?'},
  {t:'pay',en:"That's five dinars, please."},
- {t:'choose',who:'keeper',pose:'give',ask:['عطيه الفلوس. شن تقول وانت تعطيهاله؟','عطيه الفلوس. شن تقولي وانتي تعطيهاله؟','Give him the money. What do you say?'],opts:['Here you are.','Goodbye!','How are you?'],right:0,reply:'Thank you!'},
+ {t:'choose',who:'keeper',pose:'give',ask:['عطيني الفلوس. شن تقول وانت تعطيهالي؟','عطيني الفلوس. شن تقولي وانتي تعطيهالي؟','Give me the money. What do you say?'],opts:['Here you are.','Goodbye!','How are you?'],right:0,reply:'Thank you!'},
  {t:'choose',who:'keeper',pose:'bye',en:'Goodbye! See you soon!',opts:['Thank you! Goodbye!','I want bread, please.','Three apples.'],right:0},
  {t:'home'}]}};
 let AV=null;
 function adventure(id){const A=ADV[id];AV={A,i:0,bask:{},seen:new Set(),wrong:0,first:!S.adv||!S.adv[id]};advStep()}
 /* Arabic for the child in the right form: boy or girl (final candidate script, 9 Dec) */
 const tg=(b,g,en)=>tx(S.g==='girl'?g:b,en);
+/* Arabic voice for the adventure (voice inventory: Mum and Uncle Salem speak to a boy or a girl; Shatour/Shatoura
+   for the guide). Plays after the English line, only if recorded; the 🔁 button replays it. */
+const ADV_PACK={mum:'ar-mum',keeper:'ar-salem'};
+function advClip(line,who){if(!line)return null;if(who==='guide')return instrClip(line);const p=ADV_PACK[who];if(!p)return null;
+ const a=`i_${line}_${S.g==='girl'?'g':'b'}_${p}`,b=`i_${line}_${p}`;return AUDIO.clips[a]?a:AUDIO.clips[b]?b:null}
+function advVoice(line,who,force,then){const c=advClip(line,who);if(!c||!instrOn())return then&&then();let n=0;const go=()=>{if(!AV)return;if(AUDIO.busy()&&!force&&n++<60)return setTimeout(go,150);AUDIO.say('',{ids:[c],lang:'ar'}).then(()=>then&&then())};setTimeout(go,force?0:400)}
 function advSay(en,rate){if(en)speak(en,rate||.85)}
 function advCredit(w,ok){if(!w||AV.seen.has(w.en))return;AV.seen.add(w.en);mastUpd({k:'adv',w},ok)}
 /* Final adventure art (docs/ADVENTURE-ART-SPEC.md). A file is used only once it is listed here and present in
@@ -2522,9 +2533,11 @@ function advShell(who,body){const A=AV.A,n=A.steps.length;window.scrollTo(0,0);
  $('#app').innerHTML=`<div class="pad sb adv"><div class="tb"><button class="x" id="back" aria-label="${tx('خروج','Leave')}">${AR()?'→':'←'}</button><div style="flex:1;height:14px;background:#fff;border-radius:8px;overflow:hidden"><div style="height:100%;width:${Math.round(AV.i/n*100)}%;background:var(--palm)"></div></div><b>${A.ic}</b></div>
  ${advScene(who)}${body}${advBasket()}</div>`;$('#back').onclick=()=>{AV=null;map()}}
 const advNext=()=>{AV.i++;advStep()};
-function advBub(who,en,ar){return`<div class="advBub">${en?`<button class="say" data-say="${esc(en)}" aria-label="${tx('اسمع','Listen')}">🔊</button>`:''}<div>${en?`<div class="en" dir="ltr">${esc(en)}</div>`:''}${ar?`<div class="ar">${esc(ar)}</div>`:''}</div></div>`}
-function advBind(){$$('[data-say]').forEach(b=>b.onclick=()=>advSay(b.dataset.say))}
-function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;const ar=S.g==='girl'&&st.arf?st.arf:st.ar;
+function advBub(who,en,ar){const L=AV&&AV.ar;return`<div class="advBub">${en?`<button class="say" data-say="${esc(en)}" aria-label="${tx('اسمع','Listen')}">🔊</button>`:''}<div style="flex:1">${en?`<div class="en" dir="ltr">${esc(en)}</div>`:''}${ar?`<div class="ar">${esc(ar)}</div>`:''}</div>${ar&&L&&advClip(L[0],L[1])&&instrOn()?`<button class="say" data-arv="1" aria-label="${tx('عاود الشرح','Hear the instructions again')}">🔁</button>`:''}</div>`}
+function advBind(){$$('[data-say]').forEach(b=>b.onclick=()=>advSay(b.dataset.say));$$('[data-arv]').forEach(b=>b.onclick=()=>{sTap();if(AV&&AV.ar)advVoice(AV.ar[0],AV.ar[1],true)})}
+const ADV_AR={say:st=>st.who==='mum'?['adv_mum','mum']:null,list:()=>['adv_list','mum'],choose:st=>[st.ask?'adv_give':'adv_choose','keeper'],model:()=>['adv_model','guide'],
+ build:()=>['adv_build','keeper'],pick:()=>['adv_pick','keeper'],count:()=>['adv_count','keeper'],pay:()=>['adv_pay','keeper'],home:()=>['adv_done','mum']};
+function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;AV.ar=(ADV_AR[st.t]||(()=>null))(st);if(AV.ar){const[l,w]=AV.ar;setTimeout(()=>{if(AV&&AV.A.steps[AV.i]===st)advVoice(l,w,false,()=>{if(st.t==='home'&&!AV.wrong&&AV&&AV.A.steps[AV.i]===st)advVoice('adv_perfect','mum',true)})},50)}const ar=S.g==='girl'&&st.arf?st.arf:st.ar;
  if(st.t==='say'){advShell(st.who,`${advBub(st.who,st.en,ar)}<button class="advNext" id="an">${tx('يلا ▶','Next ▶')}</button>`);advBind();advSay(st.en);$('#an').onclick=()=>{sTap();advNext()};return}
  if(st.t==='list'){const heard=new Set();advShell('mum',`${advBub('mum','',tg('دوس على كل حاجة واسمع اسمها بالإنجليزي.','دوسي على كل حاجة واسمعي اسمها بالإنجليزي.','Tap each thing to hear its English name.'))}
   <div class="advOpts">${A.list.map(([k,n])=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${n>1?n+' ':''}${F[k].en}${n>1?'s':''}</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('يلا للبقالة 🛒','To the shop 🛒')}</button>`);

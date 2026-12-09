@@ -58,16 +58,21 @@ self.addEventListener('fetch',e=>{const r=e.request;const u=new URL(r.url);if(r.
 # instead of ~1,120 (each request costs a round trip on a phone network). The offline copy hands each sound and
 # picture back from its pack, by the same address as before, so the game itself does not change. The Android app
 # does not use packs (tools/build_www.py leaves them out): its files are inside the APK.
-PACKS = {'assets/pack-audio.bin': 'assets/audio/en/', 'assets/pack-avatar.bin': 'assets/avatar/'}
+PACKS = {'assets/pack-audio.bin': 'assets/audio/en/', 'assets/pack-avatar.bin': 'assets/avatar/',
+         # Libyan Arabic voices (docs/VOICE-INVENTORY.md); the pack exists only once recordings are imported
+         'assets/pack-voice.bin': ['assets/audio/ar-shatour/', 'assets/audio/ar-shatoura/', 'assets/audio/ar-salem/', 'assets/audio/ar-mum/']}
 TYPES = {'.m4a': 'audio/mp4', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg'}
 def packs():
     """{pack: (bytes, {member: [offset, length, type]})}"""
     out = {}
-    for pk, pre in PACKS.items():
-        d = os.path.join(ROOT, pre); data = bytearray(); idx = {}
-        for f in sorted(os.listdir(d)):
-            b = open(os.path.join(d, f), 'rb').read(); idx[pre + f] = [len(data), len(b), TYPES.get(os.path.splitext(f)[1], 'application/octet-stream')]; data += b
-        out[pk] = (bytes(data), idx)
+    for pk, pres in PACKS.items():
+        data = bytearray(); idx = {}
+        for pre in ([pres] if isinstance(pres, str) else pres):
+            d = os.path.join(ROOT, pre)
+            if not os.path.isdir(d): continue
+            for f in sorted(os.listdir(d)):
+                b = open(os.path.join(d, f), 'rb').read(); idx[pre + f] = [len(data), len(b), TYPES.get(os.path.splitext(f)[1], 'application/octet-stream')]; data += b
+        if idx: out[pk] = (bytes(data), idx)
     return out
 def files():
     a = []
