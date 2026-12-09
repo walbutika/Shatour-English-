@@ -1,12 +1,12 @@
 {
- "when": "2026-12-07 06:35",
+ "when": "2026-12-09 14:49",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
    "package": "Adventure",
-   "test": "At the shop plays start to finish: list, shopkeeper greeting, reply, the new pattern taught first (I want … , please) before building it, picking bread and milk into the basket, counting 3 apples, paying 5 coins, goodbye, home ending",
+   "test": "At the shop plays start to finish: list, shopkeeper greeting, reply, the new pattern taught first (I want … , please) before building it, picking bread and milk into the basket, counting 3 apples, paying 5 coins while saying Here you are (shopkeeper: Thank you!), goodbye, home ending",
    "status": "PASS",
-   "detail": "{\"steps\": [\"say\", \"list\", \"say\", \"choose\", \"model\", \"say\", \"build\", \"pick\", \"count\", \"pay\", \"choose\", \"home\"], \"basket\": {\"bread\": 1, \"milk\": 1, \"apple\": 3}, \"afterPick\": {\"bread\": 1, \"milk\": 1}, \"apples\": 3, \"paid\": \"5 / 5\", \"gain\": 30, \"wrong\": 0, \"ended\": true, \"overflow\": false, \"timers\": false, \"fail\": false} errors []"
+   "detail": "{\"steps\": [\"say\", \"list\", \"say\", \"choose\", \"model\", \"say\", \"build\", \"pick\", \"count\", \"pay\", \"choose\", \"choose\", \"home\"], \"basket\": {\"bread\": 1, \"milk\": 1, \"apple\": 3}, \"afterPick\": {\"bread\": 1, \"milk\": 1}, \"apples\": 3, \"paid\": \"5 / 5\", \"gain\": 30, \"wrong\": 0, \"ended\": true, \"overflow\": false, \"timers\": false, \"fail\": false} errors []"
   },
   {
    "package": "Adventure",
@@ -54,7 +54,7 @@
    "package": "Games",
    "test": "Easiest memory (picture + same picture): the English word is said again when a pair is matched",
    "status": "PASS",
-   "detail": "{\"said\": [\"seven\", \"seven\", \"seven\"], \"matched\": true}"
+   "detail": "{\"said\": [\"yellow\", \"yellow\", \"yellow\"], \"matched\": true}"
   },
   {
    "package": "Games",
@@ -66,7 +66,7 @@
    "package": "Games",
    "test": "Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no \"recognised\"), and the word counts once",
    "status": "PASS",
-   "detail": "{\"target\": \"horse\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
+   "detail": "{\"target\": \"white\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
   },
   {
    "package": "Games",
@@ -120,7 +120,7 @@
    "package": "Sounds 1",
    "test": "Both prototype lessons play to the end with taps only: meet the sounds, hear and choose, blend (tap each sound, then together) and choose the picture, build the word from tiles, read and choose, hear a new word and choose its spelling, and read a new written word with no sound and choose which spoken word it is",
    "status": "PASS",
-   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 117, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\", \"phU\", \"phV\"], \"stars\": 3, \"earned\": 65, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
+   "detail": "[{\"kinds\": [\"phI\", \"phH\", \"phB\", \"phR\"], \"stars\": 3, \"earned\": 97, \"drag\": [], \"bad\": [], \"done\": true}, {\"kinds\": [\"phB\", \"phS\", \"phR\", \"phU\", \"phV\"], \"stars\": 3, \"earned\": 65, \"drag\": [], \"bad\": [], \"done\": true}] errors []"
   },
   {
    "package": "Sounds 1",
@@ -144,13 +144,13 @@
    "package": "UI-1",
    "test": "Maths question: typing and deleting digits changes only the answer; window, question and keypad stay the same elements and the opening animation does not replay",
    "status": "PASS",
-   "detail": "question '12 × 5 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "question '15 × 5 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
    "test": "Wrong maths answer: a new question and the message appear in the same window; no flash",
    "status": "PASS",
-   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '15 × 3 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '13 × 5 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
@@ -216,7 +216,7 @@
    "package": "D5",
    "test": "First completion pays the full reward; replaying the same finished lesson without improving pays a small practice reward, at most 40 practice stars a day",
    "status": "PASS",
-   "detail": "first play +43; replays [14, 14, 12, 0]; practice used today {'d': '2026-12-7', 'n': 40}"
+   "detail": "first play +43; replays [14, 14, 12, 0]; practice used today {'d': '2026-12-9', 'n': 40}"
   },
   {
    "package": "D5",
@@ -246,7 +246,7 @@
    "package": "D5",
    "test": "Stars, items and badges already earned are never taken away (the rules only change future earnings)",
    "status": "PASS",
-   "detail": "{'pts': 0, 'owned': 19, 'badges': 0} -> {'owned': 19, 'badges': 12, 'neg': False}; errors []"
+   "detail": "{'pts': 0, 'owned': 19, 'badges': 0} -> {'owned': 19, 'badges': 11, 'neg': False}; errors []"
   },
   {
    "package": "D5",
@@ -336,7 +336,7 @@
    "package": "Spoken help",
    "test": "Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row",
    "status": "PASS",
-   "detail": "{\"good\": [\"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\"], \"oops\": [\"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\"]}"
+   "detail": "{\"good\": [\"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\"], \"oops\": [\"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\"]}"
   },
   {
    "package": "Progress",

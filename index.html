@@ -536,6 +536,21 @@ html.rm .it .pv:after{animation:none;opacity:0}
 .onb .inp{min-height:56px}
 .gm-mem .mc .mf{display:grid;place-items:center;width:62%;aspect-ratio:1;margin:auto;border-radius:50%;background:#fff;font-size:30px;box-shadow:0 3px 0 #C99100}
 input[type=checkbox]{width:28px!important;height:28px!important;flex:none;margin:10px}
+
+/* adventure stage (3:2, matches the art specification) */
+.advSc{aspect-ratio:3/2;height:auto!important;max-height:340px}
+.advBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.advAd{position:absolute;bottom:0;inset-inline-end:0;height:100%;width:auto;max-width:45%;object-fit:contain;object-position:50% 100%}
+[dir=ltr] .advAd{transform:scaleX(-1)}
+.advKid{inset-inline-start:3%;bottom:3%!important;width:29%!important}
+.advWho{inset-inline-end:5%;bottom:5%;width:26%!important;height:auto!important;aspect-ratio:1;font-size:clamp(36px,11vw,64px)!important}
+.advRow{position:absolute;left:0;right:0;text-align:center;font-size:clamp(20px,7vw,32px);letter-spacing:6px}
+.st-kitchen{background:linear-gradient(#FFF6E2,#F6E7C8 70%,#E8D3A8)!important}
+.advTiles{position:absolute;inset:0 0 40% 0;background:repeating-linear-gradient(90deg,rgba(47,158,107,.12) 0 28px,transparent 28px 56px),repeating-linear-gradient(rgba(47,158,107,.12) 0 28px,transparent 28px 56px)}
+.advWin{position:absolute;top:10%;left:34%;width:32%;height:34%;border-radius:12px;background:linear-gradient(#9FD8F5,#DFF3FF);border:6px solid #fff;box-shadow:0 0 0 3px var(--sand-d)}
+.advTable{position:absolute;left:28%;right:28%;top:68%;height:8%;border-radius:8px;background:#B5835A}
+.mvimg{width:100%;height:100%;object-fit:contain}.gaimg{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.celNote{padding:6px 14px;text-align:start;font-weight:700}.celNote .stat{border:0}
 /* achievements */
 .bhero{display:flex;align-items:center;gap:14px;justify-content:center;margin:8px 0 10px}
 .bring{width:88px;height:88px;border-radius:50%;flex:none;display:grid;place-content:center;text-align:center;line-height:1;background:radial-gradient(#fff 58%,transparent 59%),conic-gradient(var(--gold) calc(var(--p)*1%),var(--sand-d) 0);box-shadow:0 4px 0 var(--sand-d)}
@@ -1642,8 +1657,11 @@ function home(){
 function previewLook(x){const L=Object.assign({},S.look);L[x.cat]=x.id;return L}
 /* Move thumbnail: the child's own character frozen in the middle of the move (a still picture, so it never moves on
    its own, also with less motion). MVPOSE = the moment of each move that shows it best, in seconds. */
-const MVPOSE={wave:.9,jump:.55,spin:.7,dab:.9,victory:.8,floss:.6,clap:.75,moonwalk:1,robot:.9,zaffa:1.1,superstar:1,flex:.9,dance:.8,salute:.9,heart:.9};
-function moveThumb(id){return`<div class="mvth avw mv-${id}" style="--md:-${MVPOSE[id]||.9}s" aria-hidden="true">${avatarSVG(S.look,{expr:'happy'})}</div>`}
+const MVPOSE={wave:.9,thumbs:1,jump:.35,clap:.25,dance:.3,dabke:1.2,floss:.15,robot:1.2,spin:.9,kickups:.2,victory:1,moonwalk:1.2,breakdance:1.2,zaffa:1.2,superstar:1.2};
+/* final illustrated move pictures (art spec): used for a child still in the default look; otherwise the live still */
+const MV_FILES=new Set([]),GCARD_FILES=new Set([]);
+const isDefLook=()=>{const D=DEFLOOK(S.g||'boy');return['hair','hairc','hat','top','bottom','shoes','glasses','neck','back','hand','skin'].every(k=>(S.look[k]||'')===(D[k]||''))};
+function moveThumb(id){const f=`mv_${id}_${S.g==='girl'?'girl':'boy'}.webp`;if(MV_FILES.has(f)&&isDefLook())return`<img class="mvimg" src="assets/moves/${f}" alt="">`;return`<div class="mvth avw mv-${id}" style="--md:-${MVPOSE[id]||.9}s" aria-hidden="true">${avatarSVG(S.look,{expr:'happy'})}</div>`}
 function miniFor(x){
  if(x.cat==='bg')return bgSVG(x.id).replace('class="bgsvg"','style="width:100%;height:100%"');
  if(x.cat==='move'&&x.id!=='none')return moveThumb(x.id);
@@ -1868,13 +1886,16 @@ function finishLesson(){
  const unl=B.lv?ITEMS.filter(x=>x.lvl>lv0&&x.lvl<=B.lv&&mine(x)):[];
  const lvC=B.lv?`<div class="celLv"><span class="lvMed" dir="ltr">${B.lv}</span><div><b>⬆️ ${tx('مستوى جديد!','Level up!')}</b>${unl.length?`<small>🔓 ${unl.length} ${tx('حاجات جديدة في المحل','new things in the shop')}</small>`:''}</div></div>`:'';
  const bdC=B.b.length?`<div class="celBd"><div class="rw-bt">🏅 ${B.b.length>1?tx(`${B.b.length} أوسمة جديدة!`,`${B.b.length} new badges!`):tx('وسام جديد!','New badge!')} <small dir="ltr">+${bt} ⭐</small></div><div class="rw-bs">${B.b.map(b=>`<button class="rw-b f-${b.rar}" data-b="${b.id}">${badgeSVG(b)}<small>${esc(bN(b))}</small><span class="rsym" style="color:${RARC[b.rar]}">${RARS[b.rar]} ${rarN(b.rar)}</span></button>`).join('')}</div></div>`:'';
+ /* messages for the child (better than last time, practice stars used up) stay visible; only the star sums fold away */
+ const isNote=([n])=>/^(📈|💪)/.test(n),note=bonus.filter(isNote);
  const kind=B.city!=null?'city':B.lv?'level':'lesson';
  const title=kind==='city'?tx('مدينة جديدة! 🏙️','New city! 🏙️'):kind==='level'?tx('مستوى جديد! 🚀','Level up! 🚀'):stars===3?tx('ممتاز! 💯','PERFECT! 💯'):stars===2?tx('عفيه عليك! 🎉','Great job! 🎉'):tx('برافو! 👍','Well done! 👍');
  $('#app').innerHTML=`<div class="pad sb cel cel-${kind}">${lsSky()}<div class="ribbon"><span>${title}</span></div>
  <div class="cstars" aria-label="${stars} ${tx('نجوم من 3','stars of 3')}">${[0,1,2].map(k=>`<span aria-hidden="true" class="cst ${k<stars?'on':''}" style="animation-delay:${.15+k*.22}s">★</span>`).join('')}</div>
  <div class="podium"><div class="podAv">${avW(S.look,stars===3?(S.look.move||'victory'):'jump')}</div></div>
  ${cityC}${lvC}${bdC}
- <details class="card bdx"><summary><span>${tx('النجوم اللي جمعتها','Stars you earned')}</span><b dir="ltr">+${tot} ⭐</b></summary><div class="stat"><span>${LS.mode==='practice'?tx('🔁 كلمات وقت مراجعتها','🔁 Words due for review'):tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.base} ⭐</b></div>${bonus.map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}</details>
+ ${note.length?`<div class="card celNote">${note.map(([n,v])=>`<div class="stat"><span>${n}</span>${v?`<b>+${v} ⭐</b>`:''}</div>`).join('')}</div>`:''}
+ <details class="card bdx"><summary><span>${tx('النجوم اللي جمعتها','Stars you earned')}</span><b dir="ltr">+${tot} ⭐</b></summary><div class="stat"><span>${LS.mode==='practice'?tx('🔁 كلمات وقت مراجعتها','🔁 Words due for review'):tx('✅ إجابات صح','✅ Right answers')}</span><b>+${LS.base} ⭐</b></div>${bonus.filter(x=>!isNote(x)).map(([n,v])=>`<div class="stat"><span>${n}</span><b>+${v} ⭐</b></div>`).join('')}</details>
  <button class="btn big" id="next" style="margin-top:12px">${tx('اللي بعده','Next')} ${AR()?'←':'→'}</button>
  <div class="row3"><button class="btn wh" id="again">🔄 ${tx('عاود','Again')}</button><button class="btn wh" id="homeB">🏠 ${tx('الرئيسية','Home')}</button><button class="btn wh" id="shopB">🛒 ${tx('المحل','Shop')}</button></div></div>`;
  sWin();confetti(stars===3||B.lv||B.b.length?55:25);speakLine(B.lv?tx(`مستوى جديد! برافو ${batal()}!`,`Level up! Level ${B.lv}!`):stars===3?tx(`ممتاز! برافو ${batal()}!`,`Perfect! Bravo!`):tx(`برافو! جمعت ${tot} نجمة!`,`Well done! You earned ${tot} stars!`));
@@ -2465,24 +2486,37 @@ const ADV_FOOD=()=>{const t=TOPICS.find(t=>t.id==='food');const g=k=>t.w.find(w=
 const ADV={shop:{id:'shop',ic:'🛒',n:'At the shop',ar:'في البقالة',list:[['bread',1],['milk',1],['apple',3]],price:5,steps:[
  {t:'say',who:'mum',ar:'يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.',arf:'يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.'},
  {t:'list'},
- {t:'say',who:'keeper',en:'Hello! Welcome to my shop!'},
+ {t:'say',who:'keeper',pose:'welcome',en:'Hello! Welcome to my shop!'},
  {t:'choose',who:'keeper',en:'How are you?',opts:["I'm fine, thank you.",'Goodbye!','Three apples.'],right:0},
- {t:'model',who:'guide',ar:'لما تبي حاجة، قول: I want … , please.',items:['bread','milk','apples']},
+ {t:'model',who:'guide',ar:'لما تبي حاجة، قول: I want … , please.',arf:'لما تبي حاجة، قولي: I want … , please.',items:['bread','milk','apples']},
  {t:'say',who:'keeper',en:'What do you want?'},
  {t:'build',en:'I want milk, please.',words:['I','want','milk,','please.'],extra:'banana'},
  {t:'pick',want:['bread','milk'],shelf:['bread','milk','banana','egg']},
  {t:'count',item:'apple',n:3,q:'How many apples?'},
  {t:'pay',en:"That's five dinars, please."},
- {t:'choose',who:'keeper',ask:['أعطيه الفلوس. شن تقول وانت تعطيهاله؟','Give him the money. What do you say?'],opts:['Here you are.','Goodbye!','How are you?'],right:0,reply:'Thank you!'},
- {t:'choose',who:'keeper',en:'Goodbye! See you soon!',opts:['Thank you! Goodbye!','I want bread, please.','Three apples.'],right:0},
+ {t:'choose',who:'keeper',pose:'give',ask:['عطيه الفلوس. شن تقول وانت تعطيهاله؟','عطيه الفلوس. شن تقولي وانتي تعطيهاله؟','Give him the money. What do you say?'],opts:['Here you are.','Goodbye!','How are you?'],right:0,reply:'Thank you!'},
+ {t:'choose',who:'keeper',pose:'bye',en:'Goodbye! See you soon!',opts:['Thank you! Goodbye!','I want bread, please.','Three apples.'],right:0},
  {t:'home'}]}};
 let AV=null;
 function adventure(id){const A=ADV[id];AV={A,i:0,bask:{},seen:new Set(),wrong:0,first:!S.adv||!S.adv[id]};advStep()}
+/* Arabic for the child in the right form: boy or girl (final candidate script, 9 Dec) */
+const tg=(b,g,en)=>tx(S.g==='girl'?g:b,en);
 function advSay(en,rate){if(en)speak(en,rate||.85)}
 function advCredit(w,ok){if(!w||AV.seen.has(w.en))return;AV.seen.add(w.en);mastUpd({k:'adv',w},ok)}
-function advScene(who){const kid=`<div class="advKid" style="inset-inline-start:12px">${avatarSVG(S.look)}</div>`;
- const P={keeper:['🧔🏽',tx('عمّي سالم','Uncle Salem')],mum:['👩🏽',tx('ماما','Mum')],guide:[S.g==='girl'?'👧🏽':'👦🏽',S.g==='girl'?tx('شطورة','Shatoura'):tx('شطور','Shatour')]}[who]||['🧔🏽',''];
- return`<div class="advSc"><div class="advAw"></div><div class="advShelf" style="top:96px"></div><div class="advShelf" style="top:160px"></div><div aria-hidden="true" style="position:absolute;top:60px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:6px">🥫🍞🥛🧃🍊</div><div aria-hidden="true" style="position:absolute;top:124px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:6px">🍎🍌🥚🧀🍚</div>${kid}<div class="advWho" style="inset-inline-end:16px" aria-label="${P[1]}">${P[0]}</div></div>`}
+/* Final adventure art (docs/ADVENTURE-ART-SPEC.md). A file is used only once it is listed here and present in
+   assets/adv/; until then the drawn placeholder is shown, so engineering never waits for art.
+   Stage: 3:2. Arabic: the adult stands on the left and faces right; the child stands on the right. English mirrors it. */
+const ADV_FILES=new Set([]);
+const advA=f=>ADV_FILES.has(f)?'assets/adv/'+f:'';
+function advPlace(){const st=AV.A.steps[AV.i]||{};return st.t==='home'||st.t==='list'||(st.t==='say'&&st.who==='mum')?'kitchen':'shop'}
+function advScene(who){const st=AV.A.steps[AV.i]||{},place=advPlace();
+ const pose=st.pose||(who==='mum'?(st.t==='home'?'happy':'list'):'talk');
+ const kid=`<div class="advKid">${avatarSVG(S.look)}</div>`;
+ const P={keeper:['🧔🏽',tx('عمّي سالم','Uncle Salem'),'salem'],mum:['👩🏽',tx('ماما','Mum'),'mum'],guide:[S.g==='girl'?'👧🏽':'👦🏽',S.g==='girl'?tx('شطورة','Shatoura'):tx('شطور','Shatour'),'']}[who]||['🧔🏽','',''];
+ const bg=advA(`bg_${place}.webp`),ad=P[2]&&advA(`${P[2]}_${pose}.webp`);
+ const back=bg?`<img class="advBg" src="${bg}" alt="">`:place==='shop'?`<div class="advAw"></div><div class="advShelf" style="top:38%"></div><div class="advShelf" style="top:64%"></div><div aria-hidden="true" class="advRow" style="top:24%">🥫🍞🥛🧃🍊</div><div aria-hidden="true" class="advRow" style="top:50%">🍎🍌🥚🧀🍚</div>`
+  :`<div class="advTiles"></div><div class="advWin"></div><div aria-hidden="true" class="advRow" style="top:56%">🍽️ 🫖 🍞</div><div class="advTable"></div>`;
+ return`<div class="advSc st-${place}" data-pose="${pose}">${back}${kid}${ad?`<img class="advAd" src="${ad}" alt="${P[1]}">`:`<div class="advWho" aria-label="${P[1]}">${P[0]}</div>`}</div>`}
 function advBasket(){const F=ADV_FOOD();const it=Object.entries(AV.bask);return`<div class="advBask" aria-label="${tx('السلة','Basket')}"><b>🧺</b>${it.length?it.map(([k,n])=>`<div class="bi">${WP(F[k])}${n>1?`<b>${n}</b>`:''}</div>`).join(''):`<span style="color:var(--ink2);font-size:15px">${tx('السلة فاضية','The basket is empty')}</span>`}</div>`}
 function advShell(who,body){const A=AV.A,n=A.steps.length;window.scrollTo(0,0);
  $('#app').innerHTML=`<div class="pad sb adv"><div class="tb"><button class="x" id="back" aria-label="${tx('خروج','Leave')}">${AR()?'→':'←'}</button><div style="flex:1;height:14px;background:#fff;border-radius:8px;overflow:hidden"><div style="height:100%;width:${Math.round(AV.i/n*100)}%;background:var(--palm)"></div></div><b>${A.ic}</b></div>
@@ -2492,29 +2526,29 @@ function advBub(who,en,ar){return`<div class="advBub">${en?`<button class="say" 
 function advBind(){$$('[data-say]').forEach(b=>b.onclick=()=>advSay(b.dataset.say))}
 function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;const ar=S.g==='girl'&&st.arf?st.arf:st.ar;
  if(st.t==='say'){advShell(st.who,`${advBub(st.who,st.en,ar)}<button class="advNext" id="an">${tx('يلا ▶','Next ▶')}</button>`);advBind();advSay(st.en);$('#an').onclick=()=>{sTap();advNext()};return}
- if(st.t==='list'){const heard=new Set();advShell('mum',`${advBub('mum','',tx('دوس على كل حاجة واسمع اسمها بالإنجليزي.','Tap each thing to hear its English name.'))}
+ if(st.t==='list'){const heard=new Set();advShell('mum',`${advBub('mum','',tg('دوس على كل حاجة واسمع اسمها بالإنجليزي.','دوسي على كل حاجة واسمعي اسمها بالإنجليزي.','Tap each thing to hear its English name.'))}
   <div class="advOpts">${A.list.map(([k,n])=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${n>1?n+' ':''}${F[k].en}${n>1?'s':''}</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('يلا للبقالة 🛒','To the shop 🛒')}</button>`);
   $$('.advOpt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,n=A.list.find(x=>x[0]===k)[1];advSay(n>1?(n===3?'three apples':k):k);b.classList.add('ok');heard.add(k);if(heard.size===A.list.length){$('#an').disabled=false;advSay('Bread, milk and three apples.')}});$('#an').onclick=()=>{sTap();advNext()};return}
- if(st.t==='choose'){advShell(st.who,`${advBub(st.who,st.en,st.ask?tx(...st.ask):tx('شن تقول؟ اختار.','What do you say? Choose.'))}<div class="advOpts">${st.opts.map((o,i)=>`<button class="advOpt" data-i="${i}" dir="ltr">${esc(o)}</button>`).join('')}</div>`);advBind();advSay(st.en);
+ if(st.t==='choose'){advShell(st.who,`${advBub(st.who,st.en,st.ask?tg(...st.ask):tg('شن تقول؟ اختار.','شن تقولي؟ اختاري.','What do you say? Choose.'))}<div class="advOpts">${st.opts.map((o,i)=>`<button class="advOpt" data-i="${i}" dir="ltr">${esc(o)}</button>`).join('')}</div>`);advBind();advSay(st.en);
   $$('.advOpt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===st.right;advSay(st.opts[+b.dataset.i]);if(ok){b.classList.add('ok');sGood();$$('.advOpt').forEach(x=>x.onclick=null);if(st.reply)setTimeout(()=>{const bb=$('.advBub');if(bb)bb.outerHTML=advBub(st.who,st.reply,'');advBind();advSay(st.reply)},1300);setTimeout(advNext,st.reply?3000:1400)}else{b.classList.add('bad');sBad();AV.wrong++;setTimeout(()=>b.classList.remove('bad'),400)}});return}
  if(st.t==='model'){let n=0;advShell('guide',`${advBub('guide','I want … , please.',ar)}<div class="advOpts">${st.items.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k]||F[k.replace(/s$/,'')])}</div><span dir="ltr">I want ${k}, please.</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('فهمت ✔','Got it ✔')}</button>`);advBind();
   $$('.advOpt').forEach(b=>b.onclick=()=>{advSay(`I want ${b.dataset.k}, please.`,.8);if(!b.classList.contains('ok')){b.classList.add('ok');n++}if(n===st.items.length)$('#an').disabled=false});$('#an').onclick=()=>{sTap();advNext()};return}
- if(st.t==='build'){const T=shuffle(st.words.concat(st.extra));let got=[];advShell('keeper',`${advBub('keeper','What do you want?',tx('ركّب الجملة: تبي حليب.','Build the sentence: you want milk.'))}<div class="slot" id="slot" dir="ltr" style="min-height:52px;font-size:22px"></div><div class="tiles" dir="ltr">${T.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div><button class="say" id="undo" style="margin-top:8px">⌫ ${tx('امسح','Undo')}</button>`);advBind();
+ if(st.t==='build'){const T=shuffle(st.words.concat(st.extra));let got=[];advShell('keeper',`${advBub('keeper','What do you want?',tg('ركّب الجملة: تبي حليب.','ركّبي الجملة: تبي حليب.','Build the sentence: you want milk.'))}<div class="slot" id="slot" dir="ltr" style="min-height:52px;font-size:22px"></div><div class="tiles" dir="ltr">${T.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div><button class="say" id="undo" style="margin-top:8px">⌫ ${tx('امسح','Undo')}</button>`);advBind();
   const draw=()=>{$('#slot').textContent=got.map(i=>T[i]).join(' ');$$('.tiles .tile').forEach(t=>t.classList.toggle('used',got.includes(+t.dataset.i)))};$('#undo').onclick=()=>{got.pop();draw()};
   $$('.tiles .tile').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(got.includes(i))return;got.push(i);draw();if(got.length===st.words.length){const ok=got.map(i=>T[i]).join(' ')===st.words.join(' ');
    if(ok){sGood();advSay(st.en);$('#slot').classList.add('ok');setTimeout(advNext,1500)}else{sBad();AV.wrong++;$('#slot').classList.add('bad');setTimeout(()=>{got=[];$('#slot').classList.remove('bad');draw();advSay(st.en,.75)},900)}}});return}
- if(st.t==='pick'){const need=new Set(st.want);advShell('keeper',`${advBub('keeper','Look at your list!',tx('دوس على الحاجات اللي في الورقة باش تحطها في السلة.','Tap the things on your list to put them in the basket.'))}<div class="advOpts">${st.shelf.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${k}</span></button>`).join('')}</div>`);advBind();
+ if(st.t==='pick'){const need=new Set(st.want);advShell('keeper',`${advBub('keeper','Look at your list!',tg('دوس على الحاجات اللي في الورقة باش تحطها في السلة.','دوسي على الحاجات اللي في الورقة باش تحطيها في السلة.','Tap the things on your list to put them in the basket.'))}<div class="advOpts">${st.shelf.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${k}</span></button>`).join('')}</div>`);advBind();
   $$('.advOpt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;advSay(k);const ok=need.has(k);advCredit(F[k],ok);if(ok){need.delete(k);AV.bask[k]=1;sGood();b.disabled=true;b.classList.add('ok');const bk=document.querySelector('.advBask');if(bk)bk.outerHTML=advBasket();if(!need.size)setTimeout(advNext,900)}
    else{sBad();AV.wrong++;b.classList.add('bad');setTimeout(()=>{b.classList.remove('bad');advSay('Look at your list!')},500)}});return}
- if(st.t==='count'){let c=0;const w=F[st.item];advShell('keeper',`${advBub('keeper',st.q,tx('حطّ التفاح في السلة، واحدة واحدة.','Put the apples in the basket, one by one.'))}<div class="advOpts" id="apl">${Array.from({length:5},(_,i)=>`<button class="advOpt" data-i="${i}" aria-label="apple"><div class="pv">${WP(w)}</div></button>`).join('')}</div><div id="cnt"></div>`);advBind();advSay(st.q);
+ if(st.t==='count'){let c=0;const w=F[st.item];advShell('keeper',`${advBub('keeper',st.q,tg('حطّ التفاح في السلة، وحدة وحدة.','حطّي التفاح في السلة، وحدة وحدة.','Put the apples in the basket, one by one.'))}<div class="advOpts" id="apl">${Array.from({length:5},(_,i)=>`<button class="advOpt" data-i="${i}" aria-label="apple"><div class="pv">${WP(w)}</div></button>`).join('')}</div><div id="cnt"></div>`);advBind();advSay(st.q);
   const NUM=['one','two','three','four','five'];
   $$('#apl .advOpt').forEach(b=>b.onclick=()=>{if(c>=st.n){sBad();advSay('Three apples.');return}c++;b.style.visibility='hidden';AV.bask[st.item]=c;advSay(NUM[c-1]);const bk=document.querySelector('.advBask');if(bk)bk.outerHTML=advBasket();
    if(c===st.n){$('#apl').querySelectorAll('.advOpt').forEach(x=>x.onclick=null);setTimeout(()=>{$('#cnt').innerHTML=`<div class="advBub"><div class="en" dir="ltr">${st.q}</div></div><div class="advOpts">${['two','three','four'].map(x=>`<button class="advOpt nOpt" data-a="${x}" dir="ltr">${x}</button>`).join('')}</div>`;
     $$('.nOpt').forEach(o=>o.onclick=()=>{const ok=o.dataset.a==='three';advSay(o.dataset.a);advCredit(TOPICS.find(t=>t.id==='numbers').w.find(x=>x.en==='three'),ok);if(ok){o.classList.add('ok');sGood();setTimeout(advNext,1100)}else{o.classList.add('bad');sBad();AV.wrong++;setTimeout(()=>o.classList.remove('bad'),400)}})},700)}});return}
- if(st.t==='pay'){let paid=0;const P=A.price;advShell('keeper',`${advBub('keeper',st.en,tx(`ادفع ${P} دينار: دوس على ${P} قطع، وحدة وحدة.`,`Pay ${P} dinars: tap ${P} coins, one by one.`))}<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center" id="coins">${Array.from({length:7},(_,i)=>`<button class="coin" data-i="${i}" aria-label="1 dinar">1</button>`).join('')}</div><div style="text-align:center;font:700 28px Fredoka,sans-serif;margin-top:8px" dir="ltr" id="paid">0 / ${P}</div>`);advBind();advSay(st.en);
+ if(st.t==='pay'){let paid=0;const P=A.price;advShell('keeper',`${advBub('keeper',st.en,tg(`ادفع ${P} دينار: دوس على ${P} قطع، وحدة وحدة.`,`ادفعي ${P} دينار: دوسي على ${P} قطع، وحدة وحدة.`,`Pay ${P} dinars: tap ${P} coins, one by one.`))}<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center" id="coins">${Array.from({length:7},(_,i)=>`<button class="coin" data-i="${i}" aria-label="1 dinar">1</button>`).join('')}</div><div style="text-align:center;font:700 28px Fredoka,sans-serif;margin-top:8px" dir="ltr" id="paid">0 / ${P}</div>`);advBind();advSay(st.en);
   const NUM=['one','two','three','four','five','six','seven'];$$('.coin').forEach(c=>c.onclick=()=>{if(paid>=P){sBad();advSay('five');return}paid++;c.classList.add('used');sCoin();advSay(NUM[paid-1]);$('#paid').textContent=`${paid} / ${P}`;if(paid===P){$$('.coin').forEach(x=>x.onclick=null);setTimeout(advNext,1100)}});return}
  if(st.t==='home'){const first=AV.first;S.adv=S.adv||{};S.adv[A.id]=(S.adv[A.id]||0)+1;let got;if(first)got=30;else{const left=pracLeft();got=Math.min(10,left);pracUse(got)}if(got)addPts(got);save();checkBadges();
-  advShell('mum',`${advBub('mum','Great job!',tx(`جبت كل شي: خبزة، حليب و 3 تفاحات! ${AV.wrong?'':'وبدون ولا غلطة!'}`,`You got everything: bread, milk and 3 apples! ${AV.wrong?'':'No mistakes!'}`))}<div style="text-align:center;font:700 34px Fredoka,sans-serif;color:var(--coral-d)" dir="ltr">${got?`+${got} ⭐`:''}</div>${got||first?'':`<div style="text-align:center;color:var(--ink2)">${tx('نجوم التدريب خلصت اليوم، والمغامرة تقعد مفتوحة.','No practice stars left today; the adventure stays open.')}</div>`}
+  advShell('mum',`${advBub('mum','Great job!',tg(`جبت كل شي: خبزة، حليب و 3 تفاحات! ${AV.wrong?'':'وبدون ولا غلطة!'}`,`جبتي كل شي: خبزة، حليب و 3 تفاحات! ${AV.wrong?'':'وبدون ولا غلطة!'}`,`You got everything: bread, milk and 3 apples! ${AV.wrong?'':'No mistakes!'}`))}<div style="text-align:center;font:700 34px Fredoka,sans-serif;color:var(--coral-d)" dir="ltr">${got?`+${got} ⭐`:''}</div>${got||first?'':`<div style="text-align:center;color:var(--ink2)">${tx('نجوم التدريب خلصت اليوم، والمغامرة تقعد مفتوحة.','No practice stars left today; the adventure stays open.')}</div>`}
   <div class="row2"><button class="advNext" id="ag">🔄 ${tx('مرة ثانية','Again')}</button><button class="advNext" id="am" style="background:#fff;box-shadow:0 6px 0 var(--sand-d)">🗺️ ${tx('الرحلة','Journey')}</button></div>`);advBind();advSay('Great job!');setTimeout(()=>{sWin();confetti(30)},200);
   $('#ag').onclick=()=>adventure(A.id);$('#am').onclick=()=>{AV=null;map()};return}}
 
@@ -2532,7 +2566,7 @@ function gShell(title,inner){window.scrollTo(0,0);$('#app').innerHTML=`<div clas
    The two switches are separate rows that say exactly what ON means. */
 let GCUR='mem';
 const gwp=en=>ART.wimg&&ART.wimg[en]?`<img class="wp" src="${ART.wimg[en]}" alt="">`:'';
-function gArt(id){
+function gArt(id){if(GCARD_FILES.has(`card_${id}.webp`))return`<div class="ga" aria-hidden="true"><img class="gaimg" src="assets/games/card_${id}.webp" alt=""></div>`;
  if(id==='mem')return`<div class="ga ga-mem" aria-hidden="true"><span class="mc b" style="--r:-14deg"></span><span class="mc f" style="--r:0deg">${gwp('apple')}</span><span class="mc b" style="--r:14deg"></span><span class="mc f m" style="--r:6deg">${gwp('apple')}</span></div>`;
  if(id==='pop')return`<div class="ga ga-pop" aria-hidden="true">${['cat','ball','sun','fish'].map((w,i)=>`<span class="bb" style="--i:${i}">${gwp(w)}</span>`).join('')}</div>`;
  if(id==='spd')return`<div class="ga ga-spd" aria-hidden="true"><span class="bolt">⚡</span><span class="sc">${gwp('bus')}</span><span class="sl"></span><span class="sl s2"></span><span class="sl s3"></span><span class="tm"></span></div>`;
@@ -2540,10 +2574,10 @@ function gArt(id){
 function games(){window.scrollTo(0,0);const G=gDay(),left=Math.max(0,3-G.n),B=S.gbest||{};
  const sw=(id,on,ic,t,d)=>`<button class="gsw" id="${id}" role="switch" aria-checked="${on}"><span class="gswT"><b>${ic} ${t}</b><small>${d}</small></span><span class="tg ${on?'on':''}"><i></i></span><span class="tgL">${on?tx('شغّال','On'):tx('طافي','Off')}</span></button>`;
  $('#app').innerHTML=`<div class="pad sb">${topbar(1)}<div class="gtitle">🎮 ${tx('ألعاب','Games')}</div><div class="gsub">${left?tx(`باقي ${left} ألعاب بنجوم اليوم`,`${left} star games left today`):tx('خلصت نجوم الألعاب اليوم، تقدر تلعب للمتعة 😄','No more game stars today, play just for fun 😄')}</div>
- <div class="gcards">${[['mem',tx('لعبة الذاكرة','Memory cards'),tx('قلّب الكروت ولقى الأزواج','Flip the cards, find the pairs'),B['mem'+gLevel('mem')]?tx(`أحسن: ${B['mem'+gLevel('mem')]} حركة`,`Best: ${B['mem'+gLevel('mem')]} moves`):''],
-   ['pop',tx('فقّع الفقاعة','Bubble pop'),tx('اسمع الكلمة وفقّع الفقاعة الصح','Listen and pop the right bubble'),B.pop?tx(`أحسن: ${B.pop}/10`,`Best: ${B.pop}/10`):''],
-   ['spd',tx('تحدّي السرعة','Speed challenge'),tx('اقرا الكلمة واختار الصورة بسرعة!','Read the word, tap the picture fast!'),B.spd?tx(`أحسن: ${B.spd}`,`Best: ${B.spd}`):''],
-   ['snd',tx('فقّع الصوت','Sound pop'),tx('اسمع الصوت وفقّع الصورة اللي تبدا بيه','Hear a sound, pop the picture that starts with it'),B.snd?tx(`أحسن: ${B.snd}/8`,`Best: ${B.snd}/8`):'']]
+ <div class="gcards">${[['mem',tx('لعبة الذاكرة','Memory cards'),tg('قلّب الكروت ودوّر على اللي زي بعض','قلّبي الكروت ودوّري على اللي زي بعض','Flip the cards, find the pairs'),B['mem'+gLevel('mem')]?tx(`أحسن: ${B['mem'+gLevel('mem')]} حركة`,`Best: ${B['mem'+gLevel('mem')]} moves`):''],
+   ['pop',tx('فقّع الفقاعة','Bubble pop'),tg('اسمع الكلمة وفقّع الفقاعة الصح','اسمعي الكلمة وفقّعي الفقاعة الصح','Listen and pop the right bubble'),B.pop?tx(`أحسن: ${B.pop}/10`,`Best: ${B.pop}/10`):''],
+   ['spd',tx('تحدّي السرعة','Speed challenge'),tg('اقرا الكلمة ودوس على الصورة الصح!','اقري الكلمة ودوسي على الصورة الصح!','Read the word, tap the right picture fast!'),B.spd?tx(`أحسن: ${B.spd}`,`Best: ${B.spd}`):''],
+   ['snd',tx('فقّع الصوت','Sound pop'),tg('اسمع الصوت وفقّع الفقاعة اللي فيها الصورة اللي تبدأ بيه','اسمعي الصوت وفقّعي الفقاعة اللي فيها الصورة اللي تبدأ بيه','Hear a sound, pop the bubble with the picture that starts with it'),B.snd?tx(`أحسن: ${B.snd}/8`,`Best: ${B.snd}/8`):'']]
   .map(([id,n,d,b])=>`<button class="gcard g-${id}" data-g="${id}">${gArt(id)}<span class="gtx"><b>${n}${id==='snd'?` <em class="exp">🧪 ${tx('تجريبية','Trial')}</em>`:''}</b><small>${d}</small><span class="gmeta"><span class="glv">${tx('المستوى','Level')} ${gLevel(id)}</span>${b?`<span class="gbest">🏆 ${b}</span>`:''}</span></span><span class="gplay" aria-hidden="true">▶</span></button>`).join('')}</div>
  <div class="card gsws">${sw('gRel',!!S.gRelax,'🐢',tx('لعب مريح','Relaxed play'),tx('شغّال: بدون وقت وبدون قلوب','On: no timer and no hearts'))}
  ${sw('gEz',!!S.gEasy,'🎯',tx('أسئلة سهلة دايمًا','Always easy questions'),S.gEasy?tx('شغّال: الأسئلة تبقى سهلة','On: questions stay easy'):tx('طافي: الأسئلة تصعب شوية شوية مع مستواك','Off: questions get harder as you improve'))}</div></div>`;

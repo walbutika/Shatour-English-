@@ -153,7 +153,7 @@ PLAY = """async([ti,j,wrong])=>{const p0=S.pts;lesson(ti,j,true);let n=0;
    if(/^(opt|tiles|match|skip)/.test(r))n++;for(let w=0;w<60&&LS&&LS.i===i0&&!document.getElementById('again');w++)await new Promise(z=>setTimeout(z,20))}
   for(let w=0;w<100&&!document.getElementById('again');w++)await new Promise(z=>setTimeout(z,20));
   document.querySelectorAll('.modal').forEach(m=>m.remove());
-  const rows=[...document.querySelectorAll('.stat span')].map(e=>e.innerText);const tb=[...document.querySelectorAll('.stat b')].pop();
+  const rows=[...document.querySelectorAll('.stat span')].map(e=>e.innerText);const tb=document.querySelector('.bdx summary b')||[...document.querySelectorAll('.stat b')].pop();
   return {gain:tb?+tb.innerText.replace(/[^0-9]/g,''):-1,all:S.pts-p0,stars:S.lessons[TOPICS[ti].id+j]||0,mode:LS&&LS.mode,rows}}"""
 
 async def d5(b):
@@ -328,7 +328,7 @@ async def d5b(b):
     mid = await pg.evaluate("""async(ti)=>{S.prac={d:today(),n:40};save();lesson(ti,0,true);for(let k=0;k<3;k++){QA.act(true);await new Promise(z=>setTimeout(z,400))}
       const before=pracLeft();__shift(24*3600e3);const after=pracLeft();
       for(let k=0;k<400&&LS&&LS.i<LS.q.length&&!document.getElementById('again');k++){const i0=LS.i;try{QA.act(true)}catch(e){}for(let w=0;w<60&&LS&&LS.i===i0&&!document.getElementById('again');w++)await new Promise(z=>setTimeout(z,20))}
-      await new Promise(z=>setTimeout(z,600));const tb=[...document.querySelectorAll('.stat b')].pop();return {leftBefore:before,leftAfterMidnight:after,paid:tb?+tb.innerText.replace(/[^0-9]/g,''):-1,day:S.prac.d===today(),mode:LS.mode}}""", ti)
+      await new Promise(z=>setTimeout(z,600));const tb=document.querySelector('.bdx summary b')||[...document.querySelectorAll('.stat b')].pop();return {leftBefore:before,leftAfterMidnight:after,paid:tb?+tb.innerText.replace(/[^0-9]/g,''):-1,day:S.prac.d===today(),mode:LS.mode}}""", ti)
     rec(P, 'A practice replay started before midnight and finished after it: the new day\'s allowance applies (and the day\'s first-lesson bonus), nothing breaks',
         mid['leftBefore'] == 0 and mid['leftAfterMidnight'] == 40 and mid['paid'] > 0 and mid['day'] and mid['mode'] == 'practice' and not errs, json.dumps(mid) + f' errors {errs[:2]}')
     await ctx.close()
@@ -469,6 +469,8 @@ async def moves(b):
         await pg.evaluate("()=>document.querySelectorAll('.modal').forEach(m=>m.remove())")
         # closet: choose the new move with a real tap, check it is worn, played, saved and still there after reload
         await pg.evaluate("()=>{closet()}"); await pg.wait_for_timeout(300)
+        tab = pg.locator('.tab[data-c="move"]').first   # the closet is sorted by category: open the moves tab like a child would
+        if await tab.count(): await tab.scroll_into_view_if_needed(); await tab.click(); await pg.wait_for_timeout(300)
         btn = pg.locator(f'[data-w="{target}"]').first
         chosen = False
         if await btn.count():
@@ -501,8 +503,8 @@ async def adv(b):
     await pg.evaluate("()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.prac={d:'2000-01-01',n:0};save();map()}")
     card = await pg.evaluate("()=>{const c=document.getElementById('advCard');return !!c&&c.innerText.includes('🧪')}")
     r = await pg.evaluate(ADV_RUN, 0)
-    rec(P, 'At the shop plays start to finish: list, shopkeeper greeting, reply, the new pattern taught first (I want … , please) before building it, picking bread and milk into the basket, counting 3 apples, paying 5 coins, goodbye, home ending',
-        card and r['ended'] and r['steps'] == ['say', 'list', 'say', 'choose', 'model', 'say', 'build', 'pick', 'count', 'pay', 'choose', 'home'] and not pg._e, json.dumps(r) + f' errors {pg._e[:2]}')
+    rec(P, 'At the shop plays start to finish: list, shopkeeper greeting, reply, the new pattern taught first (I want … , please) before building it, picking bread and milk into the basket, counting 3 apples, paying 5 coins while saying Here you are (shopkeeper: Thank you!), goodbye, home ending',
+        card and r['ended'] and r['steps'] == ['say', 'list', 'say', 'choose', 'model', 'say', 'build', 'pick', 'count', 'pay', 'choose', 'choose', 'home'] and not pg._e, json.dumps(r) + f' errors {pg._e[:2]}')
     rec(P, 'The story stays consistent: the list (1 bread, 1 milk, 3 apples) is what fills the basket; extra apple or coin taps do not count past 3 apples or 5 dinars',
         r['basket'] == {'bread': 1, 'milk': 1, 'apple': 3} and r['apples'] == 3 and r['paid'].replace(' ', '') == '5/5', json.dumps({k: r[k] for k in ('basket', 'apples', 'paid')}))
     rec(P, 'First completion pays 30 stars; no timers, no failure screen, no sideways overflow on a 390 px phone', r['gain'] == 30 and not r['timers'] and not r['fail'] and not r['overflow'], json.dumps({k: r[k] for k in ('gain', 'timers', 'fail', 'overflow')}))

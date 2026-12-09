@@ -1,5 +1,5 @@
 {
- "version": 2.1,
+ "version": "2.2 (9 Dec 2026): final candidate",
  "note": "Phase 2.2 sample script v2 (reviewer's revision, 7 Dec 2026). The child's chosen avatar is the guide: Shatour (voice ar-LY-OmarNeural) speaks the 'boy' line to boys, Shatoura (voice ar-LY-ImanNeural) the 'girl' line to girls. Clip ids are stable: i_<id>_ar-shatour / i_<id>_ar-shatoura; the game never looks these up by Arabic text. Delivery: natural Libyan pronunciation, friendly and energetic, no exaggerated voices. v2.1 (7 Dec): Sounds 1 and mini-game instruction lines added so the final voice inventory is complete; the original 15 lines are the sample set.",
  "lines": [
   {
@@ -95,79 +95,156 @@
   {
    "id": "q_phI",
    "kind": "instruction",
-   "boy": "هذا صوت جديد. اسمعه، وقوله معاي.",
-   "girl": "هذا صوت جديد. اسمعيه، وقوليه معاي.",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "هذا صوت جديد، اسمعه وقوله معاي.",
+   "girl": "هذا صوت جديد، اسمعيه وقوليه معاي.",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "q_phH",
    "kind": "instruction",
-   "boy": "اسمع الصوت، واختار الحرف متاعه.",
-   "girl": "اسمعي الصوت، واختاري الحرف متاعه.",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "اسمع الصوت واختار الحرف متاعه.",
+   "girl": "اسمعي الصوت واختاري الحرف متاعه.",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "q_phB",
    "kind": "instruction",
-   "boy": "دوس على كل حرف واسمع صوته، بعدين دوس «مع بعض».",
-   "girl": "دوسي على كل حرف واسمعي صوته، بعدين دوسي «مع بعض».",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "دوس على كل حرف واسمع صوته، وبعدين دوس على «مع بعض».",
+   "girl": "دوسي على كل حرف واسمعي صوته، وبعدين دوسي على «مع بعض».",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "q_phS",
    "kind": "instruction",
-   "boy": "اسمع الكلمة، وركّبها بالحروف وحدة وحدة.",
-   "girl": "اسمعي الكلمة، وركّبيها بالحروف وحدة وحدة.",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "اسمع الكلمة وركّبها حرف حرف.",
+   "girl": "اسمعي الكلمة وركّبيها حرف حرف.",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "q_phR",
    "kind": "instruction",
-   "boy": "اقرا الكلمة، واختار الصورة متاعها.",
-   "girl": "اقري الكلمة، واختاري الصورة متاعها.",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "اقرا الكلمة واختار الصورة متاعها.",
+   "girl": "اقري الكلمة واختاري الصورة متاعها.",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "q_phU",
    "kind": "instruction",
-   "boy": "هذي كلمة جديدة! اسمعها، واختار كيف تنكتب.",
-   "girl": "هذي كلمة جديدة! اسمعيها، واختاري كيف تنكتب.",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "هذي كلمة جديدة! اسمعها واختار كيف تنكتب.",
+   "girl": "هذي كلمة جديدة! اسمعيها واختاري كيف تنكتب.",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "q_phV",
    "kind": "instruction",
-   "boy": "اقرا الكلمة، واسمع الأصوات الثلاثة، واختار الصوت الصح.",
-   "girl": "اقري الكلمة، واسمعي الأصوات الثلاثة، واختاري الصوت الصح.",
-   "status": "draft: added 7 Dec for the new read-without-sound question; needs the owner's dialect check"
+   "boy": "اقرا الكلمة، واسمع الاختيارات، واختار النطق الصح.",
+   "girl": "اقري الكلمة، واسمعي الاختيارات، واختاري النطق الصح.",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "g_mem",
    "kind": "game",
-   "boy": "قلّب الكروت ولقى الأزواج اللي زي بعض.",
-   "girl": "قلّبي الكروت ولقي الأزواج اللي زي بعض.",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "قلّب الكروت ودوّر على اللي زي بعض.",
+   "girl": "قلّبي الكروت ودوّري على اللي زي بعض.",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "g_pop",
    "kind": "game",
-   "boy": "اسمع الكلمة، وفقّع الفقاعة الصح!",
-   "girl": "اسمعي الكلمة، وفقّعي الفقاعة الصح!",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "اسمع الكلمة وفقّع الفقاعة الصح!",
+   "girl": "اسمعي الكلمة وفقّعي الفقاعة الصح!",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "g_spd",
    "kind": "game",
-   "boy": "اقرا الكلمة، ودوس على الصورة بسرعة!",
-   "girl": "اقري الكلمة، ودوسي على الصورة بسرعة!",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "اقرا الكلمة ودوس على الصورة الصح!",
+   "girl": "اقري الكلمة ودوسي على الصورة الصح!",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
   },
   {
    "id": "g_snd",
    "kind": "game",
-   "boy": "اسمع الصوت، وفقّع الصورة اللي تبدا بيه.",
-   "girl": "اسمعي الصوت، وفقّعي الصورة اللي تبدا بيه.",
-   "status": "draft: added 7 Dec for the final inventory; needs the owner's dialect check"
+   "boy": "اسمع الصوت وفقّع الفقاعة اللي فيها الصورة اللي تبدأ بيه.",
+   "girl": "اسمعي الصوت وفقّعي الفقاعة اللي فيها الصورة اللي تبدأ بيه.",
+   "status": "final candidate 9 Dec: reviewer wording approved in principle 7 Dec; girl form added; not recorded"
+  },
+  {
+   "id": "adv_mum",
+   "kind": "adventure",
+   "boy": "يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.",
+   "girl": "يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_list",
+   "kind": "adventure",
+   "boy": "دوس على كل حاجة واسمع اسمها بالإنجليزي.",
+   "girl": "دوسي على كل حاجة واسمعي اسمها بالإنجليزي.",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_choose",
+   "kind": "adventure",
+   "boy": "شن تقول؟ اختار.",
+   "girl": "شن تقولي؟ اختاري.",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_model",
+   "kind": "adventure",
+   "boy": "لما تبي حاجة، قول: I want …, please.",
+   "girl": "لما تبي حاجة، قولي: I want …, please.",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_build",
+   "kind": "adventure",
+   "boy": "ركّب الجملة: تبي حليب.",
+   "girl": "ركّبي الجملة: تبي حليب.",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_pick",
+   "kind": "adventure",
+   "boy": "دوس على الحاجات اللي في الورقة باش تحطها في السلة.",
+   "girl": "دوسي على الحاجات اللي في الورقة باش تحطيها في السلة.",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_count",
+   "kind": "adventure",
+   "boy": "حطّ التفاح في السلة، وحدة وحدة.",
+   "girl": "حطّي التفاح في السلة، وحدة وحدة.",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_pay",
+   "kind": "adventure",
+   "boy": "ادفع 5 دينار: دوس على 5 قطع، وحدة وحدة.",
+   "girl": "ادفعي 5 دينار: دوسي على 5 قطع، وحدة وحدة.",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_give",
+   "kind": "adventure",
+   "boy": "عطيه الفلوس. شن تقول وانت تعطيهاله؟",
+   "girl": "عطيه الفلوس. شن تقولي وانتي تعطيهاله؟",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_done",
+   "kind": "adventure",
+   "boy": "جبت كل شي: خبزة، حليب و 3 تفاحات!",
+   "girl": "جبتي كل شي: خبزة، حليب و 3 تفاحات!",
+   "status": "final candidate 9 Dec: for review; not recorded"
+  },
+  {
+   "id": "adv_perfect",
+   "kind": "adventure",
+   "boy": "وبدون ولا غلطة!",
+   "girl": "وبدون ولا غلطة!",
+   "status": "final candidate 9 Dec: for review; not recorded"
   }
  ]
 }
