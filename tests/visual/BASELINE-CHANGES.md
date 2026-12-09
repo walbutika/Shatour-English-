@@ -2,6 +2,14 @@
 
 Each change to `tests/visual/baseline/` is made on purpose, after looking at the new screens, and listed here.
 
+## 9 Dec 2026 — Storybook Libya on every screen (Phase 3, not yet in an APK)
+
+Changed: all 44 screenshots, on purpose: the whole game moved to the Storybook design system (cream background, new
+cards, buttons, tabs and answer cards). New layouts: lesson (city at the top, star on the progress bar), lesson / level /
+city celebrations, achievements, shop collectible frames, closet by category with move pictures, illustrated games
+menu, onboarding steps, parents counts. Reviewed by eye at 360x640 and 390x844 before accepting. The design audit
+(`tests/audit.py`) passes on 16 screens at 320 and 390 px with 0 findings.
+
 ## 7 Dec 2026 — Storybook Libya, first screens (1b-dev.35)
 
 Changed: 16 screenshots, all intended. Every other screen is pixel-identical.

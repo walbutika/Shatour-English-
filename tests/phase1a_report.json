@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07 06:25",
+ "when": "2026-12-09 15:25",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -77,7 +77,7 @@
    "package": "1A.1",
    "test": "Storage full: child is warned at once, progress stays in memory",
    "status": "PASS",
-   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (06:14 ص)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (03:14 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
   },
   {
    "package": "1A.1",
@@ -209,7 +209,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "497 requests, all to the game itself; outside hosts: []"
+   "detail": "541 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -251,7 +251,7 @@
    "package": "1A.4",
    "test": "Text contrast on plain backgrounds, 9 screens: 36 failures before, 0 after",
    "status": "PASS",
-   "detail": "remaining: {}; on pictures or gradients (need a person to judge): 40 text items"
+   "detail": "remaining: {}; on pictures or gradients (need a person to judge): 8 text items"
   },
   {
    "package": "1A.4",
@@ -275,7 +275,7 @@
    "package": "1A.5",
    "test": "Game closed after each of the 12 steps in turn: the lesson continues and ends with exactly the same stars as without closing",
    "status": "PASS",
-   "detail": "uninterrupted: {'total': 103, 'pts': 103, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
+   "detail": "uninterrupted: {'total': 83, 'pts': 83, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
   },
   {
    "package": "1A.5",
@@ -299,7 +299,7 @@
    "package": "1A.5",
    "test": "An old copy of a lesson that was already finished cannot pay its stars again",
    "status": "PASS",
-   "detail": "total after finishing 66; after replaying the old copy 66 (offered again: True)"
+   "detail": "total after finishing 46; after replaying the old copy 46 (offered again: True)"
   },
   {
    "package": "1A.5",
@@ -310,14 +310,14 @@
   {
    "package": "1A.5",
    "test": "sw.js version matches the game files (a forgotten version change fails the tests)",
-   "status": "FAIL",
-   "detail": "sw.js or packs OUT OF DATE: run python3 tools/build_sw.py"
+   "status": "PASS",
+   "detail": "sw.js and packs up to date"
   },
   {
    "package": "1A.5",
    "test": "Interrupted update (a file failed to download): the game keeps running the old complete version (the partial new download is kept only to continue later, never used)",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-e6d908582b40': {'files': 173, 'complete': True}, 'shatour-103ba4176f25': {'files': 171, 'complete': False}}"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-7a1be34c9c6d': {'files': 173, 'complete': True}, 'shatour-4c2d264c36b5': {'files': 171, 'complete': False}}"
   },
   {
    "package": "1A.5",
@@ -335,7 +335,7 @@
    "package": "1A.5",
    "test": "Web version: after one online visit the game opens and runs with no internet, fonts included",
    "status": "PASS",
-   "detail": "{\"app\": 152, \"font\": true, \"pics\": 284}"
+   "detail": "{\"app\": 166, \"font\": true, \"pics\": 284}"
   },
   {
    "package": "1A.5",
@@ -365,13 +365,13 @@
    "package": "1A.6",
    "test": "E3 follow-up at 320 px: off-screen items explained (sideways-scrolling rows or clipped decoration) vs real overflow",
    "status": "PASS",
-   "detail": "{\"map\": {\"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"shop\": {\"inScrollRow\": 12, \"clipped\": 224, \"real\": []}} — screenshots tests/evidence/e3_*_320.png for a person to confirm"
+   "detail": "{\"map\": {\"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"shop\": {\"inScrollRow\": 12, \"clipped\": 16, \"real\": []}} — screenshots tests/evidence/e3_*_320.png for a person to confirm"
   },
   {
    "package": "1A-fix",
    "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
    "status": "PASS",
-   "detail": "banner: '✅ محفوظ: ⭐ 130 (06:24 ص)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 7\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (03:24 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 9\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
   },
   {
    "package": "1A-fix",
@@ -407,7 +407,7 @@
    "package": "1A-fix",
    "test": "At 320 px every screen was really reached (parents through the gate), and no item spills off-screen except inside sideways-scrolling rows or clipped pictures",
    "status": "PASS",
-   "detail": "{\"home\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"map\": {\"reached\": true, \"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"lesson\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"shop\": {\"reached\": true, \"inScrollRow\": 12, \"clipped\": 224, \"real\": []}, \"parents\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"finished\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}}"
+   "detail": "{\"home\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"map\": {\"reached\": true, \"inScrollRow\": 37, \"clipped\": 0, \"real\": []}, \"lesson\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"shop\": {\"reached\": true, \"inScrollRow\": 12, \"clipped\": 16, \"real\": []}, \"parents\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}, \"finished\": {\"reached\": true, \"inScrollRow\": 0, \"clipped\": 0, \"real\": []}}"
   },
   {
    "package": "1A-fix",
