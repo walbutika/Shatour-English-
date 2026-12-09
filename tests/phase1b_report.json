@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09 15:13",
+ "when": "2026-12-09 16:52",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
@@ -24,7 +24,7 @@
    "package": "1B.1",
    "test": "Web: data loaded before the first usable screen is at most 1.5 MB",
    "status": "PASS",
-   "detail": "1012 KB in 40 files (was 7,594 KB in one file)"
+   "detail": "1014 KB in 40 files (was 7,594 KB in one file)"
   },
   {
    "package": "1B.1",
@@ -172,7 +172,7 @@
   },
   {
    "package": "1B-audio",
-   "test": "Playing all 59 lessons (plus greetings as Shatoura, 63 plays): 2224 speech requests (384 different), none without a recording",
+   "test": "Playing all 59 lessons (plus greetings as Shatoura, 63 plays): 2222 speech requests (388 different), none without a recording",
    "status": "PASS",
    "detail": "[]"
   },
@@ -252,7 +252,7 @@
    "package": "1B-offline-web",
    "test": "Slow connection (120 KB/s per file): the 4.7 MB sound pack takes about 38 s, longer than the 20 s no-data limit, and still downloads completely",
    "status": "PASS",
-   "detail": "whole game stored offline: True after 42.4 s"
+   "detail": "whole game stored offline: True after 42.5 s"
   }
  ]
 }

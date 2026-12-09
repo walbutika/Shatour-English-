@@ -1784,6 +1784,7 @@ function map(){
  $('#back').onclick=home;if($('#revB'))$('#revB').onclick=()=>lesson('review',0);
  $$('.node').forEach(n=>n.onclick=()=>{if(n.classList.contains('lock')){sBad();return}lesson(+n.dataset.t,+n.dataset.j)});
  $$('.snode').forEach(n=>n.onclick=()=>{sTap();lesson('ph',+n.dataset.j)});$('#advGo').onclick=()=>{sTap();adventure('shop')};
+ if(!FEATURES.sounds1){const c=$('#sndCard');if(c)c.remove()}if(!FEATURES.adventure){const c=$('#advCard');if(c)c.remove()}
  const nx=NL&&$(`.node[data-t="${NL.i}"][data-j="${NL.j}"]`)||$$('.node:not(.lock):not(.done)')[0];if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:lessMotion()?'auto':'smooth'}),200);
 }
 
@@ -2488,6 +2489,9 @@ function arriveCity(ti){if(window.__B){window.__B.city=ti;return}const t=TOPICS[
    Rules: no timers, no failure screens, unlimited retries, gentle replies. Revision credit only for a word's first
    answer in a run. Placeholder art (emoji people, drawn shop) until the asset list is approved. Audio: provisional. */
 const ADV_FOOD=()=>{const t=TOPICS.find(t=>t.id==='food');const g=k=>t.w.find(w=>w.en===k);return{bread:g('bread'),milk:g('milk'),apple:g('apple'),banana:g('banana'),egg:g('egg')}};
+/* V1.0 release switches (docs/ROADMAP.md): each optional part can be left out of a release build without code changes.
+   adventure: At the Shop (needs final art); sounds1: the phonics trial and Sound pop (needs teacher approval). */
+const FEATURES=Object.assign({adventure:true,sounds1:true},window.SHATOUR_FEATURES||{});
 const ADV={shop:{id:'shop',ic:'🛒',n:'At the shop',ar:'في البقالة',list:[['bread',1],['milk',1],['apple',3]],price:5,steps:[
  {t:'say',who:'mum',ar:'يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.',arf:'يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.'},
  {t:'list'},
@@ -2591,7 +2595,7 @@ function games(){window.scrollTo(0,0);const G=gDay(),left=Math.max(0,3-G.n),B=S.
    ['pop',tx('فقّع الفقاعة','Bubble pop'),tg('اسمع الكلمة وفقّع الفقاعة الصح','اسمعي الكلمة وفقّعي الفقاعة الصح','Listen and pop the right bubble'),B.pop?tx(`أحسن: ${B.pop}/10`,`Best: ${B.pop}/10`):''],
    ['spd',tx('تحدّي السرعة','Speed challenge'),tg('اقرا الكلمة ودوس على الصورة الصح!','اقري الكلمة ودوسي على الصورة الصح!','Read the word, tap the right picture fast!'),B.spd?tx(`أحسن: ${B.spd}`,`Best: ${B.spd}`):''],
    ['snd',tx('فقّع الصوت','Sound pop'),tg('اسمع الصوت وفقّع الفقاعة اللي فيها الصورة اللي تبدأ بيه','اسمعي الصوت وفقّعي الفقاعة اللي فيها الصورة اللي تبدأ بيه','Hear a sound, pop the bubble with the picture that starts with it'),B.snd?tx(`أحسن: ${B.snd}/8`,`Best: ${B.snd}/8`):'']]
-  .map(([id,n,d,b])=>`<button class="gcard g-${id}" data-g="${id}">${gArt(id)}<span class="gtx"><b>${n}${id==='snd'?` <em class="exp">🧪 ${tx('تجريبية','Trial')}</em>`:''}</b><small>${d}</small><span class="gmeta"><span class="glv">${tx('المستوى','Level')} ${gLevel(id)}</span>${b?`<span class="gbest">🏆 ${b}</span>`:''}</span></span><span class="gplay" aria-hidden="true">▶</span></button>`).join('')}</div>
+  .filter(([id])=>id!=='snd'||FEATURES.sounds1).map(([id,n,d,b])=>`<button class="gcard g-${id}" data-g="${id}">${gArt(id)}<span class="gtx"><b>${n}${id==='snd'?` <em class="exp">🧪 ${tx('تجريبية','Trial')}</em>`:''}</b><small>${d}</small><span class="gmeta"><span class="glv">${tx('المستوى','Level')} ${gLevel(id)}</span>${b?`<span class="gbest">🏆 ${b}</span>`:''}</span></span><span class="gplay" aria-hidden="true">▶</span></button>`).join('')}</div>
  <div class="card gsws">${sw('gRel',!!S.gRelax,'🐢',tx('لعب مريح','Relaxed play'),tx('شغّال: بدون وقت وبدون قلوب','On: no timer and no hearts'))}
  ${sw('gEz',!!S.gEasy,'🎯',tx('أسئلة سهلة دايمًا','Always easy questions'),S.gEasy?tx('شغّال: الأسئلة تبقى سهلة','On: questions stay easy'):tx('طافي: الأسئلة تصعب شوية شوية مع مستواك','Off: questions get harder as you improve'))}</div></div>`;
  $('#back').onclick=home;$$('.gcard').forEach(b=>b.onclick=()=>{sTap();GCUR=b.dataset.g;({mem:gMem,pop:gPop,spd:gSpd,snd:gSnd})[b.dataset.g]()});$('#gRel').onclick=()=>{sTap();S.gRelax=!S.gRelax;save();games()};$('#gEz').onclick=()=>{sTap();S.gEasy=!S.gEasy;save();games()}}

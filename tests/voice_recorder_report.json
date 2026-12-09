@@ -17,7 +17,7 @@
  {
   "test": "Record, stop, status changes",
   "status": "PASS",
-  "detail": "{'size': 20293, 'mime': 'audio/webm;codecs=opus', 'dur': 1.79}; while recording: 🔴 قاعد يسجّل…; after: ✅ تسجّل · ١.٨ ث; other lines locked: True"
+  "detail": "{'size': 20293, 'mime': 'audio/webm;codecs=opus', 'dur': 1.81}; while recording: 🔴 قاعد يسجّل…; after: ✅ تسجّل · ١.٨ ث; other lines locked: True"
  },
  {
   "test": "Progress counts the recording",
@@ -32,7 +32,7 @@
  {
   "test": "Re-record asks first, then replaces the old recording",
   "status": "PASS",
-  "detail": "old 1.79 s, new {'size': 37969, 'dur': 2.65}"
+  "detail": "old 1.81 s, new {'size': 38289, 'dur': 2.65}"
  },
  {
   "test": "Notes and proposed wording save",
@@ -47,17 +47,17 @@
  {
   "test": "Resume after closing: recordings, notes, proposal and guardian confirmation are still there",
   "status": "PASS",
-  "detail": "{'main': True, 'alt': True, 'notes': 'نقولوها بشوية', 'prop': 'حرف جديد! اسمع اسمه وصوته مزيان.', 'third': {'size': 22774, 'cut': True}, 'gate': True}"
+  "detail": "{'main': True, 'alt': True, 'notes': 'نقولوها بشوية', 'prop': 'حرف جديد! اسمع اسمه وصوته مزيان.', 'third': {'size': 23406, 'cut': True}, 'gate': True}"
  },
  {
   "test": "Interrupted recording is recovered (or stopped cleanly) and marked for checking",
   "status": "PASS",
-  "detail": "{'size': 22774, 'cut': True}"
+  "detail": "{'size': 23406, 'cut': True}"
  },
  {
   "test": "Export: one ZIP, audio named by audio ID, notes, original and proposed wording kept apart",
   "status": "PASS",
-  "detail": "shatour-voice-shatour-2026-12-09_1627.zip: ['audio/i_welcome_ar-shatour.webm', 'audio-alt/i_q_learn_ar-shatour.alt.webm', 'audio/i_q_aL_ar-shatour.webm', 'manifest.json', 'notes.csv']… ; {'items': 41, 'recorded': 2, 'essential': 40, 'essential_recorded': 2, 'proposals': 1, 'alt_recordings': 1}"
+  "detail": "shatour-voice-shatour-2026-12-09_1705.zip: ['audio/i_welcome_ar-shatour.webm', 'audio-alt/i_q_learn_ar-shatour.alt.webm', 'audio/i_q_aL_ar-shatour.webm', 'manifest.json', 'notes.csv']… ; {'items': 41, 'recorded': 2, 'essential': 40, 'essential_recorded': 2, 'proposals': 1, 'alt_recordings': 1}"
  },
  {
   "test": "Exported audio is a valid audio file",

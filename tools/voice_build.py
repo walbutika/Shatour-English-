@@ -18,13 +18,20 @@ SLUGS = {'shatour': 'shatour-k7m2', 'shatoura': 'shatoura-p4x9', 'salem': 'salem
 ICONS = {'shatour': '👦', 'shatoura': '👧', 'salem': '🧔', 'mum': '👩'}
 ORDER = {'v1': 0, 'v1s': 1, 'later': 2}
 
+# tips are read by the voice actor: Shatoura's page speaks to a girl
+TIP_F = [('كأنك تسلّم على صاحبك الجديد', 'كأنك تسلّمي على صاحبتك الجديدة'), ('كأنك تقول سر', 'كأنك تقولي سر'), ('كأنك تلعب مع صاحبك', 'كأنك تلعبي مع صاحبتك'),
+         ('حنين وهادي', 'حنينة وهادية'), ('وقف شوية', 'وقفي شوية'), ('وقف بعد', 'وقفي بعد'), ('خذ نفس', 'خذي نفس'), ('متحمّس', 'متحمّسة'), ('فرحان', 'فرحانة'), ('فخور', 'فخورة'), ('حنين', 'حنينة')]
+def tip_f(t):
+    for a, b in TIP_F: t = t.replace(a, b)
+    return t.replace('فرحانةة', 'فرحانة').replace('فخورةة', 'فخورة').replace('حنينةة', 'حنينة').replace('متحمّسةة', 'متحمّسة')
+
 def recordings(d):
     out = {k: [] for k in d['voices']}
     for L in d['kid_lines']:
         for v, f in (('shatour', 'b'), ('shatoura', 'g')):
             pack = d['voices'][v]['pack']
             out[v].append(dict(id=f"i_{L['line']}_{pack}", line=L['line'], form='', group=L['group'], priority=L['priority'],
-                               text=L[f], tip=L['tip'], use=L['use'], game_file=f"assets/audio/{pack}/i_{L['line']}_{pack}.m4a"))
+                               text=L[f], tip=tip_f(L['tip']) if v == 'shatoura' else L['tip'], use=L['use'], game_file=f"assets/audio/{pack}/i_{L['line']}_{pack}.m4a"))
     for L in d['adult_lines']:
         v = L['voice']; pack = d['voices'][v]['pack']
         forms = [('n', L['n'])] if 'n' in L else [('b', L['b']), ('g', L['g'])]

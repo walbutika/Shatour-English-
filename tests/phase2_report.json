@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09 14:55",
+ "when": "2026-12-09 17:17",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -54,7 +54,7 @@
    "package": "Games",
    "test": "Easiest memory (picture + same picture): the English word is said again when a pair is matched",
    "status": "PASS",
-   "detail": "{\"said\": [\"camel\", \"camel\", \"camel\"], \"matched\": true}"
+   "detail": "{\"said\": [\"sorry\", \"sorry\", \"sorry\"], \"matched\": true}"
   },
   {
    "package": "Games",
@@ -66,7 +66,7 @@
    "package": "Games",
    "test": "Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no \"recognised\"), and the word counts once",
    "status": "PASS",
-   "detail": "{\"target\": \"three\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
+   "detail": "{\"target\": \"white\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
   },
   {
    "package": "Games",
@@ -144,13 +144,13 @@
    "package": "UI-1",
    "test": "Maths question: typing and deleting digits changes only the answer; window, question and keypad stay the same elements and the opening animation does not replay",
    "status": "PASS",
-   "detail": "question '11 × 4 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "question '15 × 3 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
    "test": "Wrong maths answer: a new question and the message appear in the same window; no flash",
    "status": "PASS",
-   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '15 × 4 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '12 × 4 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
@@ -336,7 +336,7 @@
    "package": "Spoken help",
    "test": "Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row",
    "status": "PASS",
-   "detail": "{\"good\": [\"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\"], \"oops\": [\"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\"]}"
+   "detail": "{\"good\": [\"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\"], \"oops\": [\"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\"]}"
   },
   {
    "package": "Progress",
