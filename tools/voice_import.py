@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Bring exported voice recordings (ZIP files from the recording pages) into the game.
+"""Bring exported voice recordings (ZIP files from voice/index.html: one character or all characters) into the game.
 
-  python3 tools/voice_import.py shatour-voice-shatour-2026-12-20_1830.zip [more.zip ...] [--dry-run]
+  python3 tools/voice_import.py shatour-voice-all-2026-12-20_1830.zip [more.zip ...] [--dry-run]
 
 For every recording whose audio ID is in the inventory (audio/voice-script/lines.json):
   - trims silence at both ends, evens out loudness and converts to the game's format (AAC .m4a, mono, 24 kHz,
@@ -39,6 +39,21 @@ def main(argv):
     report = []; done = 0
     for z in zips:
         zf = zipfile.ZipFile(z); man = json.loads(zf.read('manifest.json'))
+        # format 2 'all' export: one ZIP, one section per character; file paths already carry the character folder
+        parts = man['voices'] if man.get('scope') == 'all' else [{'voice': man['voice'], 'items': man['items']}]
+        for part in parts:
+          done += import_part(z, zf, part, d, inv, M, review_dir, report, dry)
+    if not dry: json.dump(M, open(mpath, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    os.makedirs(review_dir, exist_ok=True)
+    with open(os.path.join(review_dir, 'review.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(report[0].keys()) if report else ['audio_id']); w.writeheader(); w.writerows(report)
+    print(f"{done} recordings {'checked' if dry else 'imported'}; review list: {os.path.relpath(review_dir, ROOT)}/review.csv")
+    for r in report:
+        if r['proposed_text'] or r['notes'] or r['result'].startswith(('SKIP', 'NOTE')): print(' ', r['audio_id'], '|', r['result'], '|', r['proposed_text'], '|', r['notes'])
+    return 0
+
+def import_part(z, zf, man, d, inv, M, review_dir, report, dry):
+        done = 0
         vkey = man['voice']['key']; pack = man['voice']['pack']
         if vkey not in d['voices'] or d['voices'][vkey]['pack'] != pack: raise SystemExit(f'{z}: unknown voice {vkey}/{pack}')
         if pack not in M['packs']:
@@ -49,7 +64,7 @@ def main(argv):
             if aid not in inv: row['result'] = 'SKIPPED: not in the inventory'; report.append(row); continue
             if it.get('proposed_text') or it.get('notes') or it.get('alt_file'):
                 os.makedirs(review_dir, exist_ok=True)
-                if it.get('alt_file'): open(os.path.join(review_dir, os.path.basename(it['alt_file'])), 'wb').write(zf.read(it['alt_file']))
+                if it.get('alt_file'): open(os.path.join(review_dir, vkey + '__' + os.path.basename(it['alt_file'])), 'wb').write(zf.read(it['alt_file']))
             if not it.get('recorded'): row['result'] = 'not recorded'; report.append(row); continue
             if it.get('original_text') != inv[aid]['text']:
                 row['result'] = 'NOTE: recorded against older wording; check it'
@@ -62,13 +77,6 @@ def main(argv):
                 row['result'] = (row['result'] + '; ' if row['result'] else '') + f'imported {dur:.2f} s'
             else: row['result'] = (row['result'] + '; ' if row['result'] else '') + 'would import'
             done += 1; report.append(row)
-    if not dry: json.dump(M, open(mpath, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    os.makedirs(review_dir, exist_ok=True)
-    with open(os.path.join(review_dir, 'review.csv'), 'w', encoding='utf-8-sig', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=list(report[0].keys()) if report else ['audio_id']); w.writeheader(); w.writerows(report)
-    print(f"{done} recordings {'checked' if dry else 'imported'}; review list: {os.path.relpath(review_dir, ROOT)}/review.csv")
-    for r in report:
-        if r['proposed_text'] or r['notes'] or r['result'].startswith(('SKIP', 'NOTE')): print(' ', r['audio_id'], '|', r['result'], '|', r['proposed_text'], '|', r['notes'])
-    return 0
+        return done
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

@@ -1,60 +1,105 @@
 # Libyan Arabic voice recording — guide
 
-The four recording pages live in `voice/` (built from `audio/voice-script/lines.json` by `tools/voice_build.py`).
-Each page shows one character's lines only:
+**One recording page for all four characters:** `voice/index.html` (built from `audio/voice-script/lines.json` by
+`tools/voice_build.py`; tool version 2.0, 9 Dec 2026). A link can open one character directly:
+`…/#shatour`, `…/#shatoura`, `…/#salem`, `…/#mum`. The four earlier one-character pages are retired; anything saved
+in them on a phone moves into the new page automatically the first time it is opened in the same browser.
 
-| Character | Page | Lines (essential / Sounds 1 / later) |
-|---|---|---|
-| شطور — boy's voice | `voice/shatour-k7m2/` | 33 / 7 / 1 |
-| شطورة — girl's voice | `voice/shatoura-p4x9/` | 33 / 7 / 1 |
-| عمّي سالم — adult male | `voice/salem-r8t3/` | 12 / 0 / 0 |
-| الأم — adult female | `voice/mum-w5n6/` | 7 / 0 / 2 |
+| Character | Essential V1.0 | If At the Shop ships | If Sounds 1 ships | Later | Total |
+|---|---|---|---|---|---|
+| شطور — boy's voice | 32 | 1 | 7 | 1 | 41 |
+| شطورة — girl's voice | 32 | 1 | 7 | 1 | 41 |
+| عمّي سالم — adult male | 0 | 12 | 0 | 0 | 12 |
+| الأم — adult female | 0 | 7 | 0 | 2 | 9 |
+| **All** | **64** | **21** | **14** | **4** | **103** |
 
-## Privacy and safety (built into the pages)
+Correction (9 Dec): earlier documents said "66 core + 19 adventure". The child line `adv_model` (one for Shatour, one
+for Shatoura) is used only in the At the Shop adventure, so it is conditional, not core: **64 essential, 21
+adventure**. Audio IDs, filenames, wording and the other priorities are unchanged.
 
-- No account, no analytics, no ads, no AI voice services, no voice cloning.
-- The page cannot send anything anywhere: its Content-Security-Policy blocks every network connection. Recordings
-  stay in the phone's browser storage until the person presses "تصدير الملف", which makes one ZIP file on the phone.
-- "امسح كل شي من الجهاز" deletes every recording and note from the phone; each recording can also be deleted alone.
-- The pages ask for no names, ages, photos or other personal data, and tell people not to write any in notes.
-- Child pages (Shatour, Shatoura) do not record until a guardian ticks "أنا ولي الأمر، وحاضر مع الطفل طول التسجيل،
-  وموافق على التسجيل". This is a reminder, not legal consent: **do not commission child recordings until the legal
-  and permission requirements are addressed** (docs/ISSUES.md P0-5).
-- The game itself is unchanged: no microphone and no internet permission was added to Shatour English.
+## What the page does
 
-## Where the pages must be opened
+- Character picker at the top (four buttons with progress), plus a sticky progress bar for the essential lines and
+  counts for the conditional and later lines. Filters: all, still to record, recorded, essential only.
+- Every line shows its audio ID, a priority label (أساسي / مشروط: المغامرة / مشروط: أصوات ١ / بعدين), the boy/girl form
+  where it applies, the approved text and a delivery tip.
+- **Two recording sections per line, both always visible:**
+  1. **التسجيل الأصلي** — the line exactly as written.
+  2. **تسجيل الاقتراح** — an optional take of a suggested Libyan wording or pronunciation, with the written
+     suggestion field right above it.
+  Each section has its own status, record, stop, listen, re-record and delete. They are stored separately
+  (`<id>` and `<id>#alt`), so replacing one never touches the other.
+- **ملاحظات** (notes) and **اقتراح لتغيير الجملة** (written suggestion) are always visible and save automatically
+  when you leave the box, or with **حفظ**.
+- Export: **تصدير «character»** (one ZIP for the selected character) or **تصدير الكل** (one ZIP with a folder per
+  character). Inside: `audio/<id>.<ext>`, `audio-alt/<id>.alt.<ext>`, `manifest.json` (approved and proposed wording
+  kept apart, priorities, durations), `notes.csv`, `README.txt`.
+- Delete: one take, one character's work, or everything on the phone.
 
-Phones only allow the microphone on a secure (https) page. A downloaded HTML file opened from the phone's Files app is
-usually not treated as secure (and iPhone Safari cannot run a downloaded HTML file at all), so for voice actors the
-pages need a private https address. Recommended: the same approach as the teacher review page — publish only the
-`voice/` folder on the project's GitHub Pages site, with the owner's approval. The address is not listed by search
-engines, but anyone who has the link can open the page (the script text only; never anyone's recordings, because those
-never leave the phone). On a computer, Chrome can open the downloaded file directly and record.
+## Privacy and safety (built into the page)
 
-## For the voice actor (send this with the link)
+- No account or login in the page, no analytics, no ads, no external AI, no voice cloning.
+- The page cannot send anything anywhere: its Content-Security-Policy blocks every network connection (`connect-src
+  'none'`). Recordings stay in the phone's browser storage until someone presses Export, which makes one ZIP on the
+  phone. Nothing is uploaded automatically.
+- No names, ages, photos or other personal data are asked for, and the page tells people not to write any in notes.
+- Child characters (Shatour, Shatoura) do not record until a guardian ticks "أنا ولي الأمر، وحاضر مع الطفل طول
+  التسجيل، وموافق على التسجيل" (remembered per character on that phone). This is a reminder, not consent. **No child
+  recording starts until the applicable legal requirements, written guardian permission and the child's own
+  willingness are established** (ISSUES P0-5). If that cannot be done in time, approved adult Libyan voices are used
+  instead (ISSUES P0-7).
+- The game is unchanged: no microphone and no internet permission in Shatour English.
 
-1. Open the link in **Chrome** (Android) or **Safari** (iPhone). Allow the microphone when asked.
-2. Sit somewhere quiet, phone one hand-span from your mouth.
-3. For each line: **تسجيل**, wait one second, say the line, **إيقاف**, then **استماع**. Not happy? **إعادة التسجيل**.
-4. A better word or pronunciation? Write it in **اقتراح لتغيير الجملة** and, if you like, record it too. The game
-   keeps the approved wording until the owner decides.
-5. You can stop any time; everything is kept on this phone. On iPhone, export at the end of every session.
-6. At the end: **تصدير الملف**, then send the ZIP to the owner (WhatsApp or e-mail).
+## Hosting: one private https page on Cloudflare
+
+Phones only allow the microphone on a secure (https) page, so the page needs a web address. Plan (needs the owner's
+Cloudflare account and approval; nothing has been deployed):
+
+1. **Cloudflare Pages, direct upload** of the `voice/` folder only (`index.html` and `_headers`) as a separate project,
+   e.g. `shatour-voice` → `https://shatour-voice.pages.dev`. Not connected to the game, its repository or its builds.
+   Free plan.
+2. **Cloudflare Access** in front of the whole project (Zero Trust free plan, up to 50 users): login by **email
+   one-time PIN**, allow-list only the owner and each named voice actor or guardian. This protects who can open the
+   page; the page itself still has no account. Also protect the `*.pages.dev` preview addresses in the same policy.
+3. `_headers` (built by `voice_build.py`) sends: the same no-network Content-Security-Policy, `Permissions-Policy:
+   microphone=(self)` (no camera, location), `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer`,
+   `Cache-Control: no-store`.
+4. **Never uploaded to Cloudflare:** recordings, exports, consent documents. Cloudflare only ever serves the page.
+5. Updating the script: rebuild (`python3 tools/voice_build.py`), check, re-upload the two files. Phones keep their
+   saved takes (same address, same storage).
+
+What Cloudflare would see: Access keeps a login log (email address, time, IP) for the allowed people, and Pages serves
+the file. No audio and no notes ever reach it.
+
+## For the voice actor or guardian (send with the link)
+
+1. Open the link in **Chrome** (Android) or **Safari** (iPhone). Enter your email, then the PIN Cloudflare sends you.
+   Allow the microphone when asked.
+2. Choose your character at the top. Sit somewhere quiet, phone one hand-span from your mouth.
+3. **التسجيل الأصلي:** تسجيل → wait one second → say the line as written → إيقاف → استماع. Not happy? إعادة التسجيل.
+4. Better Libyan word or pronunciation? Write it in **اقتراح لتغيير الجملة** and record it in **تسجيل الاقتراح**.
+   The game keeps the approved wording until the owner decides.
+5. Stop any time; everything is kept on this phone. On iPhone, export at the end of every session.
+6. At the end: **تصدير** (your character) and send the ZIP to the owner.
 
 ## For the owner: bringing recordings into the game
 
 ```
-python3 tools/voice_import.py shatour-voice-shatour-2026-12-20_1830.zip
+python3 tools/voice_import.py shatour-voice-all-2026-12-20_1830.zip      # or a one-character ZIP
 python3 tools/build_sw.py
 ```
-The import trims silence, evens loudness, converts to the game's format and names each file by its audio ID. Proposed
-wording, notes and alternative takes go to `audio/private/voice-review/` for your decision; nothing in the approved
-script changes automatically. **Real recordings are kept out of this public repository** (`.gitignore`); where they are
-stored for the release build is an open decision (P0-6).
+The import accepts both export kinds. It trims silence, evens loudness, converts to the game's format (AAC, mono,
+24 kHz) and names each file by its audio ID with status `recorded-unreviewed`. Written suggestions, notes and
+suggestion takes go to `audio/private/voice-review/<date>/` for your decision; nothing in the approved script changes
+automatically. **Real recordings are kept out of this public repository** (`.gitignore`); approved audio goes to the
+private audio repository (see `docs/RELEASE-INFRA.md`).
 
-## Tested
+## Tested (9 Dec 2026)
 
-`tests/voice_recorder.py` (Chrome with a simulated microphone): record, stop, play, re-record, notes, proposals,
-alternative take, resume after closing, recovery of a recording cut off by closing the page, delete one, delete all,
-ZIP export with ID-named files and manifest, no network, 320 px layout — 22 of 22 pass. Not yet tested on a real
-Android phone or iPhone: please try one line on each before sending links to voice actors.
+`tests/voice_recorder.py` (Chrome with a simulated microphone): 25 of 25 pass — all 103 lines with exact IDs, wording
+and priorities; both recording sections visible without opening anything; guardian gate; original and suggestion
+takes saved, played and replaced independently; notes and suggestion text; switching character; resume after
+closing; recovery of a take cut off by closing the page; data moved from the old pages; export one and export all
+(valid audio, original and suggestion kept apart); delete one take, one character, everything; no network; 320 px
+layout with 44 px buttons. The importer was checked on the all-characters export. **Not yet tested on a real Android
+phone or iPhone over https**: please record one line on each before sending links.

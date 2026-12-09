@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09 16:52",
+ "when": "2026-12-09 19:45",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
@@ -172,9 +172,9 @@
   },
   {
    "package": "1B-audio",
-   "test": "Playing all 59 lessons (plus greetings as Shatoura, 63 plays): 2222 speech requests (388 different), none without a recording",
-   "status": "PASS",
-   "detail": "[]"
+   "test": "Playing all 59 lessons",
+   "status": "NOT YET TESTABLE",
+   "detail": "skipped in quick mode (CI); run without AUDIO_QUICK for the full play-through"
   },
   {
    "package": "1B-audio",
@@ -252,7 +252,7 @@
    "package": "1B-offline-web",
    "test": "Slow connection (120 KB/s per file): the 4.7 MB sound pack takes about 38 s, longer than the 20 s no-data limit, and still downloads completely",
    "status": "PASS",
-   "detail": "whole game stored offline: True after 42.5 s"
+   "detail": "whole game stored offline: True after 42.4 s"
   }
  ]
 }

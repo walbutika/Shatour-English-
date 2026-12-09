@@ -13,3 +13,4 @@ assets/pack-voice.bin
 voice/**/*.zip
 voice/**/*.webm
 voice/**/*.m4a
+__pycache__/

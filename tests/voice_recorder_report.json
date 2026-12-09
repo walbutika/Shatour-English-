@@ -1,81 +1,111 @@
 [
  {
-  "test": "Shatour page shows only Shatour lines",
+  "test": "One page holds all four characters (41 + 41 + 12 + 9 = 103 lines)",
   "status": "PASS",
-  "detail": "41 lines, first i_welcome_ar-shatour"
+  "detail": "[41, 41, 12, 9]"
  },
  {
-  "test": "Progress shown in Arabic",
+  "test": "Audio IDs, wording and priorities are exactly those of the approved script",
   "status": "PASS",
-  "detail": "سجّلت ٠ من ٤٠"
+  "detail": "103 ids"
  },
  {
-  "test": "Child page: recording waits for the guardian confirmation",
+  "test": "Essential, conditional (adventure, Sounds 1) and later lines are labelled apart",
   "status": "PASS",
-  "detail": "لازم ولي الأمر يأكّد فوق قبل التسجيل."
+  "detail": "[64, 21, 14, 4]"
  },
  {
-  "test": "Record, stop, status changes",
+  "test": "A link with #shatour opens Shatour directly",
   "status": "PASS",
-  "detail": "{'size': 20293, 'mime': 'audio/webm;codecs=opus', 'dur': 1.81}; while recording: 🔴 قاعد يسجّل…; after: ✅ تسجّل · ١.٨ ث; other lines locked: True"
+  "detail": "shatour"
  },
  {
-  "test": "Progress counts the recording",
+  "test": "Original and suggestion recording controls, suggestion text and notes are all visible without opening anything",
   "status": "PASS",
-  "detail": "سجّلت ١ من ٤٠"
+  "detail": "{'main': True, 'alt': True, 'prop': True, 'notes': True, 'save': True}"
  },
  {
-  "test": "Playback starts without error",
+  "test": "Child character: recording waits for the guardian confirmation",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Original take: record, stop, status; other recording buttons wait meanwhile",
+  "status": "PASS",
+  "detail": "{'size': 17379, 'dur': 1.61}; 🔴 قاعد يسجّل…"
+ },
+ {
+  "test": "Suggestion take is saved on its own, next to the original",
+  "status": "PASS",
+  "detail": "{'main': 1.61, 'alt': 2.35}"
+ },
+ {
+  "test": "Both takes play",
   "status": "PASS",
   "detail": "[]"
  },
  {
-  "test": "Re-record asks first, then replaces the old recording",
+  "test": "Re-recording the suggestion leaves the original untouched",
   "status": "PASS",
-  "detail": "old 1.81 s, new {'size': 38289, 'dur': 2.65}"
+  "detail": "{'main': 1.61, 'alt': 1.25}"
  },
  {
-  "test": "Notes and proposed wording save",
+  "test": "Notes and written suggestion save",
   "status": "PASS",
-  "detail": "✓ تحفظ"
+  "detail": ""
  },
  {
-  "test": "Optional alternative recording is kept apart from the main one",
+  "test": "Switching to Uncle Salem: his 12 lines, no guardian box, records",
   "status": "PASS",
-  "detail": "True"
+  "detail": "{'vk': 'salem', 'hash': '#salem', 'gate': 'none', 'n': 12}"
  },
  {
-  "test": "Resume after closing: recordings, notes, proposal and guardian confirmation are still there",
+  "test": "Resume after closing: last character reopens, both takes, notes and suggestion kept",
   "status": "PASS",
-  "detail": "{'main': True, 'alt': True, 'notes': 'نقولوها بشوية', 'prop': 'حرف جديد! اسمع اسمه وصوته مزيان.', 'third': {'size': 23406, 'cut': True}, 'gate': True}"
+  "detail": "{'vk': 'salem', 'first': True, 'alt': True, 'prop': 'أهلاً! أنا شطور، تعالوا نتعلّموا إنجليزي مع بعض!', 'notes': 'نقولوها بفرحة', 's2': 23726, 'mig': 'old note'}"
  },
  {
-  "test": "Interrupted recording is recovered (or stopped cleanly) and marked for checking",
+  "test": "A take cut off by closing the page is recovered and marked for checking",
   "status": "PASS",
-  "detail": "{'size': 23406, 'cut': True}"
+  "detail": "23726"
  },
  {
-  "test": "Export: one ZIP, audio named by audio ID, notes, original and proposed wording kept apart",
+  "test": "Work saved by the earlier one-character pages moves into the combined page",
   "status": "PASS",
-  "detail": "shatour-voice-shatour-2026-12-09_1705.zip: ['audio/i_welcome_ar-shatour.webm', 'audio-alt/i_q_learn_ar-shatour.alt.webm', 'audio/i_q_aL_ar-shatour.webm', 'manifest.json', 'notes.csv']… ; {'items': 41, 'recorded': 2, 'essential': 40, 'essential_recorded': 2, 'proposals': 1, 'alt_recordings': 1}"
+  "detail": "old note"
  },
  {
-  "test": "Exported audio is a valid audio file",
+  "test": "Export one character: Salem only, files named by audio ID",
   "status": "PASS",
-  "detail": "{     \"programs\": [      ],     \"streams\": [         {             \"codec_name\": \"opus\"         }     ],     \"format\": {      } } "
+  "detail": "shatour-voice-salem-2026-12-09_1901.zip ['audio/i_adv_choose_b_ar-salem.webm', 'audio/i_adv_choose_g_ar-salem.webm', 'manifest.json']"
  },
  {
-  "test": "Delete one recording",
+  "test": "Export all: four characters in one ZIP; original and suggestion kept apart (text and audio)",
+  "status": "PASS",
+  "detail": "shatour-voice-all-2026-12-09_1901.zip: 7 files"
+ },
+ {
+  "test": "Exported audio is valid",
+  "status": "PASS",
+  "detail": "opus"
+ },
+ {
+  "test": "Delete the suggestion take only",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Delete one character's recordings, others stay",
   "status": "PASS",
   "detail": ""
  },
  {
   "test": "Delete everything from the phone",
   "status": "PASS",
-  "detail": "0"
+  "detail": ""
  },
  {
-  "test": "No network: the page loads nothing from anywhere and sends nothing",
+  "test": "No network: nothing loaded from or sent anywhere",
   "status": "PASS",
   "detail": "[]"
  },
@@ -85,22 +115,7 @@
   "detail": "[]"
  },
  {
-  "test": "shatoura-p4x9: only its own lines; guardian box only for children",
-  "status": "PASS",
-  "detail": "{'n': 41, 'own': True, 'gate': 'block'}"
- },
- {
-  "test": "salem-r8t3: only its own lines; guardian box only for children",
-  "status": "PASS",
-  "detail": "{'n': 12, 'own': True, 'gate': 'none'}"
- },
- {
-  "test": "mum-w5n6: only its own lines; guardian box only for children",
-  "status": "PASS",
-  "detail": "{'n': 9, 'own': True, 'gate': 'none'}"
- },
- {
-  "test": "Fits a 320 px phone, buttons at least 44 px",
+  "test": "Fits a 320 px phone; every button at least 44 px",
   "status": "PASS",
   "detail": "overflow 0px, small buttons 0"
  },

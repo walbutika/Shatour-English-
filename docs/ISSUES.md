@@ -1,24 +1,24 @@
 # Issue register (release-first, V1.0)
 
-Updated 9 Dec 2026. Physical results are in `DEVICE-RESULTS.md`. Owner = who must act.
+Updated 9 Dec 2026 (evening). Physical results are in `DEVICE-RESULTS.md`. Owner = who must act.
 
 ## P0 — release blockers
 
 | Id | Item | Owner | Depends on | Status |
 |---|---|---|---|---|
 | P0-1 | **English audio accuracy:** teacher review of all English clips (alphabet, words, sentences, adventure lines); replace any she flags | Teacher, then engineering | Teacher's time | Open (provisional AI voice now) |
-| P0-2 | **Sounds 1 decision:** ship (teacher-approved) or switch off for V1.0 | Owner + teacher | P0-1 review | Open; switch exists (`FEATURES.sounds1`) |
-| P0-3 | **Release build:** final application ID (cannot change after the first upload; now `ly.jawna.shatour.dev`), app name, version 1.0.0, release (not debug) build, Android App Bundle | Engineering, owner chooses the ID | — | Open |
-| P0-4 | **Production signing:** create the upload key, keep it only in GitHub secrets and the owner's offline backup, enrol in Play App Signing | Owner (key), engineering (workflow) | P0-3 | Open; never shown in chat, logs or files |
+| P0-2 | **Optional parts decision by 16 Dec 2026:** At the Shop and Sounds 1 ship only if ready and approved; otherwise switched off for V1.0 and moved to the first update (the core game is not delayed) | Owner + teacher | P0-1, P1-3 | Open; switches exist (`FEATURES.adventure`, `FEATURES.sounds1`) |
+| P0-3 | **Release build:** app ID **`ly.jawna.shatour`** (decided 9 Dec; `.dev` stays for test APKs and is never uploaded to Play), app name, version 1.0.0, release (not debug) build, Android App Bundle, built in the private repository | Engineering | P0-6 (private repo) | Open; plan in `PLAY-RELEASE.md`, `RELEASE-INFRA.md` |
+| P0-4 | **Production signing:** owner creates the upload key on their own computer, keeps offline backups, adds it to the private repository's secrets; Play App Signing | Owner (key), engineering (workflow) | P0-3 | Open; process in `PLAY-RELEASE.md`; never shown in chat, logs or files |
 | P0-5 | **Child voice recordings:** legal checks, written guardian permission, the child's own willingness; supervised sessions only | Owner | — | Open; no child recording before this |
-| P0-6 | **Where real recordings are stored** for the release build (this repository is public; recordings must not go in it): e.g. make the repository private or keep a private audio repository that the build reads | Owner | — | Open; recordings are git-ignored meanwhile |
-| P0-7 | **Arabic voice:** 66 core (33 Shatour + 33 Shatoura); +19 if the adventure ships (12 Uncle Salem + 7 Mum); +14 if Sounds 1 ships; import and listen to each | Owner (actors), engineering (import) | P0-5, P0-6, recording page hosting (P0-8) | Open; pages and tools ready |
-| P0-8 | **Recording pages over https:** approve publishing only `voice/` on the project's GitHub Pages (no recordings are ever uploaded) | Owner | — | Open; waiting for approval |
-| P0-9 | **Target API 36:** confirm in the build log (Capacitor 8 default) | Engineering | P0-3 | To verify |
+| P0-6 | **Private audio storage:** approved audio in a new private repo `Shatour-Audio-Private`; raw recordings and consent documents in restricted storage outside GitHub; release builds run privately | Owner (create repo and folder), engineering (workflow) | — | Decided 9 Dec; architecture in `RELEASE-INFRA.md` awaits approval; nothing created yet |
+| P0-7 | **Arabic voice:** **64 essential** (32 Shatour + 32 Shatoura); +21 if At the Shop ships (12 Uncle Salem + 7 Mum + `adv_model` ×2); +14 if Sounds 1 ships; 4 later. If child recordings cannot be permitted in time, approved adult Libyan voices are used; the release does not wait indefinitely | Owner (actors), engineering (import) | P0-5, P0-6, P0-8 | Open; combined recording page and importer ready and tested |
+| P0-8 | **Recording page over https:** one page for all four characters on a separate Cloudflare Pages project behind Cloudflare Access (email PIN, allow-list); no recordings or consent documents hosted | Owner (Cloudflare account, approval) | — | Open; page built and tested (25/25), `_headers` ready, plan in `VOICE-RECORDING-GUIDE.md` |
+| P0-9 | **Target API 36:** CI now fails below 36 and prints target/min API | Engineering | next build | Check added 9 Dec; confirmed on the next build |
 | P0-10 | **Google Play Families policy:** target audience and content form, no ads and no third-party SDKs (true today), privacy policy that matches the app, data safety form ("no data collected"), content rating questionnaire | Owner (console), engineering (answers prepared) | P0-11 | Open |
-| P0-11 | **Privacy policy page online** (`privacy.html` exists; needs a public address for the store listing) | Owner approval to publish | — | Open |
+| P0-11 | **Privacy policy page online:** `privacy.html` updated 9 Dec (app ID, third parties, security, changes); needs a public https address, proposed as a separate public Cloudflare Pages project | Owner approval to publish | — | Open; text ready for owner approval |
 | P0-12 | **Store listing:** Arabic and English texts, 512 px icon, 1024×500 feature graphic, phone screenshots | Engineering drafts, owner approves | Final screens | Open |
-| P0-13 | **Closed test:** 12+ testers opted in for 14 days in a row (personal accounts created after 13 Nov 2023) | Owner | P0-3, P0-4 | Open; confirm the account's creation date |
+| P0-13 | **Closed test:** 12+ testers (recruit 15–20) opted in for 14 days in a row, then apply for production access | Owner | RC1 `.aab` | Open; account confirmed as personal, created after 13 Nov 2023; recruiting in parallel |
 | P0-14 | **Low-end Android check** (2–3 GB RAM phone): install, play 20 min, offline, update | Owner (device) | RC1 APK | Open |
 | P0-15 | **Save and restore:** release app keeps progress across updates; backup code moves progress from the test app (different package) | Engineering + S25 check | P0-3 | Open (works for the test app) |
 

@@ -31,7 +31,7 @@ i_done_ar-shatour,Shatour (boy's voice),—,v1,done,برافو! كمّلت ال�
 i_better_ar-shatour,Shatour (boy's voice),—,v1,better,أحسن من المرة اللي فاتت! برافو عليك!,A replay with fewer mistakes than before,assets/audio/ar-shatour/i_better_ar-shatour.m4a
 i_cel_level_ar-shatour,Shatour (boy's voice),—,v1,cel_level,مستوى جديد! برافو يا بطل!,Level up,assets/audio/ar-shatour/i_cel_level_ar-shatour.m4a
 i_badge_new_ar-shatour,Shatour (boy's voice),—,v1,badge_new,وسام جديد!,A new badge,assets/audio/ar-shatour/i_badge_new_ar-shatour.m4a
-i_adv_model_ar-shatour,Shatour (boy's voice),—,v1,adv_model,لما تبي حاجة، قول: I want… please.,At the shop: Shatour teaches the pattern,assets/audio/ar-shatour/i_adv_model_ar-shatour.m4a
+i_adv_model_ar-shatour,Shatour (boy's voice),—,v1a,adv_model,لما تبي حاجة، قول: I want… please.,At the shop: Shatour teaches the pattern,assets/audio/ar-shatour/i_adv_model_ar-shatour.m4a
 i_q_phI_ar-shatour,Shatour (boy's voice),—,v1s,q_phI,هذا صوت جديد، اسمعه وقوله معاي.,Sounds 1: a new sound,assets/audio/ar-shatour/i_q_phI_ar-shatour.m4a
 i_q_phB_ar-shatour,Shatour (boy's voice),—,v1s,q_phB,دوس على كل حرف واسمع صوته، وبعدين دوس على «مع بعض».,Sounds 1: blend the sounds into a word,assets/audio/ar-shatour/i_q_phB_ar-shatour.m4a
 i_q_phS_ar-shatour,Shatour (boy's voice),—,v1s,q_phS,اسمع الكلمة وركّبها حرف حرف.,Sounds 1: build the word letter by letter,assets/audio/ar-shatour/i_q_phS_ar-shatour.m4a
@@ -72,7 +72,7 @@ i_done_ar-shatoura,Shatoura (girl's voice),—,v1,done,برافو! كمّلتي 
 i_better_ar-shatoura,Shatoura (girl's voice),—,v1,better,أحسن من المرة اللي فاتت! برافو عليك!,A replay with fewer mistakes than before,assets/audio/ar-shatoura/i_better_ar-shatoura.m4a
 i_cel_level_ar-shatoura,Shatoura (girl's voice),—,v1,cel_level,مستوى جديد! برافو يا بطلة!,Level up,assets/audio/ar-shatoura/i_cel_level_ar-shatoura.m4a
 i_badge_new_ar-shatoura,Shatoura (girl's voice),—,v1,badge_new,وسام جديد!,A new badge,assets/audio/ar-shatoura/i_badge_new_ar-shatoura.m4a
-i_adv_model_ar-shatoura,Shatoura (girl's voice),—,v1,adv_model,لما تبي حاجة، قولي: I want… please.,At the shop: Shatour teaches the pattern,assets/audio/ar-shatoura/i_adv_model_ar-shatoura.m4a
+i_adv_model_ar-shatoura,Shatoura (girl's voice),—,v1a,adv_model,لما تبي حاجة، قولي: I want… please.,At the shop: Shatour teaches the pattern,assets/audio/ar-shatoura/i_adv_model_ar-shatoura.m4a
 i_q_phI_ar-shatoura,Shatoura (girl's voice),—,v1s,q_phI,هذا صوت جديد، اسمعيه وقوليه معاي.,Sounds 1: a new sound,assets/audio/ar-shatoura/i_q_phI_ar-shatoura.m4a
 i_q_phB_ar-shatoura,Shatoura (girl's voice),—,v1s,q_phB,دوسي على كل حرف واسمعي صوته، وبعدين دوسي على «مع بعض».,Sounds 1: blend the sounds into a word,assets/audio/ar-shatoura/i_q_phB_ar-shatoura.m4a
 i_q_phS_ar-shatoura,Shatoura (girl's voice),—,v1s,q_phS,اسمعي الكلمة وركّبيها حرف حرف.,Sounds 1: build the word letter by letter,assets/audio/ar-shatoura/i_q_phS_ar-shatoura.m4a
@@ -81,24 +81,24 @@ i_q_phU_ar-shatoura,Shatoura (girl's voice),—,v1s,q_phU,هذي كلمة جدي
 i_q_phV_ar-shatoura,Shatoura (girl's voice),—,v1s,q_phV,اقري الكلمة، واسمعي الاختيارات، واختاري النطق الصح.,"Sounds 1: read a new word without help, choose how it sounds",assets/audio/ar-shatoura/i_q_phV_ar-shatoura.m4a
 i_g_snd_ar-shatoura,Shatoura (girl's voice),—,v1s,g_snd,اسمعي الصوت وفقّعي الفقاعة اللي فيها الصورة اللي تبدأ بيه.,"Sound pop game (trial), first time",assets/audio/ar-shatoura/i_g_snd_ar-shatoura.m4a
 i_review_ar-shatoura,Shatoura (girl's voice),—,later,review,يلا نراجعوا شوية كلمات باش ما ننسوهمش.,Start of the daily review (not played in V1.0),assets/audio/ar-shatoura/i_review_ar-shatoura.m4a
-i_adv_choose_b_ar-salem,Uncle Salem (adult male),b,v1,adv_choose,شن تقول؟ اختار.,After Salem's English question: choose your answer (used twice),assets/audio/ar-salem/i_adv_choose_b_ar-salem.m4a
-i_adv_choose_g_ar-salem,Uncle Salem (adult male),g,v1,adv_choose,شن تقولي؟ اختاري.,After Salem's English question: choose your answer (used twice),assets/audio/ar-salem/i_adv_choose_g_ar-salem.m4a
-i_adv_build_b_ar-salem,Uncle Salem (adult male),b,v1,adv_build,ركّب الجملة: تبي حليب.,Build the sentence: you want milk,assets/audio/ar-salem/i_adv_build_b_ar-salem.m4a
-i_adv_build_g_ar-salem,Uncle Salem (adult male),g,v1,adv_build,ركّبي الجملة: تبي حليب.,Build the sentence: you want milk,assets/audio/ar-salem/i_adv_build_g_ar-salem.m4a
-i_adv_pick_b_ar-salem,Uncle Salem (adult male),b,v1,adv_pick,دوس على الحاجات اللي في الورقة باش تحطها في السلة.,Pick the things on the list,assets/audio/ar-salem/i_adv_pick_b_ar-salem.m4a
-i_adv_pick_g_ar-salem,Uncle Salem (adult male),g,v1,adv_pick,دوسي على الحاجات اللي في الورقة باش تحطيها في السلة.,Pick the things on the list,assets/audio/ar-salem/i_adv_pick_g_ar-salem.m4a
-i_adv_count_b_ar-salem,Uncle Salem (adult male),b,v1,adv_count,حطّ التفاح في السلة، وحدة وحدة.,"Put the apples in the basket, one by one",assets/audio/ar-salem/i_adv_count_b_ar-salem.m4a
-i_adv_count_g_ar-salem,Uncle Salem (adult male),g,v1,adv_count,حطّي التفاح في السلة، وحدة وحدة.,"Put the apples in the basket, one by one",assets/audio/ar-salem/i_adv_count_g_ar-salem.m4a
-i_adv_pay_b_ar-salem,Uncle Salem (adult male),b,v1,adv_pay,ادفع خمسة دينار: دوس على خمس قطع، وحدة وحدة.,Pay five dinars,assets/audio/ar-salem/i_adv_pay_b_ar-salem.m4a
-i_adv_pay_g_ar-salem,Uncle Salem (adult male),g,v1,adv_pay,ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة.,Pay five dinars,assets/audio/ar-salem/i_adv_pay_g_ar-salem.m4a
-i_adv_give_b_ar-salem,Uncle Salem (adult male),b,v1,adv_give,عطيني الفلوس. شن تقول وانت تعطيهالي؟,Give me the money: what do you say?,assets/audio/ar-salem/i_adv_give_b_ar-salem.m4a
-i_adv_give_g_ar-salem,Uncle Salem (adult male),g,v1,adv_give,عطيني الفلوس. شن تقولي وانتي تعطيهالي؟,Give me the money: what do you say?,assets/audio/ar-salem/i_adv_give_g_ar-salem.m4a
-i_adv_mum_b_ar-mum,Mum (adult female),b,v1,adv_mum,يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.,"At the shop, start: Mum sends the child to the shop",assets/audio/ar-mum/i_adv_mum_b_ar-mum.m4a
-i_adv_mum_g_ar-mum,Mum (adult female),g,v1,adv_mum,يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.,"At the shop, start: Mum sends the child to the shop",assets/audio/ar-mum/i_adv_mum_g_ar-mum.m4a
-i_adv_list_b_ar-mum,Mum (adult female),b,v1,adv_list,دوس على كل حاجة واسمع اسمها بالإنجليزي.,Shopping list: tap each thing,assets/audio/ar-mum/i_adv_list_b_ar-mum.m4a
-i_adv_list_g_ar-mum,Mum (adult female),g,v1,adv_list,دوسي على كل حاجة واسمعي اسمها بالإنجليزي.,Shopping list: tap each thing,assets/audio/ar-mum/i_adv_list_g_ar-mum.m4a
-i_adv_done_b_ar-mum,Mum (adult female),b,v1,adv_done,جبت كل شي: خبزة، حليب، وثلاث تفاحات!,Back home: everything brought,assets/audio/ar-mum/i_adv_done_b_ar-mum.m4a
-i_adv_done_g_ar-mum,Mum (adult female),g,v1,adv_done,جبتي كل شي: خبزة، حليب، وثلاث تفاحات!,Back home: everything brought,assets/audio/ar-mum/i_adv_done_g_ar-mum.m4a
-i_adv_perfect_ar-mum,Mum (adult female),n,v1,adv_perfect,وبدون ولا غلطة!,"Back home, only when there were no mistakes (plays after adv_done)",assets/audio/ar-mum/i_adv_perfect_ar-mum.m4a
+i_adv_choose_b_ar-salem,Uncle Salem (adult male),b,v1a,adv_choose,شن تقول؟ اختار.,After Salem's English question: choose your answer (used twice),assets/audio/ar-salem/i_adv_choose_b_ar-salem.m4a
+i_adv_choose_g_ar-salem,Uncle Salem (adult male),g,v1a,adv_choose,شن تقولي؟ اختاري.,After Salem's English question: choose your answer (used twice),assets/audio/ar-salem/i_adv_choose_g_ar-salem.m4a
+i_adv_build_b_ar-salem,Uncle Salem (adult male),b,v1a,adv_build,ركّب الجملة: تبي حليب.,Build the sentence: you want milk,assets/audio/ar-salem/i_adv_build_b_ar-salem.m4a
+i_adv_build_g_ar-salem,Uncle Salem (adult male),g,v1a,adv_build,ركّبي الجملة: تبي حليب.,Build the sentence: you want milk,assets/audio/ar-salem/i_adv_build_g_ar-salem.m4a
+i_adv_pick_b_ar-salem,Uncle Salem (adult male),b,v1a,adv_pick,دوس على الحاجات اللي في الورقة باش تحطها في السلة.,Pick the things on the list,assets/audio/ar-salem/i_adv_pick_b_ar-salem.m4a
+i_adv_pick_g_ar-salem,Uncle Salem (adult male),g,v1a,adv_pick,دوسي على الحاجات اللي في الورقة باش تحطيها في السلة.,Pick the things on the list,assets/audio/ar-salem/i_adv_pick_g_ar-salem.m4a
+i_adv_count_b_ar-salem,Uncle Salem (adult male),b,v1a,adv_count,حطّ التفاح في السلة، وحدة وحدة.,"Put the apples in the basket, one by one",assets/audio/ar-salem/i_adv_count_b_ar-salem.m4a
+i_adv_count_g_ar-salem,Uncle Salem (adult male),g,v1a,adv_count,حطّي التفاح في السلة، وحدة وحدة.,"Put the apples in the basket, one by one",assets/audio/ar-salem/i_adv_count_g_ar-salem.m4a
+i_adv_pay_b_ar-salem,Uncle Salem (adult male),b,v1a,adv_pay,ادفع خمسة دينار: دوس على خمس قطع، وحدة وحدة.,Pay five dinars,assets/audio/ar-salem/i_adv_pay_b_ar-salem.m4a
+i_adv_pay_g_ar-salem,Uncle Salem (adult male),g,v1a,adv_pay,ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة.,Pay five dinars,assets/audio/ar-salem/i_adv_pay_g_ar-salem.m4a
+i_adv_give_b_ar-salem,Uncle Salem (adult male),b,v1a,adv_give,عطيني الفلوس. شن تقول وانت تعطيهالي؟,Give me the money: what do you say?,assets/audio/ar-salem/i_adv_give_b_ar-salem.m4a
+i_adv_give_g_ar-salem,Uncle Salem (adult male),g,v1a,adv_give,عطيني الفلوس. شن تقولي وانتي تعطيهالي؟,Give me the money: what do you say?,assets/audio/ar-salem/i_adv_give_g_ar-salem.m4a
+i_adv_mum_b_ar-mum,Mum (adult female),b,v1a,adv_mum,يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.,"At the shop, start: Mum sends the child to the shop",assets/audio/ar-mum/i_adv_mum_b_ar-mum.m4a
+i_adv_mum_g_ar-mum,Mum (adult female),g,v1a,adv_mum,يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.,"At the shop, start: Mum sends the child to the shop",assets/audio/ar-mum/i_adv_mum_g_ar-mum.m4a
+i_adv_list_b_ar-mum,Mum (adult female),b,v1a,adv_list,دوس على كل حاجة واسمع اسمها بالإنجليزي.,Shopping list: tap each thing,assets/audio/ar-mum/i_adv_list_b_ar-mum.m4a
+i_adv_list_g_ar-mum,Mum (adult female),g,v1a,adv_list,دوسي على كل حاجة واسمعي اسمها بالإنجليزي.,Shopping list: tap each thing,assets/audio/ar-mum/i_adv_list_g_ar-mum.m4a
+i_adv_done_b_ar-mum,Mum (adult female),b,v1a,adv_done,جبت كل شي: خبزة، حليب، وثلاث تفاحات!,Back home: everything brought,assets/audio/ar-mum/i_adv_done_b_ar-mum.m4a
+i_adv_done_g_ar-mum,Mum (adult female),g,v1a,adv_done,جبتي كل شي: خبزة، حليب، وثلاث تفاحات!,Back home: everything brought,assets/audio/ar-mum/i_adv_done_g_ar-mum.m4a
+i_adv_perfect_ar-mum,Mum (adult female),n,v1a,adv_perfect,وبدون ولا غلطة!,"Back home, only when there were no mistakes (plays after adv_done)",assets/audio/ar-mum/i_adv_perfect_ar-mum.m4a
 i_ob_gender_ar-mum,Mum (adult female),n,later,ob_gender,انت ولد ولا بنت؟,First launch: boy or girl? (before the game knows),assets/audio/ar-mum/i_ob_gender_ar-mum.m4a
 i_ob_name_ar-mum,Mum (adult female),n,later,ob_name,شن اسمك؟,First launch: what is your name?,assets/audio/ar-mum/i_ob_name_ar-mum.m4a

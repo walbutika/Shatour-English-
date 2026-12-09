@@ -1,5 +1,5 @@
 {
- "version": "1.0 — 9 Dec 2026 (V1.0 release inventory)",
+ "version": "1.1 — 9 Dec 2026 (V1.0 release inventory; adventure lines marked conditional)",
  "note": "Single source for every Libyan Arabic recording. The recording tool pages, the audio inventory and the game's expected file names are all generated from this file by tools/voice_build.py. English educational audio is separate (assets/audio/en). Wording changes proposed by voice actors are reviewed by the owner and then made HERE, never applied automatically.",
  "voices": {
   "shatour": {
@@ -37,8 +37,9 @@
  },
  "priorities": {
   "v1": "Essential for V1.0",
-  "v1s": "Essential for V1.0 only if Sounds 1 (phonics trial) ships in V1.0",
-  "later": "Optional, after V1.0"
+  "v1a": "Conditional: needed only if the At the Shop adventure ships in V1.0",
+  "v1s": "Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0",
+  "later": "Later (after V1.0)"
  },
  "kid_lines": [
   {
@@ -395,7 +396,7 @@
   {
    "line": "adv_model",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "At the shop: Shatour teaches the pattern",
    "b": "لما تبي حاجة، قول: I want… please.",
    "g": "لما تبي حاجة، قولي: I want… please.",
@@ -416,7 +417,7 @@
    "voice": "mum",
    "line": "adv_mum",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "At the shop, start: Mum sends the child to the shop",
    "b": "يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.",
    "g": "يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.",
@@ -426,7 +427,7 @@
    "voice": "mum",
    "line": "adv_list",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "Shopping list: tap each thing",
    "b": "دوس على كل حاجة واسمع اسمها بالإنجليزي.",
    "g": "دوسي على كل حاجة واسمعي اسمها بالإنجليزي.",
@@ -436,7 +437,7 @@
    "voice": "mum",
    "line": "adv_done",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "Back home: everything brought",
    "b": "جبت كل شي: خبزة، حليب، وثلاث تفاحات!",
    "g": "جبتي كل شي: خبزة، حليب، وثلاث تفاحات!",
@@ -446,7 +447,7 @@
    "voice": "mum",
    "line": "adv_perfect",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "Back home, only when there were no mistakes (plays after adv_done)",
    "n": "وبدون ولا غلطة!",
    "tip": "فخر. نفس الجملة للولد والبنت، تتسجّل مرة وحدة."
@@ -473,7 +474,7 @@
    "voice": "salem",
    "line": "adv_choose",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "After Salem's English question: choose your answer (used twice)",
    "b": "شن تقول؟ اختار.",
    "g": "شن تقولي؟ اختاري.",
@@ -483,7 +484,7 @@
    "voice": "salem",
    "line": "adv_build",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "Build the sentence: you want milk",
    "b": "ركّب الجملة: تبي حليب.",
    "g": "ركّبي الجملة: تبي حليب.",
@@ -493,7 +494,7 @@
    "voice": "salem",
    "line": "adv_pick",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "Pick the things on the list",
    "b": "دوس على الحاجات اللي في الورقة باش تحطها في السلة.",
    "g": "دوسي على الحاجات اللي في الورقة باش تحطيها في السلة.",
@@ -503,7 +504,7 @@
    "voice": "salem",
    "line": "adv_count",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "Put the apples in the basket, one by one",
    "b": "حطّ التفاح في السلة، وحدة وحدة.",
    "g": "حطّي التفاح في السلة، وحدة وحدة.",
@@ -513,7 +514,7 @@
    "voice": "salem",
    "line": "adv_pay",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "Pay five dinars",
    "b": "ادفع خمسة دينار: دوس على خمس قطع، وحدة وحدة.",
    "g": "ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة.",
@@ -523,7 +524,7 @@
    "voice": "salem",
    "line": "adv_give",
    "group": "مغامرة: في البقالة",
-   "priority": "v1",
+   "priority": "v1a",
    "use": "Give me the money: what do you say?",
    "b": "عطيني الفلوس. شن تقول وانت تعطيهالي؟",
    "g": "عطيني الفلوس. شن تقولي وانتي تعطيهالي؟",
