@@ -96,3 +96,21 @@ Install the app as described in `docs/INSTALL-ANDROID-APK.md`. Write down the ve
 
 
 **Release gates that stay open until done on a real phone:** B1 (airplane-mode first launch) and B2 (built-in audio heard offline with no settings changed). Simulated results never close them.
+
+## Part E — Storybook Libya screens (next meaningful APK)
+
+Install over the previous APK without uninstalling. The words in quotes are exactly what the game shows.
+
+| # | Do this | Expected |
+|---|---|---|
+| E1 | Open the app. | Stars, level, outfit, badges and PIN are still there. Every screen has the cream Storybook look; no purple screens. |
+| E2 | Play a lesson. | The city of the topic shows softly at the top; a ⭐ moves along the progress bar; answer cards are easy to read and tap. A wrong answer gives a soft orange shake, never red. |
+| E3 | Finish a lesson; then finish one that takes you up a level; then finish the last lesson of a city. | Three different celebrations: coral "ممتاز/عفيه عليك" ribbon; blue "مستوى جديد!" with a gold level medal; gold "مدينة جديدة!" with a ✔ stamp on the city picture. New badges show their real picture. "النجوم اللي جمعتها" opens the star details. |
+| E4 | Home → Badges. | "جمعت N من 95 وسام". Locked badges show their real name and a progress bar (for example "40 / 50"). Rarity shows a colour, a symbol and a word (● عادي, ◆ نادر, ✦ ملحمي, ★ أسطوري, ✸ خرافي). "الإجابات الصح" and "كلمات نعرفها" are separate groups. |
+| E5 | Shop: browse two categories, tap an item, buy one. | Frames get richer from common to mythic; legendary and mythic items shine (still, with less motion). The item appears on the character before buying. |
+| E6 | Closet → "الحركات". With less motion off, then on (parents → settings). | Each move card shows your own character in that move. Choosing a move plays it once. With less motion on, nothing moves by itself; a move plays only when you choose it or tap your character. |
+| E7 | Games. Turn "أسئلة سهلة دايمًا" on, play Speed; turn it off. | Each game has its own picture card. With "أسئلة سهلة دايمًا: شغّال" the questions stay easy (level 1). With it "طافي" the line says the questions get harder as you improve. "لعب مريح" only removes the timer and hearts. |
+| E8 | At the shop adventure: after paying, choose what to say. | You say "Here you are." and Uncle Salem answers "Thank you!". Then he says "Goodbye! See you soon!" and you answer "Thank you! Goodbye!". With a girl profile the Arabic is in the feminine form (دوسي، اسمعي…). |
+| E9 | First launch on a second phone profile or after a reset in the web version. | "الخطوة 1 من 2" and "الخطوة 2 من 2"; the city behind; big character cards. |
+| E10 | Parents page. | Arabic weekday names; counts like "44 من 130 كلمة"; the pronunciation note is still there. |
+| E11 | Airplane mode: repeat E2, E5 and E8. | Everything works offline. |

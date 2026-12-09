@@ -9,9 +9,10 @@ Status of every issue raised in device tests and reviews. Physical results are i
 | R1 | Low-end Android phone test | Open: no device yet |
 | R2 | iPhone test (needs Apple account and build) | Open: see `IOS-REQUIREMENTS.md` |
 | R3 | Teacher review of Sounds 1 and the word list | Open: Sounds 1 stays experimental until approved |
-| R4 | Final English and Arabic voices replace provisional clips | Open: script approved in principle 7 Dec; no recordings or costs yet |
+| R4 | Final English and Arabic voices replace provisional clips | Open: final candidate script 9 Dec (boy and girl forms, adventure); no recordings or costs yet |
 | R5 | Family testing with children | Open |
-| R6 | Final At the Shop artwork | Open: specification delivered 7 Dec; owner arranging the illustrations |
+| R6 | Final art: At the Shop, game cards, move pictures | Open: specification delivered 9 Dec; owner arranging the illustrations; game uses placeholders until then |
+| R7 | Device check of the Phase 3 screens | Open: next meaningful APK, Part E of the device script |
 
 ## Accepted risks
 

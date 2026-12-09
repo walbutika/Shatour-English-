@@ -1,6 +1,6 @@
 # Studio roadmap — Shatour English
 
-Updated 7 Dec 2026 after the S25 test of 1b-dev.35 (7 of 7 passed).
+Updated 9 Dec 2026. Last device test: S25, 1b-dev.35, 7 of 7 passed (7 Dec).
 
 | Phase | Content | Status |
 |---|---|---|
@@ -14,13 +14,15 @@ Updated 7 Dec 2026 after the S25 test of 1b-dev.35 (7 of 7 passed).
 
 ## Phase 3 order (approved 7 Dec)
 
-1. Done: design system, home screen, learning map (approved on S25).
-2. Lesson presentation.
-3. Celebrations and achievements.
-4. Shop and character customisation, with illustrated move cards.
-5. Mini-game menu and in-game presentation.
-6. Onboarding, parents' dashboard and settings.
-7. Concepts: travel passport, city-unlock and level-up celebrations.
+1. Done: design system, home screen, learning map (approved on S25, 7 Dec).
+2. Done in code (9 Dec): lesson presentation.
+3. Done in code: celebrations (lesson, level, city) and achievements (real catalogue of 95, reachable targets).
+4. Done in code: shop collectible frames; closet by category with move pictures of the child's own character.
+5. Done in code: illustrated mini-game menu and a colour world per game.
+6. Done in code: onboarding steps, parents' counts and Arabic weekdays.
+7. Concepts on the design canvas: travel passport, city unlock, level up.
+8. Waiting for art: At the Shop, game cards, move pictures (spec delivered 9 Dec).
+9. Next: device check of all of the above in the next meaningful APK (tests/DEVICE-TEST-SCRIPT.md Part E).
 
 ## Working rules
 
