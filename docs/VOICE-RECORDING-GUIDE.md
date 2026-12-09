@@ -1,5 +1,31 @@
 # Libyan Arabic voice recording — guide
 
+**V3 (10 Dec 2026): one online recording site** at https://shatour-voice.jawnastudiosly.workers.dev — a Cloudflare
+Worker with private R2 storage, built from `audio/voice-script/lines.json` by `tools/voice_build.py` into
+`cloudflare/shatour-voice/` (deploy steps, links and what is stored: `cloudflare/shatour-voice/DEPLOY.md`).
+Contributors no longer export ZIP files or send anything through WhatsApp or Messenger.
+
+- Same page, design, four characters and 103 lines; original and suggestion takes, written suggestion and notes.
+- Each contributor types a nickname or family code (no accounts, no email). Access is by a private invitation link.
+- A take stays on the phone until the contributor presses 📤 إرسال and confirms; then it is stored centrally and
+  appears beside the sentence (with the name) on every device that has the link. Several people can record the same
+  line; nothing is overwritten.
+- Adult voices: others hear a recording only if its contributor ticked "أسمح لباقي المشاركين يسمعوا تسجيلاتي".
+- Children's voices: closed until the owner opens it in `/admin` (after legal requirements, written guardian
+  permission and the child's willingness); then guardian confirmation per phone; heard only by reviewers and the owner.
+- Contributors can withdraw their own take until it is approved. The owner's `/admin`: listen, approve, reject,
+  delete, download one ZIP (all, or approved only), open/close child recording.
+- Takes recorded with the earlier version on the same site are still on the phone and each shows a 📤 إرسال button.
+
+Tests (10 Dec): `tests/voice_online.py` 33/33 (the real Worker code run locally with an R2 stand-in, four separate
+Chrome profiles as separate devices, simulated microphone) and `tests/voice_recorder.py` 21/21 (on-phone recording
+behaviour). Not yet tested: the deployed Cloudflare Worker and R2 themselves, Safari/iPhone, Firefox, real
+microphones — see the five-minute check in DEPLOY.md.
+
+---
+*The sections below describe V2 (single page, ZIP export) and are kept for history.*
+
+
 **One recording page for all four characters:** `voice/index.html` (built from `audio/voice-script/lines.json` by
 `tools/voice_build.py`; tool version 2.0, 9 Dec 2026). A link can open one character directly:
 `…/#shatour`, `…/#shatoura`, `…/#salem`, `…/#mum`. The four earlier one-character pages are retired; anything saved

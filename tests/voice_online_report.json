@@ -1,0 +1,167 @@
+[
+ {
+  "test": "Without the invitation link: page works, says the private link is needed, nothing is listed",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Recording on the phone still works before joining (kept locally, as in V2)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Invitation link: key kept on the phone and removed from the address bar",
+  "status": "PASS",
+  "detail": "http://127.0.0.1:56733/"
+ },
+ {
+  "test": "Sending needs a name or family code first",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "A take recorded before V3 is sent after an explicit confirmation naming the contributor and who can hear it",
+  "status": "PASS",
+  "detail": "باسم «أبو علي». باقي المشاركين يقدروا يسمعوه."
+ },
+ {
+  "test": "Original and suggestion are sent separately; suggestion keeps its written text; notes kept",
+  "status": "PASS",
+  "detail": "[('main', ''), ('alt', 'شن تبي تشري يا بطل؟')]"
+ },
+ {
+  "test": "Sent takes are marked on the phone and the send button disappears",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Shared recordings show beside the sentence with the contributor name",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Another phone (separate browser storage) sees what A sent, with name and status",
+  "status": "PASS",
+  "detail": "[('أبو علي', 'main'), ('أبو علي', 'alt')]"
+ },
+ {
+  "test": "B can play A's recording because A allowed group playback (real audio comes back)",
+  "status": "PASS",
+  "detail": "{'s': 200, 'j': None, 'ct': 'audio/webm', 'n': 13829}"
+ },
+ {
+  "test": "Several contributors can record the same sentence; each kept as its own recording",
+  "status": "PASS",
+  "detail": "[('أبو علي', 'main'), ('أبو علي', 'alt'), ('أم سارة', 'main')]"
+ },
+ {
+  "test": "B did not allow group playback: A sees B's entry but cannot play it (no play button, server refuses)",
+  "status": "PASS",
+  "detail": "403"
+ },
+ {
+  "test": "B can still play their own private recording",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Nobody can delete, withdraw or approve another person's recording; no key or a wrong key gets nothing",
+  "status": "PASS",
+  "detail": "[403, 403, 403, 401, 401, 400]"
+ },
+ {
+  "test": "A new upload never overwrites: it always gets a new storage name",
+  "status": "PASS",
+  "detail": "{'ok': True, 'key': 'r/salem/i_adv_choose_b_ar-salem/20261209224556174-c9fcae66'}"
+ },
+ {
+  "test": "Only the 103 script lines are accepted, and only with explicit confirmation",
+  "status": "PASS",
+  "detail": "[{'error': 'unknown_line'}, {'error': 'not_confirmed'}]"
+ },
+ {
+  "test": "Child recording is closed by default: buttons disabled, message shown, server refuses",
+  "status": "PASS",
+  "detail": "[{'msg': True, 'btn': True}, {'error': 'child_recording_closed'}]"
+ },
+ {
+  "test": "Admin panel: wrong key refused; admin key opens it and lists every recording",
+  "status": "PASS",
+  "detail": "4"
+ },
+ {
+  "test": "After the owner opens child recording: guardian confirmation still required, then the take can be sent",
+  "status": "PASS",
+  "detail": "باسم «أم سارة». ما يسمعه إلا صاحب اللعبة والمراجعين المسموح لهم."
+ },
+ {
+  "test": "Server also refuses a child take without the guardian confirmation",
+  "status": "PASS",
+  "detail": "{'error': 'guardian_needed'}"
+ },
+ {
+  "test": "Other contributors see only that a child recording exists: no name, no notes, no playback",
+  "status": "PASS",
+  "detail": "[{'key': 'r/shatour/i_welcome_ar-shatour/20261209224603097-49dd7127', 'id': 'i_welcome_ar-shatour', 'voice': 'shatour', 'kind': 'main', 'status': 'pending', 'at': '2026-12-09T22:46:03.097Z', 'dur': 1.34, 'mine': False, 'canPlay': False}]"
+ },
+ {
+  "test": "Reviewer link: hears child recordings (with name), cannot send or change anything",
+  "status": "PASS",
+  "detail": "[200, 403]"
+ },
+ {
+  "test": "A contributor can withdraw their own recording (until it is approved); the take on the phone stays",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Admin: listen, approve, reject, delete",
+  "status": "PASS",
+  "detail": "{'r/salem/i_adv_choose_b_ar-salem/20261209224546984-d6289f5e': 'approved', 'r/salem/i_adv_choose_b_ar-salem/20261209224553896-469b018f': 'rejected', 'r/shatour/i_welcome_ar-shatour/20261209224603097-49dd7127': 'pending'}"
+ },
+ {
+  "test": "Approved recordings cannot be withdrawn; rejected ones disappear for others but the contributor still sees theirs",
+  "status": "PASS",
+  "detail": "{'error': 'already_approved'}"
+ },
+ {
+  "test": "Admin downloads everything in one ZIP: audio per character, manifest with contributor and status, notes.csv; audio valid",
+  "status": "PASS",
+  "detail": "5 files, codec opus"
+ },
+ {
+  "test": "Admin can download only the approved recordings",
+  "status": "PASS",
+  "detail": "1"
+ },
+ {
+  "test": "A brand-new browser with the link sees the shared recordings (stored centrally, not on the phone)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Fits a 320 px phone; buttons at least 44 px",
+  "status": "PASS",
+  "detail": "overflow 0, small 0"
+ },
+ {
+  "test": "Security headers: same-site connections only, microphone for this site only, not indexed, nothing cached",
+  "status": "PASS",
+  "detail": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' blob:; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+ },
+ {
+  "test": "No connection to any other website",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "test": "No page errors",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "test": "Worker raised no errors (including R2 2 KB metadata limit)",
+  "status": "PASS",
+  "detail": ""
+ }
+]

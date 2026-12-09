@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' blob:; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>إدارة تسجيلات شطور</title>
+<style>
+:root{--ink:#2A1E4A;--ink2:#5F4F73;--cream:#FFF8EC;--sand:#FFF1D6;--sandd:#EAD9B8;--coral:#FF7A59;--corald:#C2541E;--palm:#1F7550;--sea:#15508A;--red:#B4235A}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Noto Sans Arabic",Tahoma,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}button{border:0;border-radius:14px;min-height:48px;padding:4px 12px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--sandd);background:#fff}
+button:disabled{opacity:.4}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:12px}h1{font-size:22px;margin:6px 0}h2{font-size:18px;margin:18px 4px 4px}
+.card{background:#fff;border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 4px 0 var(--sandd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input[type=password],select{min-height:48px;border-radius:12px;border:2px solid var(--sandd);padding:6px 10px;background:#fff}
+input[type=password]{flex:1 1 240px}
+.ln{background:#fff;border-radius:16px;padding:10px 12px;margin:8px 0;box-shadow:0 3px 0 var(--sandd)}.ln .t{font-weight:800;font-size:20px}.aid{direction:ltr;font-family:ui-monospace,monospace;font-size:13px;color:var(--ink2)}
+.ent{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--cream);border-radius:12px;padding:6px 10px;margin:6px 0;font-size:15px}.ent .tx{flex:1 1 100%;color:var(--ink2)}
+.chip{border-radius:10px;padding:0 8px;font-weight:700;font-size:13px}.c-pending{background:#FFF0C2;color:#6b4500}.c-approved{background:#E3F5EA;color:#14533A}.c-rejected{background:#FFE0E6;color:var(--red)}
+.ok{background:var(--palm);color:#fff;box-shadow:0 3px 0 #0f3d29}.no{background:#fff;color:var(--red)}.dl{background:var(--coral);box-shadow:0 3px 0 var(--corald)}
+.warn{background:#FFF0C2;border-radius:12px;padding:8px 10px;font-weight:700}.sub{color:var(--ink2);font-size:14px}
+label.ck{display:flex;gap:10px;align-items:center;font-weight:800;min-height:48px}label.ck input{width:26px;height:26px}
+.dlg{position:fixed;inset:0;background:rgba(42,30,74,.55);display:none;align-items:center;justify-content:center;padding:16px}.dlg.on{display:flex}.dlg .card{max-width:440px;width:100%}
+</style>
+</head>
+<body><div class="wrap">
+<h1>🛠️ إدارة تسجيلات «شطور إنجليزي»</h1>
+<div class="card" id="login"><div class="row"><input type="password" id="key" autocomplete="off" placeholder="مفتاح المدير" aria-label="مفتاح المدير"><button class="ok" id="go">دخول</button></div>
+<div class="sub">المفتاح يتحفظ في المتصفح هذا لين تسكّر النافذة بس.</div></div>
+<div id="app" hidden>
+<div class="card">
+<label class="ck"><input type="checkbox" id="childOpen"> تسجيل أصوات الأطفال مفتوح (شطور وشطورة)</label>
+<div class="warn">ما تفتحهاش إلا بعد ما تكتمل المتطلبات القانونية، والموافقة المكتوبة من أولياء الأمور، ورغبة الطفل نفسه.</div>
+</div>
+<div class="card"><div class="row">
+<select id="fv" aria-label="الشخصية"><option value="">كل الشخصيات</option></select>
+<select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">مقبول</option><option value="rejected">مرفوض</option></select>
+<button id="reload">🔄 تحديث</button></div>
+<div class="row" style="margin-top:8px"><button class="dl" id="zipAll">📦 تنزيل الكل (ZIP)</button><button class="dl" id="zipOk">📦 تنزيل المقبول بس</button><span id="sum" class="sub"></span></div></div>
+<div id="list"></div>
+</div>
+<div class="card warn" id="msg" hidden></div>
+</div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card"><b id="dlgT"></b><p id="dlgP"></p><div class="row"><button class="no" id="dlgYes"></button><button id="dlgNo">لا، رجّع</button></div></div></div>
+<script>
+{
+const DATA=__DATA__;const V=DATA.voices,BY={};DATA.items.forEach(x=>BY[x.id]=x);
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SL={pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض'},KL={main:'🎙️ أصلي',alt:'💬 اقتراح',note:'📝 ملاحظة'};
+let KEY='';try{KEY=sessionStorage.getItem('shatour-admin')||''}catch(e){}
+let ALLR=[];
+function say(t){const m=$('#msg');m.hidden=false;m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>m.hidden=true,7000)}
+async function api(p,o={}){const r=await fetch(p,{...o,headers:{'X-Key':KEY,...(o.headers||{})},cache:'no-store'});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||r.status),{status:r.status});return j}
+const post=(p,b)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+function ask(t,p,y){return new Promise(ok=>{$('#dlgT').textContent=t;$('#dlgP').textContent=p;$('#dlgYes').textContent=y;$('#dlg').classList.add('on');const d=v=>{$('#dlg').classList.remove('on');ok(v)};$('#dlgYes').onclick=()=>d(true);$('#dlgNo').onclick=()=>d(false);$('#dlgNo').focus()})}
+Object.keys(V).forEach(k=>$('#fv').insertAdjacentHTML('beforeend',`<option value="${k}">${esc(V[k].name_ar)}</option>`));
+async function login(){try{const h=await api('/api/hello');if(h.role!=='admin')throw Object.assign(new Error(),{status:403});try{sessionStorage.setItem('shatour-admin',KEY)}catch(e){}
+  $('#login').hidden=true;$('#app').hidden=false;$('#childOpen').checked=!!h.childOpen;await load()}catch(e){KEY='';say(e.status===401||e.status===403?'المفتاح غلط.':'الموقع ما ردّش: '+(e.message||''))}}
+$('#go').onclick=()=>{KEY=$('#key').value.trim();login()};$('#key').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+async function load(){const j=await api('/api/list?voice=all');ALLR=j.items.sort((a,b)=>a.at<b.at?-1:1);render()}
+function render(){const fv=$('#fv').value,fs=$('#fs').value,order=DATA.items.map(x=>x.id);const L=ALLR.filter(e=>(!fv||e.voice===fv)&&(!fs||e.status===fs));
+ const g={};L.forEach(e=>(g[e.id]=g[e.id]||[]).push(e));const ids=Object.keys(g).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+ const c=s=>ALLR.filter(e=>e.status===s).length;$('#sum').textContent=`${ALLR.length} محفوظة · ${c('pending')} قيد المراجعة · ${c('approved')} مقبولة · ${c('rejected')} مرفوضة`;
+ $('#list').innerHTML=ids.length?ids.map(id=>{const it=BY[id]||{};return`<div class="ln"><div class="t">${esc(it.text||id)}</div><div class="aid">${esc(id)} · ${esc((V[it.voice]||{}).name_ar||'')} · ${esc(it.priority||'')}</div>
+  ${g[id].map(e=>`<div class="ent"><span>${KL[e.kind]}</span><b>${esc(e.by)}</b><span class="chip c-${e.status}">${SL[e.status]}</span><span class="sub">${esc(e.at.slice(0,16).replace('T',' '))}${e.dur?' · '+e.dur+' ث':''}${e.share?' · مسموح للمجموعة':''}${e.guardian?' · ولي الأمر أكّد':''}</span>
+   ${e.kind!=='note'?`<button data-p="${esc(e.key)}">▶️</button>`:''}<button class="ok" data-s="approved" data-k="${esc(e.key)}" ${e.status==='approved'?'disabled':''}>✔ قبول</button><button class="no" data-s="rejected" data-k="${esc(e.key)}" ${e.status==='rejected'?'disabled':''}>✖ رفض</button><button class="no" data-d="${esc(e.key)}">🗑️ مسح</button>
+   ${e.proposal||e.notes?`<div class="tx">${e.proposal?'💬 '+esc(e.proposal):''}${e.proposal&&e.notes?' · ':''}${e.notes?'📝 '+esc(e.notes):''}</div>`:''}</div>`).join('')}</div>`}).join(''):'<div class="card">ما فيش تسجيلات.</div>'}
+let PL=null;
+$('#list').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;try{
+ if(b.dataset.p){const r=await fetch('/api/audio?key='+encodeURIComponent(b.dataset.p),{headers:{'X-Key':KEY}});if(!r.ok)throw new Error(r.status);if(PL){PL.pause();URL.revokeObjectURL(PL.src)}PL=new Audio(URL.createObjectURL(await r.blob()));await PL.play();return}
+ if(b.dataset.s){await post('/api/admin/status',{key:b.dataset.k,status:b.dataset.s});const e=ALLR.find(x=>x.key===b.dataset.k);if(e)e.status=b.dataset.s;render();return}
+ if(b.dataset.d){if(!await ask('نمسحوا التسجيل نهائيًا؟','يتمسح من التخزين ومايرجعش.','إيه، امسح'))return;await post('/api/admin/delete',{key:b.dataset.d});ALLR=ALLR.filter(x=>x.key!==b.dataset.d);render()}}catch(e){say('ما نجحش: '+e.message)}};
+$('#fv').onchange=$('#fs').onchange=render;$('#reload').onclick=()=>load().catch(e=>say(e.message));
+$('#childOpen').onchange=async e=>{const want=e.target.checked;if(want&&!await ask('نفتحوا تسجيل الأطفال؟','تأكّد إن المتطلبات القانونية وموافقات أولياء الأمور المكتوبة جاهزة.','إيه، افتح')){e.target.checked=false;return}
+ try{const c=await post('/api/admin/config',{childOpen:want});e.target.checked=!!c.childOpen}catch(x){e.target.checked=!want;say('ما نجحش.')}};
+/* ZIP (store only) built in this browser from the private files */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+async function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+ for(const f of files){const name=enc.encode(f.name),data=f.data instanceof Uint8Array?f.data:enc.encode(f.data),c=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,c,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+  parts.push(h.buffer,name,data);const C=new DataView(new ArrayBuffer(46));C.setUint32(0,0x02014b50,true);C.setUint16(4,20,true);C.setUint16(6,20,true);C.setUint16(8,0x0800,true);C.setUint16(12,dt,true);C.setUint16(14,dd,true);C.setUint32(16,c,true);C.setUint32(20,data.length,true);C.setUint32(24,data.length,true);C.setUint16(28,name.length,true);C.setUint32(42,off,true);
+  cen.push(C.buffer,name);off+=30+name.length+data.length}
+ const cs=cen.reduce((a,b)=>a+(b.byteLength||b.length),0);const E=new DataView(new ArrayBuffer(22));E.setUint32(0,0x06054b50,true);E.setUint16(8,files.length,true);E.setUint16(10,files.length,true);E.setUint32(12,cs,true);E.setUint32(16,off,true);
+ return new Blob([...parts,...cen,E.buffer],{type:'application/zip'})}
+const ext=m=>/mp4|aac|m4a/.test(m||'')?'m4a':/ogg/.test(m||'')?'ogg':/mpeg/.test(m||'')?'mp3':'webm';
+const csvq=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+async function download(onlyOk){const L=ALLR.filter(e=>!onlyOk||e.status==='approved');if(!L.length){say('ما فيش شي للتنزيل.');return}
+ const files=[],rows=[];let i=0;
+ for(const e of L){i++;$('#sum').textContent=`قاعد يجهّز ${i} من ${L.length}…`;let file='';
+  if(e.kind!=='note'){const r=await fetch('/api/audio?key='+encodeURIComponent(e.key),{headers:{'X-Key':KEY}});if(!r.ok)throw new Error('audio '+r.status);
+   file=`${e.voice}/${e.kind==='alt'?'audio-alt':'audio'}/${e.id}${e.kind==='alt'?'.alt':''}__${e.key.split('/').pop()}.${ext(e.mime)}`;files.push({name:file,data:new Uint8Array(await r.arrayBuffer())})}
+  const it=BY[e.id]||{};rows.push({audio_id:e.id,voice:e.voice,pack:(V[e.voice]||{}).pack,line:it.line,form:it.form||'',priority:it.priority,kind:e.kind,status:e.status,contributor:e.by,group_playback:e.share,guardian_confirmed:e.guardian,
+   submitted_at:e.at,duration_s:e.dur,original_text:it.text,proposed_text:e.proposal,notes:e.notes,file,storage_key:e.key})}
+ const stamp=new Date().toISOString().slice(0,16).replace(/[-:T]/g,'');
+ files.push({name:'manifest.json',data:JSON.stringify({tool:'Shatour English voice recorder',format:3,exported:new Date().toISOString(),scope:onlyOk?'approved':'all',script_version:DATA.script_version,priorities:DATA.priorities,
+  note:'original_text is the approved wording; proposed_text and alternative takes are suggestions only. Several contributors may have recorded the same line.',recordings:rows},null,1)});
+ const cols=Object.keys(rows[0]);files.push({name:'notes.csv',data:'﻿'+[cols.join(','),...rows.map(r=>cols.map(c=>csvq(r[c])).join(','))].join('\r\n')});
+ const z=await zip(files),a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=`shatour-voice-${onlyOk?'approved':'all'}-${stamp}.zip`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);render()}
+$('#zipAll').onclick=()=>download(false).catch(e=>say('التنزيل ما نجحش: '+e.message));$('#zipOk').onclick=()=>download(true).catch(e=>say('التنزيل ما نجحش: '+e.message));
+if(KEY)login();
+window.__AD={get ALLR(){return ALLR},load,download};
+}
+</script>
+</body></html>

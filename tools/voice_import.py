@@ -40,7 +40,8 @@ def main(argv):
     for z in zips:
         zf = zipfile.ZipFile(z); man = json.loads(zf.read('manifest.json'))
         # format 2 'all' export: one ZIP, one section per character; file paths already carry the character folder
-        parts = man['voices'] if man.get('scope') == 'all' else [{'voice': man['voice'], 'items': man['items']}]
+        if man.get('format') == 3: parts = from_online(man, d)       # V3 online site: several contributors per line
+        else: parts = man['voices'] if man.get('scope') == 'all' else [{'voice': man['voice'], 'items': man['items']}]
         for part in parts:
           done += import_part(z, zf, part, d, inv, M, review_dir, report, dry)
     if not dry: json.dump(M, open(mpath, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -51,6 +52,21 @@ def main(argv):
     for r in report:
         if r['proposed_text'] or r['notes'] or r['result'].startswith(('SKIP', 'NOTE')): print(' ', r['audio_id'], '|', r['result'], '|', r['proposed_text'], '|', r['notes'])
     return 0
+
+def from_online(man, d):
+    """V3 admin ZIP -> per-character parts. Only APPROVED original takes go into the game (the latest one if several
+    were approved); every suggestion take, written suggestion and note goes to the review folder with its contributor."""
+    parts = {}
+    for r in man['recordings']:
+        v = parts.setdefault(r['voice'], {'voice': {'key': r['voice'], 'pack': d['voices'][r['voice']]['pack']}, 'by_id': {}})
+        it = v['by_id'].setdefault(r['audio_id'], {'audio_id': r['audio_id'], 'original_text': r['original_text'], 'recorded': False, 'proposed_text': '', 'notes': '', 'alt_files': []})
+        tag = f"[{r['contributor']}, {r['status']}] "
+        if r['proposed_text']: it['proposed_text'] += tag + r['proposed_text'] + ' '
+        if r['notes']: it['notes'] += tag + r['notes'] + ' '
+        if r['kind'] == 'alt' and r['file']: it['alt_files'].append(r['file'])
+        if r['kind'] == 'main' and r['status'] == 'approved' and r['submitted_at'] >= it.get('_at', ''):
+            it.update(recorded=True, file=r['file'], _at=r['submitted_at'], status='recorded-approved', contributor=r['contributor'])
+    return [{'voice': v['voice'], 'items': list(v['by_id'].values())} for v in parts.values()]
 
 def import_part(z, zf, man, d, inv, M, review_dir, report, dry):
         done = 0
@@ -64,7 +80,8 @@ def import_part(z, zf, man, d, inv, M, review_dir, report, dry):
             if aid not in inv: row['result'] = 'SKIPPED: not in the inventory'; report.append(row); continue
             if it.get('proposed_text') or it.get('notes') or it.get('alt_file'):
                 os.makedirs(review_dir, exist_ok=True)
-                if it.get('alt_file'): open(os.path.join(review_dir, vkey + '__' + os.path.basename(it['alt_file'])), 'wb').write(zf.read(it['alt_file']))
+                for af in ([it['alt_file']] if it.get('alt_file') else []) + it.get('alt_files', []):
+                    open(os.path.join(review_dir, vkey + '__' + os.path.basename(af)), 'wb').write(zf.read(af))
             if not it.get('recorded'): row['result'] = 'not recorded'; report.append(row); continue
             if it.get('original_text') != inv[aid]['text']:
                 row['result'] = 'NOTE: recorded against older wording; check it'
@@ -73,7 +90,7 @@ def import_part(z, zf, man, d, inv, M, review_dir, report, dry):
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 with tempfile.NamedTemporaryFile(suffix=os.path.splitext(it['file'])[1]) as t:
                     t.write(zf.read(it['file'])); t.flush(); dur = convert(t.name, dst)
-                M['clips'][aid] = {'p': pack, 'k': 'instr', 't': inv[aid]['text'], 'src': f'human:{vkey}', 'status': 'recorded-unreviewed'}
+                M['clips'][aid] = {'p': pack, 'k': 'instr', 't': inv[aid]['text'], 'src': f'human:{vkey}', 'status': it.get('status', 'recorded-unreviewed')}
                 row['result'] = (row['result'] + '; ' if row['result'] else '') + f'imported {dur:.2f} s'
             else: row['result'] = (row['result'] + '; ' if row['result'] else '') + 'would import'
             done += 1; report.append(row)

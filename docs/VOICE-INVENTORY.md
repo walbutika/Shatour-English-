@@ -12,7 +12,7 @@ English educational audio (words, letters, sentences, adventure English lines) i
 | الأم — Mum (adult female) | 0 | 7 | 0 | 2 |
 | **All** | **64** | **21** | **14** | **4** |
 
-Recording page: `voice/index.html` (all four characters; open a character directly with #shatour, #shatoura, #salem or #mum).
+Recording site: `cloudflare/shatour-voice/` (V3, one Cloudflare Worker with private R2 storage; see its DEPLOY.md).
 
 Reuse rules: each character records each line once; the same audio is reused wherever the game needs that line (for example `adv_choose` plays twice in the adventure, and the letter-sound question `aP` uses `q_phH`). Boy and girl versions are kept only where the Arabic differs, or where a different character speaks.
 

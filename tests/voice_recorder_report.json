@@ -32,12 +32,12 @@
  {
   "test": "Original take: record, stop, status; other recording buttons wait meanwhile",
   "status": "PASS",
-  "detail": "{'size': 17379, 'dur': 1.61}; 🔴 قاعد يسجّل…"
+  "detail": "{'size': 17693, 'dur': 1.62}; 🔴 قاعد يسجّل…"
  },
  {
   "test": "Suggestion take is saved on its own, next to the original",
   "status": "PASS",
-  "detail": "{'main': 1.61, 'alt': 2.35}"
+  "detail": "{'main': 1.62, 'alt': 2.35}"
  },
  {
   "test": "Both takes play",
@@ -47,7 +47,7 @@
  {
   "test": "Re-recording the suggestion leaves the original untouched",
   "status": "PASS",
-  "detail": "{'main': 1.61, 'alt': 1.25}"
+  "detail": "{'main': 1.62, 'alt': 1.25}"
  },
  {
   "test": "Notes and written suggestion save",
@@ -75,21 +75,6 @@
   "detail": "old note"
  },
  {
-  "test": "Export one character: Salem only, files named by audio ID",
-  "status": "PASS",
-  "detail": "shatour-voice-salem-2026-12-09_1901.zip ['audio/i_adv_choose_b_ar-salem.webm', 'audio/i_adv_choose_g_ar-salem.webm', 'manifest.json']"
- },
- {
-  "test": "Export all: four characters in one ZIP; original and suggestion kept apart (text and audio)",
-  "status": "PASS",
-  "detail": "shatour-voice-all-2026-12-09_1901.zip: 7 files"
- },
- {
-  "test": "Exported audio is valid",
-  "status": "PASS",
-  "detail": "opus"
- },
- {
   "test": "Delete the suggestion take only",
   "status": "PASS",
   "detail": ""
@@ -105,7 +90,7 @@
   "detail": ""
  },
  {
-  "test": "No network: nothing loaded from or sent anywhere",
+  "test": "No connection to any other website",
   "status": "PASS",
   "detail": "[]"
  },
@@ -118,10 +103,5 @@
   "test": "Fits a 320 px phone; every button at least 44 px",
   "status": "PASS",
   "detail": "overflow 0px, small buttons 0"
- },
- {
-  "test": "Opened as a downloaded file on a computer (file://): secure context",
-  "status": "PASS",
-  "detail": "phones are a separate check"
  }
 ]

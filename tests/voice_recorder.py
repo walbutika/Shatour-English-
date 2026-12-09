@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Automated test of the combined voice recording page (voice/index.html) in Chrome with a simulated microphone.
+"""Automated test of the recording page's on-phone behaviour (V3 site, cloudflare/shatour-voice) in Chrome with a simulated microphone.
+Sending, sharing, permissions and the admin panel are tested in tests/voice_online.py.
 
   python3 tests/voice_recorder.py   -> tests/voice_recorder_report.json
 
@@ -17,11 +18,13 @@ RES = []
 def rec(name, ok, detail=''):
     RES.append({'test': name, 'status': 'PASS' if ok else 'FAIL', 'detail': str(detail)[:600]}); print(('ok   ' if ok else 'FAIL ') + name + ' -- ' + str(detail)[:300])
 def serve():
-    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=os.path.join(ROOT, 'voice'))
-    class Q(h.func):
-        def log_message(self, *a): pass
-    socketserver.ThreadingTCPServer.daemon_threads = True; srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=os.path.join(ROOT, 'voice')))
-    threading.Thread(target=srv.serve_forever, daemon=True).start(); return srv
+    import socket, subprocess, time, urllib.request
+    sk = socket.socket(); sk.bind(('127.0.0.1', 0)); port = sk.getsockname()[1]; sk.close()
+    p = subprocess.Popen(['node', os.path.join(ROOT, 'tests/voice_online/local_server.mjs'), str(port)], env={**os.environ, 'INVITE_KEY': 'i' * 24, 'REVIEW_KEY': 'r' * 24, 'ADMIN_KEY': 'a' * 24, 'NODE_NO_WARNINGS': '1'}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(50):
+        try: urllib.request.urlopen(f'http://127.0.0.1:{port}/'); break
+        except Exception: time.sleep(0.2)
+    p.server_address = ('127.0.0.1', port); p.shutdown = p.terminate; return p
 async def take(pg, sel_rec, sel_stop, ms=1500):
     await pg.click(sel_rec); await pg.wait_for_timeout(ms); await pg.click(sel_stop); await pg.wait_for_timeout(900)
 async def main():
@@ -33,6 +36,10 @@ async def main():
         pg = await ctx.new_page(); errs = []; reqs = []
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('request', lambda r: reqs.append(r.url))
         url = base + '/index.html'
+        # child recording opened by the admin (the site's default is closed) and the invitation link used once
+        import urllib.request
+        urllib.request.urlopen(urllib.request.Request(base + '/api/admin/config', data=b'{"childOpen":true}', headers={'X-Key': 'a' * 24, 'Content-Type': 'application/json'}, method='POST'))
+        await pg.goto(base + '/#k=' + 'i' * 24); await pg.wait_for_timeout(500)
         # --- the earlier one-character page stored its work in its own database: put some there first, to check it moves over
         await pg.goto(url); await pg.wait_for_timeout(300)
         await pg.evaluate("""()=>new Promise(ok=>{const r=indexedDB.open('shatour-voice-mum',1);r.onupgradeneeded=()=>{['rec','meta','partial','kv'].forEach(s=>r.result.createObjectStore(s))};
@@ -89,23 +96,6 @@ async def main():
         rec('Resume after closing: last character reopens, both takes, notes and suggestion kept', st2['vk'] == 'salem' and st2['first'] and st2['alt'] and st2['prop'] and st2['notes'] == 'نقولوها بفرحة', st2)
         rec('A take cut off by closing the page is recovered and marked for checking', st2['s2'] > 500, st2['s2'])
         rec('Work saved by the earlier one-character pages moves into the combined page', st2['mig'] == 'old note', st2['mig'])
-        # export one character
-        async with pg.expect_download() as dl:
-            await pg.click('#exportOne')
-        d = await dl.value; zf = zipfile.ZipFile(await d.path()); man = json.loads(zf.read('manifest.json')); nm = zf.namelist()
-        ok1 = (d.suggested_filename.startswith('shatour-voice-salem-') and f'audio/{s1}.webm' in nm and man['voice']['pack'] == 'ar-salem' and len(man['items']) == 12 and zf.testzip() is None)
-        rec('Export one character: Salem only, files named by audio ID', ok1, f'{d.suggested_filename} {nm[:3]}')
-        # export all
-        async with pg.expect_download() as dl:
-            await pg.click('#exportAll')
-        d = await dl.value; shutil.copy(await d.path(), '/tmp/vr_export_all.zip'); zf = zipfile.ZipFile(await d.path()); man = json.loads(zf.read('manifest.json')); nm = zf.namelist()
-        it = [x for v in man['voices'] for x in v['items'] if x['audio_id'] == first][0]
-        ok2 = (d.suggested_filename.startswith('shatour-voice-all-') and f'shatour/audio/{first}.webm' in nm and f'shatour/audio-alt/{first}.alt.webm' in nm and f'salem/audio/{s1}.webm' in nm
-               and len(man['voices']) == 4 and sum(len(v['items']) for v in man['voices']) == 103 and it['original_text'] != it['proposed_text'] and it['proposed_text'].startswith('أهلاً') and it['alt_recorded'] and zf.testzip() is None)
-        rec('Export all: four characters in one ZIP; original and suggestion kept apart (text and audio)', ok2, f'{d.suggested_filename}: {len(nm)} files')
-        aud = zf.read(f'shatour/audio/{first}.webm'); open('/tmp/vr_t.webm', 'wb').write(aud)
-        pr2 = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name', '-of', 'csv=p=0', '/tmp/vr_t.webm'], capture_output=True, text=True)
-        rec('Exported audio is valid', pr2.returncode == 0 and 'opus' in pr2.stdout, pr2.stdout.strip())
         # delete: suggestion only, then one character, then everything
         await pg.click('#who [data-v=shatour]'); await pg.wait_for_timeout(400)
         await pg.click(f'#it-{first} [data-a=adel]'); await pg.click('#dlgYes'); await pg.wait_for_timeout(400)
@@ -115,16 +105,13 @@ async def main():
         await pg.click('#wipeAll'); await pg.click('#dlgYes'); await pg.wait_for_timeout(500); await pg.goto(url); await pg.wait_for_timeout(900)
         rec('Delete everything from the phone', await pg.evaluate("()=>Object.keys(__VR.REC).length+Object.keys(__VR.META).length") == 0)
         ext = [u for u in reqs if not u.startswith(base) and not u.startswith(('blob:', 'data:')) and u != 'about:blank']
-        rec('No network: nothing loaded from or sent anywhere', not ext, ext[:3])
+        rec('No connection to any other website', not ext, ext[:3])
         rec('No page errors', not errs, errs[:3])
         # 320 px
         c2 = await b.new_context(viewport={'width': 320, 'height': 640}); p2 = await c2.new_page(); await p2.goto(url + '#mum'); await p2.wait_for_timeout(600)
         ow = await p2.evaluate("()=>document.documentElement.scrollWidth-innerWidth"); small = await p2.evaluate("()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&Math.min(b.offsetWidth,b.offsetHeight)<44).length")
         rec('Fits a 320 px phone; every button at least 44 px', ow <= 0 and small == 0, f'overflow {ow}px, small buttons {small}')
         await b.close()
-        b2 = await p.chromium.launch(executable_path=CHROME); p3 = await (await b2.new_context()).new_page()
-        await p3.goto('file://' + os.path.join(ROOT, 'voice', 'index.html')); await p3.wait_for_timeout(400)
-        rec('Opened as a downloaded file on a computer (file://): secure context', await p3.evaluate("()=>window.isSecureContext"), 'phones are a separate check'); await b2.close()
     srv.shutdown()
     json.dump(RES, open(os.path.join(ROOT, 'tests', 'voice_recorder_report.json'), 'w'), ensure_ascii=False, indent=1)
     f = [x for x in RES if x['status'] != 'PASS']; print(f'{len(RES)} tests: {len(RES)-len(f)} PASS, {len(f)} FAIL'); return 1 if f else 0

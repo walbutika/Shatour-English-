@@ -1,0 +1,12 @@
+# Shatour English — voice recording site (V3). Deploy: npx wrangler deploy   (see DEPLOY.md)
+name = "shatour-voice"                 # keeps https://shatour-voice.jawnastudiosly.workers.dev
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[[r2_buckets]]
+binding = "BUCKET"                     # the Worker reads and writes recordings through this name
+bucket_name = "shatour-voice-recordings"
+
+# Secrets (never put them in this file):  npx wrangler secret put INVITE_KEY / REVIEW_KEY / ADMIN_KEY

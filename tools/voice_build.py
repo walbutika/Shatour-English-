@@ -13,7 +13,7 @@ girl), i_<line>_<pack> (adult line that is the same for both). The game looks fo
 import json, os, csv, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'audio', 'voice-script', 'lines.json')
-TOOL_VERSION = '2.0'
+TOOL_VERSION = '3.0'
 # HTTP headers for the recording page when it is hosted on Cloudflare Pages (docs/VOICE-RECORDING-GUIDE.md)
 HEADERS = '''/*
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
@@ -57,19 +57,22 @@ def recordings(d):
 def main():
     d = json.load(open(SRC, encoding='utf-8'))
     R = recordings(d)
-    # ONE recording page for all four characters (owner decision 9 Dec): voice/index.html, #shatour #shatoura #salem #mum
-    tpl = open(os.path.join(ROOT, 'tools', 'voice-recorder', 'recorder.html'), encoding='utf-8').read()
+    # V3 (10 Dec): ONE online recording site = one Cloudflare Worker + private R2 bucket: cloudflare/shatour-voice/
     allitems = [dict(x, voice=v) for v in ('shatour', 'shatoura', 'salem', 'mum') for x in R[v]]
     data = {'voices': {k: dict(d['voices'][k], key=k) for k in d['voices']}, 'script_version': d['version'], 'priorities': d['priorities'], 'items': allitems}
-    page = (tpl.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
-               .replace('__TOOLV__', TOOL_VERSION).replace('__SCRIPTV__', html.escape(d['version'].split(' ')[0]))
-               .replace('__COUNT__', str(len(allitems))))
-    os.makedirs(os.path.join(ROOT, 'voice'), exist_ok=True)
-    open(os.path.join(ROOT, 'voice', 'index.html'), 'w', encoding='utf-8').write(page)
-    open(os.path.join(ROOT, 'voice', '_headers'), 'w').write(HEADERS)
+    dj = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    def fill(name):
+        t = open(os.path.join(ROOT, 'tools', 'voice-recorder', name), encoding='utf-8').read()
+        return (t.replace('__DATA__', dj).replace('__TOOLV__', TOOL_VERSION)
+                 .replace('__SCRIPTV__', html.escape(d['version'].split(' ')[0])).replace('__COUNT__', str(len(allitems))))
+    items_min = {x['id']: [x['voice'], 1 if d['voices'][x['voice']].get('child') else 0] for x in allitems}
+    w = open(os.path.join(ROOT, 'tools', 'voice-online', 'worker.src.js'), encoding='utf-8').read()
+    w = (w.replace('__INDEX__', json.dumps(fill('recorder.html'), ensure_ascii=False)).replace('__ADMIN__', json.dumps(fill('admin.html'), ensure_ascii=False))
+          .replace('__ITEMS__', json.dumps(items_min, ensure_ascii=False)))
+    out = os.path.join(ROOT, 'cloudflare', 'shatour-voice'); os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, 'worker.js'), 'w', encoding='utf-8').write(w)
     import shutil
-    for slug in SLUGS.values():   # the earlier one-character pages are replaced by voice/index.html
-        shutil.rmtree(os.path.join(ROOT, 'voice', slug), ignore_errors=True)
+    shutil.rmtree(os.path.join(ROOT, 'voice'), ignore_errors=True)   # the V2 static page is replaced by the Worker
     # inventory
     rows = []
     for v, items in R.items():
@@ -85,7 +88,7 @@ def main():
         c = {k: sum(1 for x in items if x['priority'] == k) for k in P}
         md.append(f"| {d['voices'][v]['name_ar']} — {d['voices'][v]['name_en']} | {c['v1']} | {c['v1a']} | {c['v1s']} | {c['later']} |")
     tot = {k: sum(1 for v in R for x in R[v] if x['priority'] == k) for k in P}
-    md += [f"| **All** | **{tot['v1']}** | **{tot['v1a']}** | **{tot['v1s']}** | **{tot['later']}** |", '', 'Recording page: `voice/index.html` (all four characters; open a character directly with #shatour, #shatoura, #salem or #mum).', '',
+    md += [f"| **All** | **{tot['v1']}** | **{tot['v1a']}** | **{tot['v1s']}** | **{tot['later']}** |", '', 'Recording site: `cloudflare/shatour-voice/` (V3, one Cloudflare Worker with private R2 storage; see its DEPLOY.md).', '',
            'Reuse rules: each character records each line once; the same audio is reused wherever the game needs that line '
            '(for example `adv_choose` plays twice in the adventure, and the letter-sound question `aP` uses `q_phH`). '
            'Boy and girl versions are kept only where the Arabic differs, or where a different character speaks.', '']
