@@ -1,6 +1,6 @@
 # Libyan Arabic voice recording — guide
 
-**V3 (10 Dec 2026): one online recording site** at https://shatour-voice.jawnastudiosly.workers.dev — a Cloudflare
+**V3 (10 Dec 2026): one online recording site** at https://shatour-voice-v3.jawnastudiosly.workers.dev — a Cloudflare
 Worker with private R2 storage, built from `audio/voice-script/lines.json` by `tools/voice_build.py` into
 `cloudflare/shatour-voice/` (deploy steps, links and what is stored: `cloudflare/shatour-voice/DEPLOY.md`).
 Contributors no longer export ZIP files or send anything through WhatsApp or Messenger.
@@ -15,7 +15,9 @@ Contributors no longer export ZIP files or send anything through WhatsApp or Mes
   permission and the child's willingness); then guardian confirmation per phone; heard only by reviewers and the owner.
 - Contributors can withdraw their own take until it is approved. The owner's `/admin`: listen, approve, reject,
   delete, download one ZIP (all, or approved only), open/close child recording.
-- Takes recorded with the earlier version on the same site are still on the phone and each shows a 📤 إرسال button.
+- Takes recorded with the earlier page stay on that phone. The new site has a new address, and browsers keep each
+  site's saved data apart, so those takes are re-recorded in V3. If the old address is ever served by V3 again, they
+  reappear there with a 📤 إرسال button.
 
 Tests (10 Dec): `tests/voice_online.py` 33/33 (the real Worker code run locally with an R2 stand-in, four separate
 Chrome profiles as separate devices, simulated microphone) and `tests/voice_recorder.py` 21/21 (on-phone recording

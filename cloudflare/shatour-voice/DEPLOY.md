@@ -1,60 +1,64 @@
 # Deploying the Shatour voice recording site (V3)
 
-One Cloudflare Worker (`worker.js`, everything in one file) + one **private** R2 bucket. The address stays
-**https://shatour-voice.jawnastudiosly.workers.dev**. Separate from the game: nothing here is used by the app.
+One Cloudflare Worker (`worker.js`, everything in one file) + one **private** R2 bucket, deployed from GitHub.
+Address: **https://shatour-voice-v3.jawnastudiosly.workers.dev**. Separate from the game: nothing here is used by the app.
 
-## What you need to create (once)
+## Already set up in Cloudflare (10 Dec 2026)
 
-| Thing | Name | Notes |
-|---|---|---|
-| R2 bucket | `shatour-voice-recordings` | Private (do **not** turn on public access or a custom domain for it) |
-| Worker binding (R2) | `BUCKET` → `shatour-voice-recordings` | How the Worker reaches the bucket |
-| Secret | `INVITE_KEY` | In the contributors' private link |
-| Secret | `REVIEW_KEY` | In the reviewers' link (can hear children's recordings, cannot change anything) |
-| Secret | `ADMIN_KEY` | Only you: opens `/admin` |
+| Thing | Name |
+|---|---|
+| Worker | `shatour-voice-v3` → **https://shatour-voice-v3.jawnastudiosly.workers.dev** |
+| R2 bucket (private) | `shatour-voice-recordings` |
+| Binding | `BUCKET` → `shatour-voice-recordings` |
+| Secrets | `INVITE_KEY`, `REVIEW_KEY`, `ADMIN_KEY` |
 
-**Making the three keys:** use your password manager's generator: 32–40 characters, **letters and digits only**
-(`_` and `-` are also fine). Three different keys. Never send ADMIN_KEY to anyone; don't paste keys into chats.
+The earlier site `shatour-voice` (V2, single page) is no longer used. Takes saved on phones there stay on those
+phones; to send them, record them again in V3 (browsers keep each site's storage separate).
 
-**Cost:** R2 needs to be enabled on the account (Cloudflare asks for a payment method). This project's use (a few
-hundred short recordings, well under 1 GB) sits inside R2's free monthly allowance; check the figures on the R2
-page before enabling. Workers on the free plan are enough.
+## Automatic deployment from GitHub (Workers Builds)
 
-## Option A — in the Cloudflare dashboard (no software to install)
+In Cloudflare: **Workers & Pages → shatour-voice-v3 → Settings → Build → Connect** (Git repository), then:
 
-1. **R2 → Create bucket** → name `shatour-voice-recordings` → location Automatic → Create. Leave *Public access*
-   off.
-2. **Workers & Pages → `shatour-voice`** (your existing Worker).
-3. **Settings → Bindings → Add → R2 bucket**: Variable name `BUCKET`, bucket `shatour-voice-recordings` → Save.
-4. **Settings → Variables and Secrets → Add**, type **Secret**, three times: `INVITE_KEY`, `REVIEW_KEY`, `ADMIN_KEY`
-   with your three keys → Deploy/Save.
-5. **Edit code**: delete everything in the editor, paste the whole of `worker.js`, **Deploy**.
-   (If your Worker was created as a static-assets site and the editor does not allow this, use Option B; it replaces
-   the old version in one step.)
-6. If you put **Cloudflare Access** (email PIN) in front of this address earlier, remove that Access application:
-   the invitation link now does the job and contributors should not need email.
+| Setting | Value |
+|---|---|
+| Git account / repository | `walbutika` / `Shatour-English-` |
+| Production branch | `phase1b` |
+| Build command | *(leave empty)* |
+| Deploy command | `npx wrangler deploy` |
+| Non-production branch builds | **Off** (only `phase1b` deploys) |
+| Root directory | `cloudflare/shatour-voice` |
+| Build watch paths (if offered) | Include: `cloudflare/shatour-voice/*` |
+| Build variables | none |
 
-Labels in the dashboard can differ slightly; the names to type are the ones in the table above.
+Every push to `phase1b` that changes `cloudflare/shatour-voice/` then deploys the site. Game commits do not change
+that folder, so with watch paths set they do not redeploy it.
 
-## Option B — from a computer with Node.js
+**Secrets are kept.** `wrangler deploy` never deletes secrets set in the dashboard; `keep_vars = true` in
+`wrangler.toml` also keeps any plain variables set there. The R2 binding is written in `wrangler.toml` with the same
+name and bucket as in the dashboard, so it stays the same. Never put a key in `wrangler.toml` or anywhere in the
+repository (it is public).
 
-```
-cd cloudflare/shatour-voice
-npx wrangler login
-npx wrangler r2 bucket create shatour-voice-recordings
-npx wrangler secret put INVITE_KEY      # paste the key when asked (it is not shown or saved anywhere else)
-npx wrangler secret put REVIEW_KEY
-npx wrangler secret put ADMIN_KEY
-npx wrangler deploy
-```
+**First deploy check:** in **Deployments**, the build log should end with the upload and show
+`env.BUCKET (shatour-voice-recordings)` as an R2 binding. If the build stops with "The name in your Wrangler
+configuration file must match the name of your Worker", the dashboard Worker is not named exactly
+`shatour-voice-v3`.
+
+**Changing the script:** edit `audio/voice-script/lines.json`, run `python3 tools/voice_build.py` (regenerates
+`worker.js`), commit and push to `phase1b`. Saved recordings are unaffected.
+
+**Keys:** to change a key, edit it in **Settings → Variables and Secrets** (type Secret); no redeploy of code is
+needed. Changing `INVITE_KEY` cuts off everyone who has the old link.
+
+**Cost:** Workers Builds and Workers on the free plan are enough; R2 use stays small (check the R2 page for the
+free monthly allowance).
 
 ## The links
 
 | Who | Link | Can do |
 |---|---|---|
-| Contributors (adults, guardians) | `https://shatour-voice.jawnastudiosly.workers.dev/#k=` + INVITE_KEY | Record, send, see others' entries, hear adult recordings whose owners allowed it, withdraw their own until approved |
-| Reviewers (e.g. the teacher) | `https://shatour-voice.jawnastudiosly.workers.dev/#r=` + REVIEW_KEY | Listen to everything, including children's recordings; cannot send, approve or delete |
-| You | `https://shatour-voice.jawnastudiosly.workers.dev/admin` (type ADMIN_KEY) | Listen, approve, reject, delete, download ZIP (all or approved only), open/close child recording |
+| Contributors (adults, guardians) | `https://shatour-voice-v3.jawnastudiosly.workers.dev/#k=` + INVITE_KEY | Record, send, see others' entries, hear adult recordings whose owners allowed it, withdraw their own until approved |
+| Reviewers (e.g. the teacher) | `https://shatour-voice-v3.jawnastudiosly.workers.dev/#r=` + REVIEW_KEY | Listen to everything, including children's recordings; cannot send, approve or delete |
+| You | `https://shatour-voice-v3.jawnastudiosly.workers.dev/admin` (type ADMIN_KEY) | Listen, approve, reject, delete, download ZIP (all or approved only), open/close child recording |
 
 The key sits after `#`, so browsers never send it as part of the web address (it does not appear in address logs or
 history after the first visit); the page stores it on the phone, removes it from the address bar, and sends it only
@@ -101,8 +105,3 @@ Shatour-Audio-Private (`docs/RELEASE-INFRA.md`).
 - On each phone: takes not yet sent, the name, the key, and a random device code that proves "this is mine" for
   withdrawing (a contributor using a second phone sees their entries there but can't withdraw them from it).
 - No accounts, emails, analytics, ads, AI, or other services.
-
-## Rebuilding after a script change
-
-`python3 tools/voice_build.py` regenerates `worker.js` from `audio/voice-script/lines.json`; deploy again. Saved
-recordings are unaffected.

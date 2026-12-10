@@ -1,12 +1,16 @@
-# Shatour English — voice recording site (V3). Deploy: npx wrangler deploy   (see DEPLOY.md)
-name = "shatour-voice"                 # keeps https://shatour-voice.jawnastudiosly.workers.dev
+# Shatour English — voice recording site (V3).
+# Deployed automatically by Cloudflare Workers Builds from GitHub (branch phase1b, root cloudflare/shatour-voice).
+# See DEPLOY.md. worker.js is pre-built by tools/voice_build.py and committed, so no build step is needed.
+name = "shatour-voice-v3"              # must match the Worker's name in the Cloudflare dashboard
 main = "worker.js"
 compatibility_date = "2026-11-01"
-workers_dev = true
+workers_dev = true                     # https://shatour-voice-v3.jawnastudiosly.workers.dev
 preview_urls = false
+keep_vars = true                       # never remove settings made in the dashboard
 
 [[r2_buckets]]
-binding = "BUCKET"                     # the Worker reads and writes recordings through this name
+binding = "BUCKET"                     # same name as the binding already set in the dashboard
 bucket_name = "shatour-voice-recordings"
 
-# Secrets (never put them in this file):  npx wrangler secret put INVITE_KEY / REVIEW_KEY / ADMIN_KEY
+# Secrets INVITE_KEY, REVIEW_KEY, ADMIN_KEY live only in the dashboard (Settings > Variables and Secrets).
+# They are never written here; a deploy keeps them.
