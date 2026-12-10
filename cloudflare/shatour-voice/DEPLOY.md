@@ -30,7 +30,7 @@ In Cloudflare: **Workers & Pages → shatour-voice-v3 → Settings → Build →
 | Build watch paths (if offered) | Include: `cloudflare/shatour-voice/*` |
 | Build variables | none |
 
-GitHub connected to `shatour-voice-v3` on 10 Dec 2026. Every push to `phase1b` that changes `cloudflare/shatour-voice/` then deploys the site. Game commits do not change
+GitHub connected to `shatour-voice-v3` on 10 Dec 2026 (the Cloudflare Workers and Pages GitHub app must have access to `Shatour-English-`: GitHub → Settings → Applications → Configure). Every push to `phase1b` that changes `cloudflare/shatour-voice/` then deploys the site. Game commits do not change
 that folder, so with watch paths set they do not redeploy it.
 
 **Secrets are kept.** `wrangler deploy` never deletes secrets set in the dashboard; `keep_vars = true` in
