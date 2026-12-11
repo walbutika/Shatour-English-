@@ -1,0 +1,159 @@
+# Shatour English — PRODUCTION release build (Google Play). Reusable workflow: it never runs in this public
+# repository. The private repository Shatour-Audio-Private calls it (release/shatour-release.yml), so the build,
+# its logs, the real Libyan voice recordings, the signing key and the finished AAB/APK all stay private there.
+# See release/README.md for the owner's one-time setup and docs/RELEASE-INFRA.md for the design.
+name: Shatour release (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      action:       { type: string,  required: true }    # build | create-upload-key
+      game_ref:     { type: string,  default: phase1b }  # commit, tag or branch of the public game repository
+      version_name: { type: string,  default: "1.0.0" }
+      version_code: { type: string,  default: "" }
+      adventure:    { type: boolean, default: true }      # At the Shop (decision 16 Dec 2026)
+      sounds1:      { type: boolean, default: true }      # Sounds 1 + Sound pop (decision 16 Dec 2026)
+      allow_missing_voice: { type: boolean, default: false }   # true only for an internal test build
+    secrets:
+      UPLOAD_KEY_PASSWORD: { required: true }
+
+permissions:
+  contents: read
+
+env:
+  GAME_REPO: walbutika/Shatour-English-
+  NODE_VERSION: "22.12.0"
+  JAVA_VERSION: "21"
+  BUNDLETOOL_VERSION: "1.18.3"
+  APP_ID: ly.jawna.shatour
+
+jobs:
+  guard:
+    name: Private repository only
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Refuse to run anywhere public
+        run: |
+          if [ "${{ github.event.repository.private }}" != "true" ] || [ "${{ github.repository }}" = "${GAME_REPO}" ]; then
+            echo "::error title=Refused::The release build runs only in the PRIVATE repository (Shatour-Audio-Private)."; exit 1; fi
+          echo "Running in a private repository."
+
+  create-upload-key:
+    name: Create the Google Play upload key (once)
+    needs: guard
+    if: inputs.action == 'create-upload-key'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write          # commits the ENCRYPTED key file into the private repository
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Make the key (standard keytool, RSA 4096, valid 30 years), encrypt it, keep only the public certificate in clear
+        env:
+          PW: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail; umask 077
+          if [ -e signing/upload-keystore.p12.enc ]; then echo "::error title=Stopped::An upload key already exists. A second key would not match Google Play. Nothing changed."; exit 1; fi
+          if [ "${#PW}" -lt 20 ]; then echo "::error title=Password too short::Set the secret UPLOAD_KEY_PASSWORD to 20 or more random characters."; exit 1; fi
+          K="$RUNNER_TEMP/upload.p12"; mkdir -p signing
+          keytool -genkeypair -alias upload -keyalg RSA -keysize 4096 -sigalg SHA256withRSA -validity 10950 -storetype PKCS12 \
+            -keystore "$K" -storepass:env PW -keypass:env PW -dname "CN=JAWNA Studios, O=JAWNA Studios, C=LY" >/dev/null 2>&1
+          keytool -exportcert -rfc -alias upload -keystore "$K" -storepass:env PW > signing/upload-certificate.pem
+          SHA=$(keytool -list -v -alias upload -keystore "$K" -storepass:env PW | sed -n 's/^\s*SHA256: //p')
+          echo "$SHA" > signing/upload-certificate-sha256.txt
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "$K" -out signing/upload-keystore.p12.enc -pass env:PW
+          shred -u "$K"
+          git config user.name "Shatour release"; git config user.email "release@users.noreply.github.com"
+          git add signing/upload-keystore.p12.enc signing/upload-certificate.pem signing/upload-certificate-sha256.txt
+          git commit -q -m "Google Play upload key (encrypted with UPLOAD_KEY_PASSWORD) and its public certificate"
+          git push -q
+          echo "::notice title=Upload key created::Certificate SHA-256 ${SHA}. Keep UPLOAD_KEY_PASSWORD in your password manager: without it the key cannot be used."
+          { echo "### Upload key created"; echo "- Certificate SHA-256: \`$SHA\`"; echo "- Encrypted key: \`signing/upload-keystore.p12.enc\` (useless without the password)"; } >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Build, sign and check the release
+    needs: guard
+    if: inputs.action == 'build'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Inputs
+        run: |
+          case "${{ inputs.version_code }}" in ''|*[!0-9]*) echo "::error title=Version code::Give a whole number, higher than any earlier upload (e.g. 100, then 101...)."; exit 1;; esac
+          echo "game ${{ inputs.game_ref }} | version ${{ inputs.version_name }} (${{ inputs.version_code }}) | At the Shop ${{ inputs.adventure }} | Sounds 1 ${{ inputs.sounds1 }} | allow missing voice ${{ inputs.allow_missing_voice }}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { path: private }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: "${{ env.GAME_REPO }}", ref: "${{ inputs.game_ref }}", path: game }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "${{ env.NODE_VERSION }}" }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12" }
+      - name: Tools
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q "Pillow==11.3.0"
+          curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
+          echo "bundletool sha256 $(sha256sum "$RUNNER_TEMP/bundletool.jar" | cut -c1-64)"
+          echo "game commit $(git -C game rev-parse HEAD)"
+      - name: Approved Libyan Arabic voice (counts only in this log)
+        working-directory: game
+        run: |
+          python3 tools/merge_private_audio.py ../private/approved \
+            --adventure ${{ inputs.adventure && 'on' || 'off' }} --sounds1 ${{ inputs.sounds1 && 'on' || 'off' }} \
+            ${{ inputs.allow_missing_voice && '--allow-missing' || '' }}
+          echo "VOICE_FILES=$(find assets/audio -path '*/ar-*/*.m4a' | wc -l)" >> "$GITHUB_ENV"
+      - name: Game files for the app
+        working-directory: game
+        run: |
+          python3 tools/build_www.py --version "${{ inputs.version_name }}" --commit "$(git rev-parse HEAD)" \
+            --features '{"adventure": ${{ inputs.adventure }}, "sounds1": ${{ inputs.sounds1 }}}'
+      - name: Android project (ly.jawna.shatour)
+        working-directory: game
+        run: |
+          set -o pipefail
+          python3 tools/android_setup.py --config release
+          npm install --no-audit --no-fund --save-exact >/dev/null
+          npx cap add android > cap.log 2>&1 || { tail -40 cap.log; exit 1; }
+          python3 tools/android_setup.py --release --version-code "${{ inputs.version_code }}" --version-name "${{ inputs.version_name }}"
+          npx cap sync android >> cap.log 2>&1 || { tail -40 cap.log; exit 1; }
+      - name: Build the app bundle (AAB) and an APK (unsigned)
+        working-directory: game/android
+        run: |
+          set -o pipefail
+          ./gradlew bundleRelease assembleRelease --no-daemon -q 2>&1 | tail -30
+          ls app/build/outputs/bundle/release/*.aab app/build/outputs/apk/release/*.apk
+      - name: Sign with the upload key (key exists only during this step)
+        env:
+          PW: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail; umask 077
+          [ -f private/signing/upload-keystore.p12.enc ] || { echo "::error title=No upload key::Run this workflow once with action create-upload-key first."; exit 1; }
+          K="$RUNNER_TEMP/upload.p12"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in private/signing/upload-keystore.p12.enc -out "$K" -pass env:PW || { echo "::error title=Wrong password::UPLOAD_KEY_PASSWORD does not open the upload key."; exit 1; }
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"; BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)
+          V="${{ inputs.version_name }}"; OUT="shatour-english-${V}-${{ inputs.version_code }}"
+          cp game/android/app/build/outputs/bundle/release/app-release.aab "$OUT.aab"
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$K" -storetype PKCS12 -storepass:env PW "$OUT.aab" upload >/dev/null
+          "$BT/zipalign" -p -f 4 game/android/app/build/outputs/apk/release/app-release-unsigned.apk "$OUT-unsigned-aligned.apk"
+          "$BT/apksigner" sign --ks "$K" --ks-type PKCS12 --ks-pass env:PW --ks-key-alias upload --out "$OUT.apk" "$OUT-unsigned-aligned.apk"
+          rm -f "$OUT-unsigned-aligned.apk" "$OUT.apk.idsig"; shred -u "$K"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+      - name: Release checks (package, version, API 36, no permissions, not debuggable, backup off, exports, certificate, contents)
+        run: |
+          python3 game/tools/verify_release.py --aab "$OUT.aab" --apk "$OUT.apk" --id "$APP_ID" \
+            --version-code "${{ inputs.version_code }}" --version-name "${{ inputs.version_name }}" \
+            --cert "$(cat private/signing/upload-certificate-sha256.txt)" --min-target 36 --min-voice "$VOICE_FILES" \
+            --bundletool "$RUNNER_TEMP/bundletool.jar" | tee checks.txt
+          { echo "### Shatour English ${{ inputs.version_name }} (${{ inputs.version_code }})"; echo '```'; cat checks.txt; echo '```';
+            echo "Upload \`$OUT.aab\` to Google Play (closed testing first). The APK is for the owner's own device check only."; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.OUT }}
+          path: |
+            ${{ env.OUT }}.aab
+            ${{ env.OUT }}.apk
+            checks.txt
+          compression-level: 0
+          retention-days: 7

@@ -10,7 +10,7 @@ tests fail if sw.js does not match them.
 """
 import hashlib, os, sys, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = ['index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'privacy.html',
+FILES = ['index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'privacy.html',
          'moves.css', 'rig.js', 'skel.js', 'hands/fist.webp', 'hands/thumb.webp', 'hands/clap.webp',
          'fonts/fredoka-500.woff', 'fonts/fredoka-600.woff', 'fonts/fredoka-700.woff', 'fonts/tajawal-500.woff', 'fonts/tajawal-700.woff', 'fonts/tajawal-800.woff']
 TEMPLATE = r"""/* Shatour English offline copy (website only; the Android app has everything inside it).

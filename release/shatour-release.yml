@@ -1,0 +1,51 @@
+# Copy this file into the PRIVATE repository Shatour-Audio-Private as  .github/workflows/shatour-release.yml
+# (see release/README.md). It only passes your choices to the release build in the public game repository;
+# the build runs here, in private, with your secret.
+name: Shatour release
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [build, create-upload-key]
+        default: build
+      game_ref:
+        description: "Game version (commit or branch of Shatour-English-)"
+        default: phase1b
+      version_name:
+        description: "Version name shown in Google Play"
+        default: "1.0.0"
+      version_code:
+        description: "Version code: a whole number, higher than the last upload (first upload: 100)"
+        default: ""
+      adventure:
+        description: "Include At the Shop"
+        type: boolean
+        default: true
+      sounds1:
+        description: "Include Sounds 1"
+        type: boolean
+        default: true
+      allow_missing_voice:
+        description: "Internal test build: allow missing voice lines (never for a real release)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: walbutika/Shatour-English-/.github/workflows/release-private.yml@phase1b
+    with:
+      action: ${{ inputs.action }}
+      game_ref: ${{ inputs.game_ref }}
+      version_name: ${{ inputs.version_name }}
+      version_code: ${{ inputs.version_code }}
+      adventure: ${{ inputs.adventure }}
+      sounds1: ${{ inputs.sounds1 }}
+      allow_missing_voice: ${{ inputs.allow_missing_voice }}
+    secrets:
+      UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}

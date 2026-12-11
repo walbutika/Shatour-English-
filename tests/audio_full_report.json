@@ -1,0 +1,162 @@
+{
+ "when": "2026-12-11 06:05",
+ "minutes": 16.1,
+ "lessons_boy": 59,
+ "plays": 63,
+ "speech_requests": 2216,
+ "different_lines": 378,
+ "failing_batches": 0,
+ "page_errors": [],
+ "batches": [
+  {
+   "topic": "abc",
+   "lessons": 7,
+   "steps": 206,
+   "requests": 246,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 124.9
+  },
+  {
+   "topic": "hello",
+   "lessons": 4,
+   "steps": 89,
+   "requests": 97,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 56.3
+  },
+  {
+   "topic": "animals",
+   "lessons": 4,
+   "steps": 89,
+   "requests": 139,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 59.6
+  },
+  {
+   "topic": "colors",
+   "lessons": 4,
+   "steps": 88,
+   "requests": 145,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 58.3
+  },
+  {
+   "topic": "numbers",
+   "lessons": 4,
+   "steps": 90,
+   "requests": 141,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 61.3
+  },
+  {
+   "topic": "family",
+   "lessons": 4,
+   "steps": 90,
+   "requests": 161,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 62.7
+  },
+  {
+   "topic": "food",
+   "lessons": 4,
+   "steps": 88,
+   "requests": 138,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 59.0
+  },
+  {
+   "topic": "body",
+   "lessons": 4,
+   "steps": 88,
+   "requests": 142,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 60.2
+  },
+  {
+   "topic": "school",
+   "lessons": 4,
+   "steps": 88,
+   "requests": 144,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 59.8
+  },
+  {
+   "topic": "jobs",
+   "lessons": 4,
+   "steps": 90,
+   "requests": 159,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 62.2
+  },
+  {
+   "topic": "days",
+   "lessons": 4,
+   "steps": 88,
+   "requests": 156,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 61.5
+  },
+  {
+   "topic": "numbers2",
+   "lessons": 4,
+   "steps": 93,
+   "requests": 165,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 63.4
+  },
+  {
+   "topic": "clothes",
+   "lessons": 4,
+   "steps": 88,
+   "requests": 150,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 60.4
+  },
+  {
+   "topic": "weather",
+   "lessons": 4,
+   "steps": 88,
+   "requests": 137,
+   "missing": [],
+   "stuck": [],
+   "g": "boy",
+   "secs": 58.5
+  },
+  {
+   "topic": "hello",
+   "lessons": 4,
+   "steps": 89,
+   "requests": 96,
+   "missing": [],
+   "stuck": [],
+   "g": "girl",
+   "secs": 57.1
+  }
+ ]
+}

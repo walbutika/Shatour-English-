@@ -1,0 +1,87 @@
+[
+ {
+  "test": "dev: --config writes the app id and name for `cap add`",
+  "status": "PASS",
+  "detail": "capacitor.config.json: ly.jawna.shatour.dev «Shatour Dev»"
+ },
+ {
+  "test": "dev: project prepared (backup off, no cleartext, INTERNET removed, version set)",
+  "status": "PASS",
+  "detail": "android project ready (dev): ly.jawna.shatour.dev «Shatour Dev», version 1.0.0 (10001); cloud backup off; permissions requested by the app: none (INTERNET removed); adaptive icon + 3 launch images, launch colour #7224C2"
+ },
+ {
+  "test": "dev: adaptive icon: 108 dp layers at every density, artwork inside the 66 dp safe zone, opaque background, XML points at them",
+  "status": "PASS",
+  "detail": "{'mdpi': 108, 'hdpi': 162, 'xhdpi': 216, 'xxhdpi': 324, 'xxxhdpi': 432} artwork box (84, 84, 348, 348)"
+ },
+ {
+  "test": "dev: legacy square and round launcher icons (Android 7)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "dev: launch screen: every splash image redrawn at its own size in the artwork purple; Android 12+ launch colour set",
+  "status": "PASS",
+  "detail": "   <color name=\"shatour_splash\">#7224C2</color>\n</resources>"
+ },
+ {
+  "test": "release: --config writes the app id and name for `cap add`",
+  "status": "PASS",
+  "detail": "capacitor.config.json: ly.jawna.shatour «شطور إنجليزي»"
+ },
+ {
+  "test": "release: project prepared (backup off, no cleartext, INTERNET removed, version set)",
+  "status": "PASS",
+  "detail": "android project ready (release): ly.jawna.shatour «شطور إنجليزي», version 1.0.0 (10001); cloud backup off; permissions requested by the app: none (INTERNET removed); adaptive icon + 3 launch images, launch colour #7224C2"
+ },
+ {
+  "test": "release: adaptive icon: 108 dp layers at every density, artwork inside the 66 dp safe zone, opaque background, XML points at them",
+  "status": "PASS",
+  "detail": "{'mdpi': 108, 'hdpi': 162, 'xhdpi': 216, 'xxhdpi': 324, 'xxxhdpi': 432} artwork box (84, 84, 348, 348)"
+ },
+ {
+  "test": "release: legacy square and round launcher icons (Android 7)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "release: launch screen: every splash image redrawn at its own size in the artwork purple; Android 12+ launch colour set",
+  "status": "PASS",
+  "detail": "   <color name=\"shatour_splash\">#7224C2</color>\n</resources>"
+ },
+ {
+  "test": "release setup refuses a project generated with the development app id",
+  "status": "PASS",
+  "detail": "android_setup: applicationId is 'ly.jawna.shatour.dev', expected 'ly.jawna.shatour' (run --config release before `npx cap add android`)"
+ },
+ {
+  "test": "build_www --features writes the release switches before the game reads them",
+  "status": "PASS",
+  "detail": "www/ ready: 1183 files, version 1.0.0 (local), features {'adventure': False, 'sounds1': False}, no service worker, no remote code"
+ },
+ {
+  "test": "build_www refuses unknown switches",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "the game built with both parts switched off reads them as off",
+  "status": "PASS",
+  "detail": "{'adventure': False, 'sounds1': False}"
+ },
+ {
+  "test": "verify_release reads the manifest dump: backup/cleartext off, launcher and permission-protected components allowed, an unprotected export caught",
+  "status": "PASS",
+  "detail": "['com.example.Leaky']"
+ },
+ {
+  "test": "merge: approved takes converted to the game format (test build allows missing lines); log shows counts only, no audio IDs, names or notes",
+  "status": "PASS",
+  "detail": "approved downloads applied: 1; Arabic voice files in this build: 3\n  v1: 3 of 64 recorded\n  v1a: 0 of 21 recorded\n  v1s: 0 of 14 recorded\nvoice check passed (test build: missing lines allowed)"
+ },
+ {
+  "test": "merge: a release build with missing essential lines is refused",
+  "status": "PASS",
+  "detail": " in this build: 3\n  v1: 3 of 64 recorded\n  v1a: 0 of 21 recorded\n  v1s: 0 of 14 recorded\nmerge_private_audio: STOP: 96 needed lines have no approved recording (use allow_missing only for a test build)"
+ }
+]

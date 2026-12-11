@@ -1,0 +1,13 @@
+{
+ "results": {
+  "girl": {
+   "screens_read": 377,
+   "wrong_gender_words": {}
+  },
+  "boy": {
+   "screens_read": 377,
+   "wrong_gender_words": {}
+  }
+ },
+ "page_errors": []
+}
