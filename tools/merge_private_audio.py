@@ -11,7 +11,8 @@ download replaces an earlier recording of the same line. Only approved ORIGINAL 
 Then it checks, and stops the build if anything is wrong:
   - every line the shipped parts need (essential, plus At the Shop / Sounds 1 when switched on) has a recording,
     unless --allow-missing (a test build);
-  - every Arabic file decodes, is AAC, mono, 24 kHz, 0.3-15 s long;
+  - every Arabic file decodes, is one AAC mono 24 kHz track, 0.3-15 s long, with no metadata tags (no titles,
+    names, comments or encoder strings from the original take);
   - nothing but .m4a files was written into the voice folders.
 It prints counts only, never file names or contributors (build logs of the private repository stay clean).
 Runs in the private repository's release build; the public repository never holds real recordings.
@@ -22,11 +23,14 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import voice_import
 from voice_build import recordings
 
+TECH_TAGS = {'major_brand', 'minor_version', 'compatible_brands', 'handler_name', 'vendor_id', 'language'}   # container bookkeeping only
+
 def probe(f):
-    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,channels,sample_rate:format=duration', '-of', 'json', f], capture_output=True, text=True)
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,channels,sample_rate:stream_tags:format=duration,nb_streams:format_tags', '-of', 'json', f], capture_output=True, text=True)
     if r.returncode: return None
-    j = json.loads(r.stdout); s = (j.get('streams') or [{}])[0]
-    return s.get('codec_name'), s.get('channels'), int(s.get('sample_rate') or 0), float(j.get('format', {}).get('duration') or 0)
+    j = json.loads(r.stdout); s = (j.get('streams') or [{}])[0]; fmt = j.get('format', {})
+    tags = set((fmt.get('tags') or {}).keys()) | set((s.get('tags') or {}).keys())
+    return s.get('codec_name'), s.get('channels'), int(s.get('sample_rate') or 0), float(fmt.get('duration') or 0), int(fmt.get('nb_streams') or 0), tags - TECH_TAGS
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('approved'); ap.add_argument('--adventure', default='on', choices=['on', 'off'])
@@ -51,11 +55,11 @@ def main():
         for f in glob.glob(os.path.join(ROOT, 'assets', 'audio', pack, '*')):
             if not f.endswith('.m4a'): other += 1; continue
             n += 1; p = probe(f)
-            if not p or p[0] != 'aac' or p[1] != 1 or p[2] != 24000 or not 0.3 <= p[3] <= 15: bad += 1
+            if not p or p[0] != 'aac' or p[1] != 1 or p[2] != 24000 or not 0.3 <= p[3] <= 15 or p[4] != 1 or p[5]: bad += 1
     print(f'approved downloads applied: {len(zips)}; Arabic voice files in this build: {n}')
     for p in total: print(f'  {p}: {total[p] - missing[p]} of {total[p]} recorded')
     errs = []
-    if bad: errs.append(f'{bad} voice files are not AAC mono 24 kHz between 0.3 and 15 s')
+    if bad: errs.append(f'{bad} voice files are not a single AAC mono 24 kHz track of 0.3-15 s without metadata tags')
     if other: errs.append(f'{other} unexpected non-.m4a files in the voice folders')
     if sum(missing.values()) and not a.allow_missing: errs.append(f'{sum(missing.values())} needed lines have no approved recording (use allow_missing only for a test build)')
     if errs: sys.exit('merge_private_audio: STOP: ' + '; '.join(errs))

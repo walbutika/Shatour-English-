@@ -142,7 +142,7 @@ shutil.copy(os.path.join(ROOT, 'assets', 'audio', 'manifest.json'), os.path.join
 d = json.load(open(os.path.join(ROOT, 'audio', 'voice-script', 'lines.json'), encoding='utf-8'))
 from voice_build import recordings
 ids = [dict(x, voice=v) for v, xs in recordings(d).items() for x in xs][:3]; tone = os.path.join(t, 'tone.webm')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=1.2', '-c:a', 'libopus', tone], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=1.2', '-metadata', 'title=SecretName take', '-metadata', 'artist=SecretName', '-metadata', 'comment=private note', '-c:a', 'libopus', tone], check=True)
 os.makedirs(os.path.join(t, 'approved'))
 with zipfile.ZipFile(os.path.join(t, 'approved', 'shatour-voice-approved-202612200900.zip'), 'w') as z:
     rows = []
@@ -156,6 +156,15 @@ files = [os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(t, 'assets', 
 out = m.stdout + m.stderr
 rec('merge: approved takes converted to the game format (test build allows missing lines); log shows counts only, no audio IDs, names or notes',
     m.returncode == 0 and len(files) == 3 and 'voice check passed' in out and not any(s in out for s in ('SecretName', 'private note', ids[0]['id'])), out.strip()[-300:])
+tags = set()
+for f in files:
+    j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format_tags:stream_tags', '-of', 'json', f], capture_output=True, text=True).stdout)
+    tags |= set((j.get('format', {}).get('tags') or {}).keys()) | {k for st in j.get('streams', []) for k in (st.get('tags') or {})}
+    if b'SecretName' in open(f, 'rb').read() or b'private note' in open(f, 'rb').read(): tags.add('NAME-IN-FILE')
+rec('merge: converted voice files carry no metadata from the take (title, artist, comment: none; name bytes absent)', not (tags - {'major_brand', 'minor_version', 'compatible_brands', 'handler_name', 'vendor_id', 'language'}), sorted(tags))
+mf = json.load(open(os.path.join(t, 'assets', 'audio', 'manifest.json'), encoding='utf-8')); ar = {k: v for k, v in mf['clips'].items() if v.get('src', '').startswith('human:')}
+rec('merge: game audio manifest gets only id, pack, kind, approved text, character and status (no contributor, notes or suggestions)',
+    bool(ar) and all(set(v) <= {'p', 'k', 't', 'src', 'status'} for v in ar.values()) and 'SecretName' not in json.dumps(mf, ensure_ascii=False) and 'private note' not in json.dumps(mf, ensure_ascii=False), list(ar.values())[:1])
 m2 = subprocess.run([sys.executable, os.path.join(t, 'tools', 'merge_private_audio.py'), os.path.join(t, 'approved')], capture_output=True, text=True)
 rec('merge: a release build with missing essential lines is refused', m2.returncode != 0 and 'STOP' in (m2.stdout + m2.stderr), (m2.stdout + m2.stderr).strip()[-200:])
 shutil.rmtree(t)

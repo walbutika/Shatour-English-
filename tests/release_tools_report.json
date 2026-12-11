@@ -57,7 +57,7 @@
  {
   "test": "build_www --features writes the release switches before the game reads them",
   "status": "PASS",
-  "detail": "www/ ready: 1183 files, version 1.0.0 (local), features {'adventure': False, 'sounds1': False}, no service worker, no remote code"
+  "detail": "www/ ready: 1182 files, version 1.0.0 (local), features {'adventure': False, 'sounds1': False}, no service worker, no remote code"
  },
  {
   "test": "build_www refuses unknown switches",
@@ -78,6 +78,16 @@
   "test": "merge: approved takes converted to the game format (test build allows missing lines); log shows counts only, no audio IDs, names or notes",
   "status": "PASS",
   "detail": "approved downloads applied: 1; Arabic voice files in this build: 3\n  v1: 3 of 64 recorded\n  v1a: 0 of 21 recorded\n  v1s: 0 of 14 recorded\nvoice check passed (test build: missing lines allowed)"
+ },
+ {
+  "test": "merge: converted voice files carry no metadata from the take (title, artist, comment: none; name bytes absent)",
+  "status": "PASS",
+  "detail": "['compatible_brands', 'handler_name', 'language', 'major_brand', 'minor_version', 'vendor_id']"
+ },
+ {
+  "test": "merge: game audio manifest gets only id, pack, kind, approved text, character and status (no contributor, notes or suggestions)",
+  "status": "PASS",
+  "detail": "[{'p': 'ar-shatour', 'k': 'instr', 't': 'أهلاً! أنا شطور، يلا نتعلّموا إنجليزي مع بعض!', 'src': 'human:shatour', 'status': 'recorded-approved'}]"
  },
  {
   "test": "merge: a release build with missing essential lines is refused",

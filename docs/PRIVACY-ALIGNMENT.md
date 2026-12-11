@@ -2,8 +2,10 @@
 
 Three things compared: the **public policy** (https://jawnastudios.com/privacy/shatour/, "last updated 11 December
 2026"), the **in-game policy** (`privacy.html`, "last updated 9 December 2026") and **what the app actually does**
-(code and automated tests on the current `phase1b` build). **Nothing material has been changed** in either policy;
-the table proposes changes for the owner to approve.
+(code and automated tests on the current `phase1b` build).
+
+**Status 11 Dec (afternoon): owner approved the corrections. The in-game policy is updated (items 1–5); the owner
+updates the public website policy (with ChatGPT).** In-game corrections are checked by `tests/phase1a.py`.
 
 ## What matches (no action)
 
@@ -23,11 +25,11 @@ the table proposes changes for the owner to approve.
 
 | # | Where | What it says | What is true | Proposed fix | Material? |
 |---|---|---|---|---|---|
-| 1 | **Both policies** | The game may use the phone's text-to-speech engine, which on some phones may use the internet | Since Phase 1B the game uses **only recorded audio built into the app**; it never calls the phone's speech engine (tests check for `speechSynthesis` / TextToSpeech: none) | Replace with: "All English and Arabic voices are recordings inside the app; the game does not use the phone's speech service." | Yes (wording of a data flow, in the safer direction) — **owner approval** |
-| 2 | In-game | Web version is served from GitHub Pages, which may log IP addresses | The Android app is what ships; the web version is not published | Remove the web paragraph from the in-app copy, or keep it only on the website version | Owner decision |
-| 3 | Contact | Public: support@ / privacy@jawnastudios.com. In-game: jawnastudiosly@gmail.com | — | Use the jawnastudios.com addresses in the app too (Play's contact email should be the same, monitored inbox) | Owner decision |
-| 4 | Developer identity | Public names the operator (Walid Muftah Ali, independent developer, Libya and Ireland). In-game says only "JAWNA Studios" | Play shows the developer name of the (personal) account | Add the operator line to the in-game policy, matching the Play developer name | Owner decision |
-| 5 | Parent gate | Public: parental features need "a PIN or a custom adult question". In-game: "a PIN (or the grown-ups' question)" | The child can play without a PIN; sharing, WhatsApp, family settings and the parents page are locked until a PIN exists, and the adult question is the forgot-PIN route | Say: "Sharing, WhatsApp and the parents page open only with the parents' PIN; if the PIN is forgotten, an adult question allows a new one." | Wording only |
+| 1 | **Both policies** | The game may use the phone's text-to-speech engine, which on some phones may use the internet | Since Phase 1B the game uses **only recorded audio built into the app**; it never calls the phone's speech engine (tests check for `speechSynthesis` / TextToSpeech: none) | Replace with: "All English and Arabic voices are recordings inside the app; the game does not use the phone's speech service." | **Done in-game 11 Dec**; website: owner |
+| 2 | In-game | Web version is served from GitHub Pages, which may log IP addresses | The Android app is what ships; the web version is not published | Remove the web paragraph from the in-app copy | **Done in-game 11 Dec** |
+| 3 | Contact | Public: support@ / privacy@jawnastudios.com. In-game: jawnastudiosly@gmail.com | — | Use the jawnastudios.com addresses in the app too | **Done in-game 11 Dec** |
+| 4 | Developer identity | Public names the operator (Walid Muftah Ali, independent developer, Libya and Ireland). In-game says only "JAWNA Studios" | Play shows the developer name of the (personal) account | Add the operator line to the in-game policy | **Done in-game 11 Dec** |
+| 5 | Parent gate | Public: parental features need "a PIN or a custom adult question". In-game: "a PIN (or the grown-ups' question)" | The child can play without a PIN; sharing, WhatsApp, family settings and the parents page are locked until a PIN exists, and the adult question is the forgot-PIN route | As built: PIN chosen by a grown-up before anything outward opens; 5 wrong → 1 min wait, then 5 min each; forgotten PIN → new one after 30 min, progress kept; auto-lock after 2 min idle (there is **no** adult question any more) | **Done in-game 11 Dec**; website: owner (the public page still mentions an adult question) |
 | 6 | Security section | In-game has one; public does not | — | Add the same short section to the public page | Wording only |
 | 7 | Status | Public says the game is "not yet released" | — | Update on release day (with the final date) | Release task |
 | 8 | In-app text (not the policy) | PIN screens said the PIN also protects **Facebook** | The game has no Facebook feature or link | **Fixed 11 Dec** (non-material): "Facebook" removed from the two PIN texts | Done |

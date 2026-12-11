@@ -24,7 +24,7 @@ def convert(src, dst):
     af = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,'
           'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,'
           'loudnorm=I=-18:TP=-2:LRA=11,apad=pad_dur=0.08')
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', af, '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', '48k', '-movflags', '+faststart', dst], capture_output=True, text=True)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map', '0:a:0', '-map_metadata', '-1', '-map_chapters', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-af', af, '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', '48k', '-movflags', '+faststart', dst], capture_output=True, text=True)
     if r.returncode: raise RuntimeError(r.stderr.strip()[:300])
     p = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', dst], capture_output=True, text=True)
     return float(p.stdout.strip() or 0)

@@ -29,6 +29,14 @@ No new features, screens or redesigns before V1.0. Bugs, accuracy, accessibility
 
 The full list, with owners and dependencies, is in `docs/ISSUES.md`.
 
+## Owner decisions (11 Dec 2026)
+
+- Target audience 6–8 and 9–12. Free forever: no ads, no in-app purchases.
+- Titles: «شطور إنجليزي» (Arabic), "Shatour English" (English). Descriptions still under review.
+- Privacy corrections approved: in-app policy updated by engineering; website policy by the owner.
+- 16 December decision date for At the Shop and Sounds 1 stays.
+- Upload key only after the signing security review (done: `RELEASE-SECURITY.md`).
+
 ## Status on 11 Dec 2026
 
 **Done (engineering):** combined → online recording site (live, owner-checked); private release workflow with

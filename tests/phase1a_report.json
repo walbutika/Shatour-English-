@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11 06:43",
+ "when": "2026-12-11 10:09",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -209,7 +209,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "547 requests, all to the game itself; outside hosts: []"
+   "detail": "543 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -221,7 +221,7 @@
    "package": "1A.3",
    "test": "Privacy policy (Arabic and English) matches what the game actually does",
    "status": "PASS",
-   "detail": "{\"contact email (twice: Arabic and English)\": true, \"no placeholder left\": true, \"says the microphone is not used\": true, \"names WhatsApp and the share menu\": true, \"mentions GitHub Pages for the web version\": true, \"no Google Fonts left in any file\": true}"
+   "detail": "{\"official contact emails (support@ and privacy@jawnastudios.com, Arabic and English)\": true, \"developer identity named in both languages\": true, \"recorded audio only, no phone text-to-speech (Arabic and English)\": true, \"parental PIN behaviour as built (lock wait, reset after 30 min)\": true, \"no placeholder left\": true, \"says the microphone is not used\": true, \"names WhatsApp and the share menu\": true, \"no web-version paragraph in the app copy (the Android app is what ships)\": true, \"no Google Fonts left in any file\": true}"
   },
   {
    "package": "1A.3",

@@ -1,13 +1,13 @@
 # Google Play store listing — drafts (Shatour English V1.0)
 
-Status: **draft for owner approval**, 11 Dec 2026. Limits from Google Play: title ≤ 30 characters, short description
+Status: **descriptions under review by the owner (with ChatGPT)**; titles approved 11 Dec 2026. Limits from Google Play: title ≤ 30 characters, short description
 ≤ 80, full description ≤ 4,000; no emojis or "best/#1/free" style claims in the title, icon or developer name; no
 unattributed testimonials. The description must match what the app really does. The lines marked **[if shipped]**
 come out if At the Shop / Sounds 1 are switched off on 16 Dec.
 
 ## Arabic (default listing, ar)
 
-**Title (13/30):** شطور إنجليزي
+**Title (13/30):** شطور إنجليزي — **approved 11 Dec**
 
 **Short description (70/80):**
 لعبة ليبية للأطفال يتعلموا فيها الإنجليزي بالصور والصوت، بدون إعلانات.
@@ -41,7 +41,7 @@ come out if At the Shop / Sounds 1 are switched off on 16 Dec.
 
 ## English (en-US)
 
-**Title (29/30):** Shatour English: Kids English
+**Title (15/30):** Shatour English — **approved 11 Dec**
 
 **Short description (75/80):**
 Learn English with Shatour & Shatoura: Libyan Arabic help, offline, no ads.
@@ -81,15 +81,16 @@ By JAWNA Studios — made in Libya for Libyan children.
 |---|---|
 | App category | Education (Google Play may also offer "Educational" game tags) |
 | Tags | Education, Language learning, Kids |
-| Contact email | support@jawnastudios.com (owner to confirm the inbox is monitored) |
+| Contact email | support@jawnastudios.com (official domain address, matches the in-game policy) |
 | Website | https://jawnastudios.com/ |
 | Privacy policy URL | https://jawnastudios.com/privacy/shatour/ |
 | App icon | `assets/brand/app-icon-512.png` — 512×512, 32-bit PNG, 464 KB (Play: ≤ 1,024 KB) ✔ |
 | Feature graphic | `store/play/feature-graphic-1024x500.png` — 1024×500, 24-bit PNG, no transparency, 805 KB ✔ |
 | Phone screenshots | 4–8, portrait, from the release candidate (home, a lesson, the map, the shop, the parents page); Arabic set for the ar listing, English-interface set for en-US |
-| Contains ads | No |
-| In-app purchases | No |
-| Price | Free |
+| Contains ads | No (owner decision 11 Dec) |
+| In-app purchases | No (owner decision 11 Dec) |
+| Price | Free (owner decision 11 Dec) |
+| Target age groups | 6–8 and 9–12 (owner decision 11 Dec) |
 
 ## Screenshot plan (from RC1, real screens only)
 1. Home with Shatour (and one with Shatoura) — «شطور إنجليزي»

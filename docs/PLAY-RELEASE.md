@@ -1,6 +1,6 @@
 # Google Play release preparation — Shatour English V1.0
 
-Updated 11 Dec 2026. Drafts for the owner to check and enter in Play Console. Nothing has been submitted.
+Updated 11 Dec 2026 (owner decisions included). Drafts for the owner to check and enter in Play Console. Nothing has been submitted.
 Target: **public release January 2027** (after a 14-day closed test).
 
 ## Fixed decisions
@@ -12,8 +12,9 @@ Target: **public release January 2027** (after a 14-day closed test).
 | Account | Personal developer account created after 13 Nov 2023 → closed test with **12+ testers opted in for 14 days in a row**, then apply for production access |
 | Target API | **36** (required for new apps from 31 Aug 2026). Both the dev build and the release check fail below 36 |
 | Optional parts | Decision **16 Dec 2026**: At the Shop and Sounds 1 ship only if ready/approved; otherwise switched off at build time (`adventure` / `sounds1` inputs of the release workflow) and moved to the first update |
-| Price | Free; no ads; no in-app purchases |
-| Store name | «شطور إنجليزي» (ar) / "Shatour English: Kids English" (en) — drafts in `store/play/LISTING.md` |
+| Price | **Free, no ads, no in-app purchases** (owner decision 11 Dec) |
+| Target audience | **Ages 6–8 and 9–12** (owner decision 11 Dec) |
+| Store name | **«شطور إنجليزي» (ar) / "Shatour English" (en)** — approved 11 Dec; descriptions under owner review (`store/play/LISTING.md`) |
 | Launcher name | «شطور إنجليزي» (release) / "Shatour Dev" (development) |
 
 ## Release build (ready, not yet run)
@@ -42,6 +43,9 @@ run in the private repository is the remaining check** (needs the owner's setup)
 
 ## Signing (production)
 
+Security review and recovery: `docs/RELEASE-SECURITY.md`. What is packaged: `docs/RELEASE-CONTENTS.md`.
+
+
 - Upload key: RSA 4096, standard `keytool`, made **once** by the private workflow (`create-upload-key`), stored only
   **encrypted** (AES-256, PBKDF2 600,000 rounds) in the private repository, unlocked by the secret
   `UPLOAD_KEY_PASSWORD` that only the owner knows (and keeps in a password manager). A second run is refused.
@@ -61,8 +65,7 @@ run in the private repository is the remaining check** (needs the owner's setup)
 
 ## Target audience and Families policy (draft)
 
-- Target age groups (owner decides): suggested **6–8 and 9–12**. The lessons expect a parent's help for younger
-  children; choosing "5 and under" adds stricter review.
+- Target age groups: **6–8 and 9–12** (decided 11 Dec).
 - Appeals to children: yes → Families policy applies: no ads, no third-party SDKs, no device identifiers (AD_ID
   blocked by the release check), no location, no permissions.
 - Outward actions (WhatsApp, sharing, family settings, parents page) only after the parents' PIN.
@@ -85,18 +88,20 @@ run in the private repository is the remaining check** (needs the owner's setup)
 
 - Public URL for Play: **https://jawnastudios.com/privacy/shatour/** (live, https, no login).
 - In-app copy: `privacy.html` (Arabic + English), opened from the parents page.
-- **Discrepancies found and proposed fixes: `docs/PRIVACY-ALIGNMENT.md`** (text-to-speech wording in both policies is
-  out of date; contact email and developer name differ). Owner approval needed before changing either policy.
+- In-app policy **corrected 11 Dec** (owner approval): recorded audio only, support@/privacy@jawnastudios.com,
+  developer identity, PIN behaviour as built, web-version paragraph removed. The public website policy is being
+  updated by the owner (with ChatGPT) to match — see `docs/PRIVACY-ALIGNMENT.md`.
 
 ## Store listing
 
 | Item | Status |
 |---|---|
-| Arabic and English title, short and full description | **Drafted** — `store/play/LISTING.md` |
+| Titles | **Approved**: «شطور إنجليزي» / Shatour English |
+| Short and full descriptions (ar/en) | Drafted; **owner review in progress** — `store/play/LISTING.md` |
 | App icon 512×512, 32-bit PNG ≤ 1 MB | **Ready** — `assets/brand/app-icon-512.png` (464 KB) |
 | Feature graphic 1024×500, no transparency | **Ready** — `store/play/feature-graphic-1024x500.png` |
 | Phone screenshots (4–8) | From RC1 (plan in LISTING.md) |
-| Category, contact email, website, privacy URL | Drafted; owner confirms the support inbox |
+| Category, contact email, website, privacy URL | Ready: Education; support@jawnastudios.com; jawnastudios.com; /privacy/shatour/ |
 
 ## Closed test and production access
 

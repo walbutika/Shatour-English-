@@ -5,10 +5,16 @@ Everything private — the real Libyan voices, the Google Play upload key and th
 Nothing in these steps costs money (GitHub's free plan includes Actions time for private repositories; a release
 build takes about 15 minutes — check the allowance under GitHub → Settings → Billing if you like).
 
+## 0. Before you start (security)
+
+- GitHub and Google accounts protected with a **passkey or an authenticator app** (not SMS only); recovery codes kept
+  offline. The full security review is in `docs/RELEASE-SECURITY.md`.
+
 ## 1. Create the private repository
 
 GitHub → **+** → **New repository**
 - Owner `walbutika`, name **`Shatour-Audio-Private`**, **Private** ✔, add a README ✔ → **Create repository**.
+- Do **not** add collaborators: anyone with write access could run the release workflow.
 
 ## 2. Add the release workflow file
 
@@ -16,13 +22,16 @@ In Shatour-Audio-Private: **Add file → Create new file**
 - Name: `.github/workflows/shatour-release.yml`
 - Content: copy everything from `release/shatour-release.yml` in Shatour-English- (open it on GitHub, tap the copy
   icon on the file) and paste it. **Commit changes**.
+- The file calls the release build at a **fixed, reviewed commit** (the long code after `@`). It only changes when
+  you paste a new version of the file; changes in the public repository cannot reach your release secretly.
 
 ## 3. Add the one secret
 
 Shatour-Audio-Private → **Settings → Secrets and variables → Actions → New repository secret**
 - Name: `UPLOAD_KEY_PASSWORD`
 - Value: a new password from your password manager, **at least 24 random characters**. Save it in the password
-  manager too — this password is the only thing that unlocks the upload key. Do not send it to anyone.
+  manager **and** write it on paper kept somewhere safe at home — this password is the only thing that unlocks the
+  upload key. Do not send it to anyone, including in chats.
 
 ## 4. Create the Google Play upload key (once only)
 
@@ -32,9 +41,9 @@ When it finishes (green), the repository has a `signing/` folder:
 - `upload-certificate.pem` and `upload-certificate-sha256.txt` — public information
 
 Running it again is refused, so the key can never be replaced by accident. **Backup:** download
-`upload-keystore.p12.enc` once (tap the file → download) and keep it with your password-manager entry. If the key
-or password is ever lost, Google Play support can register a new upload key (Play App Signing), it just takes a
-few days.
+`upload-keystore.p12.enc` once (tap the file → download) and keep it with your password-manager entry, and write
+down the certificate SHA-256 shown in the run summary. If the key or password is ever lost, Google Play can register
+a new upload key (Play App Signing; recovery steps in `docs/RELEASE-SECURITY.md`), it just takes a few days.
 
 ## 5. Add approved voice recordings (whenever new ones are approved)
 
@@ -61,10 +70,17 @@ below 36, or it is not signed with your upload key. When it is green, open the r
   the Play version cannot update each other — uninstall one before installing the other)
 - `checks.txt` → the release checks
 
+## What goes into the app
+
+Approved original Arabic takes only, converted and stripped of metadata, plus the public game files. Never:
+contributors' names, notes, suggestions, suggestion takes, raw takes, consent documents or signing material.
+Details and the checks that enforce this: `docs/RELEASE-CONTENTS.md`.
+
 ## Rules this setup follows
 
 - No real recording, consent document, key or password is ever in Shatour-English- (public).
 - The release build refuses to run in a public repository.
 - Logs show counts and public certificate fingerprints only — no file lists, names or notes.
-- The upload key exists unencrypted only for the few seconds of signing, on GitHub's temporary build machine.
+- The app is built without any secret; signing happens afterwards on a fresh machine that ran no third-party package
+  code, and the unencrypted key exists only during that one step (removed even if the step fails).
 - Google keeps the real app signing key (Play App Signing); we only hold the upload key.

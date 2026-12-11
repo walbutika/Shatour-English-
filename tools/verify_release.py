@@ -11,6 +11,8 @@ Checks, on the APK and on the universal APK that bundletool makes from the AAB (
   number of Arabic voice files. Prints only public facts (certificate fingerprint, counts, sizes).
 """
 import os, re, sys, glob, zipfile, argparse, subprocess, tempfile, hashlib
+CLIP_KEYS = {'p', 'k', 't', 'src', 'status', 'note'}          # the only fields a clip entry may carry inside the app
+FORBIDDEN_PATHS = re.compile(r'(^|/)(audio/private|voice-review|approved|signing|consent)(/|$)|review\.csv$|notes\.csv$', re.I)
 FORBIDDEN = ('.wav', '.webm', '.ogg', '.flac', '.zip', '.pdf', '.doc', '.docx', '.jks', '.p12', '.keystore', '.pem', '.key', '.env', '.csv')
 
 def tool(name):
@@ -76,6 +78,17 @@ def check_apk(apk, a, label, problems):
     names = zipfile.ZipFile(apk).namelist()
     bad = [x for x in names if x.lower().endswith(FORBIDDEN)]
     if bad: problems.append(f'{label}: {len(bad)} files that must not ship (recordings, documents, keys)')
+    paths = [x for x in names if FORBIDDEN_PATHS.search(x)]
+    if paths: problems.append(f'{label}: {len(paths)} files from review, approval, signing or consent folders')
+    mf = 'assets/public/assets/audio/manifest.json'
+    if mf in names:
+        import json
+        man = json.loads(zipfile.ZipFile(apk).read(mf)); extra = set()
+        for c in man.get('clips', {}).values(): extra |= set(c) - CLIP_KEYS
+        srcs = {str(c.get('src', '')) for c in man.get('clips', {}).values()}
+        badsrc = [x for x in srcs if not re.fullmatch(r'ai:[\w./-]+|human:(shatour|shatoura|salem|mum)', x)]
+        if extra: problems.append(f'{label}: audio manifest carries extra fields {sorted(extra)} (only {sorted(CLIP_KEYS)} allowed)')
+        if badsrc: problems.append(f'{label}: audio manifest source values not allowed: {badsrc[:3]}')
     voice = [x for x in names if re.match(r'assets/public/assets/audio/ar-[a-z]+/.+\.m4a$', x)]
     if len(voice) < a.min_voice: problems.append(f'{label}: {len(voice)} Arabic voice files, expected at least {a.min_voice}')
     print(f'{label}: {a.id} {pkg and pkg.group(3)} ({pkg and pkg.group(2)}), target API {tsdk}, min API {msdk}, permissions {len(perms)} ({", ".join(perms) or "none"}), '

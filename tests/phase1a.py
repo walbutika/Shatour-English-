@@ -381,9 +381,12 @@ async def a3(b):
     rec(P, 'Speaking practice never starts speech recognition or the microphone; the child repeats and confirms', mic == 0 and said >= 1 and selfok == said, f'speaking questions met: {said}, completed by listen-and-repeat: {selfok}, microphone/recognition calls: {mic}')
     srv.shutdown(); await ctx.close()
     pol = open(os.path.join(ROOT, 'privacy.html'), encoding='utf-8').read()
-    checks = {'contact email (twice: Arabic and English)': pol.count('jawnastudiosly@gmail.com') == 2, 'no placeholder left': 'ايميلك هنا' not in pol and 'your email here' not in pol,
+    checks = {'official contact emails (support@ and privacy@jawnastudios.com, Arabic and English)': pol.count('support@jawnastudios.com') == 2 and pol.count('privacy@jawnastudios.com') == 2 and 'gmail' not in pol,
+              'developer identity named in both languages': 'Walid Muftah Ali' in pol and 'وليد مفتاح علي' in pol,
+              'recorded audio only, no phone text-to-speech (Arabic and English)': 'تسجيلات موجودة داخل التطبيق' in pol and 'recordings stored inside the app' in pol and 'text-to-speech engine' not in pol,
+              'parental PIN behaviour as built (lock wait, reset after 30 min)': '30 minutes' in pol and 'نص ساعة' in pol and "grown-ups' question" not in pol, 'no placeholder left': 'ايميلك هنا' not in pol and 'your email here' not in pol,
               'says the microphone is not used': 'ما تستعملش الميكروفون' in pol and 'does not use the microphone' in pol, 'names WhatsApp and the share menu': 'WhatsApp' in pol and 'share menu' in pol,
-              'mentions GitHub Pages for the web version': 'GitHub Pages' in pol, 'no Google Fonts left in any file': not any('googleapis' in open(os.path.join(ROOT, f), encoding='utf-8', errors='ignore').read() for f in ['index.html', 'privacy.html', 'sw.js', 'manifest.webmanifest'])}
+              'no web-version paragraph in the app copy (the Android app is what ships)': 'GitHub Pages' not in pol, 'no Google Fonts left in any file': not any('googleapis' in open(os.path.join(ROOT, f), encoding='utf-8', errors='ignore').read() for f in ['index.html', 'privacy.html', 'sw.js', 'manifest.webmanifest'])}
     rec(P, 'Privacy policy (Arabic and English) matches what the game actually does', all(checks.values()), json.dumps(checks))
     lic = all(os.path.exists(os.path.join(ROOT, 'fonts', f)) for f in ['OFL-Fredoka.txt', 'OFL-Tajawal.txt', 'README.md'])
     rec(P, 'Font licence notices are shipped with the fonts', lic, 'fonts/OFL-Fredoka.txt, fonts/OFL-Tajawal.txt, fonts/README.md')

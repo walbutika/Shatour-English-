@@ -1,6 +1,6 @@
 # Issue register (release-first, V1.0)
 
-Updated 11 Dec 2026. Target: Google Play public release **January 2027**. Physical results: `DEVICE-RESULTS.md`.
+Updated 11 Dec 2026 (afternoon: owner decisions, signing security review). Target: Google Play public release **January 2027**. Physical results: `DEVICE-RESULTS.md`.
 "Who" = who must act next. Automated = proven by tests in a desktop browser or a stand-in; **Device** = proven on a
 real phone.
 
@@ -12,14 +12,14 @@ real phone.
 |---|---|---|---|
 | P0-1 | **English audio accuracy:** teacher review of all English clips (alphabet, words, sentences, adventure lines); replace any she flags | Teacher (12 Dec), then engineering | Open: provisional AI voice; all clips play (full play-through 11 Dec) |
 | P0-2 | **Decision 16 Dec 2026:** At the Shop and Sounds 1 ship only if ready and approved; otherwise switched off at build time and moved to the first update | Owner + teacher | Open; build switches ready and tested |
-| P0-4 | **Upload key:** create the private repo, the secret `UPLOAD_KEY_PASSWORD`, run `create-upload-key` once | Owner (15 min, `release/README.md`) | Open; workflow ready |
+| P0-4 | **Upload key:** create the private repo (no collaborators), the secret `UPLOAD_KEY_PASSWORD` (24+ random characters, kept in the password manager and on paper), run `create-upload-key` once, download the encrypted key | Owner (15 min, `release/README.md`) | Ready: security review done and fixes applied (`RELEASE-SECURITY.md`) |
 | P0-5 | **Child voices:** legal checks, written guardian permission, the child's own willingness; supervised sessions. Child recording is closed on the site until the owner opens it | Owner | Open (owner opened the switch 10 Dec: confirm the permissions are in place for every child who records) |
 | P0-6 | **Private storage:** create `Shatour-Audio-Private`; raw recordings and consent documents outside GitHub | Owner | Open; design final (`RELEASE-INFRA.md`) |
 | P0-7 | **Arabic voice:** 64 essential (32 Shatour + 32 Shatoura); +21 if At the Shop ships; +14 if Sounds 1 ships. Approved-only ZIPs go to `approved/` in the private repo; the release build refuses missing lines | Voice actors, owner approves | In production; adult Libyan voices are the fallback if child permissions are not ready |
-| P0-11 | **Privacy policy:** public page live (jawnastudios.com/privacy/shatour). Both policies still describe phone text-to-speech, which the game no longer uses; contact email and developer name differ | Owner approves the wording (`PRIVACY-ALIGNMENT.md`) | Open |
-| P0-12 | **Store listing:** texts drafted (ar/en), icon and feature graphic ready; screenshots from RC1 | Owner approves texts | Drafted (`store/play/LISTING.md`) |
+| P0-11 | **Privacy policy:** in-app policy corrected 11 Dec (recorded audio, official emails, developer identity, PIN as built); public website policy being updated to match | Owner (website, with ChatGPT) | In-app done; website open |
+| P0-12 | **Store listing:** titles approved («شطور إنجليزي» / Shatour English); descriptions under owner review; icon and feature graphic ready; screenshots from RC1 | Owner approves descriptions | In review (`store/play/LISTING.md`) |
 | P0-13 | **Closed test:** 12+ testers (recruit 15–20) for 14 days in a row, then production access | Owner | Recruiting; needs the RC1 AAB |
-| P0-10 | **Play Console forms:** Families/target audience, data safety ("no data collected"), content rating | Owner enters, answers drafted | Drafted (`PLAY-RELEASE.md`); owner picks the age groups |
+| P0-10 | **Play Console forms:** target audience **6–8 and 9–12** (decided); free, no ads, no purchases (decided); data safety "no data collected"; content rating | Owner enters | Answers ready (`PLAY-RELEASE.md`) |
 
 ### Engineering, still open
 
@@ -41,6 +41,8 @@ real phone.
 | — | Release workflow, voice merge, release checks | `tests/release_tools.py` 17/17 |
 | — | Full audio play-through (all 59 lessons + greetings as Shatoura) | `tests/audio_full.py`: 2,216 speech requests, none missing |
 | — | Stale "Facebook" mention removed from the PIN screens (no such feature) | text check |
+| — | Signing workflow security review: build and signing separated, caller pinned to a commit, inputs validated, bundletool checksum, no persisted tokens, key shredded on failure, round-trip check (`RELEASE-SECURITY.md`) | `tests/release_tools.py` 19/19 |
+| — | Packaging rules: approved originals only, metadata stripped, no names/notes/suggestions/consent/keys; enforced by merge and release checks (`RELEASE-CONTENTS.md`) | `tests/release_tools.py` |
 
 ## P1 — polished first release
 
@@ -65,7 +67,8 @@ recognition (idea only), iPhone app, public web version.
 | Id | Item | Decision |
 |---|---|---|
 | D10a | A hand-edited backup code can add stars | Accepted: no server; stars are cosmetic |
-| D11 | Release workflow is called from the public repo at `@phase1b`; anyone with write access there could change it | Only the owner has write access; switch to `@main` (or a tag) after the V1.0 merge |
+| D11 | Release workflow lives in the public repo | Caller pins a full commit SHA; only the owner has write access; game code never runs while the key exists |
+| D13 | npm packages have exact versions but no lockfile | Affects app contents, not the key; release checks inspect the result; lockfile after V1.0 (P2) |
 | D12 | The APK made by the release build is signed with the upload key, the Play version with Google's key: they cannot update each other | The APK is for the owner's pre-upload check only; uninstall before installing from Play |
 
 ## Closed
