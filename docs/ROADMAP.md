@@ -39,6 +39,17 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
 - English teacher review continues with the review file she already has; her notes are applied by audio ID to the retained clips (letter names, words, sentences); notes on letter sounds are kept for the phonics update.
 - Upload key only after the signing security review (done: `RELEASE-SECURITY.md`).
 
+## Owner decisions (12 Dec 2026)
+
+- Phonics-off implementation and its test results approved.
+- Letter card: the help line «حرف جديد! اسمع اسمه وصوته» is not played while phonics is off; the card shows
+  «حرف جديد! اسمع اسم الحرف» as text only. No new recording requested. Essential Arabic: **56**.
+- **Recording-website freeze (strict, until the owner says otherwise in person):** no push to GitHub (any push can
+  trigger a Cloudflare rebuild of the recording site), no Cloudflare setting changes (including build watch paths),
+  no change to the recording site code, scripts, priorities, audio IDs, storage, permissions or contributor access,
+  and no access to submitted recordings. Game work stays in local commits. A local pre-push hook blocks pushes.
+- Still in force: feature freeze, no merge to main, no publishing, no distributable APK.
+
 ## Status on 11 Dec 2026
 
 **Done (engineering):** combined → online recording site (live, owner-checked); private release workflow with
@@ -47,7 +58,7 @@ form for every child-facing instruction; screen-reader preparation; wording fixe
 Data safety / Families / content rating drafts; privacy alignment report; full audio play-through passes.
 
 **Waiting for the owner or others:** teacher review (12 Dec); 16 Dec decision; private repository + upload key
-(15 min, `release/README.md`); approved voice recordings (58 essential); privacy wording approval; store text
+(15 min, `release/README.md`); approved voice recordings (56 essential); privacy wording approval; store text
 approval; Play Console forms; testers; a low-end phone.
 
 ## Order of work
@@ -84,7 +95,7 @@ The APK is built only when all of these are true:
    launcher exported, AAB + APK, artifacts private.
 3. Release switches: adventure on/off (16 Dec decision); **phonics off**.
 4. English audio: teacher-approved, or every clip she flagged replaced.
-5. Arabic voice: the **58** essential lines recorded (child voices with permission, or approved adult Libyan voices),
+5. Arabic voice: the **56** essential lines recorded (child voices with permission, or approved adult Libyan voices),
    imported and approved by ear; conditional lines only if their part ships.
 6. On-screen instructions use the girl's form for girls. **Done 11 Dec** (automated); native read-through P1-6.
 7. Privacy policy live (done: jawnastudios.com/privacy/shatour) and aligned with the app (`PRIVACY-ALIGNMENT.md`);

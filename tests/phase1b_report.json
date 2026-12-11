@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11 22:20",
+ "when": "2026-12-12 00:53",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
@@ -252,7 +252,7 @@
    "package": "1B-offline-web",
    "test": "Slow connection (120 KB/s per file): the 4.7 MB sound pack takes about 38 s, longer than the 20 s no-data limit, and still downloads completely",
    "status": "PASS",
-   "detail": "whole game stored offline: True after 42.5 s"
+   "detail": "whole game stored offline: True after 42.4 s"
   }
  ]
 }

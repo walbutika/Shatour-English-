@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11 22:05",
+ "when": "2026-12-12 00:51",
  "browser": "Chromium 158.0.8127.88 headless (Linux)",
  "results": [
   {
@@ -12,7 +12,7 @@
    "category": "startup",
    "test": "Startup size and memory (measured)",
    "status": "PASS",
-   "detail": "index.html 0.4 MB, 284 embedded pictures, JS heap 10 MB, local load 1.3s (local disk, no network)"
+   "detail": "index.html 0.4 MB, 284 embedded pictures, JS heap 10 MB, local load 1.1s (local disk, no network)"
   },
   {
    "category": "lessons",
@@ -132,7 +132,7 @@
    "category": "daily",
    "test": "Daily quests complete and the reward box opens only once per day",
    "status": "PASS",
-   "detail": "{\"quests\": [\"l1\", \"c20\", \"sp\"], \"done\": true, \"changed\": true, \"secondBoxBlocked\": true}"
+   "detail": "{\"quests\": [\"l1\", \"ls\", \"spk\"], \"done\": true, \"changed\": true, \"secondBoxBlocked\": true}"
   },
   {
    "category": "daily",
@@ -174,7 +174,7 @@
    "category": "audio",
    "test": "Lesson waits for the spoken word to finish before moving on",
    "status": "PASS",
-   "detail": "moved on after 2793 ms with speech lasting 2500 ms"
+   "detail": "moved on after 2792 ms with speech lasting 2500 ms"
   },
   {
    "category": "privacy",

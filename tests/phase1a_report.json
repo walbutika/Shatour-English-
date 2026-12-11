@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11 22:24",
+ "when": "2026-12-12 01:11",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -77,7 +77,7 @@
    "package": "1A.1",
    "test": "Storage full: child is warned at once, progress stays in memory",
    "status": "PASS",
-   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (10:13 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (01:00 ص)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
   },
   {
    "package": "1A.1",
@@ -209,7 +209,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "548 requests, all to the game itself; outside hosts: []"
+   "detail": "542 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -317,7 +317,7 @@
    "package": "1A.5",
    "test": "Interrupted update (a file failed to download): the game keeps running the old complete version (the partial new download is kept only to continue later, never used)",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-0c7195fe7690': {'files': 174, 'complete': True}, 'shatour-4f63a6e7463c': {'files': 172, 'complete': False}}"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-617712f665d1': {'files': 174, 'complete': True}, 'shatour-837099cbab25': {'files': 172, 'complete': False}}"
   },
   {
    "package": "1A.5",
@@ -371,7 +371,7 @@
    "package": "1A-fix",
    "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
    "status": "PASS",
-   "detail": "banner: '✅ محفوظ: ⭐ 130 (10:24 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 11\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (01:10 ص)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 12\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
   },
   {
    "package": "1A-fix",

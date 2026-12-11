@@ -15,7 +15,7 @@ real phone.
 | P0-4 | **Upload key:** create the private repo (no collaborators), the secret `UPLOAD_KEY_PASSWORD` (24+ random characters, kept in the password manager and on paper), run `create-upload-key` once, download the encrypted key | Owner (15 min, `release/README.md`) | Ready: security review done and fixes applied (`RELEASE-SECURITY.md`) |
 | P0-5 | **Child voices:** legal checks, written guardian permission, the child's own willingness; supervised sessions. Child recording is closed on the site until the owner opens it | Owner | Open (owner opened the switch 10 Dec: confirm the permissions are in place for every child who records) |
 | P0-6 | **Private storage:** create `Shatour-Audio-Private`; raw recordings and consent documents outside GitHub | Owner | Open; design final (`RELEASE-INFRA.md`) |
-| P0-7 | **Arabic voice:** **58 essential** (29 Shatour + 29 Shatoura; the 6 phonics-only instruction takes are not needed while phonics is off); +21 if At the Shop ships; phonics lines later. Approved-only ZIPs go to `approved/` in the private repo; the release build refuses missing lines | Voice actors, owner approves | In production; adult Libyan voices are the fallback if child permissions are not ready |
+| P0-7 | **Arabic voice:** **56 essential** (28 Shatour + 28 Shatoura; 8 phonics-only takes are not needed while phonics is off: 3 letter-sound steps + the letter-card help line, × 2 voices); +21 if At the Shop ships; phonics lines later. Approved-only ZIPs go to `approved/` in the private repo; the release build refuses missing lines | Voice actors, owner approves | In production; adult Libyan voices are the fallback if child permissions are not ready |
 | P0-11 | **Privacy policy:** in-app policy corrected 11 Dec (recorded audio, official emails, developer identity, PIN as built); public website policy being updated to match | Owner (website, with ChatGPT) | In-app done; website open |
 | P0-12 | **Store listing:** titles approved («شطور إنجليزي» / Shatour English); descriptions under owner review; icon and feature graphic ready; screenshots from RC1 | Owner approves descriptions | In review (`store/play/LISTING.md`) |
 | P0-13 | **Closed test:** 12+ testers (recruit 15–20) for 14 days in a row, then production access | Owner | Recruiting; needs the RC1 AAB |
@@ -51,7 +51,7 @@ real phone.
 |---|---|---|
 | P1-3 | At the Shop final art (14 files) — if late on 16 Dec, the adventure is switched off and moves to P2 | Open; spec delivered |
 | P1-5 | Parents' page: short "how Shatour teaches" and pronunciation note reviewed by the teacher | Open (teacher, 12 Dec) |
-| P1-7 | **Letter-card voice line** «حرف جديد! اسمع اسمه وصوته» (q_aL, essential, already being recorded) mentions "its sound", which V1.0 no longer shows | Owner decides (see QA report): keep, or do not play it while phonics is off |
+| P1-7 | **Letter-card voice line** «حرف جديد! اسمع اسمه وصوته» (q_aL, essential, already being recorded) mentions "its sound", which V1.0 no longer shows | **Done 12 Dec (owner decision):** not played while phonics is off; card shows «حرف جديد! اسمع اسم الحرف» (girl: «اسمعي») as text, no audio; recording kept for the phonics update; essential 58 → 56 |
 | P1-6 | Native-speaker read-through of the feminine forms and the 4 wording fixes (`ARABIC-REVIEW.md`) | Open (owner or a Libyan reviewer, 15 min) |
 
 ## P2 — first update after launch

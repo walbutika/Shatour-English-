@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import voice_import
 from voice_build import recordings
 
-PHONICS_LINES = {'q_phH', 'q_mpI', 'q_mp'}   # essential in the script, used only by letter-sound steps (owner decision 11 Dec 2026)
+PHONICS_LINES = {'q_aL', 'q_phH', 'q_mpI', 'q_mp'}   # essential in the script, not used while phonics is off: 3 letter-sound steps (11 Dec) + q_aL letter-card help line (12 Dec)
 TECH_TAGS = {'major_brand', 'minor_version', 'compatible_brands', 'handler_name', 'vendor_id', 'language'}   # container bookkeeping only
 
 def probe(f):

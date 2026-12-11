@@ -17,17 +17,22 @@
  {
   "test": "No letter-sound audio requested anywhere (0 of the 26 ph_ clips, no \"A says…\")",
   "status": "PASS",
-  "detail": "740 audio requests, ph_ 0, says 0"
+  "detail": "731 audio requests, ph_ 0, says 0"
  },
  {
   "test": "Daily review: letter steps by name/picture only; Sounds 1 words never come back",
   "status": "PASS",
-  "detail": "['aS', 'aF']"
+  "detail": "['aF', 'aS']"
  },
  {
   "test": "New-letter screen: name and example word, no sound line or sound button",
   "status": "PASS",
-  "detail": "✖ ⭐ ⭐ 0 حرف جديد! ✨ Aa اسمه إيه apple 🔊 الاسم 🍎 apple فهمته! ✔"
+  "detail": "✖ ⭐ ⭐ 0 حرف جديد! اسمع اسم الحرف ✨ Aa اسمه إيه apple 🔊 الاسم 🍎 apple فهمته! ✔"
+ },
+ {
+  "test": "Letter card (phonics off): shows «حرف جديد! اسمع اسم الحرف» (girl: «اسمعي»), no help button, the q_aL recording is never offered; other help lines unaffected",
+  "status": "PASS",
+  "detail": "{'boy': {'h': 'حرف جديد! اسمع اسم الحرف ✨', 'help': False, 'clip': None, 'phH': None, 'aS': 'i_q_aS_ar-shatour'}, 'girl': {'h': 'حرف جديد! اسمعي اسم الحرف ✨', 'help': False, 'clip': None, 'phH': None, 'aS': 'i_q_aS_ar-shatoura'}}"
  },
  {
   "test": "No Sounds 1 card on the journey map, no Sound pop in games (memory, pop, speed stay)",
@@ -52,7 +57,7 @@
  {
   "test": "A saved sound-choice step is shown as letter-name choice",
   "status": "PASS",
-  "detail": "✖ ⭐ ⭐ 0 اسمع واختار الحرف 👂 🔊 Oo Vv Bb"
+  "detail": "✖ ⭐ ⭐ 0 اسمع واختار الحرف 👂 🔊 Jj Oo Bb"
  },
  {
   "test": "No page errors with phonics off",
@@ -68,6 +73,11 @@
   "test": "Switch ON restores everything: 59 lessons, Hear the difference, sound steps and button, Sounds 1, Sound pop",
   "status": "PASS",
   "detail": "{'abc': [0, 1, 2, 3, 4, 6, 5], 'total': 59} ['mem', 'pop', 'spd', 'snd'] errs []"
+ },
+ {
+  "test": "Switch ON: letter card keeps the original heading and the original help recording «اسمع اسمه وصوته» (kept for the phonics update)",
+  "status": "PASS",
+  "detail": "{'h': 'حرف جديد! ✨', 'help': True, 'clip': 'i_q_aL_ar-shatour'}"
  },
  {
   "test": "The old switch name (sounds1) still works",

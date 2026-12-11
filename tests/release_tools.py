@@ -167,6 +167,9 @@ rec('merge: game audio manifest gets only id, pack, kind, approved text, charact
     bool(ar) and all(set(v) <= {'p', 'k', 't', 'src', 'status'} for v in ar.values()) and 'SecretName' not in json.dumps(mf, ensure_ascii=False) and 'private note' not in json.dumps(mf, ensure_ascii=False), list(ar.values())[:1])
 m2 = subprocess.run([sys.executable, os.path.join(t, 'tools', 'merge_private_audio.py'), os.path.join(t, 'approved')], capture_output=True, text=True)
 rec('merge: a release build with missing essential lines is refused', m2.returncode != 0 and 'STOP' in (m2.stdout + m2.stderr), (m2.stdout + m2.stderr).strip()[-200:])
+m3 = subprocess.run([sys.executable, os.path.join(t, 'tools', 'merge_private_audio.py'), os.path.join(t, 'approved'), '--allow-missing', '--phonics', 'on'], capture_output=True, text=True)
+rec('merge: essential Arabic lines counted for V1.0 = 56 with phonics off (64 with phonics on): letter-sound and letter-card help lines skipped',
+    'of 56 recorded' in out and 'of 64 recorded' in (m3.stdout + m3.stderr), [l for l in (out + m3.stdout).splitlines() if 'v1:' in l])
 shutil.rmtree(t)
 json.dump(RES, open(os.path.join(ROOT, 'tests', 'release_tools_report.json'), 'w'), ensure_ascii=False, indent=1)
 bad = [x for x in RES if x['status'] != 'PASS']; print(f'{len(RES)} tests: {len(RES) - len(bad)} PASS, {len(bad)} FAIL'); sys.exit(1 if bad else 0)

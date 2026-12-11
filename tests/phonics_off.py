@@ -41,6 +41,16 @@ with sync_playwright() as p:
     pg.evaluate("()=>{QA.fresh('boy');lesson(0,0);LS.i=0;step()}"); pg.wait_for_timeout(300)
     t = pg.evaluate("()=>({txt:document.getElementById('app').innerText,s2:!!document.getElementById('s2')})")
     rec('New-letter screen: name and example word, no sound line or sound button', not t['s2'] and 'صوته' not in t['txt'] and 'اسمه' in t['txt'], t['txt'][:120].replace('\n', ' '))
+    # letter-card help line (owner decision 12 Dec): pretend every essential line is recorded, then check q_aL is never offered
+    FAKE = "()=>{for(const v of ['ar-shatour','ar-shatoura'])for(const l of ['q_aL','q_aS','q_phH','q_mpI','q_mp'])AUDIO.clips['i_'+l+'_'+v]={src:'x.m4a'}}"
+    pg.evaluate(FAKE)
+    hl = {}
+    for g in ('boy', 'girl'):
+        hl[g] = pg.evaluate(f"""()=>{{QA.fresh('{g}');lesson(0,0);LS.i=0;step();const h=document.querySelector('.learn div').innerText;
+          return {{h,help:!!document.querySelector('.insB'),clip:instrClip('q_aL'),phH:instrClip('q_aP'),aS:instrClip('q_aS')}}}}""")
+    rec('Letter card (phonics off): shows «حرف جديد! اسمع اسم الحرف» (girl: «اسمعي»), no help button, the q_aL recording is never offered; other help lines unaffected',
+        'اسمع اسم الحرف' in hl['boy']['h'] and 'اسمعي اسم الحرف' in hl['girl']['h'] and not hl['boy']['help'] and not hl['girl']['help']
+        and hl['boy']['clip'] is None and hl['girl']['clip'] is None and hl['boy']['phH'] is None and hl['boy']['aS'] and hl['girl']['aS'], hl)
     pg.evaluate("()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());QA.fresh('boy');map()}"); pg.wait_for_timeout(300)
     h = pg.evaluate("()=>({snd:!!document.getElementById('sndCard'),adv:!!document.getElementById('advCard')})")
     pg.evaluate("()=>games()"); pg.wait_for_timeout(300); g = pg.evaluate("()=>[...document.querySelectorAll('.gcard')].map(b=>b.dataset.g)")
@@ -62,12 +72,15 @@ with sync_playwright() as p:
     pg2, errs2 = page(b, {'phonics': True})
     f2 = pg2.evaluate("()=>({abc:TOPICS.find(t=>t.id==='abc').seq,total:TOPICS.reduce((a,t)=>a+t.seq.length,0)})")
     pg2.evaluate("()=>{QA.fresh('boy');map()}"); pg2.wait_for_timeout(300); snd2 = pg2.evaluate("()=>!!document.getElementById('sndCard')")
+    pg2.evaluate(FAKE)
+    on_aL = pg2.evaluate("""()=>{QA.fresh('boy');lesson(0,0);LS.i=0;step();return {h:document.querySelector('.learn div').innerText,help:!!document.querySelector('.insB'),clip:instrClip('q_aL')}}""")
     n2 = pg2.evaluate("""()=>{const n=[];for(let j=0;j<5;j++){QA.fresh('boy');lesson(0,j);n.push(LS.q.length)}return n}""")
     rec('Letters lessons 1-5 keep the same length with phonics off (sound step replaced by letter-name / first-letter steps)', q['n'] == n2 and 'aP' not in q['k'], f"off {q['n']} on {n2}")
     pg2.evaluate("()=>games()"); pg2.wait_for_timeout(300); g2 = pg2.evaluate("()=>[...document.querySelectorAll('.gcard')].map(b=>b.dataset.g)")
     k2 = pg2.evaluate("()=>{QA.fresh('boy');lesson(0,1);return LS.q.map(x=>x.k)}")
     pg2.evaluate("()=>{lesson(0,0);LS.i=0;step()}"); pg2.wait_for_timeout(200); s2 = pg2.evaluate("()=>!!document.getElementById('s2')")
     rec('Switch ON restores everything: 59 lessons, Hear the difference, sound steps and button, Sounds 1, Sound pop', f2['total'] == 59 and f2['abc'] == [0, 1, 2, 3, 4, 6, 5] and 'aP' in k2 and s2 and snd2 and 'snd' in g2 and not errs2, f"{f2} {g2} errs {errs2[:2]}")
+    rec('Switch ON: letter card keeps the original heading and the original help recording «اسمع اسمه وصوته» (kept for the phonics update)', on_aL['clip'] == 'i_q_aL_ar-shatour' and on_aL['help'] and 'اسم الحرف' not in on_aL['h'], on_aL)
     pg3, _ = page(b, {'sounds1': True}); old = pg3.evaluate("()=>FEATURES.phonics")
     rec('The old switch name (sounds1) still works', old is True)
     b.close()
