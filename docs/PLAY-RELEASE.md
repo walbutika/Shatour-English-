@@ -1,6 +1,7 @@
 # Google Play release preparation — Shatour English V1.0
 
-Updated 9 Dec 2026. Drafts for the owner to check and enter in Play Console. Nothing has been submitted.
+Updated 11 Dec 2026. Drafts for the owner to check and enter in Play Console. Nothing has been submitted.
+Target: **public release January 2027** (after a 14-day closed test).
 
 ## Fixed decisions
 
@@ -9,85 +10,102 @@ Updated 9 Dec 2026. Drafts for the owner to check and enter in Play Console. Not
 | Production application ID | **`ly.jawna.shatour`** (permanent after the first upload) |
 | Development ID | `ly.jawna.shatour.dev` — test APKs only, **never uploaded to Google Play** |
 | Account | Personal developer account created after 13 Nov 2023 → closed test with **12+ testers opted in for 14 days in a row**, then apply for production access |
-| Target API | **36** (required for new apps from 31 Aug 2026). The CI build now fails if `targetSdkVersion` < 36 and prints target/min API in the build summary |
-| Optional parts | Decision **16 Dec 2026**: At the Shop and Sounds 1 ship only if ready/approved; otherwise switched off (`FEATURES`) and moved to the first update |
+| Target API | **36** (required for new apps from 31 Aug 2026). Both the dev build and the release check fail below 36 |
+| Optional parts | Decision **16 Dec 2026**: At the Shop and Sounds 1 ship only if ready/approved; otherwise switched off at build time (`adventure` / `sounds1` inputs of the release workflow) and moved to the first update |
 | Price | Free; no ads; no in-app purchases |
+| Store name | «شطور إنجليزي» (ar) / "Shatour English: Kids English" (en) — drafts in `store/play/LISTING.md` |
+| Launcher name | «شطور إنجليزي» (release) / "Shatour Dev" (development) |
 
-## Android manifest audit (static, from `tools/android_setup.py` and the CI checks)
+## Release build (ready, not yet run)
 
-| Check | Current state | Release action |
-|---|---|---|
-| Permissions | None. INTERNET removed, also from libraries (`tools:node="remove"`); CI fails on any `android.permission.*` | Keep the same check in the release workflow |
-| Cloud backup | `allowBackup=false`, `fullBackupContent=false`, data-extraction rules exclude everything | Same |
-| Cleartext traffic | `usesCleartextTraffic=false` (and no network at all) | Same |
-| Exported components | Capacitor template: only the launcher activity is exported (required); its FileProvider is not exported | **To verify** in the first release build (`aapt dump xmltree … AndroidManifest.xml`), add as a CI check |
-| Debuggable | Dev builds are debug builds | Release: `bundleRelease`, not debuggable |
-| Target / min API | Capacitor 8 template defaults | Confirmed by the new CI check on the next build |
-| Version | versionCode = 1000 + run number (dev) | Release: versionName `1.0.0`; versionCode from a separate release counter, always increasing |
-| App name / icon | Dev name and icon | Final name «شطور إنجليزي» / Shatour English; final icon (P1-4) |
+Runs in the private repository Shatour-Audio-Private (owner setup: `release/README.md`; design:
+`docs/RELEASE-INFRA.md`). It produces a signed **AAB** for Google Play and an APK for the owner's own phone, and
+**refuses to finish** unless all of these hold (`tools/verify_release.py`, checked on the APK and on the universal
+APK bundletool makes from the AAB):
+
+| Check | Requirement |
+|---|---|
+| Package / version | `ly.jawna.shatour`, the version name and code given |
+| Target API | ≥ 36 |
+| Permissions | **none** (only the app's own internal AndroidX receiver permission); this also blocks AD_ID |
+| Debuggable | no |
+| Cloud backup | off (`allowBackup=false`, data-extraction rules exclude everything) |
+| Cleartext traffic | off |
+| Exported components | only the launcher, or components protected by a permission |
+| Signing | AAB and APK signed with the upload key (certificate compared with `signing/upload-certificate-sha256.txt`) |
+| Contents | no recordings in raw formats, documents, keys or CSV files inside; Arabic voice file count as merged |
+| Voice | every line needed by the parts that ship has an approved recording, AAC mono 24 kHz, 0.3–15 s |
+
+Tested without a real Gradle build (`tests/release_tools.py`, 17/17): project setup for dev and release, adaptive
+icon, launch screen, feature switches, manifest parsing, voice merge and refusal of missing lines. **The first real
+run in the private repository is the remaining check** (needs the owner's setup).
 
 ## Signing (production)
 
-1. **The owner creates the upload key on their own computer** with Android's standard `keytool` (RSA 4096, long
-   validity), strong passwords. Not in chat, not in any repository, not in a log.
-2. Keep two offline backups (e.g. encrypted USB + a password manager entry). Losing it is recoverable through Google
-   support (upload key reset), but slow.
-3. Add to the **private** release repository's secrets: the keystore as base64, its password, the key alias and the
-   key password. The workflow writes the keystore to a temporary file with permissions 600, signs, and deletes it.
-   It prints only the certificate SHA-256.
-4. In Play Console, use **Play App Signing** (Google keeps the app signing key; we keep only the upload key).
-5. The development key (`ANDROID_DEV_KEY_SEED`) is never used for the Play build.
+- Upload key: RSA 4096, standard `keytool`, made **once** by the private workflow (`create-upload-key`), stored only
+  **encrypted** (AES-256, PBKDF2 600,000 rounds) in the private repository, unlocked by the secret
+  `UPLOAD_KEY_PASSWORD` that only the owner knows (and keeps in a password manager). A second run is refused.
+- **Play App Signing**: Google keeps the app signing key; we hold only the upload key. A lost upload key can be reset
+  through Google Play support.
+- The development key (`ANDROID_DEV_KEY_SEED`) is never used for Google Play.
 
 ## Data safety form (draft answers)
 
 | Question | Answer | Why |
 |---|---|---|
-| Does the app collect or share any required user data types? | **No** | Everything stays on the device; the app has no internet permission and no server |
-| Encrypted in transit | Not applicable (no data collected) | |
-| Account deletion | Not applicable (no accounts) | |
-| WhatsApp report / share card / backup code | Not "collection" or "sharing" by us | Sent only by a parent's explicit action through Android's share/WhatsApp, which Google treats as user-initiated transfer; we never receive it |
-| Third-party SDKs that collect data | None | Capacitor runtime only; no analytics, ads or crash reporting |
+| Does the app collect or share any required user data types? | **No** | Everything stays on the device; no internet permission, no server |
+| Is all collected data encrypted in transit? | Not applicable (nothing collected) | |
+| Do you provide a way to request data deletion? | Not applicable (no accounts); data is deleted by "Reset all progress", clearing app data or uninstalling | |
+| WhatsApp report, share card, backup code | Not collection or sharing by the developer | Sent only when a parent chooses, through Android's share sheet / WhatsApp; the developer never receives it (user-initiated transfer) |
+| Third-party SDKs | None that collect data | Capacitor runtime only; no analytics, ads, crash reporting or sign-in |
 
-The privacy policy must match these answers (it does; see below).
+## Target audience and Families policy (draft)
 
-## Families policy and target audience (draft)
+- Target age groups (owner decides): suggested **6–8 and 9–12**. The lessons expect a parent's help for younger
+  children; choosing "5 and under" adds stricter review.
+- Appeals to children: yes → Families policy applies: no ads, no third-party SDKs, no device identifiers (AD_ID
+  blocked by the release check), no location, no permissions.
+- Outward actions (WhatsApp, sharing, family settings, parents page) only after the parents' PIN.
+- No user-to-user chat, no user-generated content shared with others inside the app, no purchases.
+- Privacy policy linked in the store listing and inside the app.
 
-- Target age groups: owner to choose. Suggested **6–8 and 9–12** (the lessons need reading Arabic; parents help
-  younger children). Choosing "5 and under" is possible but adds stricter review; only if the owner wants it.
-- Appeals to children: yes. Ads: none. No third-party SDKs (so no need for Families-certified SDK checks).
-- No links a child can open alone; parents' area behind a PIN (meets "neutral age screen / parent gate" expectations).
-- The app requests no permissions and collects no location, device identifiers or personal data.
-- Content rating (IARC questionnaire): no violence, no user interaction or chat, no sharing of location, no purchases,
-  no gambling → expected rating **Everyone / PEGI 3 / 3+**.
-- Optional later: Google Play "Teacher Approved" — not needed for V1.0.
+## Content rating (IARC questionnaire, draft answers)
+
+| Question | Answer |
+|---|---|
+| Category | Game / educational (or "Reference, News or Educational" if offered) |
+| Violence, fear, sexuality, language, drugs, gambling | None |
+| Users can interact or exchange content with others in the app | No (a parent can send a report/card through WhatsApp or the share sheet outside the app) |
+| Shares the user's location | No |
+| Digital purchases | No |
+| Unrestricted internet / web browser | No |
+| Expected rating | Everyone / PEGI 3 / 3+ |
 
 ## Privacy policy
 
-`privacy.html` (Arabic + English) is in the app (Parents page link) and was updated on 9 Dec with: the app ID,
-"Third parties" (none), "Security", and "Changes to this policy". It covers what is stored on the device, no
-microphone, offline use, sharing only by parents, children, deletion and contact.
+- Public URL for Play: **https://jawnastudios.com/privacy/shatour/** (live, https, no login).
+- In-app copy: `privacy.html` (Arabic + English), opened from the parents page.
+- **Discrepancies found and proposed fixes: `docs/PRIVACY-ALIGNMENT.md`** (text-to-speech wording in both policies is
+  out of date; contact email and developer name differ). Owner approval needed before changing either policy.
 
-Play also needs it at a **public https address** that is not a PDF and is reachable without login. Proposal (owner
-approval needed): a small separate Cloudflare Pages project for public studio pages, e.g.
-`https://jawna-shatour.pages.dev/privacy` serving only `privacy.html` and its font — **not** behind Cloudflare
-Access, and completely separate from the recording page. (GitHub Pages of the public repository is the alternative.)
-
-## Store listing (required items)
+## Store listing
 
 | Item | Status |
 |---|---|
-| App name (≤ 30 characters), short description (≤ 80), full description (≤ 4000), Arabic and English | To draft |
-| App icon 512 × 512 PNG | Waits for final icon (P1-4) |
-| Feature graphic 1024 × 500 | To make from existing art |
-| Phone screenshots (2–8) | From the release candidate |
-| Category: Education; contact email; privacy policy URL | Ready once the policy URL exists |
+| Arabic and English title, short and full description | **Drafted** — `store/play/LISTING.md` |
+| App icon 512×512, 32-bit PNG ≤ 1 MB | **Ready** — `assets/brand/app-icon-512.png` (464 KB) |
+| Feature graphic 1024×500, no transparency | **Ready** — `store/play/feature-graphic-1024x500.png` |
+| Phone screenshots (4–8) | From RC1 (plan in LISTING.md) |
+| Category, contact email, website, privacy URL | Drafted; owner confirms the support inbox |
 
 ## Closed test and production access
 
-1. Upload the first signed `.aab` (release candidate 1) to a **closed testing** track. Testers join with the opt-in link.
-2. **At least 12 testers stay opted in for 14 consecutive days.** Recruit 15–20 to allow for drop-outs; a tester
-   who leaves and rejoins starts again. Ask them to really use it (Google looks at engagement) and to send feedback.
-3. Fix any blocker found; updates during the test do not restart the 14 days.
-4. Apply for production access on day 15, answering about the test, the app and its readiness (keep a short log of
-   tester feedback and the fixes made — it helps the answers).
-5. After approval: production release with the owner's go-ahead.
+1. Upload the RC1 `.aab` to a **closed testing** track; testers join with the opt-in link (Google accounts).
+2. **At least 12 testers opted in for 14 consecutive days.** Recruit 15–20; a tester who leaves and rejoins starts
+   again. Ask them to use it for real and send feedback (keep a short log).
+3. Fixes during the test do not restart the 14 days.
+4. Apply for production access on day 15 (questions about the test, the feedback and readiness).
+5. Production release only with the owner's go-ahead.
+
+**Timeline to January:** RC1 by ~20 Dec → closed test 21 Dec – 4 Jan → apply 5 Jan → Google's review (usually up to
+about a week, can be longer) → release mid-January. Every day RC1 slips moves the release by a day.

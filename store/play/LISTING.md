@@ -1,0 +1,102 @@
+# Google Play store listing — drafts (Shatour English V1.0)
+
+Status: **draft for owner approval**, 11 Dec 2026. Limits from Google Play: title ≤ 30 characters, short description
+≤ 80, full description ≤ 4,000; no emojis or "best/#1/free" style claims in the title, icon or developer name; no
+unattributed testimonials. The description must match what the app really does. The lines marked **[if shipped]**
+come out if At the Shop / Sounds 1 are switched off on 16 Dec.
+
+## Arabic (default listing, ar)
+
+**Title (13/30):** شطور إنجليزي
+
+**Short description (70/80):**
+لعبة ليبية للأطفال يتعلموا فيها الإنجليزي بالصور والصوت، بدون إعلانات.
+
+**Full description:**
+
+شطور وشطورة يرافقوا طفلك في رحلة عبر مدن ليبيا، ويتعلّم في كل مدينة كلمات وجمل إنجليزية جديدة بطريقة حلوة وقصيرة.
+
+ليش «شطور إنجليزي»؟
+• الشرح بالليبي: تعليمات الدروس بلهجتنا، والطفل يسمع النطق الإنجليزي الصحيح.
+• دروس قصيرة (خمس دقايق تقريباً): الحروف وأصواتها، الأرقام لين ٢٠، الألوان، الماكلة، العيلة، الحيوانات، المدرسة، الجسم، الحوايج، أيام الأسبوع، الجو والمشاعر، المهن، والتحية والمحادثة.
+• يسمع، يختار، يركّب الكلمة بالحروف، يرتّب الجملة، ويعاود النطق بصوته.
+• الغلطة ترجع لين يتعلّمها، ومراجعة يومية للكلمات الصعبة.
+• نجوم وأوسمة ومحل لبسات وقصّات وحركات رقص للشخصية — تحفيز بدون فلوس حقيقية.
+• ألعاب صغيرة: الذاكرة، الفقاعات، وتحدّي السرعة.
+• [if shipped] مغامرة «في البقالة»: الطفل يشري الفطور بالإنجليزي مع عمّي سالم.
+• [if shipped] «الأصوات 1»: أصوات الحروف وكيف نركّبوها كلمات.
+
+للأهل
+• صفحة الوالدين: التقدّم، الكلمات اللي يحتاج يراجعها، وهدف أسبوعي بجايزة تختاروها انتم.
+• رقم سري للكبار يحمي المشاركة والواتساب وصفحة الوالدين.
+• نسخة احتياطية للتقدّم تنقلوها لتلفون ثاني.
+• «حركة أقل» للأطفال اللي يحبّوا الهدوء.
+
+خصوصية وأمان
+• بدون إعلانات، بدون حسابات، بدون مشتريات.
+• يخدم كامل بدون إنترنت، وما يطلب حتى إذن من التلفون.
+• ما يجمع حتى معلومة: كل شي يقعد في التلفون.
+
+من JAWNA Studios — لعبة معمولة في ليبيا لأطفال ليبيا.
+
+## English (en-US)
+
+**Title (29/30):** Shatour English: Kids English
+
+**Short description (75/80):**
+Learn English with Shatour & Shatoura: Libyan Arabic help, offline, no ads.
+
+**Full description:**
+
+Shatour and Shatoura take your child on a journey across the cities of Libya. In every city they learn new English
+words and sentences in short, playful lessons.
+
+Why Shatour English?
+• Help in Libyan Arabic: lesson instructions in the family's own dialect, with clear English pronunciation.
+• Short lessons (about five minutes): letters and their sounds, numbers to 20, colours, food, family, animals,
+  school, the body, clothes, days of the week, weather and feelings, jobs, greetings and simple conversation.
+• Listen, choose, spell with letter tiles, build sentences and repeat out loud.
+• Mistakes come back until they are learned, plus a daily review of tricky words.
+• Stars, badges and a shop of outfits, hairstyles and dance moves for the character — motivation without real money.
+• Mini-games: memory cards, bubble pop and a speed challenge.
+• [if shipped] "At the Shop" adventure: buy breakfast in English with Uncle Salem.
+• [if shipped] "Sounds 1": letter sounds and blending them into words.
+
+For parents
+• A parents page with progress, words to practise and a weekly goal with a reward you choose.
+• A grown-up PIN protects sharing, WhatsApp and the parents page.
+• A progress backup you can move to another phone.
+• "Less movement" for children who prefer a calmer screen.
+
+Privacy and safety
+• No ads, no accounts, no purchases.
+• Works fully offline and asks for no device permissions.
+• Collects no data: everything stays on the phone.
+
+By JAWNA Studios — made in Libya for Libyan children.
+
+## Other store settings
+
+| Field | Draft value |
+|---|---|
+| App category | Education (Google Play may also offer "Educational" game tags) |
+| Tags | Education, Language learning, Kids |
+| Contact email | support@jawnastudios.com (owner to confirm the inbox is monitored) |
+| Website | https://jawnastudios.com/ |
+| Privacy policy URL | https://jawnastudios.com/privacy/shatour/ |
+| App icon | `assets/brand/app-icon-512.png` — 512×512, 32-bit PNG, 464 KB (Play: ≤ 1,024 KB) ✔ |
+| Feature graphic | `store/play/feature-graphic-1024x500.png` — 1024×500, 24-bit PNG, no transparency, 805 KB ✔ |
+| Phone screenshots | 4–8, portrait, from the release candidate (home, a lesson, the map, the shop, the parents page); Arabic set for the ar listing, English-interface set for en-US |
+| Contains ads | No |
+| In-app purchases | No |
+| Price | Free |
+
+## Screenshot plan (from RC1, real screens only)
+1. Home with Shatour (and one with Shatoura) — «شطور إنجليزي»
+2. A word lesson (picture choice)
+3. The Libya journey map
+4. Spelling with letter tiles
+5. The style shop
+6. A celebration (new city)
+7. Parents page (progress + weekly goal)
+8. [if shipped] At the Shop adventure

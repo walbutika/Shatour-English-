@@ -53,7 +53,10 @@ def check_apk(apk, a, label, problems):
     if pkg and (int(pkg.group(2)) != a.version_code or pkg.group(3) != a.version_name): problems.append(f'{label}: version {pkg.group(3)} ({pkg.group(2)}), expected {a.version_name} ({a.version_code})')
     if tsdk < a.min_target: problems.append(f'{label}: target API {tsdk}, Google Play needs {a.min_target}')
     perms = re.findall(r"uses-permission: name='([^']+)'", badge)
-    if [p for p in perms if p.startswith('android.permission.')]: problems.append(f'{label}: Android permissions present: {perms}')
+    # only the app's own signature-level receiver permission that AndroidX adds is allowed; anything else (including
+    # com.google.android.gms.permission.AD_ID, not allowed for apps aimed at children) stops the release
+    extra = [p for p in perms if p != f'{a.id}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+    if extra: problems.append(f'{label}: permissions present: {extra}')
     tree = parse_xmltree(run(aapt, 'dump', 'xmltree', apk, 'AndroidManifest.xml'))
     app = next((n for n in walk(tree) if n['tag'] == 'application'), None)
     if not app: problems.append(f'{label}: no <application> in manifest'); return
