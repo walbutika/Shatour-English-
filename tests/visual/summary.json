@@ -42,42 +42,42 @@
  [
   "home-girl@large-412x915.png",
   "same",
-  0.0
+  0.03
  ],
  [
   "home-girl@phone-390x844.png",
   "same",
-  0.0
+  0.03
  ],
  [
   "home-girl@small-360x640.png",
   "same",
-  0.0
+  0.05
  ],
  [
   "home-girl@tablet-768x1024.png",
   "same",
-  0.0
+  0.01
  ],
  [
   "home@large-412x915.png",
   "same",
-  0.0
+  0.03
  ],
  [
   "home@phone-390x844.png",
   "same",
-  0.0
+  0.03
  ],
  [
   "home@small-360x640.png",
   "same",
-  0.0
+  0.05
  ],
  [
   "home@tablet-768x1024.png",
   "same",
-  0.0
+  0.01
  ],
  [
   "letter@large-412x915.png",
@@ -97,7 +97,7 @@
  [
   "letter@tablet-768x1024.png",
   "same",
-  0.0
+  0.48
  ],
  [
   "map@large-412x915.png",

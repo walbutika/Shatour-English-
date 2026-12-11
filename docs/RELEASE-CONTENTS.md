@@ -6,6 +6,7 @@ Updated 11 Dec 2026. Applies to builds made by the private release workflow (`do
 
 | Content | Source | Form inside the app |
 |---|---|---|
+| Phonics content (V1.0: switched off) | `index.html`, 26 letter-sound clips, 19 phonics-only word clips, art | Packaged but never shown or played while `phonics` is off; kept so a later update can switch it on |
 | Game code and screens | `index.html`, `rig.js`, `skel.js`, `moves.css`, `privacy.html` (public repo, chosen commit) | as in the repo, with the release switches (At the Shop / Sounds 1) set |
 | Pictures, fonts, character art | `assets/`, `fonts/`, `hands/` | as in the repo (artwork sources in `assets/brand/` are left out; the launcher icons are generated from them) |
 | English audio | `assets/audio/en/` (public repo) | AAC files named by audio ID |

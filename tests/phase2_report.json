@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11 06:19",
+ "when": "2026-12-11 22:13",
  "browser": "Chromium 158.0.8127.88 headless",
  "results": [
   {
@@ -54,7 +54,7 @@
    "package": "Games",
    "test": "Easiest memory (picture + same picture): the English word is said again when a pair is matched",
    "status": "PASS",
-   "detail": "{\"said\": [\"dog\", \"dog\", \"dog\"], \"matched\": true}"
+   "detail": "{\"said\": [\"good morning\", \"good morning\", \"good morning\"], \"matched\": true}"
   },
   {
    "package": "Games",
@@ -66,7 +66,7 @@
    "package": "Games",
    "test": "Revision without inflation: in bubble pop only the first tap counts; a wrong first tap followed by the right one is recorded as wrong (no \"recognised\"), and the word counts once",
    "status": "PASS",
-   "detail": "{\"target\": \"purple\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
+   "detail": "{\"target\": \"eight\", \"recordedWords\": 1, \"recognised\": false, \"level\": 0}"
   },
   {
    "package": "Games",
@@ -75,10 +75,10 @@
    "detail": "{\"title\": \"\\u062d\\u0627\\u0648\\u0644\\u062a \\u0645\\u0632\\u064a\\u0627\\u0646! \\ud83d\\udcaa\", \"practise\": true}"
   },
   {
-   "package": "Games",
-   "test": "Sound pop (Sounds 1 prototype, marked trial): plays a sound and shows 3 pictures that start with different sounds",
-   "status": "PASS",
-   "detail": "{\"listed\": true, \"bubbles\": 3, \"distinctFirstSounds\": 3, \"soundPlayed\": true, \"trial\": true} errors []"
+   "package": "game1",
+   "test": "harness error",
+   "status": "ERROR",
+   "detail": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'click')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:101)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
   },
   {
    "package": "UI-1",
@@ -144,13 +144,13 @@
    "package": "UI-1",
    "test": "Maths question: typing and deleting digits changes only the answer; window, question and keypad stay the same elements and the opening animation does not replay",
    "status": "PASS",
-   "detail": "question '14 × 4 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "question '11 × 4 = \\xa0'; answer shown '13'; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
    "test": "Wrong maths answer: a new question and the message appear in the same window; no flash",
    "status": "PASS",
-   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '11 × 5 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
+   "detail": "{'msg': 'مش صحيحة، جرّبوا هذي', 'q': '11 × 4 = \\xa0', 'ans': ''}; same elements {'card': True, 'pad': True, 'key': True, 'title': True}; animation starts 1->1"
   },
   {
    "package": "UI-1",
@@ -270,13 +270,13 @@
    "package": "D5",
    "test": "An abandoned lesson pays nothing on the way; resumed and finished it pays once; the same run cannot be paid again",
    "status": "PASS",
-   "detail": "{\"midway\": 0, \"resumed\": true, \"paid\": 123, \"payAgain\": false}"
+   "detail": "{\"midway\": 0, \"resumed\": true, \"paid\": 121, \"payAgain\": false}"
   },
   {
    "package": "D5",
    "test": "A practice replay started before midnight and finished after it: the new day's allowance applies (and the day's first-lesson bonus), nothing breaks",
    "status": "PASS",
-   "detail": "{\"leftBefore\": 0, \"leftAfterMidnight\": 40, \"paid\": 33, \"day\": true, \"mode\": \"practice\"} errors []"
+   "detail": "{\"leftBefore\": 0, \"leftAfterMidnight\": 40, \"paid\": 34, \"day\": true, \"mode\": \"practice\"} errors []"
   },
   {
    "package": "N4",
@@ -336,7 +336,7 @@
    "package": "Spoken help",
    "test": "Spoken encouragement stays rare: 3 times in 12 right answers (the 1st, 5th, 9th), a kind word after every 2nd mistake, never the same line twice in a row",
    "status": "PASS",
-   "detail": "{\"good\": [\"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\"], \"oops\": [\"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\"]}"
+   "detail": "{\"good\": [\"i_good_1_ar-shatour\", \"i_good_2_ar-shatour\", \"i_good_1_ar-shatour\"], \"oops\": [\"i_oops_1_ar-shatour\", \"i_oops_2_ar-shatour\", \"i_oops_1_ar-shatour\"]}"
   },
   {
    "package": "Progress",
@@ -355,6 +355,12 @@
    "test": "The parents page names the measures as recognition, says they do not show independent recall or pronunciation, and never says \"mastered\" or \"remembered\"",
    "status": "PASS",
    "detail": "checked the parents page text (old save shown: earlier practice line present: True)"
+  },
+  {
+   "package": "Games",
+   "test": "Sound pop (Sounds 1 prototype, marked trial): plays a sound and shows 3 pictures that start with different sounds",
+   "status": "PASS",
+   "detail": "{\"listed\": true, \"bubbles\": 3, \"distinctFirstSounds\": 3, \"soundPlayed\": true, \"trial\": true} errors []"
   }
  ]
 }

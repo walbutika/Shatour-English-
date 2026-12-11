@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Release builds only: bring the APPROVED Libyan Arabic voice into the game files of this build.
 
-  python3 tools/merge_private_audio.py APPROVED_DIR [--adventure on|off] [--sounds1 on|off] [--allow-missing]
+  python3 tools/merge_private_audio.py APPROVED_DIR [--adventure on|off] [--phonics on|off] [--allow-missing]
 
 APPROVED_DIR holds the ZIP files downloaded from the recording site's admin panel ("📦 تنزيل المقبول بس"), as kept
 in the private repository Shatour-Audio-Private (folder approved/). Files are applied in name order, so a later
@@ -9,8 +9,9 @@ download replaces an earlier recording of the same line. Only approved ORIGINAL 
 (tools/voice_import.py, format 3); suggestions and notes never do.
 
 Then it checks, and stops the build if anything is wrong:
-  - every line the shipped parts need (essential, plus At the Shop / Sounds 1 when switched on) has a recording,
-    unless --allow-missing (a test build);
+  - every line the shipped parts need has a recording, unless --allow-missing (a test build). Needed = essential (v1)
+    + At the Shop lines (v1a) if the adventure ships + phonics lines if phonics ships. The three essential lines that
+    only phonics uses (q_phH, q_mpI, q_mp; 6 recordings) are not needed while phonics is off (V1.0: 58 essential);
   - every Arabic file decodes, is one AAC mono 24 kHz track, 0.3-15 s long, with no metadata tags (no titles,
     names, comments or encoder strings from the original take);
   - nothing but .m4a files was written into the voice folders.
@@ -23,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import voice_import
 from voice_build import recordings
 
+PHONICS_LINES = {'q_phH', 'q_mpI', 'q_mp'}   # essential in the script, used only by letter-sound steps (owner decision 11 Dec 2026)
 TECH_TAGS = {'major_brand', 'minor_version', 'compatible_brands', 'handler_name', 'vendor_id', 'language'}   # container bookkeeping only
 
 def probe(f):
@@ -34,19 +36,20 @@ def probe(f):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('approved'); ap.add_argument('--adventure', default='on', choices=['on', 'off'])
-    ap.add_argument('--sounds1', default='on', choices=['on', 'off']); ap.add_argument('--allow-missing', action='store_true'); a = ap.parse_args()
+    ap.add_argument('--phonics', default='off', choices=['on', 'off']); ap.add_argument('--allow-missing', action='store_true'); a = ap.parse_args()
     zips = sorted(glob.glob(os.path.join(a.approved, '*.zip')))
     if not zips: sys.exit('merge_private_audio: no approved ZIP files found')
     with contextlib.redirect_stdout(io.StringIO()):          # voice_import prints audio IDs and notes: keep them out of the log
         rc = voice_import.main(zips)
     if rc: sys.exit('merge_private_audio: import failed')
     d = json.load(open(os.path.join(ROOT, 'audio', 'voice-script', 'lines.json'), encoding='utf-8'))
-    need = {'v1'} | ({'v1a'} if a.adventure == 'on' else set()) | ({'v1s'} if a.sounds1 == 'on' else set())
+    need = {'v1'} | ({'v1a'} if a.adventure == 'on' else set()) | ({'v1s'} if a.phonics == 'on' else set())
     M = json.load(open(os.path.join(ROOT, 'assets', 'audio', 'manifest.json'), encoding='utf-8'))
     have = {k for k, c in M['clips'].items() if c.get('status') == 'recorded-approved'}
     missing = {p: 0 for p in sorted(need)}; total = {p: 0 for p in sorted(need)}
     for v, xs in recordings(d).items():
         for x in xs:
+            if a.phonics == 'off' and x['line'] in PHONICS_LINES: continue
             if x['priority'] in need:
                 total[x['priority']] += 1
                 if x['id'] not in have: missing[x['priority']] += 1

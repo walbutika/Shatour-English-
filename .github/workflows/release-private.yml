@@ -16,7 +16,7 @@ on:
       version_name: { type: string,  default: "1.0.0" }
       version_code: { type: string,  default: "" }
       adventure:    { type: boolean, default: true }      # At the Shop (decision 16 Dec 2026)
-      sounds1:      { type: boolean, default: true }      # Sounds 1 + Sound pop (decision 16 Dec 2026)
+      phonics:      { type: boolean, default: false }     # letter sounds, Sounds 1, Sound pop, Hear the difference: OFF for V1.0
       allow_missing_voice: { type: boolean, default: false }   # true only for an internal test build
     secrets:
       UPLOAD_KEY_PASSWORD: { required: true }
@@ -113,8 +113,8 @@ jobs:
       VNAME: ${{ inputs.version_name }}
       VCODE: ${{ inputs.version_code }}
       ADV: ${{ inputs.adventure && 'on' || 'off' }}
-      SND: ${{ inputs.sounds1 && 'on' || 'off' }}
-      FEATURES: '{"adventure": ${{ inputs.adventure }}, "sounds1": ${{ inputs.sounds1 }}}'
+      PHON: ${{ inputs.phonics && 'on' || 'off' }}
+      FEATURES: '{"adventure": ${{ inputs.adventure }}, "phonics": ${{ inputs.phonics }}}'
       ALLOW_MISSING: ${{ inputs.allow_missing_voice && '--allow-missing' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -135,7 +135,7 @@ jobs:
       - name: Approved Libyan Arabic voice (counts only in this log)
         working-directory: game
         run: |
-          python3 tools/merge_private_audio.py ../private/approved --adventure "$ADV" --sounds1 "$SND" $ALLOW_MISSING
+          python3 tools/merge_private_audio.py ../private/approved --adventure "$ADV" --phonics "$PHON" $ALLOW_MISSING
           rm -rf audio/private        # review copies (suggestions, notes, contributor names) never travel further
           echo "VOICE_FILES=$(find assets/audio -path '*/ar-*/*.m4a' | wc -l)" >> "$GITHUB_ENV"
       - name: Game files for the app

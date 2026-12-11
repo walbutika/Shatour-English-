@@ -296,19 +296,19 @@ async def b3(b):
     unused = sorted(man_ids - set(cov['used']))
     rec(P, f"Reconciliation: {sc['summary']['mentions_before_dedup']} curriculum mentions ({base_n} clips) + {len(snd_ids)} new Sounds 1 words + {len(adv_ids)} adventure lines = {len(script_ids)} unique clips; the {cov['requests']} playback requests the lessons can make all resolve, and together use all {len(script_ids)} clips",
         cov['missing'] == 0 and not unused, f"missing: {cov['miss']}; clips never requested: {unused[:15]}")
-    # 4. play all 59 lessons (and the greetings again as Shatoura): nothing the game asks to say is missing
-    if os.environ.get('AUDIO_QUICK'): rec(P, 'Playing all 59 lessons', 'NOT YET TESTABLE', 'skipped in quick mode (CI); run without AUDIO_QUICK for the full play-through'); plays = None
+    # 4. play all lessons in this build (58 with phonics off) (and the greetings again as Shatoura): nothing the game asks to say is missing
+    if os.environ.get('AUDIO_QUICK'): rec(P, 'Playing all lessons in this build (58 with phonics off)', 'NOT YET TESTABLE', 'skipped in quick mode (CI); run without AUDIO_QUICK for the full play-through'); plays = None
     else:
       plays = None
       plays = await pg.evaluate("""async()=>{const said=[];const o=AUDIO.say.bind(AUDIO);AUDIO.say=(t,op={})=>{said.push((op.ids||[]).join('+')||t);return o(t,op)};AUDIO.missing=[];let lessons=0;
         const run=async(ti,j)=>{lesson(ti,j);lessons++;for(let k=0;k<400&&LS&&LS.i<LS.q.length&&!document.getElementById('again');k++){const i0=LS.i;try{QA.act(true)}catch(e){}for(let w=0;w<40&&LS&&LS.i===i0&&!document.getElementById('again');w++)await new Promise(r=>setTimeout(r,25))}};
         for(const g of ['boy','girl']){QA.fresh(g);S.noMic=true;for(let ti=0;ti<TOPICS.length;ti++){const t=TOPICS[ti];if(g==='girl'&&t.id!=='hello')continue;for(let j=0;j<t.seq.length;j++)await run(ti,j)}}
         AUDIO.say=o;return {lessons,requests:said.length,unique:new Set(said).size,missing:AUDIO.missing.slice()}}""")
-      rec(P, f"Playing all 59 lessons (plus greetings as Shatoura, {plays['lessons']} plays): {plays['requests']} speech requests ({plays['unique']} different), none without a recording", plays['missing'] == [] and plays['lessons'] >= 59, json.dumps(plays['missing'][:10]))
+      rec(P, f"Playing all lessons in this build (58 with phonics off) (plus greetings as Shatoura, {plays['lessons']} plays): {plays['requests']} speech requests ({plays['unique']} different), none without a recording", plays['missing'] == [] and plays['lessons'] >= 59, json.dumps(plays['missing'][:10]))
     # 5. playback behaviour with the real files
     await pg.evaluate("()=>{QA.fresh('boy');S.noMic=true;save();window.__calls=[];window.__played=[];lesson(0,0)}"); await pg.wait_for_timeout(4000)
     st = await pg.evaluate("()=>({warn:!!document.getElementById('nvMsg'),played:window.__played.slice(0,5),tts:window.__calls.filter(c=>c[0]==='speak').length,state:AUDIO.state})")
-    rec(P, 'Composite sequence: the letter lesson plays "A says /æ/ /æ/ apple" as 5 clips in order, from the game files, no warning, no phone speech', not st['warn'] and st['played'] == ['en/l_a.m4a', 'en/p_says.m4a', 'en/ph_a.m4a', 'en/ph_a.m4a', 'en/w_apple.m4a'] and st['tts'] == 0, json.dumps(st))
+    rec(P, 'Composite sequence: the letter lesson plays "A... apple" as 2 clips in order (phonics off for V1.0; with phonics on it was "A says /æ/ /æ/ apple"), from the game files, no warning, no phone speech', not st['warn'] and st['played'] == ['en/l_a.m4a', 'en/w_apple.m4a'] and st['tts'] == 0, json.dumps(st))
     pb = await pg.evaluate("""async()=>{AUDIO.stop();window.__played=[];const n=await AUDIO.say('It is a cat.');const s=await AUDIO.say('It is a cat.',{slow:true});
       const a=AUDIO.say('I want to be a police officer.');await new Promise(r=>setTimeout(r,120));const b=AUDIO.say('cat');const ra=await a,rb=await b;
       const taps=[];for(let i=0;i<6;i++){taps.push(AUDIO.say('apple'));await new Promise(r=>setTimeout(r,15))}const tr=await Promise.all(taps);

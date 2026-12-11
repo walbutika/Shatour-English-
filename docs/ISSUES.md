@@ -11,11 +11,11 @@ real phone.
 | Id | Item | Who | Status |
 |---|---|---|---|
 | P0-1 | **English audio accuracy:** teacher review of all English clips (alphabet, words, sentences, adventure lines); replace any she flags | Teacher (12 Dec), then engineering | Open: provisional AI voice; all clips play (full play-through 11 Dec) |
-| P0-2 | **Decision 16 Dec 2026:** At the Shop and Sounds 1 ship only if ready and approved; otherwise switched off at build time and moved to the first update | Owner + teacher | Open; build switches ready and tested |
+| P0-2 | **Decision 16 Dec 2026: At the Shop** ships only if ready and approved; otherwise switched off at build time and moved to the first update | Owner + teacher | Open; build switches ready and tested |
 | P0-4 | **Upload key:** create the private repo (no collaborators), the secret `UPLOAD_KEY_PASSWORD` (24+ random characters, kept in the password manager and on paper), run `create-upload-key` once, download the encrypted key | Owner (15 min, `release/README.md`) | Ready: security review done and fixes applied (`RELEASE-SECURITY.md`) |
 | P0-5 | **Child voices:** legal checks, written guardian permission, the child's own willingness; supervised sessions. Child recording is closed on the site until the owner opens it | Owner | Open (owner opened the switch 10 Dec: confirm the permissions are in place for every child who records) |
 | P0-6 | **Private storage:** create `Shatour-Audio-Private`; raw recordings and consent documents outside GitHub | Owner | Open; design final (`RELEASE-INFRA.md`) |
-| P0-7 | **Arabic voice:** 64 essential (32 Shatour + 32 Shatoura); +21 if At the Shop ships; +14 if Sounds 1 ships. Approved-only ZIPs go to `approved/` in the private repo; the release build refuses missing lines | Voice actors, owner approves | In production; adult Libyan voices are the fallback if child permissions are not ready |
+| P0-7 | **Arabic voice:** **58 essential** (29 Shatour + 29 Shatoura; the 6 phonics-only instruction takes are not needed while phonics is off); +21 if At the Shop ships; phonics lines later. Approved-only ZIPs go to `approved/` in the private repo; the release build refuses missing lines | Voice actors, owner approves | In production; adult Libyan voices are the fallback if child permissions are not ready |
 | P0-11 | **Privacy policy:** in-app policy corrected 11 Dec (recorded audio, official emails, developer identity, PIN as built); public website policy being updated to match | Owner (website, with ChatGPT) | In-app done; website open |
 | P0-12 | **Store listing:** titles approved («شطور إنجليزي» / Shatour English); descriptions under owner review; icon and feature graphic ready; screenshots from RC1 | Owner approves descriptions | In review (`store/play/LISTING.md`) |
 | P0-13 | **Closed test:** 12+ testers (recruit 15–20) for 14 days in a row, then production access | Owner | Recruiting; needs the RC1 AAB |
@@ -39,7 +39,8 @@ real phone.
 | P1-2 | Screen reader preparation: every pop-up a labelled dialog with focus moved in and back, each question focused for reading, right/wrong announced, labels on the last 3 unlabelled inputs | probe of 12 screens: 0 unnamed controls; TalkBack itself = Device check at RC1 |
 | P1-4 | Approved app icon (adaptive, all launcher shapes) and launch screen in the icon's purple | `tests/release_tools.py` |
 | — | Release workflow, voice merge, release checks | `tests/release_tools.py` 17/17 |
-| — | Full audio play-through (all 59 lessons + greetings as Shatoura) | `tests/audio_full.py`: 2,216 speech requests, none missing |
+| — | Full audio play-through (all lessons + greetings as Shatoura) | `tests/audio_full.py`: none missing (re-run 11 Dec with phonics off: see QA report) |
+| — | **Phonics off for V1.0** (owner decision 11 Dec): one switch hides Sounds 1, Sound pop, Hear the difference, letter-sound steps and the sound button; 58 lessons; progression, rewards, review, old saves checked | `tests/phonics_off.py` |
 | — | Stale "Facebook" mention removed from the PIN screens (no such feature) | text check |
 | — | Signing workflow security review: build and signing separated, caller pinned to a commit, inputs validated, bundletool checksum, no persisted tokens, key shredded on failure, round-trip check (`RELEASE-SECURITY.md`) | `tests/release_tools.py` 19/19 |
 | — | Packaging rules: approved originals only, metadata stripped, no names/notes/suggestions/consent/keys; enforced by merge and release checks (`RELEASE-CONTENTS.md`) | `tests/release_tools.py` |
@@ -50,11 +51,12 @@ real phone.
 |---|---|---|
 | P1-3 | At the Shop final art (14 files) — if late on 16 Dec, the adventure is switched off and moves to P2 | Open; spec delivered |
 | P1-5 | Parents' page: short "how Shatour teaches" and pronunciation note reviewed by the teacher | Open (teacher, 12 Dec) |
+| P1-7 | **Letter-card voice line** «حرف جديد! اسمع اسمه وصوته» (q_aL, essential, already being recorded) mentions "its sound", which V1.0 no longer shows | Owner decides (see QA report): keep, or do not play it while phonics is off |
 | P1-6 | Native-speaker read-through of the feminine forms and the 4 wording fixes (`ARABIC-REVIEW.md`) | Open (owner or a Libyan reviewer, 15 min) |
 
 ## P2 — first update after launch
 
-At the Shop (if not in V1.0), Sounds 1 (if not in V1.0), illustrated mini-game cards, illustrated move pictures,
+At the Shop (if not in V1.0), **phonics** (after the teacher's approval: switch on, record the 6 phonics instruction takes and the 14 Sounds 1 lines), illustrated mini-game cards, illustrated move pictures,
 Arabic voice for the daily review and the first-launch questions, more adventures (not the classroom yet).
 
 ## P3 — later

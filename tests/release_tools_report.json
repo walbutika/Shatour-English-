@@ -57,7 +57,7 @@
  {
   "test": "build_www --features writes the release switches before the game reads them",
   "status": "PASS",
-  "detail": "www/ ready: 1182 files, version 1.0.0 (local), features {'adventure': False, 'sounds1': False}, no service worker, no remote code"
+  "detail": "www/ ready: 1182 files, version 1.0.0 (local), features {'adventure': False, 'phonics': False}, no service worker, no remote code"
  },
  {
   "test": "build_www refuses unknown switches",
@@ -67,7 +67,7 @@
  {
   "test": "the game built with both parts switched off reads them as off",
   "status": "PASS",
-  "detail": "{'adventure': False, 'sounds1': False}"
+  "detail": "{'adventure': False, 'phonics': False, 'sounds1': False}"
  },
  {
   "test": "verify_release reads the manifest dump: backup/cleartext off, launcher and permission-protected components allowed, an unprotected export caught",
@@ -77,7 +77,7 @@
  {
   "test": "merge: approved takes converted to the game format (test build allows missing lines); log shows counts only, no audio IDs, names or notes",
   "status": "PASS",
-  "detail": "approved downloads applied: 1; Arabic voice files in this build: 3\n  v1: 3 of 64 recorded\n  v1a: 0 of 21 recorded\n  v1s: 0 of 14 recorded\nvoice check passed (test build: missing lines allowed)"
+  "detail": "approved downloads applied: 1; Arabic voice files in this build: 3\n  v1: 3 of 58 recorded\n  v1a: 0 of 21 recorded\nvoice check passed (test build: missing lines allowed)"
  },
  {
   "test": "merge: converted voice files carry no metadata from the take (title, artist, comment: none; name bytes absent)",
@@ -92,6 +92,6 @@
  {
   "test": "merge: a release build with missing essential lines is refused",
   "status": "PASS",
-  "detail": " in this build: 3\n  v1: 3 of 64 recorded\n  v1a: 0 of 21 recorded\n  v1s: 0 of 14 recorded\nmerge_private_audio: STOP: 96 needed lines have no approved recording (use allow_missing only for a test build)"
+  "detail": "d: 1; Arabic voice files in this build: 3\n  v1: 3 of 58 recorded\n  v1a: 0 of 21 recorded\nmerge_private_audio: STOP: 76 needed lines have no approved recording (use allow_missing only for a test build)"
  }
 ]

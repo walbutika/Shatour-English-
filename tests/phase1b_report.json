@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11 06:56",
+ "when": "2026-12-11 22:20",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
@@ -24,7 +24,7 @@
    "package": "1B.1",
    "test": "Web: data loaded before the first usable screen is at most 1.5 MB",
    "status": "PASS",
-   "detail": "1043 KB in 40 files (was 7,594 KB in one file)"
+   "detail": "1045 KB in 40 files (was 7,594 KB in one file)"
   },
   {
    "package": "1B.1",
@@ -132,7 +132,7 @@
    "package": "1B.2",
    "test": "App files = website files (one codebase); no service worker, no remote website address, no live-reload server in the app configuration",
    "status": "PASS",
-   "detail": "www/ ready: 1182 files, version test (abc1234), features default (all on), no service worker, no remote code; config: appId ly.jawna.shatour.dev, webDir www"
+   "detail": "www/ ready: 1182 files, version test (abc1234), features default (At the Shop on, phonics off), no service worker, no remote code; config: appId ly.jawna.shatour.dev, webDir www"
   },
   {
    "package": "1B.2",
@@ -172,15 +172,15 @@
   },
   {
    "package": "1B-audio",
-   "test": "Playing all 59 lessons",
+   "test": "Playing all lessons in this build (58 with phonics off)",
    "status": "NOT YET TESTABLE",
    "detail": "skipped in quick mode (CI); run without AUDIO_QUICK for the full play-through"
   },
   {
    "package": "1B-audio",
-   "test": "Composite sequence: the letter lesson plays \"A says /æ/ /æ/ apple\" as 5 clips in order, from the game files, no warning, no phone speech",
+   "test": "Composite sequence: the letter lesson plays \"A... apple\" as 2 clips in order (phonics off for V1.0; with phonics on it was \"A says /æ/ /æ/ apple\"), from the game files, no warning, no phone speech",
    "status": "PASS",
-   "detail": "{\"warn\": false, \"played\": [\"en/l_a.m4a\", \"en/p_says.m4a\", \"en/ph_a.m4a\", \"en/ph_a.m4a\", \"en/w_apple.m4a\"], \"tts\": 0, \"state\": \"ready\"}"
+   "detail": "{\"warn\": false, \"played\": [\"en/l_a.m4a\", \"en/w_apple.m4a\"], \"tts\": 0, \"state\": \"ready\"}"
   },
   {
    "package": "1B-audio",

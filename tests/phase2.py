@@ -28,9 +28,10 @@ window.__dots=()=>document.querySelectorAll('.modal .pin i.f').length;"""
 
 FAST = "(()=>{const o=window.setTimeout;window.setTimeout=(f,ms,...a)=>o(f,ms>150?ms*0.1:ms,...a)})();"
 
-async def page(b, w=390, h=844, fast=False):
+async def page(b, w=390, h=844, fast=False, phonics=False):
     ctx = await b.new_context(viewport={'width': w, 'height': h})
     await ctx.add_init_script(WATCH)
+    if phonics: await ctx.add_init_script("window.SHATOUR_FEATURES={phonics:true}")   # phonics content is kept for a later update: test it with the switch on
     if fast: await ctx.add_init_script(FAST)
     pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(URL); await pg.wait_for_function('typeof TOPICS!=="undefined"&&typeof S!=="undefined"', timeout=30000)
@@ -335,7 +336,7 @@ async def d5b(b):
 
 async def snd(b):
     P = 'Sounds 1'
-    pg = await page(b, fast=True)
+    pg = await page(b, fast=True, phonics=True)
     base = await pg.evaluate("()=>{QA.fresh('girl');S.tut=1;S.name='Mona';S.lessons={animals0:3,abc0:2};save();map();return {card:!!document.getElementById('sndCard'),nodes:document.querySelectorAll('.snode').length,trial:document.getElementById('sndCard').innerText.includes('🧪'),firstCity:document.querySelectorAll('.node')[0].dataset.t,unlocked:TOPICS.map((t,i)=>unlockedTopic(i)).filter(Boolean).length}}")
     rec(P, 'The Sounds 1 card is on the learning map above the cities, marked as a trial; the 59 city lessons and their unlocking are unchanged', base['card'] and base['nodes'] == 2 and base['trial'] and base['firstCity'] == '0', json.dumps(base))
     res = []
@@ -410,7 +411,7 @@ async def ui1b(b):
 
 async def game1(b):
     P = 'Games'
-    pg = await page(b, fast=True)
+    pg = await page(b, fast=True, phonics=True)
     lv = await pg.evaluate("""()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.lessons={animals0:3,animals1:3,colors0:3,colors1:3};S.gRelax=false;S.gEasy=false;S.gLv={};S.gHist={};save();const out={};
       const ones=n=>Array(n).fill(1);gLearn('pop',ones(11));out.after11=gLevel('pop');gLearn('pop',[0]);out.after12oneMistake=gLevel('pop');
       gLearn('pop',ones(3));out.rightAfterChange=gLevel('pop');

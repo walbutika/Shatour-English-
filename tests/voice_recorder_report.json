@@ -32,12 +32,12 @@
  {
   "test": "Original take: record, stop, status; other recording buttons wait meanwhile",
   "status": "PASS",
-  "detail": "{'size': 17693, 'dur': 1.62}; 🔴 قاعد يسجّل…"
+  "detail": "{'size': 17693, 'dur': 1.61}; 🔴 قاعد يسجّل…"
  },
  {
   "test": "Suggestion take is saved on its own, next to the original",
   "status": "PASS",
-  "detail": "{'main': 1.62, 'alt': 2.35}"
+  "detail": "{'main': 1.61, 'alt': 2.35}"
  },
  {
   "test": "Both takes play",
@@ -47,7 +47,7 @@
  {
   "test": "Re-recording the suggestion leaves the original untouched",
   "status": "PASS",
-  "detail": "{'main': 1.62, 'alt': 1.25}"
+  "detail": "{'main': 1.61, 'alt': 1.25}"
  },
  {
   "test": "Notes and written suggestion save",
@@ -62,12 +62,12 @@
  {
   "test": "Resume after closing: last character reopens, both takes, notes and suggestion kept",
   "status": "PASS",
-  "detail": "{'vk': 'salem', 'first': True, 'alt': True, 'prop': 'أهلاً! أنا شطور، تعالوا نتعلّموا إنجليزي مع بعض!', 'notes': 'نقولوها بفرحة', 's2': 24044, 'mig': 'old note'}"
+  "detail": "{'vk': 'salem', 'first': True, 'alt': True, 'prop': 'أهلاً! أنا شطور، تعالوا نتعلّموا إنجليزي مع بعض!', 'notes': 'نقولوها بفرحة', 's2': 23406, 'mig': 'old note'}"
  },
  {
   "test": "A take cut off by closing the page is recovered and marked for checking",
   "status": "PASS",
-  "detail": "24044"
+  "detail": "23406"
  },
  {
   "test": "Work saved by the earlier one-character pages moves into the combined page",

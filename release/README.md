@@ -58,7 +58,7 @@ Keep every download: they are applied oldest first, so a newer approval of the s
 
 Shatour-Audio-Private → **Actions → Shatour release → Run workflow**
 - action **build**, game version `phase1b` (later `main`), version name `1.0.0`, version code **100** for the first
-  upload (then 101, 102 … — always higher than the last one), At the Shop / Sounds 1 as decided on 16 Dec.
+  upload (then 101, 102 … — always higher than the last one), At the Shop as decided on 16 Dec, **phonics off** (V1.0).
 - Leave "allow missing voice" **off** for anything going to Google Play.
 
 The build stops with a clear message if: a needed voice line is missing, a recording is in the wrong format, the

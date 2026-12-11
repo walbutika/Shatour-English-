@@ -27,10 +27,10 @@ on:
         description: "Include At the Shop"
         type: boolean
         default: true
-      sounds1:
-        description: "Include Sounds 1"
+      phonics:
+        description: "Include phonics (letter sounds, Sounds 1, Sound pop) — OFF for V1.0"
         type: boolean
-        default: true
+        default: false
       allow_missing_voice:
         description: "Internal test build: allow missing voice lines (never for a real release)"
         type: boolean
@@ -48,7 +48,7 @@ jobs:
       version_name: ${{ inputs.version_name }}
       version_code: ${{ inputs.version_code }}
       adventure: ${{ inputs.adventure }}
-      sounds1: ${{ inputs.sounds1 }}
+      phonics: ${{ inputs.phonics }}
       allow_missing_voice: ${{ inputs.allow_missing_voice }}
     secrets:
       UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}

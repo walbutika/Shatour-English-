@@ -41,6 +41,12 @@ in them on a phone moves into the new page automatically the first time it is op
 | الأم — adult female | 0 | 7 | 0 | 2 | 9 |
 | **All** | **64** | **21** | **14** | **4** | **103** |
 
+**V1.0 scope (11 Dec, phonics off):** of the 64 essential recordings, 6 are used only by letter-sound steps —
+«اسمع الصوت واختار الحرف متاعه» (q_phH), «انتبه للفرق! اسمع الصوتين مزيان» (q_mpI) and «الكلمة تبدا بأي صوت؟» (q_mp), once
+for Shatour and once for Shatoura. With phonics off they are never played, so **58 are needed for V1.0**. The
+recording site is unchanged (it still shows them as essential; recording them does no harm and they will be used
+when phonics is switched on).
+
 Correction (9 Dec): earlier documents said "66 core + 19 adventure". The child line `adv_model` (one for Shatour, one
 for Shatoura) is used only in the At the Shop adventure, so it is conditional, not core: **64 essential, 21
 adventure**. Audio IDs, filenames, wording and the other priorities are unchanged.

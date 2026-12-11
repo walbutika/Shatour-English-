@@ -11,7 +11,7 @@ PIN, backups, offline sound, and the Storybook Libya screens. Two parts ship onl
 freeze date, otherwise they are switched off (`FEATURES` in index.html) and come in the first update:
 
 - **At the Shop adventure** — needs the final artwork (14 files) and its 21 voice lines.
-- **Sounds 1 + Sound pop** — need the teacher's approval.
+- ~~Sounds 1 + Sound pop~~ — **decided 11 Dec: phonics is not in V1.0** (Sounds 1, Sound pop, Hear the difference, letter-sound steps). Kept behind the `phonics` switch for an update after the teacher's approval.
 
 **Decision date: 16 Dec 2026.** Whatever is not ready or approved then is switched off for V1.0 and moves to the first
 update. The core game is not delayed for either.
@@ -34,7 +34,9 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
 - Target audience 6–8 and 9–12. Free forever: no ads, no in-app purchases.
 - Titles: «شطور إنجليزي» (Arabic), "Shatour English" (English). Descriptions still under review.
 - Privacy corrections approved: in-app policy updated by engineering; website policy by the owner.
-- 16 December decision date for At the Shop and Sounds 1 stays.
+- 16 December decision date for **At the Shop** stays.
+- Phonics is **off for V1.0** (owner decision 11 Dec 2026): Sounds 1, Sound pop, "Hear the difference", letter-sound steps and the sound button on new-letter screens. Letter names, words and sentences stay. Everything is kept in the app behind the `phonics` switch for a later update.
+- English teacher review continues with the review file she already has; her notes are applied by audio ID to the retained clips (letter names, words, sentences); notes on letter sounds are kept for the phonics update.
 - Upload key only after the signing security review (done: `RELEASE-SECURITY.md`).
 
 ## Status on 11 Dec 2026
@@ -45,14 +47,14 @@ form for every child-facing instruction; screen-reader preparation; wording fixe
 Data safety / Families / content rating drafts; privacy alignment report; full audio play-through passes.
 
 **Waiting for the owner or others:** teacher review (12 Dec); 16 Dec decision; private repository + upload key
-(15 min, `release/README.md`); approved voice recordings (64 essential); privacy wording approval; store text
+(15 min, `release/README.md`); approved voice recordings (58 essential); privacy wording approval; store text
 approval; Play Console forms; testers; a low-end phone.
 
 ## Order of work
 
 1. **12 Dec:** teacher review → engineering replaces any flagged English clips the same day.
-2. **By 16 Dec:** owner sets up the private repository and runs `create-upload-key`; decision on At the Shop and
-   Sounds 1; privacy wording approved.
+2. **By 16 Dec:** owner sets up the private repository and runs `create-upload-key`; decision on At the Shop;
+   privacy wording approved.
 3. **16–19 Dec:** essential Arabic lines approved and uploaded to `approved/`; one internal test build
    (`allow_missing_voice` on) to prove the private pipeline end to end, then RC1.
 4. **~20 Dec: RC1** (exit criteria below) → S25 + low-end phone check → upload to closed testing.
@@ -66,7 +68,7 @@ approval; Play Console forms; testers; a low-end phone.
 | Essential Arabic lines not approved by ~19 Dec | RC1 and the 14-day test start later; release slips day for day | Adult Libyan voices as fallback; the release build lists exactly which lines are missing |
 | Child-voice permissions not complete | Child recordings cannot be used | Same fallback (adult voices) |
 | Fewer than 12 testers stay 14 days | Production access cannot be requested | Recruit 15–20 now; remind on days 3 and 10 |
-| Teacher flags many English clips | Re-generation and re-check | Replacing clips is quick; Sounds 1 can be switched off on 16 Dec |
+| Teacher review takes longer | Unchecked English clips at RC1 | Phonics already out of V1.0, which removes the 26 letter sounds and 19 phonics-only words from the review; about 317 clips remain (26 letter names, ~164 words, 126 sentences, 1 phrase) |
 | First private build fails (it has not run yet) | 1–2 days of fixes | Run the internal test build as soon as the private repo exists, before the voices are complete |
 | Google's production-access review takes longer than a week | Release later in January | Apply on day 15 exactly; keep the tester feedback log ready |
 | Holidays (late Dec / early Jan) | Testers less active | Ask testers to open the game a few minutes most days |
@@ -80,9 +82,9 @@ The APK is built only when all of these are true:
 2. Built by the private release workflow and green on all its checks (`tools/verify_release.py`): app ID
    `ly.jawna.shatour`, upload-key signature, target API 36, no permissions, not debuggable, backup off, only the
    launcher exported, AAB + APK, artifacts private.
-3. Release switches set by decision: adventure on/off, Sounds 1 on/off.
+3. Release switches: adventure on/off (16 Dec decision); **phonics off**.
 4. English audio: teacher-approved, or every clip she flagged replaced.
-5. Arabic voice: the 64 essential lines recorded (child voices with permission, or approved adult Libyan voices),
+5. Arabic voice: the **58** essential lines recorded (child voices with permission, or approved adult Libyan voices),
    imported and approved by ear; conditional lines only if their part ships.
 6. On-screen instructions use the girl's form for girls. **Done 11 Dec** (automated); native read-through P1-6.
 7. Privacy policy live (done: jawnastudios.com/privacy/shatour) and aligned with the app (`PRIVACY-ALIGNMENT.md`);

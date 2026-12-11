@@ -1,28 +1,28 @@
 {
- "when": "2026-12-11 06:05",
- "minutes": 16.1,
- "lessons_boy": 59,
- "plays": 63,
- "speech_requests": 2216,
- "different_lines": 378,
+ "when": "2026-12-11 22:42",
+ "minutes": 15.9,
+ "lessons_boy": 58,
+ "plays": 62,
+ "speech_requests": 2207,
+ "different_lines": 335,
  "failing_batches": 0,
  "page_errors": [],
  "batches": [
   {
    "topic": "abc",
-   "lessons": 7,
-   "steps": 206,
-   "requests": 246,
+   "lessons": 6,
+   "steps": 184,
+   "requests": 224,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 124.9
+   "secs": 109.9
   },
   {
    "topic": "hello",
    "lessons": 4,
    "steps": 89,
-   "requests": 97,
+   "requests": 96,
    "missing": [],
    "stuck": [],
    "g": "boy",
@@ -42,41 +42,41 @@
    "topic": "colors",
    "lessons": 4,
    "steps": 88,
-   "requests": 145,
+   "requests": 146,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 58.3
+   "secs": 58.6
   },
   {
    "topic": "numbers",
    "lessons": 4,
-   "steps": 90,
-   "requests": 141,
+   "steps": 91,
+   "requests": 142,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 61.3
+   "secs": 61.8
   },
   {
    "topic": "family",
    "lessons": 4,
    "steps": 90,
-   "requests": 161,
+   "requests": 166,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 62.7
+   "secs": 62.2
   },
   {
    "topic": "food",
    "lessons": 4,
    "steps": 88,
-   "requests": 138,
+   "requests": 141,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 59.0
+   "secs": 59.4
   },
   {
    "topic": "body",
@@ -86,23 +86,23 @@
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 60.2
+   "secs": 59.9
   },
   {
    "topic": "school",
    "lessons": 4,
    "steps": 88,
-   "requests": 144,
+   "requests": 146,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 59.8
+   "secs": 60.1
   },
   {
    "topic": "jobs",
    "lessons": 4,
    "steps": 90,
-   "requests": 159,
+   "requests": 166,
    "missing": [],
    "stuck": [],
    "g": "boy",
@@ -111,32 +111,32 @@
   {
    "topic": "days",
    "lessons": 4,
-   "steps": 88,
-   "requests": 156,
+   "steps": 89,
+   "requests": 159,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 61.5
+   "secs": 61.0
   },
   {
    "topic": "numbers2",
    "lessons": 4,
    "steps": 93,
-   "requests": 165,
+   "requests": 162,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 63.4
+   "secs": 63.3
   },
   {
    "topic": "clothes",
    "lessons": 4,
    "steps": 88,
-   "requests": 150,
+   "requests": 145,
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 60.4
+   "secs": 60.6
   },
   {
    "topic": "weather",
@@ -146,7 +146,7 @@
    "missing": [],
    "stuck": [],
    "g": "boy",
-   "secs": 58.5
+   "secs": 58.8
   },
   {
    "topic": "hello",
@@ -156,7 +156,7 @@
    "missing": [],
    "stuck": [],
    "g": "girl",
-   "secs": 57.1
+   "secs": 57.2
   }
  ]
 }

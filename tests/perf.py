@@ -10,7 +10,7 @@ What is measured (headless Chromium on this machine; NOT a phone — phones must
   each at CPU slowdown 1x, 4x, 6x; file:// (= what a store app does, all files on the device)
   and over http on simulated 4G (= the web version)
   memory      : JS heap and the whole browser's resident memory (all its processes) after start
-  sustained   : 20 lessons in a row (the first 20 of the 59, in curriculum order); memory after each; time per lesson and memory after each
+  sustained   : 20 lessons in a row (the first 20 of the lessons, in curriculum order); memory after each; time per lesson and memory after each
 Reported as median, P90 and worst of RUNS runs (the same RUNS for every case, before and after).
 Memory is reported three ways, none of which is phone memory:
   js_heap_mb            JavaScript heap of the page

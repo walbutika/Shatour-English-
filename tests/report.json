@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11 06:23",
+ "when": "2026-12-11 22:05",
  "browser": "Chromium 158.0.8127.88 headless (Linux)",
  "results": [
   {
@@ -12,11 +12,11 @@
    "category": "startup",
    "test": "Startup size and memory (measured)",
    "status": "PASS",
-   "detail": "index.html 0.4 MB, 284 embedded pictures, JS heap 10 MB, local load 1.2s (local disk, no network)"
+   "detail": "index.html 0.4 MB, 284 embedded pictures, JS heap 10 MB, local load 1.3s (local disk, no network)"
   },
   {
    "category": "lessons",
-   "test": "Every lesson can be generated and completed with all-correct answers (59 lessons)",
+   "test": "Every lesson can be generated and completed with all-correct answers (58 lessons)",
    "status": "PASS",
    "detail": ""
   },
@@ -174,7 +174,7 @@
    "category": "audio",
    "test": "Lesson waits for the spoken word to finish before moving on",
    "status": "PASS",
-   "detail": "moved on after 2795 ms with speech lasting 2500 ms"
+   "detail": "moved on after 2793 ms with speech lasting 2500 ms"
   },
   {
    "category": "privacy",

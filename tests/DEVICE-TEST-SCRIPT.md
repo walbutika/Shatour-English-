@@ -128,3 +128,4 @@ Install the RC1 APK from the private build (it is a **different app** from the t
 | F5 | Settings → Accessibility → TalkBack on. Open a lesson, answer once right and once wrong, open a badge. | TalkBack reads the question first; says «صح!» / «مش هذي، جرّب(ي) مرة ثانية»; a badge pop-up is read as a dialog with its title and closing returns to the badge. Every button has a spoken name. |
 | F6 | Airplane mode: play 20 minutes across lessons, a game and the shop. | Nothing breaks; no message about internet. |
 | F7 | Low-end phone (2–3 GB RAM): install, F2, F6. | Starts in a few seconds; no freezes or crashes. |
+| F8 | Play Letters lesson 1 (alphabet). | Letter name and example word only: no «صوته /b/», no 🔉 sound button, no "listen to the sound" question. Letters has 6 lessons; no Sounds 1 card on home; games show 3 games (no Sound pop). |

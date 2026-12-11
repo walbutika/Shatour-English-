@@ -3,7 +3,8 @@
 Status: **descriptions under review by the owner (with ChatGPT)**; titles approved 11 Dec 2026. Limits from Google Play: title ≤ 30 characters, short description
 ≤ 80, full description ≤ 4,000; no emojis or "best/#1/free" style claims in the title, icon or developer name; no
 unattributed testimonials. The description must match what the app really does. The lines marked **[if shipped]**
-come out if At the Shop / Sounds 1 are switched off on 16 Dec.
+come out if At the Shop is switched off on 16 Dec. Phonics (letter sounds, Sounds 1, Sound pop) is **not in V1.0**
+(owner decision 11 Dec) and is not mentioned in the listing.
 
 ## Arabic (default listing, ar)
 
@@ -18,13 +19,12 @@ come out if At the Shop / Sounds 1 are switched off on 16 Dec.
 
 ليش «شطور إنجليزي»؟
 • الشرح بالليبي: تعليمات الدروس بلهجتنا، والطفل يسمع النطق الإنجليزي الصحيح.
-• دروس قصيرة (خمس دقايق تقريباً): الحروف وأصواتها، الأرقام لين ٢٠، الألوان، الماكلة، العيلة، الحيوانات، المدرسة، الجسم، الحوايج، أيام الأسبوع، الجو والمشاعر، المهن، والتحية والمحادثة.
-• يسمع، يختار، يركّب الكلمة بالحروف، يرتّب الجملة، ويعاود النطق بصوته.
+• دروس قصيرة (خمس دقايق تقريباً): الحروف الإنجليزية بأسمائها، الأرقام لين ٢٠، الألوان، الماكلة، العيلة، الحيوانات، المدرسة، الجسم، الحوايج، أيام الأسبوع، الجو والمشاعر، المهن، والتحية والمحادثة.
+• يسمع، يختار، يركّب الكلمة بالحروف، يرتّب الجملة، ويعاود الكلمة بصوته.
 • الغلطة ترجع لين يتعلّمها، ومراجعة يومية للكلمات الصعبة.
 • نجوم وأوسمة ومحل لبسات وقصّات وحركات رقص للشخصية — تحفيز بدون فلوس حقيقية.
 • ألعاب صغيرة: الذاكرة، الفقاعات، وتحدّي السرعة.
 • [if shipped] مغامرة «في البقالة»: الطفل يشري الفطور بالإنجليزي مع عمّي سالم.
-• [if shipped] «الأصوات 1»: أصوات الحروف وكيف نركّبوها كلمات.
 
 للأهل
 • صفحة الوالدين: التقدّم، الكلمات اللي يحتاج يراجعها، وهدف أسبوعي بجايزة تختاروها انتم.
@@ -53,14 +53,13 @@ words and sentences in short, playful lessons.
 
 Why Shatour English?
 • Help in Libyan Arabic: lesson instructions in the family's own dialect, with clear English pronunciation.
-• Short lessons (about five minutes): letters and their sounds, numbers to 20, colours, food, family, animals,
+• Short lessons (about five minutes): the English alphabet (letter names), numbers to 20, colours, food, family, animals,
   school, the body, clothes, days of the week, weather and feelings, jobs, greetings and simple conversation.
 • Listen, choose, spell with letter tiles, build sentences and repeat out loud.
 • Mistakes come back until they are learned, plus a daily review of tricky words.
 • Stars, badges and a shop of outfits, hairstyles and dance moves for the character — motivation without real money.
 • Mini-games: memory cards, bubble pop and a speed challenge.
 • [if shipped] "At the Shop" adventure: buy breakfast in English with Uncle Salem.
-• [if shipped] "Sounds 1": letter sounds and blending them into words.
 
 For parents
 • A parents page with progress, words to practise and a weekly goal with a reward you choose.

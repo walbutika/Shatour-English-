@@ -29,3 +29,10 @@ Reviewed by eye at 360x640 and 390x844 before accepting.
 | home-girl | 360x640, 390x844, 412x915, 768x1024 | Child-facing text now feminine for Shatoura (مبتدئة، كمّلي الرحلة، مهام اليوم بصيغة البنت). All other screens unchanged (0 pixels over tolerance). |
 
 Reviewed by eye at 390x844 before accepting.
+
+## 11 Dec 2026 — phonics off for V1.0 (owner-approved scope change)
+9 screenshots replaced after review of side-by-side comparisons; every difference is the approved removal, nothing else moved:
+- map (4 sizes): the "Sounds 1" trial card is gone; Letters shows 6 lessons (no "Hear the difference").
+- letter (3 sizes): the new-letter card no longer shows «صوته /a/» or the 🔉 الصوت button; name, picture and word unchanged.
+- games (2 sizes): the "Sound pop" card is gone; memory, bubble pop and speed unchanged.
+Phonics screens are still covered with the switch on by tests/phonics_off.py and the phase 2 Sounds 1 / games packages.

@@ -1,0 +1,77 @@
+[
+ {
+  "test": "Default build: phonics off, At the Shop on (16 Dec decision pending)",
+  "status": "PASS",
+  "detail": "{'adventure': True, 'phonics': False, 'sounds1': False}"
+ },
+ {
+  "test": "Letters topic has 6 lessons (no \"Hear the difference\"); 58 lessons in total",
+  "status": "PASS",
+  "detail": "{'F': {'adventure': True, 'phonics': False, 'sounds1': False}, 'abc': [0, 1, 2, 3, 4, 5], 'total': 58}"
+ },
+ {
+  "test": "Playing all 58 lessons + the daily review: no letter-sound step",
+  "status": "PASS",
+  "detail": "kinds ['aF', 'aL', 'aS', 'cI', 'cv', 'learn', 'listen', 'match', 'pic', 'sI', 'sb', 'sl', 'spell', 'sr', 'word']"
+ },
+ {
+  "test": "No letter-sound audio requested anywhere (0 of the 26 ph_ clips, no \"A says…\")",
+  "status": "PASS",
+  "detail": "740 audio requests, ph_ 0, says 0"
+ },
+ {
+  "test": "Daily review: letter steps by name/picture only; Sounds 1 words never come back",
+  "status": "PASS",
+  "detail": "['aS', 'aF']"
+ },
+ {
+  "test": "New-letter screen: name and example word, no sound line or sound button",
+  "status": "PASS",
+  "detail": "✖ ⭐ ⭐ 0 حرف جديد! ✨ Aa اسمه إيه apple 🔊 الاسم 🍎 apple فهمته! ✔"
+ },
+ {
+  "test": "No Sounds 1 card on the journey map, no Sound pop in games (memory, pop, speed stay)",
+  "status": "PASS",
+  "detail": "{'snd': False, 'adv': True} ['mem', 'pop', 'spd']"
+ },
+ {
+  "test": "Finishing the 6 Letters lessons leads on to Greetings; mastery badge counted on lessons 1-3",
+  "status": "PASS",
+  "detail": "{'next': 'hello0', 'un': False, 'mabc': True, 'stat': 'دروس مختلفة\\n6 / 58'}"
+ },
+ {
+  "test": "Parents' lesson count uses only lessons in this build, even for an old save with phonics lessons done",
+  "status": "PASS",
+  "detail": "دروس مختلفة\n6 / 58"
+ },
+ {
+  "test": "An unfinished \"Hear the difference\" lesson from an old save is not resumed",
+  "status": "PASS",
+  "detail": "{'resumed': False, 'cur': False}"
+ },
+ {
+  "test": "A saved sound-choice step is shown as letter-name choice",
+  "status": "PASS",
+  "detail": "✖ ⭐ ⭐ 0 اسمع واختار الحرف 👂 🔊 Oo Vv Bb"
+ },
+ {
+  "test": "No page errors with phonics off",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "test": "Letters lessons 1-5 keep the same length with phonics off (sound step replaced by letter-name / first-letter steps)",
+  "status": "PASS",
+  "detail": "off [18, 18, 18, 18, 21] on [18, 18, 18, 18, 21]"
+ },
+ {
+  "test": "Switch ON restores everything: 59 lessons, Hear the difference, sound steps and button, Sounds 1, Sound pop",
+  "status": "PASS",
+  "detail": "{'abc': [0, 1, 2, 3, 4, 6, 5], 'total': 59} ['mem', 'pop', 'spd', 'snd'] errs []"
+ },
+ {
+  "test": "The old switch name (sounds1) still works",
+  "status": "PASS",
+  "detail": ""
+ }
+]

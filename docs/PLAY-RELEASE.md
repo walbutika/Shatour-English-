@@ -11,7 +11,8 @@ Target: **public release January 2027** (after a 14-day closed test).
 | Development ID | `ly.jawna.shatour.dev` — test APKs only, **never uploaded to Google Play** |
 | Account | Personal developer account created after 13 Nov 2023 → closed test with **12+ testers opted in for 14 days in a row**, then apply for production access |
 | Target API | **36** (required for new apps from 31 Aug 2026). Both the dev build and the release check fail below 36 |
-| Optional parts | Decision **16 Dec 2026**: At the Shop and Sounds 1 ship only if ready/approved; otherwise switched off at build time (`adventure` / `sounds1` inputs of the release workflow) and moved to the first update |
+| Phonics | **Not in V1.0** (decided 11 Dec): `phonics` input of the release workflow stays off |
+| Optional parts | Decision **16 Dec 2026**: At the Shop ships only if ready/approved; otherwise switched off at build time (`adventure` / `sounds1` inputs of the release workflow) and moved to the first update |
 | Price | **Free, no ads, no in-app purchases** (owner decision 11 Dec) |
 | Target audience | **Ages 6–8 and 9–12** (owner decision 11 Dec) |
 | Store name | **«شطور إنجليزي» (ar) / "Shatour English" (en)** — approved 11 Dec; descriptions under owner review (`store/play/LISTING.md`) |

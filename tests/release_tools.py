@@ -89,9 +89,9 @@ t = sandbox(); setup(t, '--config', 'dev'); template(t, 'ly.jawna.shatour.dev', 
 rec('release setup refuses a project generated with the development app id', r.returncode != 0 and 'expected' in (r.stderr + r.stdout), (r.stderr + r.stdout).strip()[-200:]); shutil.rmtree(t)
 
 # 2. release switches in the app build
-r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_www.py'), '--version', '1.0.0', '--features', '{"adventure":false,"sounds1":false}'], capture_output=True, text=True, cwd=ROOT)
+r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_www.py'), '--version', '1.0.0', '--features', '{"adventure":false,"phonics":false}'], capture_output=True, text=True, cwd=ROOT)
 h = open(os.path.join(ROOT, 'www', 'index.html'), encoding='utf-8').read(); info = json.load(open(os.path.join(ROOT, 'www', 'build-info.json')))
-ok = r.returncode == 0 and h.index('window.SHATOUR_FEATURES={"adventure": false, "sounds1": false}') < h.index('const FEATURES=') and info['features'] == {'adventure': False, 'sounds1': False} and os.path.exists(os.path.join(ROOT, 'www', 'icon-maskable-512.png'))
+ok = r.returncode == 0 and h.index('window.SHATOUR_FEATURES={"adventure": false, "phonics": false}') < h.index('const FEATURES=') and info['features'] == {'adventure': False, 'phonics': False} and os.path.exists(os.path.join(ROOT, 'www', 'icon-maskable-512.png'))
 rec('build_www --features writes the release switches before the game reads them', ok, r.stdout.strip())
 r2 = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_www.py'), '--features', '{"shop":true}'], capture_output=True, text=True, cwd=ROOT)
 rec('build_www refuses unknown switches', r2.returncode != 0)
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--allow-file-access-from-files']); pg = b.new_page()
     pg.goto('file://' + os.path.join(ROOT, 'www', 'index.html')); pg.wait_for_function("typeof FEATURES!=='undefined'", timeout=20000)
     f = pg.evaluate("()=>FEATURES"); b.close()
-rec('the game built with both parts switched off reads them as off', f == {'adventure': False, 'sounds1': False}, f)
+rec('the game built with both parts switched off reads them as off', f.get('adventure') is False and f.get('phonics') is False, f)
 subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_www.py')], capture_output=True, cwd=ROOT)
 
 # 3. manifest dump parsing
