@@ -1,12 +1,12 @@
 {
- "when": "2026-12-09 19:45",
+ "when": "2026-12-11 06:56",
  "browser": "Chromium 158.0.8127.88 headless (app bridge simulated)",
  "results": [
   {
    "package": "1B.1",
    "test": "All 434 pictures are separate files, byte-identical to the originals, and every reference in the game points at one",
    "status": "PASS",
-   "detail": "index.html 0.41 MB (was 7.6 MB), embedded pictures left: 0, checksum mismatches: 0, missing references: []"
+   "detail": "index.html 0.43 MB (was 7.6 MB), embedded pictures left: 0, checksum mismatches: 0, missing references: []"
   },
   {
    "package": "1B.1",
@@ -24,7 +24,7 @@
    "package": "1B.1",
    "test": "Web: data loaded before the first usable screen is at most 1.5 MB",
    "status": "PASS",
-   "detail": "1014 KB in 40 files (was 7,594 KB in one file)"
+   "detail": "1043 KB in 40 files (was 7,594 KB in one file)"
   },
   {
    "package": "1B.1",
@@ -132,7 +132,7 @@
    "package": "1B.2",
    "test": "App files = website files (one codebase); no service worker, no remote website address, no live-reload server in the app configuration",
    "status": "PASS",
-   "detail": "www/ ready: 1181 files, version test (abc1234), no service worker, no remote code; config: appId ly.jawna.shatour.dev, webDir www"
+   "detail": "www/ ready: 1182 files, version test (abc1234), features default (all on), no service worker, no remote code; config: appId ly.jawna.shatour.dev, webDir www"
   },
   {
    "package": "1B.2",
@@ -204,7 +204,7 @@
    "package": "1B-audio",
    "test": "If the built-in sounds cannot load, lessons still run and a plain message says to reopen or update the game (no phone settings)",
    "status": "PASS",
-   "detail": "{\"state\": \"failed\", \"msg\": \"🔇 أصوات اللعبة ما تحمّلتش\\nسكّروا اللعبة وافتحوها من جديد. إذا تمّت المشكلة، حدّثوا اللعبة أو كلّمونا.\"}"
+   "detail": "{\"state\": \"failed\", \"msg\": \"🔇 أصوات اللعبة ما تحمّلتش\\nسكّروا اللعبة وافتحوها من جديد. إذا قعدت المشكلة، حدّثوا اللعبة أو كلّمونا.\"}"
   },
   {
    "package": "1B-audio",
@@ -222,7 +222,7 @@
    "package": "1B-update",
    "test": "Updating from b52d1bc to this version on the same storage (a same-key APK update) keeps everything: stars, completed and unfinished lessons, clothes owned and worn, badges, PIN, language, family goal, settings",
    "status": "PASS",
-   "detail": "changed fields: []; {\"stars\": [697, 697], \"total\": [197, 197], \"lessons_done\": [3, 3], \"owned\": [21, 21], \"look_same\": true, \"badges\": [4, 4], \"pin_same\": true, \"lang\": \"en\", \"goal\": {\"target\": 200, \"reward\": \"Ice cream\"}, \"unfinished_lesson\": {\"cur\": true, \"offer\": true}, \"wrong_pin_count\": [2, 2]}; errors []"
+   "detail": "changed fields: []; {\"stars\": [737, 737], \"total\": [237, 237], \"lessons_done\": [3, 3], \"owned\": [21, 21], \"look_same\": true, \"badges\": [6, 6], \"pin_same\": true, \"lang\": \"en\", \"goal\": {\"target\": 200, \"reward\": \"Ice cream\"}, \"unfinished_lesson\": {\"cur\": true, \"offer\": true}, \"wrong_pin_count\": [2, 2]}; errors []"
   },
   {
    "package": "1B-update",
@@ -240,7 +240,7 @@
    "package": "1B-offline-web",
    "test": "Website offline download: interrupted (sounds unavailable) it pauses and says so; when the signal returns it continues by itself without downloading saved files again, then says the game is ready offline",
    "status": "PASS",
-   "detail": "saved before the pause: 171 of 172 files; saved files fetched again after resuming: 0; messages: ['⏸️ التجهيز وقف عند N%. نكمّلو وحدنا لما يرجع النت', '✅ اللعبة جاهزة تخدم بدون نت', '📥 نجهّزو اللعبة تخدم بدون نت N%']"
+   "detail": "saved before the pause: 172 of 173 files; saved files fetched again after resuming: 0; messages: ['⏸️ التجهيز وقف عند N%. نكمّلو وحدنا لما يرجع النت', '✅ اللعبة جاهزة تخدم بدون نت', '📥 نجهّزو اللعبة تخدم بدون نت N%']"
   },
   {
    "package": "1B-offline-web",
@@ -252,7 +252,7 @@
    "package": "1B-offline-web",
    "test": "Slow connection (120 KB/s per file): the 4.7 MB sound pack takes about 38 s, longer than the 20 s no-data limit, and still downloads completely",
    "status": "PASS",
-   "detail": "whole game stored offline: True after 42.4 s"
+   "detail": "whole game stored offline: True after 42.5 s"
   }
  ]
 }

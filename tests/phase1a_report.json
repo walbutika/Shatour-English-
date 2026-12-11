@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09 19:16",
+ "when": "2026-12-11 06:43",
  "browser": "Chromium 158.0.8127.88 headless",
  "seeds": [
   11,
@@ -77,7 +77,7 @@
    "package": "1A.1",
    "test": "Storage full: child is warned at once, progress stays in memory",
    "status": "PASS",
-   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (07:05 م)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
+   "detail": "{\"warn\": true, \"text\": \"⚠️\\nما قدرناش نحفظو التقدّم — يمكن ذاكرة التلفون مليانة. ما تسكّرش اللعبة، وقاعدين نعاودو نحاولو.\\n✅ محفوظ: ⭐ 0 (06:32 ص)\\n⏳ مش محفوظ لتوّا: ⭐ +954\\nعاود\\n🆘 نسخة طوارئ (للوالدين)\", \"mem\": 954, \"disk\": 0}"
   },
   {
    "package": "1A.1",
@@ -167,7 +167,7 @@
    "package": "1A.2",
    "test": "First launch offers an optional, explained parent PIN step; setting it works; skipping lets the child play while sharing stays locked until a grown-up sets a PIN",
    "status": "PASS",
-   "detail": "step found True; text: '🔑\\nللكبار: رقم سري (اختياري)\\nالطفل يقدر يلعب ويتعلّم من غير رقم سري.\\nالمشاركة، الواتساب، الفيسبوك وصفحة الوالدي'; set {'pin': '2580', 'moved': True, 'modal': False}; after skip PIN=''; lesson starts True; share after skip {'setup': True, 'preview': False}"
+   "detail": "step found True; text: '🔑\\nللكبار: رقم سري (اختياري)\\nالطفل يقدر يلعب ويتعلّم من غير رقم سري.\\nالمشاركة، الواتساب وصفحة الوالدين يقعدوا م'; set {'pin': '2580', 'moved': True, 'modal': False}; after skip PIN=''; lesson starts True; share after skip {'setup': True, 'preview': False}"
   },
   {
    "package": "1A.2",
@@ -179,7 +179,7 @@
    "package": "1A.2",
    "test": "Forgot PIN: a grown-up asks for a new PIN, can choose it 30 minutes later after one maths question; backing out keeps the old PIN; progress untouched",
    "status": "PASS",
-   "detail": "maths before new PIN: [15, 3]; just asked: {'newBtn': False, 'left': 30}; after backing out PIN is 1357; {\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true, \"rr\": 0}"
+   "detail": "maths before new PIN: [15, 5]; just asked: {'newBtn': False, 'left': 30}; after backing out PIN is 1357; {\"pin\": \"2468\", \"pts\": 777, \"les\": 3, \"dash\": true, \"rr\": 0}"
   },
   {
    "package": "1A.2/N6",
@@ -209,7 +209,7 @@
    "package": "1A.3",
    "test": "No request leaves the game: home, map, shop, closet, badges, games, 3 lessons and the parents page",
    "status": "PASS",
-   "detail": "546 requests, all to the game itself; outside hosts: []"
+   "detail": "547 requests, all to the game itself; outside hosts: []"
   },
   {
    "package": "1A.3",
@@ -275,7 +275,7 @@
    "package": "1A.5",
    "test": "Game closed after each of the 12 steps in turn: the lesson continues and ends with exactly the same stars as without closing",
    "status": "PASS",
-   "detail": "uninterrupted: {'total': 83, 'pts': 83, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
+   "detail": "uninterrupted: {'total': 133, 'pts': 133, 'les': 3, 'hist': 1, 'lessonsDone': 1, 'correct': 9, 'cur': False}; differences: []"
   },
   {
    "package": "1A.5",
@@ -299,7 +299,7 @@
    "package": "1A.5",
    "test": "An old copy of a lesson that was already finished cannot pay its stars again",
    "status": "PASS",
-   "detail": "total after finishing 46; after replaying the old copy 46 (offered again: True)"
+   "detail": "total after finishing 86; after replaying the old copy 86 (offered again: True)"
   },
   {
    "package": "1A.5",
@@ -317,7 +317,7 @@
    "package": "1A.5",
    "test": "Interrupted update (a file failed to download): the game keeps running the old complete version (the partial new download is kept only to continue later, never used)",
    "status": "PASS",
-   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-57b101e76f00': {'files': 173, 'complete': True}, 'shatour-c6a8e02d1276': {'files': 171, 'complete': False}}"
+   "detail": "versions seen [{'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}, {'page': '1', 'helper': '1'}]; caches {'shatour-5bcd96a5d699': {'files': 175, 'complete': True}, 'shatour-379603d0ad08': {'files': 173, 'complete': False}}"
   },
   {
    "package": "1A.5",
@@ -371,7 +371,7 @@
    "package": "1A-fix",
    "test": "Save failure shows what is saved and what is not; a parent-only emergency backup carries the unsaved part to another phone",
    "status": "PASS",
-   "detail": "banner: '✅ محفوظ: ⭐ 130 (07:15 م)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 9\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
+   "detail": "banner: '✅ محفوظ: ⭐ 130 (06:42 ص)' / '⏳ مش محفوظ لتوّا: ⭐ +35'; PIN asked: True; restored total on new phone: 165; preview: 'نسخة Test · تاريخها 11\\u200f/12\\u200f/2026\\n⭐ 165 · المستوى 2 · 📚 0 دروس · 👕 19 حاجات · 🏅 1 أوسمة'"
   },
   {
    "package": "1A-fix",

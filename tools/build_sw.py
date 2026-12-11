@@ -77,6 +77,7 @@ def packs():
 def files():
     a = []
     for d, _, fs in os.walk(os.path.join(ROOT, 'assets')):
+        if os.path.relpath(d, ROOT).replace(os.sep, '/').startswith('assets/brand'): continue   # artwork sources, not used by the game
         a += [os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/') for f in fs if not (d == os.path.join(ROOT, 'assets') and (f == 'manifest.json' or f.startswith('pack-')))]
     # pictures before sounds: an interrupted download keeps what the screens need first
     return FILES + sorted(x for x in a if not x.startswith('assets/audio/')) + sorted(x for x in a if x.startswith('assets/audio/'))

@@ -95,6 +95,10 @@ def web():
     bg.alpha_composite(art, ((512 - s) // 2,) * 2); bg.convert('RGB').save(os.path.join(ROOT, 'icon-maskable-512.png'), optimize=True)
     im.resize((180, 180), Image.LANCZOS).convert('RGB').save(os.path.join(ROOT, 'apple-touch-icon.png'), optimize=True)
     im.resize((256, 256), Image.LANCZOS).convert('RGB').save(os.path.join(ROOT, 'assets', 'icon.webp'), quality=90, method=6)
+    # the in-game icon is listed in the picture manifest (checked by tests/phase1b.py): keep its checksum current
+    import json, hashlib
+    mp = os.path.join(ROOT, 'assets', 'manifest.json'); m = json.load(open(mp)); b = open(os.path.join(ROOT, 'assets', 'icon.webp'), 'rb').read()
+    m['assets/icon.webp'] = {'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()}; json.dump(m, open(mp, 'w'), separators=(',', ':'))
     print('web icons written; splash/adaptive background colour', hexc(edge_colour(im)))
 
 if __name__ == '__main__':

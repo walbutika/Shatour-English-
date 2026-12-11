@@ -21,3 +21,11 @@ Changed: 16 screenshots, all intended. Every other screen is pixel-identical.
 | games | same 4 | Two separate switches: relaxed play and question level |
 
 Reviewed by eye at 360x640 and 390x844 before accepting.
+
+## 11 Dec 2026 — girl's form
+
+| Screens | Sizes | Why |
+|---|---|---|
+| home-girl | 360x640, 390x844, 412x915, 768x1024 | Child-facing text now feminine for Shatoura (مبتدئة، كمّلي الرحلة، مهام اليوم بصيغة البنت). All other screens unchanged (0 pixels over tolerance). |
+
+Reviewed by eye at 390x844 before accepting.

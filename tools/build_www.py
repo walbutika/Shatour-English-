@@ -26,7 +26,7 @@ def main():
     os.makedirs(out)
     for f in FILES: shutil.copy2(os.path.join(ROOT, f), os.path.join(out, f))
     # the website's pack files (assets/pack-*.bin) are not needed in the app: its files are inside the APK
-    for d in DIRS: shutil.copytree(os.path.join(ROOT, d), os.path.join(out, d), ignore=shutil.ignore_patterns('pack-*.bin'))
+    for d in DIRS: shutil.copytree(os.path.join(ROOT, d), os.path.join(out, d), ignore=shutil.ignore_patterns('pack-*.bin', 'brand'))   # brand = artwork sources (icons are generated)
     p = os.path.join(out, 'index.html'); h = open(p, encoding='utf-8').read()
     meta = f'<meta name="shatour-build" content="{a.version} ({a.commit[:7]})">'
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + meta, 1) if '<meta charset="utf-8">' in h else h.replace('<head>', '<head>' + meta, 1)

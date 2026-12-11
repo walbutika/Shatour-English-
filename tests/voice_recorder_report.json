@@ -62,12 +62,12 @@
  {
   "test": "Resume after closing: last character reopens, both takes, notes and suggestion kept",
   "status": "PASS",
-  "detail": "{'vk': 'salem', 'first': True, 'alt': True, 'prop': 'أهلاً! أنا شطور، تعالوا نتعلّموا إنجليزي مع بعض!', 'notes': 'نقولوها بفرحة', 's2': 23726, 'mig': 'old note'}"
+  "detail": "{'vk': 'salem', 'first': True, 'alt': True, 'prop': 'أهلاً! أنا شطور، تعالوا نتعلّموا إنجليزي مع بعض!', 'notes': 'نقولوها بفرحة', 's2': 24044, 'mig': 'old note'}"
  },
  {
   "test": "A take cut off by closing the page is recovered and marked for checking",
   "status": "PASS",
-  "detail": "23726"
+  "detail": "24044"
  },
  {
   "test": "Work saved by the earlier one-character pages moves into the combined page",

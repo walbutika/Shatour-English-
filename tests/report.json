@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09 19:34",
+ "when": "2026-12-11 06:23",
  "browser": "Chromium 158.0.8127.88 headless (Linux)",
  "results": [
   {
@@ -48,13 +48,13 @@
    "category": "rewards",
    "test": "Lesson rewards are paid (first play)",
    "status": "PASS",
-   "detail": "first play +83 stars"
+   "detail": "first play +133 stars"
   },
   {
    "category": "rewards",
    "test": "Repeating the same finished lesson keeps paying full stars (farming exploit)",
    "status": "PASS",
-   "detail": "stars per play of the same lesson: [83, 24, 24, 12]"
+   "detail": "stars per play of the same lesson: [133, 24, 14, 12]"
   },
   {
    "category": "rewards",
@@ -132,7 +132,7 @@
    "category": "daily",
    "test": "Daily quests complete and the reward box opens only once per day",
    "status": "PASS",
-   "detail": "{\"quests\": [\"l1\", \"l2\", \"ls\"], \"done\": true, \"changed\": true, \"secondBoxBlocked\": true}"
+   "detail": "{\"quests\": [\"l1\", \"c20\", \"sp\"], \"done\": true, \"changed\": true, \"secondBoxBlocked\": true}"
   },
   {
    "category": "daily",
@@ -174,7 +174,7 @@
    "category": "audio",
    "test": "Lesson waits for the spoken word to finish before moving on",
    "status": "PASS",
-   "detail": "moved on after 2794 ms with speech lasting 2500 ms"
+   "detail": "moved on after 2795 ms with speech lasting 2500 ms"
   },
   {
    "category": "privacy",

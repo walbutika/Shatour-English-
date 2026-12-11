@@ -1,6 +1,6 @@
 # Studio roadmap — Shatour English (release-first)
 
-Updated 9 Dec 2026 (evening). **Goal: first Google Play release (V1.0), free and offline-first, without compromising educational
+Updated 11 Dec 2026. **Goal: first Google Play release (V1.0) in January 2027, free and offline-first, without compromising educational
 accuracy, child safety, privacy or stability.** Anything that can safely arrive in a Play update waits.
 
 ## V1.0 feature freeze (from 9 Dec 2026)
@@ -29,19 +29,39 @@ No new features, screens or redesigns before V1.0. Bugs, accuracy, accessibility
 
 The full list, with owners and dependencies, is in `docs/ISSUES.md`.
 
+## Status on 11 Dec 2026
+
+**Done (engineering):** combined → online recording site (live, owner-checked); private release workflow with
+upload-key creation, AAB + APK, voice merge and release checks; approved icon (adaptive) and launch screen; girl's
+form for every child-facing instruction; screen-reader preparation; wording fixes; store listing drafts (ar/en);
+Data safety / Families / content rating drafts; privacy alignment report; full audio play-through passes.
+
+**Waiting for the owner or others:** teacher review (12 Dec); 16 Dec decision; private repository + upload key
+(15 min, `release/README.md`); approved voice recordings (64 essential); privacy wording approval; store text
+approval; Play Console forms; testers; a low-end phone.
+
 ## Order of work
 
-1. **Now (engineering, no waiting):** release workflow for the private repository (app ID `ly.jawna.shatour`,
-   AAB, upload-key signing, permission/target API/certificate checks), on-screen Arabic for girls, Play listing texts,
-   accessibility pass. Done 9 Dec: combined recording page, importer, target API check, privacy policy update, data
-   safety and Families drafts (`PLAY-RELEASE.md`), storage architecture (`RELEASE-INFRA.md`).
-2. **In parallel (owner):** English teacher review; legal and guardian steps for child recordings (or approved adult
-   Libyan voices); Cloudflare recording page; private audio repository and raw-recording folder; upload key; At the
-   Shop artwork; 15–20 closed testers; 16 Dec decision on the optional parts.
-3. **Next consolidated APK (release candidate 1):** everything above that is ready; exit criteria below.
-4. **Closed test on Google Play:** at least 12 testers for 14 days in a row (needed for personal developer accounts
-   created after 13 Nov 2023).
-5. **V1.0 production release**, after the owner's approval.
+1. **12 Dec:** teacher review → engineering replaces any flagged English clips the same day.
+2. **By 16 Dec:** owner sets up the private repository and runs `create-upload-key`; decision on At the Shop and
+   Sounds 1; privacy wording approved.
+3. **16–19 Dec:** essential Arabic lines approved and uploaded to `approved/`; one internal test build
+   (`allow_missing_voice` on) to prove the private pipeline end to end, then RC1.
+4. **~20 Dec: RC1** (exit criteria below) → S25 + low-end phone check → upload to closed testing.
+5. **21 Dec – 4 Jan:** closed test, 12+ testers for 14 days in a row.
+6. **5 Jan:** apply for production access → **mid-January: V1.0** after the owner's approval.
+
+## Risks to the January date
+
+| Risk | Effect | Mitigation |
+|---|---|---|
+| Essential Arabic lines not approved by ~19 Dec | RC1 and the 14-day test start later; release slips day for day | Adult Libyan voices as fallback; the release build lists exactly which lines are missing |
+| Child-voice permissions not complete | Child recordings cannot be used | Same fallback (adult voices) |
+| Fewer than 12 testers stay 14 days | Production access cannot be requested | Recruit 15–20 now; remind on days 3 and 10 |
+| Teacher flags many English clips | Re-generation and re-check | Replacing clips is quick; Sounds 1 can be switched off on 16 Dec |
+| First private build fails (it has not run yet) | 1–2 days of fixes | Run the internal test build as soon as the private repo exists, before the voices are complete |
+| Google's production-access review takes longer than a week | Release later in January | Apply on day 15 exactly; keep the tester feedback log ready |
+| Holidays (late Dec / early Jan) | Testers less active | Ask testers to open the game a few minutes most days |
 
 ## Exit criteria — next consolidated APK (release candidate 1)
 
@@ -49,16 +69,16 @@ The APK is built only when all of these are true:
 
 1. All automated suites pass: phase 2, behaviour, phase 1B, phase 1A, design audit (0 findings), visual (changes
    reviewed and documented), voice recorder, speed.
-2. Built as a **release** build in the private repository: app ID `ly.jawna.shatour`, signed with the upload key held
-   only in that repository's secrets, target API 36 confirmed by the CI check, no permissions, only the launcher
-   exported, Android App Bundle (.aab) produced alongside the test APK, artifacts private.
+2. Built by the private release workflow and green on all its checks (`tools/verify_release.py`): app ID
+   `ly.jawna.shatour`, upload-key signature, target API 36, no permissions, not debuggable, backup off, only the
+   launcher exported, AAB + APK, artifacts private.
 3. Release switches set by decision: adventure on/off, Sounds 1 on/off.
 4. English audio: teacher-approved, or every clip she flagged replaced.
 5. Arabic voice: the 64 essential lines recorded (child voices with permission, or approved adult Libyan voices),
    imported and approved by ear; conditional lines only if their part ships.
-6. On-screen instructions use the girl's form for girls.
-7. Privacy policy live at a public https address (owner approval); data safety, Families and content rating answers
-   and store texts ready for the Play Console.
+6. On-screen instructions use the girl's form for girls. **Done 11 Dec** (automated); native read-through P1-6.
+7. Privacy policy live (done: jawnastudios.com/privacy/shatour) and aligned with the app (`PRIVACY-ALIGNMENT.md`);
+   data safety, Families and content rating answers and store texts approved.
 8. Physical check on the S25 (device script Part E, plus an install of the release build) and on **one low-end
    Android phone**.
 

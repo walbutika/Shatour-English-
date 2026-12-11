@@ -1,0 +1,289 @@
+{
+ "label": "rc-prep-11dec",
+ "when": "2026-12-11 06:53",
+ "runs_each": 3,
+ "machine": "2 CPU, 8 GB",
+ "index_html_bytes": 446838,
+ "startup": {
+  "on-device files (store-app-like) | CPU 1x | cold": {
+   "median_s": 0.23,
+   "p90_s": 0.4,
+   "worst_s": 0.4,
+   "runs": [
+    0.4,
+    0.2,
+    0.23
+   ],
+   "js_heap_mb": 10,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 1x | warm": {
+   "median_s": 0.18,
+   "p90_s": 0.29,
+   "worst_s": 0.29,
+   "runs": [
+    0.18,
+    0.14,
+    0.29
+   ],
+   "js_heap_mb": 10,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 4x | cold": {
+   "median_s": 0.8,
+   "p90_s": 1.33,
+   "worst_s": 1.33,
+   "runs": [
+    1.33,
+    0.74,
+    0.8
+   ],
+   "js_heap_mb": 10,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 4x | warm": {
+   "median_s": 0.82,
+   "p90_s": 0.82,
+   "worst_s": 0.82,
+   "runs": [
+    0.45,
+    0.82,
+    0.82
+   ],
+   "js_heap_mb": 10,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 6x | cold": {
+   "median_s": 1.37,
+   "p90_s": 1.44,
+   "worst_s": 1.44,
+   "runs": [
+    1.37,
+    1.23,
+    1.44
+   ],
+   "js_heap_mb": 10,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "on-device files (store-app-like) | CPU 6x | warm": {
+   "median_s": 0.87,
+   "p90_s": 1.08,
+   "worst_s": 1.08,
+   "runs": [
+    0.87,
+    1.08,
+    0.78
+   ],
+   "js_heap_mb": 10,
+   "bytes_loaded_by_first_screen_kb": null
+  },
+  "web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | cold": {
+   "median_s": 2.38,
+   "p90_s": 2.38,
+   "worst_s": 2.38,
+   "runs": [
+    2.38,
+    2.34,
+    2.38
+   ],
+   "js_heap_mb": 5,
+   "bytes_loaded_by_first_screen_kb": 969
+  },
+  "web over simulated 4G (4 Mbit/s, 60 ms) | CPU 1x | warm": {
+   "median_s": 0.19,
+   "p90_s": 0.21,
+   "worst_s": 0.21,
+   "runs": [
+    0.21,
+    0.18,
+    0.19
+   ],
+   "js_heap_mb": 7,
+   "bytes_loaded_by_first_screen_kb": 1043
+  },
+  "web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | cold": {
+   "median_s": 2.83,
+   "p90_s": 2.92,
+   "worst_s": 2.92,
+   "runs": [
+    2.92,
+    2.83,
+    2.7
+   ],
+   "js_heap_mb": 5,
+   "bytes_loaded_by_first_screen_kb": 969
+  },
+  "web over simulated 4G (4 Mbit/s, 60 ms) | CPU 6x | warm": {
+   "median_s": 0.61,
+   "p90_s": 0.71,
+   "worst_s": 0.71,
+   "runs": [
+    0.71,
+    0.61,
+    0.54
+   ],
+   "js_heap_mb": 7,
+   "bytes_loaded_by_first_screen_kb": 1043
+  }
+ },
+ "note": "desktop Chromium with DevTools CPU slowdown; an estimate, not a phone measurement",
+ "browser": "Chromium 158.0.8127.88",
+ "web_offline_readiness_4g": {
+  "first_usable_screen": {
+   "median_s": 2.25,
+   "p90_s": 2.28,
+   "worst_s": 2.28,
+   "runs": [
+    2.25,
+    2.28,
+    2.25
+   ]
+  },
+  "whole_game_stored_offline": {
+   "median_s": 31.21,
+   "p90_s": 31.26,
+   "worst_s": 31.26,
+   "runs": [
+    31.26,
+    31.21,
+    31.14
+   ]
+  },
+  "files": 173,
+  "bytes_total_mb": 11.82,
+  "of_which_audio_mb": 0.04,
+  "note": "server-side 4 Mbit/s line shared by all requests (incl. the service worker), 60 ms per request; offline download starts 3 s after the first screen, in the background; the child can play meanwhile"
+ },
+ "decoded_outfit_parts_at_first_screen_mb_est": 3,
+ "memory_after_start": {
+  "js_heap_mb": 10,
+  "browser_rss_mb": 1058,
+  "decoded_images_mb_est": 33.4
+ },
+ "sustained_20_lessons": {
+  "per_lesson": [
+   {
+    "s": 4.1,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1236,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.5,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1246,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.5,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1253,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.6,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1256,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 4.1,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1297,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 2.6,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1302,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 2.8,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1306,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 2.3,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1314,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 2.4,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1316,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.2,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1314,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.4,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1320,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.3,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1327,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.1,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1328,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.8,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1335,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 4.3,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1341,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.2,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1349,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.1,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1352,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.9,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1352,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 4.5,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1353,
+    "decoded_images_mb_est": 93.5
+   },
+   {
+    "s": 3.1,
+    "js_heap_mb": 10,
+    "browser_rss_mb": 1359,
+    "decoded_images_mb_est": 93.5
+   }
+  ],
+  "js_heap_growth_mb": 0,
+  "rss_growth_mb": 123
+ }
+}

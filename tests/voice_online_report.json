@@ -12,7 +12,7 @@
  {
   "test": "Invitation link: key kept on the phone and removed from the address bar",
   "status": "PASS",
-  "detail": "http://127.0.0.1:56733/"
+  "detail": "http://127.0.0.1:43449/"
  },
  {
   "test": "Sending needs a name or family code first",
@@ -72,7 +72,7 @@
  {
   "test": "A new upload never overwrites: it always gets a new storage name",
   "status": "PASS",
-  "detail": "{'ok': True, 'key': 'r/salem/i_adv_choose_b_ar-salem/20261209224556174-c9fcae66'}"
+  "detail": "{'ok': True, 'key': 'r/salem/i_adv_choose_b_ar-salem/20261211043100188-86317b45'}"
  },
  {
   "test": "Only the 103 script lines are accepted, and only with explicit confirmation",
@@ -102,7 +102,7 @@
  {
   "test": "Other contributors see only that a child recording exists: no name, no notes, no playback",
   "status": "PASS",
-  "detail": "[{'key': 'r/shatour/i_welcome_ar-shatour/20261209224603097-49dd7127', 'id': 'i_welcome_ar-shatour', 'voice': 'shatour', 'kind': 'main', 'status': 'pending', 'at': '2026-12-09T22:46:03.097Z', 'dur': 1.34, 'mine': False, 'canPlay': False}]"
+  "detail": "[{'key': 'r/shatour/i_welcome_ar-shatour/20261211043107385-d39623ef', 'id': 'i_welcome_ar-shatour', 'voice': 'shatour', 'kind': 'main', 'status': 'pending', 'at': '2026-12-11T04:31:07.385Z', 'dur': 1.34, 'mine': False, 'canPlay': False}]"
  },
  {
   "test": "Reviewer link: hears child recordings (with name), cannot send or change anything",
@@ -117,7 +117,7 @@
  {
   "test": "Admin: listen, approve, reject, delete",
   "status": "PASS",
-  "detail": "{'r/salem/i_adv_choose_b_ar-salem/20261209224546984-d6289f5e': 'approved', 'r/salem/i_adv_choose_b_ar-salem/20261209224553896-469b018f': 'rejected', 'r/shatour/i_welcome_ar-shatour/20261209224603097-49dd7127': 'pending'}"
+  "detail": "{'r/salem/i_adv_choose_b_ar-salem/20261211043050849-803bc50e': 'approved', 'r/salem/i_adv_choose_b_ar-salem/20261211043057874-f1d5803b': 'rejected', 'r/shatour/i_welcome_ar-shatour/20261211043107385-d39623ef': 'pending'}"
  },
  {
   "test": "Approved recordings cannot be withdrawn; rejected ones disappear for others but the contributor still sees theirs",

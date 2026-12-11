@@ -114,3 +114,17 @@ Install over the previous APK without uninstalling. The words in quotes are exac
 | E9 | First launch on a second phone profile or after a reset in the web version. | "الخطوة 1 من 2" and "الخطوة 2 من 2"; the city behind; big character cards. |
 | E10 | Parents page. | Arabic weekday names; counts like "44 من 130 كلمة"; the pronunciation note is still there. |
 | E11 | Airplane mode: repeat E2, E5 and E8. | Everything works offline. |
+
+## Part F — release candidate 1 (RC1, release build from the private repository)
+
+Install the RC1 APK from the private build (it is a **different app** from the test app: both can be installed).
+
+| # | Do this | Expected |
+|---|---|---|
+| F1 | Look at the home screen icon on the S25, then long-press it. | The approved Shatour & Shatoura icon fills the launcher shape (round/squircle) with no white edge; nothing important cut off. Name «شطور إنجليزي». |
+| F2 | Open the app. | A purple launch screen with the icon, then the game. |
+| F3 | Test app → parents → Backup → copy the code. RC1 → first screen → «عندي نسخة احتياطية» → paste. | Stars, lessons, outfits, badges and settings arrive (PIN and family numbers are set again). |
+| F4 | Choose «بنت» (or restore a girl profile) and play a lesson, open the shop and the badges. | Every instruction is in the girl's form: «اسمعي واختاري…»، «كمّلتي الدرس»، «مبتدئة». A boy profile still reads «اسمع واختار…». |
+| F5 | Settings → Accessibility → TalkBack on. Open a lesson, answer once right and once wrong, open a badge. | TalkBack reads the question first; says «صح!» / «مش هذي، جرّب(ي) مرة ثانية»; a badge pop-up is read as a dialog with its title and closing returns to the badge. Every button has a spoken name. |
+| F6 | Airplane mode: play 20 minutes across lessons, a game and the shop. | Nothing breaks; no message about internet. |
+| F7 | Low-end phone (2–3 GB RAM): install, F2, F6. | Starts in a few seconds; no freezes or crashes. |
