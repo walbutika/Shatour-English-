@@ -1,6 +1,9 @@
 # Copy this file into the PRIVATE repository Shatour-Audio-Private as  .github/workflows/shatour-release.yml
 # (see release/README.md). It only passes your choices to the release build in the public game repository;
 # the build runs here, in private, with your secret.
+# The release workflow is pinned to a reviewed commit (the 40-character code after @). Nothing pushed to the public
+# repository later can change what runs here until you paste a new version of this file.
+# Reviewed commit: 4a8d55dfbe54ba12343d29eb496ca65bf7128dd1 (11 Dec 2026, docs/RELEASE-SECURITY.md)
 name: Shatour release
 
 on:
@@ -12,7 +15,7 @@ on:
         options: [build, create-upload-key]
         default: build
       game_ref:
-        description: "Game version (commit or branch of Shatour-English-)"
+        description: "Game version: commit SHA (best), tag or branch of Shatour-English-"
         default: phase1b
       version_name:
         description: "Version name shown in Google Play"
@@ -38,7 +41,7 @@ permissions:
 
 jobs:
   release:
-    uses: walbutika/Shatour-English-/.github/workflows/release-private.yml@phase1b
+    uses: walbutika/Shatour-English-/.github/workflows/release-private.yml@4a8d55dfbe54ba12343d29eb496ca65bf7128dd1
     with:
       action: ${{ inputs.action }}
       game_ref: ${{ inputs.game_ref }}
