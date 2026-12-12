@@ -50,6 +50,25 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
   and no access to submitted recordings. Game work stays in local commits. A local pre-push hook blocks pushes.
 - Still in force: feature freeze, no merge to main, no publishing, no distributable APK.
 
+## Play Console status (owner, 13 Dec 2026)
+
+- Done: app registered; privacy policy URL, sign-in details, ads, content rating, government apps, financial
+  features, advertising ID and health declarations; category, 5 tags, contact details; Arabic + English
+  descriptions; official icon and feature graphic.
+- Draft: store listing (waiting for real gameplay screenshots).
+- Pending the final compliance review: Target audience, Data safety.
+- No development needed meanwhile. Recording-site freeze still in force.
+
+## Required when release preparation resumes (after the owner's green light)
+
+1. Push the local commits (f8a56ca, a2b94ee, 17c5829, and this one) only once the owner confirms recordings are finished.
+2. Final **full** audio regression (`tests/audio_full.py`, no quick mode) with the approved recordings merged.
+3. Verify the production AAB itself, not just the web files: network behaviour (no requests at runtime),
+   privacy (matches the policy and Data safety answers), permissions (none beyond the AndroidX receiver
+   permission), and SDKs (no ads, analytics, crash reporting or Google Play services libraries). Use
+   `tools/verify_release.py` plus a dependency/DEX listing; record results for the compliance review.
+4. Gameplay screenshots from the release candidate for the store listing.
+
 ## Status on 11 Dec 2026
 
 **Done (engineering):** combined → online recording site (live, owner-checked); private release workflow with
