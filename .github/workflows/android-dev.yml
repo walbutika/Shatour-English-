@@ -35,6 +35,8 @@ jobs:
         with: { python-version: "3.12" }
       - name: Install test tools (pinned)
         run: pip install "playwright==${PLAYWRIGHT_VERSION}" "psutil==7.2.2" "Pillow==11.3.0"
+      - name: No promotional music in the repository (trailer soundtracks stay out of the game)
+        run: python3 tools/promo_guard.py --repo
       - name: Offline copy matches the files
         run: python3 tools/build_sw.py --check
       - name: Phase 1A tests (saves, gate, privacy, resume, updates, final fixes)

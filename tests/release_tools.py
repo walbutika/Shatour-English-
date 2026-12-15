@@ -11,7 +11,7 @@
    lines, prints no audio IDs or names.
 The real Gradle build, signing and bundletool run only in the private release workflow.
 """
-import os, sys, json, shutil, subprocess, tempfile, zipfile, re
+import hashlib, os, sys, json, shutil, subprocess, tempfile, zipfile, re
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RES = []
 def rec(n, ok, d=''):
@@ -173,5 +173,25 @@ rec('merge: At the Shop counts 14 needed lines (Shatour/Shatoura 2 + Salem 12); 
 rec('merge: essential Arabic lines counted for V1.0 = 56 with phonics off (64 with phonics on): letter-sound and letter-card help lines skipped',
     'of 56 recorded' in out and 'of 64 recorded' in (m3.stdout + m3.stderr), [l for l in (out + m3.stdout).splitlines() if 'v1:' in l])
 shutil.rmtree(t)
+# --- promotional music guard (owner 15 Dec 2026, ISSUES P1-8) ---
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import promo_guard as PG
+blob = os.urandom(200_000); PG.PROMO_SHA256[hashlib.sha256(blob).hexdigest()] = 'test soundtrack'
+E = lambda path, data=b'x': (path, len(data), lambda: data)
+rec('promo guard: the game\'s own clips pass (English and Arabic .m4a in their folders)',
+    PG.check([E('assets/audio/en/w_apple.m4a'), E('assets/audio/ar-shatour/i_q_pic_ar-shatour.m4a'), E('base/assets/public/assets/audio/ar-salem/x.m4a')]) == [])
+rec('promo guard: an .mp3 anywhere, or audio outside the game audio folders, is blocked',
+    len(PG.check([E('assets/music/trailer.mp3'), E('assets/audio/en/theme.mp3'), E('assets/bg/loop.m4a'), E('promo/A.wav')])) == 4)
+rec('promo guard: a soundtrack renamed to look like a picture is still blocked by its checksum',
+    any('test soundtrack' in x for x in PG.check([E('assets/bg/tripoli2.webp', blob)])))
+rec('promo guard: the repository is clean today', PG.main(['--repo']) == 0)
+probe = os.path.join(ROOT, 'assets', 'bg', '_promo_guard_test.mp3')
+try:
+    open(probe, 'wb').write(b'ID3 test')
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_www.py'), '--version', '1.0.0'], capture_output=True, text=True, cwd=ROOT)
+    rec('promo guard: the app-file build stops and leaves no app files when a music file is present',
+        r.returncode != 0 and 'promotional music' in (r.stderr + r.stdout) and not os.path.exists(os.path.join(ROOT, 'www')), (r.stderr + r.stdout).strip()[-160:])
+finally:
+    os.path.exists(probe) and os.remove(probe)
+
 json.dump(RES, open(os.path.join(ROOT, 'tests', 'release_tools_report.json'), 'w'), ensure_ascii=False, indent=1)
 bad = [x for x in RES if x['status'] != 'PASS']; print(f'{len(RES)} tests: {len(RES) - len(bad)} PASS, {len(bad)} FAIL'); sys.exit(1 if bad else 0)

@@ -78,6 +78,9 @@ def check_apk(apk, a, label, problems):
     names = zipfile.ZipFile(apk).namelist()
     bad = [x for x in names if x.lower().endswith(FORBIDDEN)]
     if bad: problems.append(f'{label}: {len(bad)} files that must not ship (recordings, documents, keys)')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import promo_guard
+    promo = promo_guard.check(promo_guard.from_zip(apk))
+    if promo: problems.append(f'{label}: promotional music or stray audio: {promo[:3]}')
     paths = [x for x in names if FORBIDDEN_PATHS.search(x)]
     if paths: problems.append(f'{label}: {len(paths)} files from review, approval, signing or consent folders')
     mf = 'assets/public/assets/audio/manifest.json'

@@ -68,6 +68,12 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
   «دوس» (q_pic, g_spd), plus 3 At the Shop lines (adv_pick, adv_pay, adv_list) — owner to decide whether
   to re-record them later or accept the difference for V1.0.
 
+## Freeze lifted (owner, 15 Dec 2026, 17:06)
+
+- Voice recordings finished (Mum deferred). The owner authorised lifting the recording-website freeze and
+  pushing; the push rebuilds the recording site once with unchanged code (recordings, settings and keys
+  live in Cloudflare and are not affected). Release preparation resumes.
+
 ## Owner decisions (15 Dec 2026, afternoon)
 
 - On-screen Arabic uses the new wording even where a recording says the old word (e.g. the voice says «دوس»,

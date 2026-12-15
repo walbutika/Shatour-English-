@@ -15,3 +15,9 @@ voice/**/*.webm
 voice/**/*.m4a
 __pycache__/
 tests/voice_online/__pycache__/
+
+# Promotional assets (trailer music etc.) never enter this repository — tools/promo_guard.py also blocks them
+*.mp3
+*.aac
+*.ogg
+*.flac

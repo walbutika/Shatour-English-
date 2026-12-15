@@ -57,7 +57,7 @@
  {
   "test": "build_www --features writes the release switches before the game reads them",
   "status": "PASS",
-  "detail": "www/ ready: 1182 files, version 1.0.0 (local), features {'adventure': False, 'phonics': False}, no service worker, no remote code"
+  "detail": "www/ ready: 1190 files, version 1.0.0 (local), features {'adventure': False, 'phonics': False}, no service worker, no remote code"
  },
  {
   "test": "build_www refuses unknown switches",
@@ -103,5 +103,30 @@
   "test": "merge: essential Arabic lines counted for V1.0 = 56 with phonics off (64 with phonics on): letter-sound and letter-card help lines skipped",
   "status": "PASS",
   "detail": "['  v1: 2 of 56 recorded', '  v1: 3 of 64 recorded']"
+ },
+ {
+  "test": "promo guard: the game's own clips pass (English and Arabic .m4a in their folders)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "promo guard: an .mp3 anywhere, or audio outside the game audio folders, is blocked",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "promo guard: a soundtrack renamed to look like a picture is still blocked by its checksum",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "promo guard: the repository is clean today",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "promo guard: the app-file build stops and leaves no app files when a music file is present",
+  "status": "PASS",
+  "detail": "romotional music or stray audio in the app files: assets/bg/_promo_guard_test.mp3: audio file outside the game audio folders (promotional music must never ship)"
  }
 ]

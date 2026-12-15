@@ -53,7 +53,7 @@ real phone.
 | P1-5 | Parents' page: short "how Shatour teaches" and pronunciation note reviewed by the teacher | Open (teacher, 12 Dec) |
 | P1-7 | **Letter-card voice line** «حرف جديد! اسمع اسمه وصوته» (q_aL, essential, already being recorded) mentions "its sound", which V1.0 no longer shows | **Done 12 Dec (owner decision):** not played while phonics is off; card shows «حرف جديد! اسمع اسم الحرف» (girl: «اسمعي») as text, no audio; recording kept for the phonics update; essential 58 → 56 |
 | P1-6 | Native-speaker read-through of the feminine forms and the 4 wording fixes (`ARABIC-REVIEW.md`) | Open (owner or a Libyan reviewer, 15 min) |
-| P1-8 | **Promotional music safeguard** — block the trailer soundtracks (`.mp3`, plus both files by checksum) from the repository and production builds; the game's `.m4a` audio must still pass, proven by tests | Approved by owner 15 Dec. **Waits for the freeze to lift** (no tool changes until then) |
+| P1-8 | **Promotional music safeguard** — `tools/promo_guard.py` blocks any audio outside `assets/audio/en|ar-*/*.m4a` and both trailer soundtracks by checksum (any name); runs in CI on the repository, in `build_www.py` and in `verify_release.py` on the release file; `.mp3` ignored by git | **Done 15 Dec** (release_tools 26/26) |
 
 ## P2 — first update after launch
 
