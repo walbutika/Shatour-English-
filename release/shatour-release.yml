@@ -3,7 +3,7 @@
 # the build runs here, in private, with your secret.
 # The release workflow is pinned to a reviewed commit (the 40-character code after @). Nothing pushed to the public
 # repository later can change what runs here until you paste a new version of this file.
-# Reviewed commit: c5e7d30301b95d72d49d37a8b36d13118280528c (15 Dec 2026, docs/RELEASE-SECURITY.md: artifact storage replaced by checked cache + private draft release)
+# Reviewed commit: 930c83584af786f503da26301590a4aa4f4a97a8 (16 Dec 2026, docs/RELEASE-SECURITY.md: cache + private draft release; failing checks stop the run)
 name: Shatour release
 
 on:
@@ -41,7 +41,7 @@ permissions:
 
 jobs:
   release:
-    uses: walbutika/Shatour-English-/.github/workflows/release-private.yml@c5e7d30301b95d72d49d37a8b36d13118280528c
+    uses: walbutika/Shatour-English-/.github/workflows/release-private.yml@930c83584af786f503da26301590a4aa4f4a97a8
     with:
       action: ${{ inputs.action }}
       game_ref: ${{ inputs.game_ref }}
