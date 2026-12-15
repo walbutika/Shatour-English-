@@ -59,6 +59,23 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
 - Pending the final compliance review: Target audience, Data safety.
 - No development needed meanwhile. Recording-site freeze still in force.
 
+## Promotional trailer (owner decisions, 15 Dec 2026)
+
+- Production plan approved (Claude doc "Shatour English — trailer footage capture plan").
+- Soundtracks: two Suno instrumentals, both approved **candidates**, neither final:
+  A "Libyan Adventure" (SHA-256 e80d387cae330c21…), B "Libya's Magical Journey" (8785561d4a0b1774…).
+  **Licence:** the owner confirms both were generated and downloaded during his active paid Suno
+  subscription, so commercial use rights remain valid after the subscription expires (Suno terms: rights
+  attach to songs made and downloaded on a paid plan).
+- Promotional assets only: originals kept unchanged, never added to the game, the repository or any build.
+- Order: Arabic portrait drafts with A and with B first → owner picks the soundtrack → then Arabic 16:9,
+  English portrait and English 16:9 with that track only. Arabic and English captions stay in their own
+  versions. No narration.
+- Capture only after the release candidate is approved and the owner authorises it.
+- **Approved for after the freeze lifts:** a release safeguard so promotional music cannot enter the
+  repository or a production build (block `.mp3` and the two soundtrack checksums in the repository check
+  and `tools/verify_release.py`), with tests proving the game's own `.m4a` voice and word clips still pass.
+
 ## Required when release preparation resumes (after the owner's green light)
 
 1. Push the local commits (f8a56ca, a2b94ee, 17c5829, and this one) only once the owner confirms recordings are finished.
