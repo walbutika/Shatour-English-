@@ -24,6 +24,12 @@ on:
 permissions:
   contents: read
 
+# every run step uses bash -eo pipefail: a failing command on the left of a pipe (e.g. verify_release | tee) stops the job.
+# (GitHub's default for steps without a shell is bash -e only, which let a crashed release check pass on 15 Dec 2026.)
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: shatour-release
   cancel-in-progress: false
@@ -163,7 +169,7 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/unsigned/app-release.aab"
           cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/unsigned/app-release-unsigned.apk"
           echo "$VOICE_FILES" > "$RUNNER_TEMP/unsigned/voice-files.txt"
-          cp ../tools/verify_release.py "$RUNNER_TEMP/unsigned/verify_release.py"
+          cp ../tools/verify_release.py ../tools/promo_guard.py "$RUNNER_TEMP/unsigned/"
       - name: Checksums of the unsigned files (checked again on the signing machine)
         id: sums
         run: |
@@ -223,10 +229,12 @@ jobs:
           echo "OUT=$OUT" >> "$GITHUB_ENV"
       - name: Release checks (after the key is gone)
         run: |
+          set -euo pipefail
           test ! -e "$RUNNER_TEMP/upload.p12"
           python3 unsigned/verify_release.py --aab "out/$OUT.aab" --apk "out/$OUT.apk" --id "$APP_ID" \
             --version-code "$VCODE" --version-name "$VNAME" --cert "$(cat private/signing/upload-certificate-sha256.txt)" \
             --min-target 36 --min-voice "$(cat unsigned/voice-files.txt)" --bundletool "$RUNNER_TEMP/bundletool.jar" | tee out/checks.txt
+          grep -q '^All release checks passed\.$' out/checks.txt || { echo "::error title=Release checks::no passing report; nothing is published"; exit 1; }
           { echo "### Shatour English $VNAME ($VCODE)"; echo '```'; cat out/checks.txt; echo '```';
             echo "Upload \`$OUT.aab\` to Google Play (closed testing first). The APK is for the owner's own device check only."; } >> "$GITHUB_STEP_SUMMARY"
       - name: Private draft release with the finished files (not artifact storage)

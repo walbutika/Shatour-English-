@@ -199,6 +199,19 @@ rec('workflow: signing machine checks the checksums before signing; writes only 
     J['sign']['permissions'] == {'contents': 'write'} and i_chk < i_sign < i_rel == len(sg) - 1 and 'sha256sum -c' in sg[i_chk]['run']
     and 'test ! -e "$RUNNER_TEMP/upload.p12"' in sg[i_rel]['run'] and '--draft' in sg[i_rel]['run'] and '.private' in sg[i_rel]['run'], names)
 
+vr_src = open(os.path.join(ROOT, 'tools', 'verify_release.py'), encoding='utf-8').read()
+local_mods = sorted(m for m in set(re.findall(r'import (\w+)', vr_src)) if os.path.exists(os.path.join(ROOT, 'tools', m + '.py')))
+cp_line = next(l for l in runs('build').splitlines() if 'verify_release.py' in l and l.strip().startswith('cp '))
+rec('workflow: every tool module verify_release.py needs is shipped with it to the signing machine (15 Dec: promo_guard was missing)',
+    all(f'{m}.py' in cp_line for m in local_mods), (local_mods, cp_line.strip()))
+d_ = tempfile.mkdtemp(); [shutil.copy(os.path.join(ROOT, 'tools', f), d_) for f in re.findall(r'(\w+\.py)', cp_line)]
+r_ = subprocess.run([sys.executable, '-I', '-c', f"import sys; sys.argv=['x']; sys.path.insert(0, {d_!r}); import verify_release as V, promo_guard as P; print(P.check([('assets/x.mp3', 1, lambda: b'')]))"], capture_output=True, text=True)
+rec('workflow: in a folder holding only the shipped files, the release check and its music guard load and work', r_.returncode == 0 and 'audio file outside' in r_.stdout, (r_.stdout + r_.stderr)[-200:])
+shutil.rmtree(d_)
+rc = next(st['run'] for st in steps('sign') if st.get('name', '').startswith('Release checks'))
+rec('workflow: a failing release check stops the run (bash -eo pipefail everywhere; the report must say "All release checks passed.")',
+    W.get('defaults', {}).get('run', {}).get('shell') == 'bash' and 'pipefail' in rc and "All release checks passed" in rc)
+
 # --- promotional music guard (owner 15 Dec 2026, ISSUES P1-8) ---
 sys.path.insert(0, os.path.join(ROOT, 'tools')); import promo_guard as PG
 blob = os.urandom(200_000); PG.PROMO_SHA256[hashlib.sha256(blob).hexdigest()] = 'test soundtrack'

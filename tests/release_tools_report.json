@@ -125,6 +125,21 @@
   "detail": "['actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', 'actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880', 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9', \"Unsigned files match the build machine's checksums\", 'bundletool (checksum pinned)', 'Sign with the upload key (the key exists only during this step)', 'Release checks (after the key is gone)', 'Private draft release with the finished files (not artifact storage)']"
  },
  {
+  "test": "workflow: every tool module verify_release.py needs is shipped with it to the signing machine (15 Dec: promo_guard was missing)",
+  "status": "PASS",
+  "detail": "(['promo_guard'], 'cp ../tools/verify_release.py ../tools/promo_guard.py \"$RUNNER_TEMP/unsigned/\"')"
+ },
+ {
+  "test": "workflow: in a folder holding only the shipped files, the release check and its music guard load and work",
+  "status": "PASS",
+  "detail": "['assets/x.mp3: audio file outside the game audio folders (promotional music must never ship)']\n"
+ },
+ {
+  "test": "workflow: a failing release check stops the run (bash -eo pipefail everywhere; the report must say \"All release checks passed.\")",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
   "test": "promo guard: the game's own clips pass (English and Arabic .m4a in their folders)",
   "status": "PASS",
   "detail": ""

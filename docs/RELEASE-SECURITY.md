@@ -73,6 +73,13 @@ extra file stops the run). The finished AAB/APK go to a draft release in Shatour
 people with write access, i.e. the owner). The build job still has no write permission and no secret. Residual: the
 unsigned build stays in the private repository's cache until GitHub evicts it (7 days unused); same audience as before.
 
+**Fix 16 Dec 2026 (found on the first real build):** the release check crashed on the signing machine (the music
+guard module was not shipped with it) and the step still showed green, because GitHub runs steps without an explicit shell
+as `bash -e` (no pipefail) and the check is piped into `tee`. Now: `defaults.run.shell: bash` (= `-eo pipefail`) for the
+whole workflow, `promo_guard.py` travels with `verify_release.py`, and the step also requires the literal line
+"All release checks passed." before anything is published. Tests in `tests/release_tools.py` cover all three. The draft
+release from that run (#4) is unchecked and must be deleted, not used.
+
 ## Dependency pinning
 
 | Item | Pinned how |
