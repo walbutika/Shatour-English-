@@ -7,7 +7,7 @@ This file is the technical contract the game code (`ADV_FILES`, `advScene` in in
 |---|---|---|
 | bg_shop | Neighbourhood grocery, no people, open floor bottom-left and bottom-right | 1536 × 1024, opaque |
 | bg_kitchen | Libyan family kitchen, same rules | 1536 × 1024, opaque |
-| salem_talk / salem_welcome / salem_give / salem_bye | Uncle Salem, full body, facing right | 1024 × 1536, transparent |
+| salem_talk / salem_welcome / salem_give / salem_bye | Uncle Salem (white cap, green apron — owner choice 15 Dec), full body, facing right | 1024 × 1536, transparent |
 | mum_list / mum_happy | Mum, full body, facing right | 1024 × 1536, transparent |
 
 - Stage is 3:2; backgrounds use `object-fit:cover`, anchored at the bottom.
