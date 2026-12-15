@@ -145,6 +145,11 @@
   "detail": ""
  },
  {
+  "test": "verify_release reads \"V3.0 Signer: certificate SHA-256 digest\" (build-tools 36 on GitHub, run #6) and ignores the public-key digest",
+  "status": "PASS",
+  "detail": "['AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB']"
+ },
+ {
   "test": "promo guard: the game's own clips pass (English and Arabic .m4a in their folders)",
   "status": "PASS",
   "detail": ""

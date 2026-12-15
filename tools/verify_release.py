@@ -100,8 +100,10 @@ def check_apk(apk, a, label, problems):
 def apk_signer_certs(out):
     """SHA-256 of every signer certificate in `apksigner verify --print-certs -v` output, as AA:BB:… .
     Older build-tools print 'Signer #1 certificate SHA-256 digest: …'; newer ones may print
-    'Signer (minSdkVersion=24, maxSdkVersion=…) certificate SHA-256 digest: …' (found on the first real build, 16 Dec 2026)."""
-    found = re.findall(r'^Signer[^\n]*?certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$', out, re.M)
+    'Signer (minSdkVersion=24, maxSdkVersion=…) certificate SHA-256 digest: …', and build-tools 36 prints
+    'V3.0 Signer: certificate SHA-256 digest: …' (seen on GitHub's runner, 16 Dec 2026). Public-key digests are not matched."""
+    found = re.findall(r'^[^\n]*?Signer[^\n]*?: ?certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$|^[^\n]*?Signer[^\n]*? certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$', out, re.M)
+    found = [x or y for x, y in found]
     return sorted({':'.join(h.upper()[i:i + 2] for i in range(0, 64, 2)) for h in found})
 
 def apk_cert(apk):

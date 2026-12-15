@@ -219,6 +219,11 @@ fmt_new = f"Verified using v3 scheme (APK Signature Scheme v3): true\nSigner (mi
 rec('verify_release reads the APK signer from old and new apksigner output styles; none found = not accepted (run #5, 16 Dec)',
     VR.apk_signer_certs(fmt_old) == [c_] and VR.apk_signer_certs(fmt_new) == [c_] and VR.apk_signer_certs('Verifies\n') == []
     and VR.apk_signer_certs(fmt_old + fmt_new.replace(h_, 'cd' * 32)) == sorted([c_, ':'.join(['CD'] * 32)]))
+fmt_bt36 = (f"Verifies\nVerified using v3 scheme (APK Signature Scheme v3): true\nV3.0 Signer: certificate DN: CN=JAWNA Studios, O=JAWNA Studios, C=LY\n"
+            f"V3.0 Signer: certificate SHA-256 digest: {h_}\nV3.0 Signer: certificate SHA-1 digest: 50ec33bbeea2660ab9dbf9d3f3c4623c523d34085\n"
+            f"V3.0 Signer: key algorithm: RSA\nV3.0 Signer: public key SHA-256 digest: {'ef' * 32}\n")
+rec('verify_release reads "V3.0 Signer: certificate SHA-256 digest" (build-tools 36 on GitHub, run #6) and ignores the public-key digest',
+    VR.apk_signer_certs(fmt_bt36) == [c_], VR.apk_signer_certs(fmt_bt36))
 
 # --- promotional music guard (owner 15 Dec 2026, ISSUES P1-8) ---
 sys.path.insert(0, os.path.join(ROOT, 'tools')); import promo_guard as PG
