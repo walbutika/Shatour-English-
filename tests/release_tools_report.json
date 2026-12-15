@@ -105,6 +105,11 @@
   "detail": "['  v1: 2 of 56 recorded', '  v1: 3 of 64 recorded']"
  },
  {
+  "test": "import: an approved suggestion is used when a line has no approved original (owner 15 Dec); an approved original always wins; unapproved takes never",
+  "status": "PASS",
+  "detail": "{'A': (True, 'a1.webm'), 'B': (True, 'b0.webm'), 'C': (False, None), 'D': (False, None)}"
+ },
+ {
   "test": "promo guard: the game's own clips pass (English and Arabic .m4a in their folders)",
   "status": "PASS",
   "detail": ""

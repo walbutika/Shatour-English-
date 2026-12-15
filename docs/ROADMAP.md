@@ -68,6 +68,17 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
   «دوس» (q_pic, g_spd), plus 3 At the Shop lines (adv_pick, adv_pay, adv_list) — owner to decide whether
   to re-record them later or accept the difference for V1.0.
 
+## Voice recordings for V1.0 (owner, 15 Dec 2026, 17:58)
+
+- First approved download (15 Dec 15:37): 39 approved takes (34 originals + 5 suggestions).
+- **Ship with what is approved:** lines without an approved recording stay silent (text on screen). The V1.0
+  release build is run with **allow_missing_voice = true** as a deliberate owner decision, not a test build.
+  Later approvals are added as new downloads in `approved/` and go into an update.
+- **Suggestion takes:** when a line has no approved original but an approved suggestion take, the suggestion is
+  used (owner preferred them). An approved original always wins. Salem's «شن تقول؟ اختار» suggestion says
+  «نعم يا شطور هيا اختار»; the on-screen text keeps the script wording.
+- Coverage of the first download: essential 23 of 56, At the Shop 10 of 14 (Mum text only).
+
 ## Freeze lifted (owner, 15 Dec 2026, 17:06)
 
 - Voice recordings finished (Mum deferred). The owner authorised lifting the recording-website freeze and

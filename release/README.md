@@ -56,6 +56,10 @@ Keep every download: they are applied oldest first, so a newer approval of the s
 
 ## 6. Build a release
 
+**V1.0 (owner decision 15 Dec 2026):** tick **allow_missing_voice**. Lines without an approved recording are shown
+as text; later approvals go into an update.
+
+
 Shatour-Audio-Private → **Actions → Shatour release → Run workflow**
 - action **build**, game version `phase1b` (later `main`), version name `1.0.0`, version code **100** for the first
   upload (then 101, 102 … — always higher than the last one), At the Shop as decided on 16 Dec, **phonics off** (V1.0).

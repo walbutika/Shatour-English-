@@ -173,6 +173,15 @@ rec('merge: At the Shop counts 14 needed lines (Shatour/Shatoura 2 + Salem 12); 
 rec('merge: essential Arabic lines counted for V1.0 = 56 with phonics off (64 with phonics on): letter-sound and letter-card help lines skipped',
     'of 56 recorded' in out and 'of 64 recorded' in (m3.stdout + m3.stderr), [l for l in (out + m3.stdout).splitlines() if 'v1:' in l])
 shutil.rmtree(t)
+import voice_import as VI
+R = lambda aid, kind, st, f, at, pt='': {'audio_id': aid, 'voice': 'salem', 'kind': kind, 'status': st, 'contributor': 'C', 'proposed_text': pt, 'notes': '',
+                                         'file': f, 'submitted_at': at, 'original_text': 'x'}
+parts = VI.from_online({'recordings': [R('A', 'alt', 'approved', 'a1.webm', '1', 'wording B'), R('B', 'main', 'approved', 'b0.webm', '1'), R('B', 'alt', 'approved', 'b1.webm', '2'),
+                                       R('C', 'alt', 'submitted', 'c1.webm', '1'), R('D', 'main', 'submitted', 'd0.webm', '1')]}, d)
+it = {i['audio_id']: i for p_ in parts for i in p_['items']}
+rec('import: an approved suggestion is used when a line has no approved original (owner 15 Dec); an approved original always wins; unapproved takes never',
+    it['A']['recorded'] and it['A']['file'] == 'a1.webm' and it['A'].get('spoken_text') == 'wording B' and it['B']['file'] == 'b0.webm'
+    and not it['C']['recorded'] and not it['D']['recorded'], {k: (v['recorded'], v.get('file')) for k, v in it.items()})
 # --- promotional music guard (owner 15 Dec 2026, ISSUES P1-8) ---
 sys.path.insert(0, os.path.join(ROOT, 'tools')); import promo_guard as PG
 blob = os.urandom(200_000); PG.PROMO_SHA256[hashlib.sha256(blob).hexdigest()] = 'test soundtrack'

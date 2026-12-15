@@ -66,6 +66,15 @@ def from_online(man, d):
         if r['kind'] == 'alt' and r['file']: it['alt_files'].append(r['file'])
         if r['kind'] == 'main' and r['status'] == 'approved' and r['submitted_at'] >= it.get('_at', ''):
             it.update(recorded=True, file=r['file'], _at=r['submitted_at'], status='recorded-approved', contributor=r['contributor'])
+        if r['kind'] == 'alt' and r['status'] == 'approved' and r['file'] and r['submitted_at'] >= it.get('_alt_at', ''):
+            it.update(_alt_file=r['file'], _alt_at=r['submitted_at'], _alt_by=r['contributor'], _alt_text=r.get('proposed_text') or '')
+    # Owner decision 15 Dec 2026: when a line has NO approved original take but an approved suggestion take, the
+    # suggestion is used in the game (the owner preferred those deliveries). An approved original always wins.
+    for v in parts.values():
+        for it in v['by_id'].values():
+            if not it['recorded'] and it.get('_alt_file'):
+                it.update(recorded=True, file=it['_alt_file'], status='recorded-approved', contributor=it['_alt_by'], used_alt=True,
+                          spoken_text=it['_alt_text'])
     return [{'voice': v['voice'], 'items': list(v['by_id'].values())} for v in parts.values()]
 
 def import_part(z, zf, man, d, inv, M, review_dir, report, dry):
@@ -85,6 +94,9 @@ def import_part(z, zf, man, d, inv, M, review_dir, report, dry):
             if not it.get('recorded'): row['result'] = 'not recorded'; report.append(row); continue
             if it.get('original_text') != inv[aid]['text']:
                 row['result'] = 'NOTE: recorded against older wording; check it'
+            if it.get('used_alt'):
+                row['result'] = (row['result'] + '; ' if row['result'] else '') + 'NOTE: approved suggestion take used (no approved original)' + (
+                    f" — spoken wording differs: {it['spoken_text']}" if it.get('spoken_text') else '')
             dst = os.path.join(ROOT, 'assets', 'audio', pack, aid + '.m4a')
             if not dry:
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
