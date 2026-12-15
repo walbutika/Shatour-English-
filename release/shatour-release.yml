@@ -3,7 +3,7 @@
 # the build runs here, in private, with your secret.
 # The release workflow is pinned to a reviewed commit (the 40-character code after @). Nothing pushed to the public
 # repository later can change what runs here until you paste a new version of this file.
-# Reviewed commit: f8a56ca0cf75fb60cb4f46b00a32d2f2b4640911 (11 Dec 2026, docs/RELEASE-SECURITY.md; since 4a8d55d only the sounds1 -> phonics input rename)
+# Reviewed commit: c5e7d30301b95d72d49d37a8b36d13118280528c (15 Dec 2026, docs/RELEASE-SECURITY.md: artifact storage replaced by checked cache + private draft release)
 name: Shatour release
 
 on:
@@ -32,7 +32,7 @@ on:
         type: boolean
         default: false
       allow_missing_voice:
-        description: "Internal test build: allow missing voice lines (never for a real release)"
+        description: "Allow missing voice lines (shown as text). V1.0: ON, owner decision 15 Dec 2026"
         type: boolean
         default: false
 
@@ -41,7 +41,7 @@ permissions:
 
 jobs:
   release:
-    uses: walbutika/Shatour-English-/.github/workflows/release-private.yml@f8a56ca0cf75fb60cb4f46b00a32d2f2b4640911
+    uses: walbutika/Shatour-English-/.github/workflows/release-private.yml@c5e7d30301b95d72d49d37a8b36d13118280528c
     with:
       action: ${{ inputs.action }}
       game_ref: ${{ inputs.game_ref }}
