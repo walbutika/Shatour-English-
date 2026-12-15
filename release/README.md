@@ -63,12 +63,12 @@ as text; later approvals go into an update.
 Shatour-Audio-Private → **Actions → Shatour release → Run workflow**
 - action **build**, game version `phase1b` (later `main`), version name `1.0.0`, version code **100** for the first
   upload (then 101, 102 … — always higher than the last one), At the Shop as decided on 16 Dec, **phonics off** (V1.0).
-- Leave "allow missing voice" **off** for anything going to Google Play.
+- "allow missing voice": for V1.0 **on**, by the owner's decision of 15 Dec 2026 (see the note at the top of this step).
 
 The build stops with a clear message if: a needed voice line is missing, a recording is in the wrong format, the
 app asks for any Android permission, it is debuggable, cloud backup is on, anything is exported, the target API is
-below 36, or it is not signed with your upload key. When it is green, open the run → **Artifacts** →
-`shatour-english-1.0.0-100` (kept 7 days, visible only to you):
+below 36, or it is not signed with your upload key. When it is green, open **Shatour-Audio-Private → Releases** (on the
+Code page) → the **Draft** called "Shatour English 1.0.0 (100)" (drafts are visible only to you) → **Assets**:
 - `….aab` → upload this to Google Play (closed testing first)
 - `….apk` → only for your own phone check before uploading (Google Play re-signs the store version, so this APK and
   the Play version cannot update each other — uninstall one before installing the other)

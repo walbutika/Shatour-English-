@@ -64,13 +64,20 @@ All fixes are covered by `tests/release_tools.py` where they can be tested witho
 | guard | read | no | none |
 | create-upload-key | **write** (commits the encrypted key) | yes | JDK only |
 | build | read | **no** | npm (Capacitor), Gradle, pip (Pillow), apt (ffmpeg), game tools |
-| sign | read | yes, one step | JDK, Android build-tools, bundletool (checksum) — game's `verify_release.py` runs **after** the key is shredded |
+| sign | **write** (15 Dec: only the last step uses it, to create a **private draft release**; the step re-checks the repository is private and the key file is gone) | yes, one step | JDK, Android build-tools, bundletool (checksum) — game's `verify_release.py` runs **after** the key is shredded |
+
+**Change 15 Dec 2026 (owner approved):** the free plan's 500 MB artifact allowance ran out, so the workflow no longer uses
+artifact storage. The unsigned build moves from the build machine to the signing machine through the run's build cache
+(`actions/cache` v6.1.0, pinned), with SHA-256 checksums passed as a job output and checked before signing (a changed or
+extra file stops the run). The finished AAB/APK go to a draft release in Shatour-Audio-Private (drafts are visible only to
+people with write access, i.e. the owner). The build job still has no write permission and no secret. Residual: the
+unsigned build stays in the private repository's cache until GitHub evicts it (7 days unused); same audience as before.
 
 ## Dependency pinning
 
 | Item | Pinned how |
 |---|---|
-| GitHub Actions (checkout, setup-node/java/python, upload/download-artifact) | Full commit SHAs (same as the working development workflow; download-artifact v8.0.2 = `9000827c…`) |
+| GitHub Actions (checkout, setup-node/java/python, cache save/restore) | Full commit SHAs (cache v6.1.0 = `55cc8345…`, 15 Dec 2026) |
 | Reusable workflow | Full commit SHA in the private caller |
 | bundletool | Version + SHA-256 |
 | Runner | `ubuntu-24.04` |

@@ -11,7 +11,7 @@
    lines, prints no audio IDs or names.
 The real Gradle build, signing and bundletool run only in the private release workflow.
 """
-import hashlib, os, sys, json, shutil, subprocess, tempfile, zipfile, re
+import re, hashlib, os, sys, json, shutil, subprocess, tempfile, zipfile, re
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RES = []
 def rec(n, ok, d=''):
@@ -182,6 +182,23 @@ it = {i['audio_id']: i for p_ in parts for i in p_['items']}
 rec('import: an approved suggestion is used when a line has no approved original (owner 15 Dec); an approved original always wins; unapproved takes never',
     it['A']['recorded'] and it['A']['file'] == 'a1.webm' and it['A'].get('spoken_text') == 'wording B' and it['B']['file'] == 'b0.webm'
     and not it['C']['recorded'] and not it['D']['recorded'], {k: (v['recorded'], v.get('file')) for k, v in it.items()})
+# --- release workflow design (artifact storage replaced 15 Dec 2026) ---
+import yaml
+W = yaml.safe_load(open(os.path.join(ROOT, '.github', 'workflows', 'release-private.yml'), encoding='utf-8'))
+J = W['jobs']; steps = lambda j: J[j].get('steps', []); uses = [st.get('uses', '') for j in J for st in steps(j)]
+runs = lambda j: '\n'.join(st.get('run', '') for st in steps(j))
+rec('workflow: no artifact storage (free 500 MB allowance); every action pinned to a full commit',
+    not any('upload-artifact' in u or 'download-artifact' in u for u in uses) and all(re.search(r'@[0-9a-f]{40}$', u) for u in uses if u), [u for u in uses if u][:3])
+rec('workflow: the build machine (npm, gradle) has no write permission and no secret; it hands over checksums with the unsigned files',
+    'permissions' not in J['build'] and W['permissions'] == {'contents': 'read'} and 'secrets.' not in str(J['build'])
+    and 'unsigned_sums' in J['build'].get('outputs', {}) and any('cache/save' in st.get('uses', '') for st in steps('build')))
+sg = steps('sign'); names = [st.get('name', st.get('uses', '')) for st in sg]
+i_chk = next(i for i, n in enumerate(names) if 'match the build' in n); i_sign = next(i for i, n in enumerate(names) if n.startswith('Sign with'))
+i_rel = next(i for i, n in enumerate(names) if 'draft release' in n)
+rec('workflow: signing machine checks the checksums before signing; writes only a PRIVATE draft release, last, after the key is gone',
+    J['sign']['permissions'] == {'contents': 'write'} and i_chk < i_sign < i_rel == len(sg) - 1 and 'sha256sum -c' in sg[i_chk]['run']
+    and 'test ! -e "$RUNNER_TEMP/upload.p12"' in sg[i_rel]['run'] and '--draft' in sg[i_rel]['run'] and '.private' in sg[i_rel]['run'], names)
+
 # --- promotional music guard (owner 15 Dec 2026, ISSUES P1-8) ---
 sys.path.insert(0, os.path.join(ROOT, 'tools')); import promo_guard as PG
 blob = os.urandom(200_000); PG.PROMO_SHA256[hashlib.sha256(blob).hexdigest()] = 'test soundtrack'

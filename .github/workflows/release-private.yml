@@ -108,6 +108,10 @@ jobs:
     if: inputs.action == 'build'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    # no write permission here: npm/gradle run in this job. The unsigned files travel to the signing machine through the
+    # build cache (not artifact storage: the free plan's 500 MB artifact allowance ran out, 15 Dec 2026), with checksums.
+    outputs:
+      unsigned_sums: ${{ steps.sums.outputs.sums }}
     env:
       GAME_REF: ${{ inputs.game_ref }}
       VNAME: ${{ inputs.version_name }}
@@ -160,15 +164,24 @@ jobs:
           cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/unsigned/app-release-unsigned.apk"
           echo "$VOICE_FILES" > "$RUNNER_TEMP/unsigned/voice-files.txt"
           cp ../tools/verify_release.py "$RUNNER_TEMP/unsigned/verify_release.py"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: "unsigned-${{ github.run_id }}", path: "${{ runner.temp }}/unsigned/", retention-days: 1, compression-level: 0 }
+      - name: Checksums of the unsigned files (checked again on the signing machine)
+        id: sums
+        run: |
+          (cd "$RUNNER_TEMP/unsigned" && sha256sum * > "$RUNNER_TEMP/unsigned.sha256")
+          cat "$RUNNER_TEMP/unsigned.sha256"
+          echo "sums=$(base64 -w0 "$RUNNER_TEMP/unsigned.sha256")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: "${{ runner.temp }}/unsigned", key: "shatour-unsigned-${{ github.run_id }}-${{ github.run_attempt }}" }
 
   sign:
     name: Sign and check (upload key, fresh machine)
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: write          # only to attach the finished files to a PRIVATE draft release, in the last step, after the key is gone
     env:
+      SUMS: ${{ needs.build.outputs.unsigned_sums }}
       VNAME: ${{ inputs.version_name }}
       VCODE: ${{ inputs.version_code }}
     steps:
@@ -176,8 +189,16 @@ jobs:
         with: { path: private, sparse-checkout: signing, persist-credentials: false }
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with: { name: "unsigned-${{ github.run_id }}", path: unsigned }
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: "${{ runner.temp }}/unsigned", key: "shatour-unsigned-${{ github.run_id }}-${{ github.run_attempt }}", fail-on-cache-miss: true }
+      - name: Unsigned files match the build machine's checksums
+        run: |
+          set -euo pipefail
+          cp -r "$RUNNER_TEMP/unsigned" unsigned
+          echo "$SUMS" | base64 -d > "$RUNNER_TEMP/expected.sha256"
+          [ -s "$RUNNER_TEMP/expected.sha256" ] || { echo "::error title=Checksums::no checksums from the build job"; exit 1; }
+          (cd unsigned && sha256sum -c --quiet "$RUNNER_TEMP/expected.sha256") || { echo "::error title=Changed files::the unsigned build does not match what the build machine produced"; exit 1; }
+          [ "$(ls unsigned | wc -l)" -eq "$(wc -l < "$RUNNER_TEMP/expected.sha256")" ] || { echo "::error title=Extra files::unexpected files next to the unsigned build"; exit 1; }
       - name: bundletool (checksum pinned)
         run: |
           curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
@@ -208,5 +229,14 @@ jobs:
             --min-target 36 --min-voice "$(cat unsigned/voice-files.txt)" --bundletool "$RUNNER_TEMP/bundletool.jar" | tee out/checks.txt
           { echo "### Shatour English $VNAME ($VCODE)"; echo '```'; cat out/checks.txt; echo '```';
             echo "Upload \`$OUT.aab\` to Google Play (closed testing first). The APK is for the owner's own device check only."; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: "${{ env.OUT }}", path: out/, compression-level: 0, retention-days: 7 }
+      - name: Private draft release with the finished files (not artifact storage)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ inputs.version_name }}-${{ inputs.version_code }}-run${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          test ! -e "$RUNNER_TEMP/upload.p12"
+          [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true ] || { echo "::error title=Refused::not a private repository"; exit 1; }
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --draft --title "Shatour English $VNAME ($VCODE)" \
+            --notes-file out/checks.txt "out/$OUT.aab" "out/$OUT.apk" out/checks.txt
+          { echo; echo "**Finished files:** Shatour-Audio-Private → Releases → draft **$TAG** (private; only you can see drafts)."; } >> "$GITHUB_STEP_SUMMARY"
