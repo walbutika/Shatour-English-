@@ -59,6 +59,15 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
 - Pending the final compliance review: Target audience, Data safety.
 - No development needed meanwhile. Recording-site freeze still in force.
 
+## Owner update (15 Dec 2026)
+
+- Voice recordings finished, except Mum (At the Shop only); skipped for now.
+- All voice consent needed is in place (game and trailer).
+- Arabic wording: «دوس» → «اضغط» (girl «اضغطي») and «مزيان» → «كويس» in all on-screen text (done locally,
+  10 texts × boy/girl). The voice script and the recordings are unchanged: 2 essential recorded lines still say
+  «دوس» (q_pic, g_spd), plus 3 At the Shop lines (adv_pick, adv_pay, adv_list) — owner to decide whether
+  to re-record them later or accept the difference for V1.0.
+
 ## Promotional trailer (owner decisions, 15 Dec 2026)
 
 - Production plan approved (Claude doc "Shatour English — trailer footage capture plan").
