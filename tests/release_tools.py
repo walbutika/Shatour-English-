@@ -212,6 +212,14 @@ rc = next(st['run'] for st in steps('sign') if st.get('name', '').startswith('Re
 rec('workflow: a failing release check stops the run (bash -eo pipefail everywhere; the report must say "All release checks passed.")',
     W.get('defaults', {}).get('run', {}).get('shell') == 'bash' and 'pipefail' in rc and "All release checks passed" in rc)
 
+import verify_release as VR
+h_ = 'ab' * 32; c_ = ':'.join(['AB'] * 32)
+fmt_old = f"Verified using v2 scheme (APK Signature Scheme v2): true\nSigner #1 certificate SHA-256 digest: {h_}\n"
+fmt_new = f"Verified using v3 scheme (APK Signature Scheme v3): true\nSigner (minSdkVersion=24, maxSdkVersion=2147483647) certificate SHA-256 digest: {h_}\n"
+rec('verify_release reads the APK signer from old and new apksigner output styles; none found = not accepted (run #5, 16 Dec)',
+    VR.apk_signer_certs(fmt_old) == [c_] and VR.apk_signer_certs(fmt_new) == [c_] and VR.apk_signer_certs('Verifies\n') == []
+    and VR.apk_signer_certs(fmt_old + fmt_new.replace(h_, 'cd' * 32)) == sorted([c_, ':'.join(['CD'] * 32)]))
+
 # --- promotional music guard (owner 15 Dec 2026, ISSUES P1-8) ---
 sys.path.insert(0, os.path.join(ROOT, 'tools')); import promo_guard as PG
 blob = os.urandom(200_000); PG.PROMO_SHA256[hashlib.sha256(blob).hexdigest()] = 'test soundtrack'

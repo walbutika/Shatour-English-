@@ -140,6 +140,11 @@
   "detail": ""
  },
  {
+  "test": "verify_release reads the APK signer from old and new apksigner output styles; none found = not accepted (run #5, 16 Dec)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
   "test": "promo guard: the game's own clips pass (English and Arabic .m4a in their folders)",
   "status": "PASS",
   "detail": ""

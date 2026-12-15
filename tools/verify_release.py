@@ -97,10 +97,20 @@ def check_apk(apk, a, label, problems):
     print(f'{label}: {a.id} {pkg and pkg.group(3)} ({pkg and pkg.group(2)}), target API {tsdk}, min API {msdk}, permissions {len(perms)} ({", ".join(perms) or "none"}), '
           f'{len(voice)} Arabic voice files, {os.path.getsize(apk) // 1024} KB')
 
+def apk_signer_certs(out):
+    """SHA-256 of every signer certificate in `apksigner verify --print-certs -v` output, as AA:BB:… .
+    Older build-tools print 'Signer #1 certificate SHA-256 digest: …'; newer ones may print
+    'Signer (minSdkVersion=24, maxSdkVersion=…) certificate SHA-256 digest: …' (found on the first real build, 16 Dec 2026)."""
+    found = re.findall(r'^Signer[^\n]*?certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$', out, re.M)
+    return sorted({':'.join(h.upper()[i:i + 2] for i in range(0, 64, 2)) for h in found})
+
 def apk_cert(apk):
+    """The single signing certificate of the APK, or None (with apksigner's own words) if there is not exactly one."""
     out = run(tool('apksigner'), 'verify', '--print-certs', '-v', apk)
-    m = re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)', out)
-    return m and ':'.join(m.group(1).upper()[i:i + 2] for i in range(0, 64, 2))
+    certs = apk_signer_certs(out)
+    if len(certs) == 1: return certs[0]
+    print('apksigner output (no single signer certificate found):\n' + '\n'.join(l for l in out.splitlines() if 'Signer' in l or 'Verif' in l)[-1500:])
+    return None
 
 def aab_cert(aab):
     out = run('keytool', '-printcert', '-jarfile', aab)
