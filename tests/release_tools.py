@@ -168,6 +168,8 @@ rec('merge: game audio manifest gets only id, pack, kind, approved text, charact
 m2 = subprocess.run([sys.executable, os.path.join(t, 'tools', 'merge_private_audio.py'), os.path.join(t, 'approved')], capture_output=True, text=True)
 rec('merge: a release build with missing essential lines is refused', m2.returncode != 0 and 'STOP' in (m2.stdout + m2.stderr), (m2.stdout + m2.stderr).strip()[-200:])
 m3 = subprocess.run([sys.executable, os.path.join(t, 'tools', 'merge_private_audio.py'), os.path.join(t, 'approved'), '--allow-missing', '--phonics', 'on'], capture_output=True, text=True)
+rec('merge: At the Shop counts 14 needed lines (Shatour/Shatoura 2 + Salem 12); Mum is text only for V1.0 (owner 15 Dec) and is not required',
+    'v1a:' in out and 'of 14 recorded' in out and 'text only (not needed): mum' in out, [l for l in out.splitlines() if 'v1a' in l or 'text only' in l])
 rec('merge: essential Arabic lines counted for V1.0 = 56 with phonics off (64 with phonics on): letter-sound and letter-card help lines skipped',
     'of 56 recorded' in out and 'of 64 recorded' in (m3.stdout + m3.stderr), [l for l in (out + m3.stdout).splitlines() if 'v1:' in l])
 shutil.rmtree(t)

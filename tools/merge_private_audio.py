@@ -25,6 +25,9 @@ import voice_import
 from voice_build import recordings
 
 PHONICS_LINES = {'q_aL', 'q_phH', 'q_mpI', 'q_mp'}   # essential in the script, not used while phonics is off: 3 letter-sound steps (11 Dec) + q_aL letter-card help line (12 Dec)
+# voices shown as text only in V1.0 (owner decision 15 Dec 2026: Mum's At the Shop lines are not recorded yet).
+# Their lines are not counted as needed; any approved Mum recording that does exist is still included.
+TEXT_ONLY_VOICES = {'mum'}
 TECH_TAGS = {'major_brand', 'minor_version', 'compatible_brands', 'handler_name', 'vendor_id', 'language'}   # container bookkeeping only
 
 def probe(f):
@@ -50,7 +53,7 @@ def main():
     for v, xs in recordings(d).items():
         for x in xs:
             if a.phonics == 'off' and x['line'] in PHONICS_LINES: continue
-            if x['priority'] in need:
+            if x['priority'] in need and v not in TEXT_ONLY_VOICES:
                 total[x['priority']] += 1
                 if x['id'] not in have: missing[x['priority']] += 1
     bad = 0; other = 0; n = 0
@@ -61,6 +64,7 @@ def main():
             if not p or p[0] != 'aac' or p[1] != 1 or p[2] != 24000 or not 0.3 <= p[3] <= 15 or p[4] != 1 or p[5]: bad += 1
     print(f'approved downloads applied: {len(zips)}; Arabic voice files in this build: {n}')
     for p in total: print(f'  {p}: {total[p] - missing[p]} of {total[p]} recorded')
+    if TEXT_ONLY_VOICES: print('  shown as text only (not needed): ' + ', '.join(sorted(TEXT_ONLY_VOICES)))
     errs = []
     if bad: errs.append(f'{bad} voice files are not a single AAC mono 24 kHz track of 0.3-15 s without metadata tags')
     if other: errs.append(f'{other} unexpected non-.m4a files in the voice folders')

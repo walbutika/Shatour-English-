@@ -68,6 +68,16 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
   «دوس» (q_pic, g_spd), plus 3 At the Shop lines (adv_pick, adv_pay, adv_list) — owner to decide whether
   to re-record them later or accept the difference for V1.0.
 
+## Owner decisions (15 Dec 2026, afternoon)
+
+- On-screen Arabic uses the new wording even where a recording says the old word (e.g. the voice says «دوس»,
+  the text says «اضغط»).
+- Mum (At the Shop) is shown as text only for V1.0; the release check no longer requires her 7 lines.
+  At the Shop essential Arabic: 14 (Shatour/Shatoura 2 + Salem 12) → **70 in total** if the adventure ships.
+- At the Shop art: 8 files (not 14), prompts given for ChatGPT; `docs/ADVENTURE-ART-SPEC.md`.
+- English review: the owner's sister gave an initial green light for the English content (not the letter
+  sounds; phonics stays off). Final sign-off later.
+
 ## Promotional trailer (owner decisions, 15 Dec 2026)
 
 - Production plan approved (Claude doc "Shatour English — trailer footage capture plan").

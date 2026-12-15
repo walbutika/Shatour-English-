@@ -77,7 +77,7 @@
  {
   "test": "merge: approved takes converted to the game format (test build allows missing lines); log shows counts only, no audio IDs, names or notes",
   "status": "PASS",
-  "detail": "approved downloads applied: 1; Arabic voice files in this build: 3\n  v1: 2 of 56 recorded\n  v1a: 0 of 21 recorded\nvoice check passed (test build: missing lines allowed)"
+  "detail": "approved downloads applied: 1; Arabic voice files in this build: 3\n  v1: 2 of 56 recorded\n  v1a: 0 of 14 recorded\n  shown as text only (not needed): mum\nvoice check passed (test build: missing lines allowed)"
  },
  {
   "test": "merge: converted voice files carry no metadata from the take (title, artist, comment: none; name bytes absent)",
@@ -92,7 +92,12 @@
  {
   "test": "merge: a release build with missing essential lines is refused",
   "status": "PASS",
-  "detail": "d: 1; Arabic voice files in this build: 3\n  v1: 2 of 56 recorded\n  v1a: 0 of 21 recorded\nmerge_private_audio: STOP: 75 needed lines have no approved recording (use allow_missing only for a test build)"
+  "detail": " 3\n  v1: 2 of 56 recorded\n  v1a: 0 of 14 recorded\n  shown as text only (not needed): mum\nmerge_private_audio: STOP: 68 needed lines have no approved recording (use allow_missing only for a test build)"
+ },
+ {
+  "test": "merge: At the Shop counts 14 needed lines (Shatour/Shatoura 2 + Salem 12); Mum is text only for V1.0 (owner 15 Dec) and is not required",
+  "status": "PASS",
+  "detail": "['  v1a: 0 of 14 recorded', '  shown as text only (not needed): mum']"
  },
  {
   "test": "merge: essential Arabic lines counted for V1.0 = 56 with phonics off (64 with phonics on): letter-sound and letter-card help lines skipped",
