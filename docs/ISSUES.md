@@ -49,7 +49,7 @@ real phone.
 
 | Id | Item | Status |
 |---|---|---|
-| P1-3 | At the Shop final art: **8 files** (2 backgrounds, Salem ×4, Mum ×2; `docs/ADVENTURE-ART-SPEC.md`) — if late, the adventure is switched off and moves to P2 | Prompts delivered 15 Dec; owner generating in ChatGPT |
+| P1-3 | At the Shop final art: **8 files** (2 backgrounds, Salem ×4, Mum ×2; `docs/ADVENTURE-ART-SPEC.md`) — if late, the adventure is switched off and moves to P2 | **Done 15 Dec:** all 8 delivered, converted to WebP (736 KB total), in the game and the offline copy; scenes checked in Arabic and English, boy and girl |
 | P1-5 | Parents' page: short "how Shatour teaches" and pronunciation note reviewed by the teacher | Open (teacher, 12 Dec) |
 | P1-7 | **Letter-card voice line** «حرف جديد! اسمع اسمه وصوته» (q_aL, essential, already being recorded) mentions "its sound", which V1.0 no longer shows | **Done 12 Dec (owner decision):** not played while phonics is off; card shows «حرف جديد! اسمع اسم الحرف» (girl: «اسمعي») as text, no audio; recording kept for the phonics update; essential 58 → 56 |
 | P1-6 | Native-speaker read-through of the feminine forms and the 4 wording fixes (`ARABIC-REVIEW.md`) | Open (owner or a Libyan reviewer, 15 min) |

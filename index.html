@@ -2539,14 +2539,16 @@ function advCredit(w,ok){if(!w||AV.seen.has(w.en))return;AV.seen.add(w.en);mastU
 /* Final adventure art (docs/ADVENTURE-ART-SPEC.md). A file is used only once it is listed here and present in
    assets/adv/; until then the drawn placeholder is shown, so engineering never waits for art.
    Stage: 3:2. Arabic: the adult stands on the left and faces right; the child stands on the right. English mirrors it. */
-const ADV_FILES=new Set([]);
+const ADV_FILES=new Set(['bg_shop.webp','bg_kitchen.webp','salem_talk.webp','salem_welcome.webp','salem_give.webp','salem_bye.webp','mum_list.webp','mum_happy.webp']);
 const advA=f=>ADV_FILES.has(f)?'assets/adv/'+f:'';
+/* a pose not drawn yet falls back to another finished pose of the same person, so art and placeholder never mix in one scene */
+const advAny=who=>{const f=['talk','welcome','list','happy','give','bye'].map(x=>`${who}_${x}.webp`).find(x=>ADV_FILES.has(x));return f?'assets/adv/'+f:''};
 function advPlace(){const st=AV.A.steps[AV.i]||{};return st.t==='home'||st.t==='list'||(st.t==='say'&&st.who==='mum')?'kitchen':'shop'}
 function advScene(who){const st=AV.A.steps[AV.i]||{},place=advPlace();
  const pose=st.pose||(who==='mum'?(st.t==='home'?'happy':'list'):'talk');
  const kid=`<div class="advKid">${avatarSVG(S.look)}</div>`;
  const P={keeper:['🧔🏽',tx('عمّي سالم','Uncle Salem'),'salem'],mum:['👩🏽',tx('ماما','Mum'),'mum'],guide:[S.g==='girl'?'👧🏽':'👦🏽',S.g==='girl'?tx('شطورة','Shatoura'):tx('شطور','Shatour'),'']}[who]||['🧔🏽','',''];
- const bg=advA(`bg_${place}.webp`),ad=P[2]&&advA(`${P[2]}_${pose}.webp`);
+ const bg=advA(`bg_${place}.webp`),ad=P[2]&&(advA(`${P[2]}_${pose}.webp`)||advAny(P[2]));
  const back=bg?`<img class="advBg" src="${bg}" alt="">`:place==='shop'?`<div class="advAw"></div><div class="advShelf" style="top:38%"></div><div class="advShelf" style="top:64%"></div><div aria-hidden="true" class="advRow" style="top:24%">🥫🍞🥛🧃🍊</div><div aria-hidden="true" class="advRow" style="top:50%">🍎🍌🥚🧀🍚</div>`
   :`<div class="advTiles"></div><div class="advWin"></div><div aria-hidden="true" class="advRow" style="top:56%">🍽️ 🫖 🍞</div><div class="advTable"></div>`;
  return`<div class="advSc st-${place}" data-pose="${pose}">${back}${kid}${ad?`<img class="advAd" src="${ad}" alt="${P[1]}">`:`<div class="advWho" aria-label="${P[1]}">${P[0]}</div>`}</div>`}
@@ -2555,7 +2557,7 @@ function advShell(who,body){const A=AV.A,n=A.steps.length;window.scrollTo(0,0);
  $('#app').innerHTML=`<div class="pad sb adv"><div class="tb"><button class="x" id="back" aria-label="${tx('خروج','Leave')}">${AR()?'→':'←'}</button><div style="flex:1;height:14px;background:#fff;border-radius:8px;overflow:hidden"><div style="height:100%;width:${Math.round(AV.i/n*100)}%;background:var(--palm)"></div></div><b>${A.ic}</b></div>
  ${advScene(who)}${body}${advBasket()}</div>`;$('#back').onclick=()=>{AV=null;map()}}
 const advNext=()=>{AV.i++;advStep()};
-function advBub(who,en,ar){const L=AV&&AV.ar;return`<div class="advBub">${en?`<button class="say" data-say="${esc(en)}" aria-label="${tx('اسمع','Listen')}">🔊</button>`:''}<div style="flex:1">${en?`<div class="en" dir="ltr">${esc(en)}</div>`:''}${ar?`<div class="ar">${esc(ar)}</div>`:''}</div>${ar&&L&&advClip(L[0],L[1])&&instrOn()?`<button class="say" data-arv="1" aria-label="${tx('عاود الشرح','Hear the instructions again')}">🔁</button>`:''}</div>`}
+function advBub(who,en,ar){const L=AV&&AV.ar;return`<div class="advBub">${en?`<button class="say" data-say="${esc(en)}" aria-label="${tx('اسمع','Listen')}">🔊</button>`:''}<div style="flex:1">${en?`<div class="en" dir="ltr">${esc(en)}</div>`:''}${ar?`<div class="ar" style="direction:${/[\u0600-\u06FF]/.test(ar)?'rtl':'ltr'}">${esc(ar)}</div>`:''}</div>${ar&&L&&advClip(L[0],L[1])&&instrOn()?`<button class="say" data-arv="1" aria-label="${tx('عاود الشرح','Hear the instructions again')}">🔁</button>`:''}</div>`}
 function advBind(){$$('[data-say]').forEach(b=>b.onclick=()=>advSay(b.dataset.say));$$('[data-arv]').forEach(b=>b.onclick=()=>{sTap();if(AV&&AV.ar)advVoice(AV.ar[0],AV.ar[1],true)})}
 const ADV_AR={say:st=>st.who==='mum'?['adv_mum','mum']:null,list:()=>['adv_list','mum'],choose:st=>[st.ask?'adv_give':'adv_choose','keeper'],model:()=>['adv_model','guide'],
  build:()=>['adv_build','keeper'],pick:()=>['adv_pick','keeper'],count:()=>['adv_count','keeper'],pay:()=>['adv_pay','keeper'],home:()=>['adv_done','mum']};
