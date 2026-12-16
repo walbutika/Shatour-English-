@@ -63,17 +63,18 @@ The full script (`tests/DEVICE-TEST-SCRIPT.md`) still applies before the product
 - [ ] I3 Switch to another app and back (without closing the game): **no** logo again.
 - [ ] I4 Main menu: a small JAWNA logo at the very bottom, below all buttons. Parents area: the full logo above the privacy link. No logo inside lessons, games or At the Shop.
 - [ ] I5 The first screen appears no slower than before (the logo plays while the game loads underneath).
+- [ ] I6 **Fresh install** (uninstall first, then install RC2), open it and touch nothing: is the studio sound heard with the logo? (Android may block sound before the first tap; then the logo is silent, which is allowed, but please note which.)
 
 ## J. Menu music and achievement cue (added 16 Dec; only if this build includes them)
 
 - [ ] J1 Main menu, map, shop, wardrobe, badges: quiet music; it **never** plays in a lesson, review, a game, At the Shop, the parents area or the welcome tour.
 - [ ] J2 Music is clearly quieter than the voices, and drops further whenever anyone speaks; no voice is ever hard to hear.
 - [ ] J3 Leave the music on the main menu for over a minute: no click, gap or jump where it loops.
-- [ ] J4 Earn a badge (or level up): after the usual jingle, a short musical cue; it never plays over a voice, and two badges in a row never play two cues at once.
+- [ ] J4 Earn a badge (or level up): the usual jingle, Shatour's celebration line if recorded, then a short musical cue. Press the button during the line or the cue: the cue stops at once / never starts. Two badges in a row never play two cues at once.
 - [ ] J5 Lock the screen, take or make a call, switch apps: the music stops at once; come back to the main menu: it fades back in. Come back to a lesson: silence.
 - [ ] J6 Parents area → 🎵 Music → Off: no menu music, no cue, and the startup logo is silent next time; voices and the usual sound effects still work. Turn it back on.
 - [ ] J7 Phone on silent / volume down: the music follows the phone, like all game sound.
-- [ ] J8 With other music playing on the phone (e.g. YouTube in the background), opening the game: note what happens (Android may keep both playing; this is recorded, not a failure).
+- [ ] J8 Audio focus: play music in another app (e.g. YouTube Music / Spotify), then open the game. Note whether the other music pauses, ducks or keeps playing under the logo, the menu music and the voices, and whether it resumes afterwards (recorded, not a failure in itself).
 
 ## H. Out of scope for V1.0 (should not appear)
 

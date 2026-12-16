@@ -52,9 +52,11 @@ link. Nothing in lessons, games, At the Shop or the map.
   only after the first menu screen.
 - Exact gapless loop with Web Audio `loopStart`/`loopEnd` (0.5 s / 40.5 s of the file).
 - Speech always wins: −16 dB in 0.25 s whenever a voice starts; back 0.6 s after it ends.
-- Achievement cue for a new badge or a level-up only, 0.8 s after the existing win jingle (all sound effects are kept),
-  never two at once, never while a voice plays, skipped when a celebration voice line («وسام جديد» / level) is due,
-  and stopped within 0.03 s if any voice starts.
+- Achievement cue for a new badge or a level-up only (owner, 16 Dec 13:34): with no celebration voice line, 0.8 s after
+  the existing win jingle; with one («وسام جديد» / level-up), 0.3 s **after that voice ends**, only if the same reward
+  screen is still showing and no other speech is waiting. Cancelled at once if the child continues, the screen changes
+  or another voice starts (stopped within 0.1 s if already playing). Never two at once and never queued; nothing waits
+  for it, so gameplay is not delayed. All existing sound effects are kept.
 - Parents area: 🎵 Music switch beside the Arabic-instructions switch, on by default, saved with the game and in
   backup codes; off = no menu music, no cue and a silent startup logo. Voices and sound effects are not affected.
 - Background, screen lock, calls (`visibilitychange`, `pagehide`, Capacitor App `pause`): music and cue stop and the
@@ -62,4 +64,5 @@ link. Nothing in lessons, games, At the Shop or the map.
 - Android audio focus: Web Audio in the Android WebView is not expected to request audio focus (voices, which use an
   audio element, may), so another app's music could keep playing alongside the menu music. To be confirmed on the
   phone (device check J8). No new permission or plugin is added.
-- Tests: `python3 tests/music.py` (19 checks).
+- Tests: `python3 tests/music.py` (26 checks, including the actual loop points of the encoded 41 s file in Chrome's
+  and ffmpeg's decoders: the music at 40.5 s matches the music at 0.5 s to within one sample).

@@ -45,19 +45,49 @@
   "detail": ""
  },
  {
-  "test": "a celebration voice line is due: the voice plays and the cue is skipped",
+  "test": "a celebration voice line is due: the voice plays first, then the cue plays after it on the same reward screen",
   "status": "PASS",
-  "detail": "{'log': [], 'voices': ['i_badge_new_ar-shatour.m4a']}"
+  "detail": "[{'log': [], 'busy': True, 'voices': ['w_a.m4a']}, {'log': ['cue'], 'cue': True, 'voices': ['w_a.m4a']}]"
+ },
+ {
+  "test": "the child continues (closes the reward) while the cue plays: it stops at once",
+  "status": "PASS",
+  "detail": "{'cue': False, 'log': ['cue', 'cue-stop']}"
+ },
+ {
+  "test": "the child continues while the celebration voice is still speaking: no cue afterwards",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "test": "another voice starts while the celebration is pending: the cue is cancelled (not queued)",
+  "status": "PASS",
+  "detail": "['cue-cancel']"
+ },
+ {
+  "test": "several achievements at once: one celebration only, never queued or overlapping",
+  "status": "PASS",
+  "detail": "{'log': ['cue'], 'voices': ['w_a.m4a']}"
+ },
+ {
+  "test": "the screen changes while the cue plays: it stops at once",
+  "status": "PASS",
+  "detail": "True"
+ },
+ {
+  "test": "a level-up/badge on a screen the child has already left (voice still playing): no cue",
+  "status": "PASS",
+  "detail": "[]"
  },
  {
   "test": "the app goes to the background (screen lock, call, other app): music and cue stop and the audio engine is suspended",
   "status": "PASS",
-  "detail": "{'src': False, 'state': 'suspended', 'pos': 24.57038548752835}"
+  "detail": "{'src': False, 'state': 'suspended', 'pos': 39.17283446712018}"
  },
  {
   "test": "back on a menu screen: the music fades in again from where it was",
   "status": "PASS",
-  "detail": "{'src': False, 'state': 'suspended', 'pos': 24.57038548752835}"
+  "detail": "{'src': False, 'state': 'suspended', 'pos': 39.17283446712018}"
  },
  {
   "test": "back on a lesson screen: no music",
@@ -88,6 +118,11 @@
   "test": "the loop is exact: at the join the waveform steps no more than the music itself does around it (no click, no gap)",
   "status": "PASS",
   "detail": "{'dur': 41, 'join_jump': 0.008080262690782547, 'largest_step_within_half_a_second': 0.008235009387135506, 'mean_step': 0.0008494822318244696}"
+ },
+ {
+  "test": "actual loop points in the encoded file: loopStart 0.5 s and loopEnd 40.5 s hold the same music, aligned within 1 sample (0.02 ms), in Chrome and ffmpeg decoders",
+  "status": "PASS",
+  "detail": "{'chrome': {'duration': 41, 'sr': 48000, 'best_shift_samples': 1, 'correlation': 0.99229}, 'ffmpeg': {'duration': 41.0027, 'best_shift_samples': 1, 'correlation': 0.99616}}"
  },
  {
   "test": "no network requests, no page errors",

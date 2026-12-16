@@ -5,7 +5,8 @@
 
 Checks: music only on menu screens (silent in lessons, review, games, At the Shop, parents area, welcome tour, under the
 startup logo); exact gapless loop; ducking under every voice; the achievement cue (after the win jingle, never two at
-once, never over a voice, stopped at once when a voice starts, skipped when a celebration voice line is due); the Music
+once, never over a voice, stopped at once when a voice starts or the screen changes, after the celebration voice when
+there is one); exact loop points in the encoded file; the Music
 switch (default on, saved, in backup codes, covers music + cue + startup sound, voices untouched); background / return;
 existing sound effects untouched; files loaded only after the first menu screen, no network; size budget.
 A desktop Chrome is not a phone: audio focus, calls, screen lock and loudness are checked on the phone
@@ -109,11 +110,46 @@ with sync_playwright() as p:
     pg.evaluate("()=>{MUS.log.length=0;AUDIO.say('',{ids:[" + ANY_CLIP + "]});voiceLine('badge_new')}"); pg.wait_for_timeout(1100)
     rec('no cue while a voice is playing', pg.evaluate("()=>!MUS.log.includes('cue')"))
     pg.wait_for_timeout(1500)
-    rl = pg.evaluate("""()=>{MUS.log.length=0;S.ins='on';const v='i_badge_new_'+instrVoice();AUDIO.clips[v]={p:'en',k:'instr',t:'x'};const r=voiceLine('badge_new');return r}""")
-    pg.wait_for_timeout(1300)
-    rv = pg.evaluate("()=>({log:MUS.log.slice(),voices:__voices.slice(-1)})")
-    rec('a celebration voice line is due: the voice plays and the cue is skipped', rl and 'cue' not in rv['log'] and rv['voices'] and rv['voices'][0].startswith('i_badge_new'), rv)
-    pg.evaluate("()=>{delete AUDIO.clips['i_badge_new_'+instrVoice()]}")
+    # celebration voice recorded (owner 16 Dec 13:34): the cue plays AFTER the voice, on the same reward screen only
+    # the celebration line: a real clip stands in for the recording (the fake <audio> 'plays' it for 1.2 s)
+    ADDV = "S.ins='on';if(!window.__ic){window.__ic=instrClip;instrClip=id=>id==='badge_new'?" + ANY_CLIP + ":__ic(id)};"
+    MODAL = "queueModal(()=>'<p>badge</p>');"
+    def fresh_state():
+        pg.evaluate("()=>{document.querySelectorAll('body>.modal').forEach(m=>m.remove());MQ.length=0;MOPEN=false;MUS.log.length=0;window.__voices=[]}")
+    fresh_state()
+    rl = pg.evaluate("()=>{" + ADDV + MODAL + "const t=performance.now();window.__t0=t;return voiceLine('badge_new')}")
+    pg.wait_for_timeout(1000)
+    mid = pg.evaluate("()=>({log:MUS.log.slice(),busy:AUDIO.busy(),voices:__voices.slice()})")
+    pg.wait_for_timeout(1400)
+    aft = pg.evaluate("()=>({log:MUS.log.slice(),cue:!!MUS.cue,voices:__voices.slice()})")
+    rec('a celebration voice line is due: the voice plays first, then the cue plays after it on the same reward screen',
+        rl and mid['busy'] and 'cue' not in mid['log'] and mid['voices'] and len(mid['voices']) == 1 and 'cue' in aft['log'] and aft['cue'], [mid, aft])
+    t_close = pg.evaluate("()=>{document.querySelector('body>.modal .mbtn').click();return performance.now()}")
+    pg.wait_for_timeout(250)
+    cl = pg.evaluate("()=>({cue:!!MUS.cue,log:MUS.log.slice()})")
+    rec('the child continues (closes the reward) while the cue plays: it stops at once', not cl['cue'] and 'cue-stop' in cl['log'], cl)
+    pg.wait_for_timeout(600); fresh_state()
+    pg.evaluate("()=>{" + MODAL + "voiceLine('badge_new')}"); pg.wait_for_timeout(700)
+    pg.evaluate("()=>document.querySelector('body>.modal .mbtn').click()"); pg.wait_for_timeout(1800)
+    rec('the child continues while the celebration voice is still speaking: no cue afterwards', pg.evaluate("()=>!MUS.log.includes('cue')&&!MUS.cue&&!MUS.pend"), pg.evaluate("()=>MUS.log"))
+    pg.wait_for_timeout(400); fresh_state()
+    pg.evaluate("()=>{" + MODAL + "voiceLine('badge_new')}"); pg.wait_for_timeout(700)
+    pg.evaluate("()=>{AUDIO.say('',{ids:[" + ANY_CLIP + "]})}"); pg.wait_for_timeout(2600)
+    rec('another voice starts while the celebration is pending: the cue is cancelled (not queued)', pg.evaluate("()=>!MUS.log.includes('cue')&&MUS.log.includes('cue-cancel')&&!MUS.pend"), pg.evaluate("()=>MUS.log"))
+    pg.wait_for_timeout(400); fresh_state()
+    pg.evaluate("()=>{" + MODAL + "voiceLine('badge_new');voiceLine('cel_level');voiceLine('badge_new')}"); pg.wait_for_timeout(2600)
+    q = pg.evaluate("()=>({log:MUS.log.slice(),voices:__voices.slice()})")
+    rec('several achievements at once: one celebration only, never queued or overlapping', q['log'].count('cue') <= 1 and q['log'].count('cue-stop') == 0, q)
+    pg.wait_for_timeout(500)
+    sc = pg.evaluate("()=>{const c=!!MUS.cue;document.querySelectorAll('body>.modal').forEach(m=>m.remove());MQ.length=0;MOPEN=false;map();return c}")
+    pg.wait_for_timeout(250)
+    rec('the screen changes while the cue plays: it stops at once', sc and pg.evaluate("()=>!MUS.cue"), sc)
+    pg.wait_for_timeout(300); fresh_state()
+    pg.evaluate("()=>{document.querySelectorAll('body>.modal').forEach(m=>m.remove());voiceLine('badge_new')}")
+    pg.wait_for_timeout(700); pg.evaluate("()=>home()"); pg.wait_for_timeout(1800)
+    rec('a level-up/badge on a screen the child has already left (voice still playing): no cue', pg.evaluate("()=>!MUS.log.includes('cue')"), pg.evaluate("()=>MUS.log"))
+    pg.evaluate("()=>{instrClip=__ic}")
+
 
     # 6. background and return
     pg.wait_for_timeout(1500); pg.evaluate("()=>home()"); pg.wait_for_function(PLAYING, timeout=5000); pg.wait_for_timeout(1500)
@@ -160,6 +196,21 @@ with sync_playwright() as p:
       return {dur:+buf.duration.toFixed(3),join_jump:mx,largest_step_within_half_a_second:near,mean_step:mean}}""")
     rec('the loop is exact: at the join the waveform steps no more than the music itself does around it (no click, no gap)',
         lp['dur'] > 40.9 and lp['join_jump'] <= lp['largest_step_within_half_a_second'], lp)
+    # the actual loop points in the encoded 41 s file: after loopEnd (40.5 s) the file holds the loop's own first 0.5 s,
+    # so [40.5, 41.0] must match [0.5, 1.0] sample for sample (best match at a shift of 0) -- in Chrome's decoder and in ffmpeg's
+    lpp = pg.evaluate("""async()=>{const ab=await (await fetch('assets/studio/menu_loop.m4a')).arrayBuffer();
+      const oc=new OfflineAudioContext(2,48000,48000);const b=await oc.decodeAudioData(ab);const d=b.getChannelData(0),sr=b.sampleRate,N=Math.round(.4*sr);
+      const A=Math.round(.55*sr),B=Math.round(40.55*sr);let best=-1,lag=0;
+      for(let L=-240;L<=240;L++){let s=0,x=0,y=0;for(let i=0;i<N;i++){const p=d[A+i],q=d[B+i+L];s+=p*q;x+=p*p;y+=q*q}const c=s/Math.sqrt(x*y);if(c>best){best=c;lag=L}}
+      return {duration:+b.duration.toFixed(4),sr,best_shift_samples:lag,correlation:+best.toFixed(5)}}""")
+    import subprocess, numpy as np
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(ROOT, 'assets', 'studio', 'menu_loop.m4a'), '-f', 'f32le', '-ac', '1', '-ar', '48000', '-'], capture_output=True).stdout
+    d = np.frombuffer(raw, dtype='<f4'); A, B, N = int(.55 * 48000), int(40.55 * 48000), int(.4 * 48000)
+    cs = [(float(np.dot(d[A:A + N], d[B + L:B + L + N]) / np.sqrt(np.dot(d[A:A + N], d[A:A + N]) * np.dot(d[B + L:B + L + N], d[B + L:B + L + N]))), L) for L in range(-240, 241)]
+    fb = max(cs); ff = {'duration': round(len(d) / 48000, 4), 'best_shift_samples': fb[1], 'correlation': round(fb[0], 5)}
+    # (AAC is lossy, so the match is not bit-exact: the best shift may land one sample (0.02 ms) either side of 0)
+    rec('actual loop points in the encoded file: loopStart 0.5 s and loopEnd 40.5 s hold the same music, aligned within 1 sample (0.02 ms), in Chrome and ffmpeg decoders',
+        abs(lpp['best_shift_samples']) <= 1 and lpp['correlation'] > .99 and abs(ff['best_shift_samples']) <= 1 and ff['correlation'] > .99 and abs(lpp['duration'] - 41) < .05, {'chrome': lpp, 'ffmpeg': ff})
     rec('no network requests, no page errors', not pg._net and not pg._errs, (pg._net + pg._errs)[:3])
     ctx.close()
     b.close()

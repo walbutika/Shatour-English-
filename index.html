@@ -2867,8 +2867,9 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127
    the welcome tour or under the startup logo. Exact gapless loop with Web Audio loop points (the file carries 0.5 s of
    the song on each side). Rules:
    - speech always wins: the music drops 16 dB in 0.25 s whenever a voice starts and comes back 0.6 s after it ends;
-   - achievement cue (Sunlit Adventure, the song's ending, about 4 s) for a new badge or a level-up only, right after the
-     existing win jingle, never two at once, never while a voice plays, skipped when a celebration voice line is due, and stopped at once if any voice starts;
+   - achievement cue (Sunlit Adventure, the song's ending, about 4 s) for a new badge or a level-up only: right after the
+     existing win jingle, or after the celebration voice line when there is one (same reward screen, no other speech);
+     never two at once, never queued, never over a voice, stopped at once if any voice starts or the screen changes;
    - the Music switch in the parents area (S.music, default on) covers the music, the cue and the startup sound;
    - background, screen lock, a call (the app is paused): everything stops; on return it fades back in only on a menu screen;
    - existing sound effects (tones) and voices are untouched; files load only after the first menu screen, from inside
@@ -2904,16 +2905,36 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127
  function duckOn(){clearTimeout(undk);MUS.ducks++;ramp(duck.gain,DUCK,.25)}
  function duckOff(){clearTimeout(undk);undk=setTimeout(()=>{if(!AUDIO.busy()&&!MUS.cue)ramp(duck.gain,1,.8)},600)}
  const say1=AUDIO.say.bind(AUDIO);
- AUDIO.say=function(text,o){cueStop();duckOn();const p=say1(text,o);p.then(duckOff,duckOff);return p};
- /* achievement cue */
- MUS.cueNow=()=>{if(!JW.musicOn()||JW.on||!visible()||MUS.cue||AUDIO.busy())return false;
-  /* after the existing win jingle (sWin, 0.8 s), so both are heard clearly */
-  const due=performance.now()+800;getCue().then(b=>setTimeout(()=>{if(!b||MUS.cue||AUDIO.busy()||!JW.musicOn()||!visible()||C.state!=='running')return;
+ /* achievement cue (owner, 16 Dec 13:34): for a new badge or level-up. With a celebration voice line, the cue plays
+    AFTER that voice, only if the same reward screen is still showing and no other speech is waiting; without one, right
+    after the win jingle. Cancelled at once if the child continues, the screen changes or any other voice starts.
+    One at a time: never queued, never overlapping. Nothing waits for it, so gameplay is never delayed. */
+ const CEL={badge_new:1,cel_level:1};
+ const rewardEl=()=>[...document.querySelectorAll('body>.modal')].pop()||app.firstElementChild;
+ const onReward=a=>!!a&&a.isConnected&&rewardEl()===a;
+ function cancelPend(){const pd=MUS.pend;if(!pd)return;MUS.pend=null;clearTimeout(pd.timer);MUS.log.push('cue-cancel')}
+ let watch=null;
+ function playCue(a){if(!onReward(a)||MUS.cue||AUDIO.busy()||!JW.musicOn()||JW.on||!visible())return;
+  getCue().then(b=>{if(!b||!onReward(a)||MUS.cue||MUS.pend||AUDIO.busy()||!JW.musicOn()||!visible()||C.state!=='running')return;
    const s=C.createBufferSource(),g=C.createGain();s.buffer=b;s.connect(g);g.connect(C.destination);duckOn();
-   const c=MUS.cue={s,g};s.onended=()=>{if(MUS.cue===c){MUS.cue=null;duckOff()}};s.start();MUS.log.push('cue')},Math.max(0,due-performance.now())));return true};
- const vl0=voiceLine;voiceLine=function(id){const r=vl0.apply(this,arguments);if(!r&&(id==='badge_new'||id==='cel_level'))MUS.cueNow();return r};
+   const c=MUS.cue={s,g,a};s.onended=()=>{if(MUS.cue===c){MUS.cue=null;clearInterval(watch);duckOff()}};s.start();MUS.log.push('cue');
+   /* the child continues / the screen changes: stop at once */
+   clearInterval(watch);watch=setInterval(()=>{if(MUS.cue!==c){clearInterval(watch);return}if(!onReward(a)){clearInterval(watch);cueStop()}},100)})}
+ MUS.celebrate=(id,wait,voiced)=>{if(MUS.pend||MUS.cue)return; /* no queue, no overlap */
+  const a=rewardEl(),pd=MUS.pend={a,voiced,said:false};getCue();
+  /* no voice: after the existing win jingle (sWin, 0.8 s); with a voice: it must start soon, or no cue */
+  pd.timer=setTimeout(()=>{if(MUS.pend!==pd)return;MUS.pend=null;if(!voiced)playCue(a);else MUS.log.push('cue-cancel')},voiced?(wait||350)+1500:800)};
+ AUDIO.say=function(text,o){const pd=MUS.pend;cueStop();duckOn();
+  if(pd&&pd.voiced&&!pd.said){ /* this is the celebration voice itself */
+   pd.said=true;clearTimeout(pd.timer);const p=say1(text,o);
+   p.then(r=>{duckOff();if(MUS.pend!==pd)return;if(r&&r.interrupted){cancelPend();return}
+    pd.timer=setTimeout(()=>{if(MUS.pend!==pd)return;MUS.pend=null;playCue(pd.a)},300)},()=>{duckOff();cancelPend()});return p}
+  cancelPend();const p=say1(text,o);p.then(duckOff,duckOff);return p};
+ const vl0=voiceLine;voiceLine=function(id,wait){
+  if(!CEL[id])return vl0.apply(this,arguments);
+  const busy=!!(MUS.pend||MUS.cue);const r=vl0.apply(this,arguments);if(!busy)MUS.celebrate(id,wait,r);return r};
  /* the app goes to the background / screen locks / a call: stop; back: fade in again on a menu screen only */
- const away=()=>{MUS.paused=true;cueStop();stop(true);setTimeout(()=>{if(MUS.paused&&!MUS.src&&!MUS.cue)C.suspend().catch(()=>{})},80)};
+ const away=()=>{MUS.paused=true;cancelPend();cueStop();stop(true);setTimeout(()=>{if(MUS.paused&&!MUS.src&&!MUS.cue)C.suspend().catch(()=>{})},80)};
  const back=()=>{MUS.paused=false;if(document.visibilityState==='hidden')return;C.resume().then(()=>MUS.update(),()=>{})};
  document.addEventListener('visibilitychange',()=>{document.visibilityState==='hidden'?away():back()});
  addEventListener('pagehide',away);
