@@ -68,6 +68,15 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
   «دوس» (q_pic, g_spd), plus 3 At the Shop lines (adv_pick, adv_pay, adv_list) — owner to decide whether
   to re-record them later or accept the difference for V1.0.
 
+## Device test and Salem's voice (owner, 16 Dec 2026)
+
+- First phone test (Samsung S25 Ultra, RC1 APK): false "sounds did not load" on the welcome sound test (fixed);
+  no shopping list while picking (fixed: words-only list, ticked); few Shatour lines heard (only 7 of 28 approved);
+  Uncle Salem sounded like two people (his English was the game's female AI voice).
+- **Salem's 10 English lines added to the recording site** (owner approved) so the shopkeeper has one voice; the game
+  plays them when approved, the AI voice until then, and never for the child's answers. At the Shop now needs
+  24 recordings (Shatour/Shatoura 2 + Salem 22); with the 56 essential lines: 80. The push deploys the site.
+
 ## Voice recordings for V1.0 (owner, 15 Dec 2026, 17:58)
 
 - First approved download (15 Dec 15:37): 39 approved takes (34 originals + 5 suggestions).

@@ -205,7 +205,7 @@ function section(it,kind){const key=kind==='alt'?it.id+'#alt':it.id,r=REC[key],o
 function itemHTML(it,i){const r=REC[it.id],m=META[it.id]||{},on=CUR&&(CUR.id===it.id);
  return`<article class="it ${on?'rec':r?(r.interrupted?'cut':'done'):''}" id="it-${esc(it.id)}" data-i="${i}">
  <div class="top"><span class="num">${AR(i+1)}</span><span class="pr pr-${it.priority}">${PRN[it.priority]}</span>${it.form?`<span class="pr form">${it.form==='b'?'👦 الكلام لولد':it.form==='g'?'👧 الكلام لبنت':'👦👧 للولد والبنت'}</span>`:''}<span class="aid">${esc(it.id)}</span></div>
- <div class="txt">${esc(it.text)}</div><div class="tip">💡 ${esc(it.tip)}</div>
+ <div class="txt" dir="auto">${esc(it.text)}</div><div class="tip">💡 ${esc(it.tip)}</div>
  <div class="sec"><h3>🎙️ التسجيل الأصلي <span class="sub">(الجملة كيف مكتوبة)</span></h3>${section(it,'main')}<div class="row">${sendBtn(it,'main')}</div></div>
  <div class="sec alt"><h3>💬 تسجيل الاقتراح <span class="sub">(اختياري: كلمة أو نطق ليبي مختلف)</span></h3>
   <label class="lb" for="p-${esc(it.id)}">اقتراح لتغيير الجملة</label><textarea maxlength="280" id="p-${esc(it.id)}" data-p="${esc(it.id)}" placeholder="اكتب الجملة كيف تقولها انت، إذا عندك أحسن">${esc(m.proposal)}</textarea>

@@ -8,9 +8,9 @@ English educational audio (words, letters, sentences, adventure English lines) i
 |---|---|---|---|---|
 | شطور — Shatour (boy's voice) | 32 | 1 | 7 | 1 |
 | شطورة — Shatoura (girl's voice) | 32 | 1 | 7 | 1 |
-| عمّي سالم — Uncle Salem (adult male) | 0 | 12 | 0 | 0 |
+| عمّي سالم — Uncle Salem (adult male) | 0 | 22 | 0 | 0 |
 | الأم — Mum (adult female) | 0 | 7 | 0 | 2 |
-| **All** | **64** | **21** | **14** | **4** |
+| **All** | **64** | **31** | **14** | **4** |
 
 Recording site: `cloudflare/shatour-voice/` (V3, one Cloudflare Worker with private R2 storage; see its DEPLOY.md).
 
@@ -130,6 +130,16 @@ Heard by: every child in the shop adventure (a boy and a girl version of each li
 | 10 | `i_adv_pay_g_ar-salem` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة. | Pay five dinars |
 | 11 | `i_adv_give_b_ar-salem` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | عطيني الفلوس. شن تقول وانت تعطيهالي؟ | Give me the money: what do you say? |
 | 12 | `i_adv_give_g_ar-salem` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | عطيني الفلوس. شن تقولي وانتي تعطيهالي؟ | Give me the money: what do you say? |
+| 13 | `i_adv_en_welcome_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Hello! Welcome to my shop! | At the shop, Salem speaks English: When the child walks into the shop |
+| 14 | `i_adv_en_howareyou_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | How are you? | At the shop, Salem speaks English: Salem asks the child how they are |
+| 15 | `i_adv_en_want_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | What do you want? | At the shop, Salem speaks English: Salem asks what the child wants to buy |
+| 16 | `i_adv_en_list_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Look at your list! | At the shop, Salem speaks English: Picking the things on the list |
+| 17 | `i_adv_en_howmany_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | How many apples? | At the shop, Salem speaks English: Counting the apples |
+| 18 | `i_adv_en_three_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Three apples. | At the shop, Salem speaks English: Reminder when the child counts too many |
+| 19 | `i_adv_en_price_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | That's five dinars, please. | At the shop, Salem speaks English: Paying: Salem says the price |
+| 20 | `i_adv_en_great_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Great job! | At the shop, Salem speaks English: After the child pays |
+| 21 | `i_adv_en_thanks_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Thank you! | At the shop, Salem speaks English: After the child gives the money |
+| 22 | `i_adv_en_bye_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Goodbye! See you soon! | At the shop, Salem speaks English: Salem says goodbye at the end |
 
 ## الأم — Mum (adult female)
 

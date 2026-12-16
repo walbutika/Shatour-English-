@@ -1,6 +1,6 @@
 {
  "version": "1.1 — 9 Dec 2026 (V1.0 release inventory; adventure lines marked conditional)",
- "note": "Single source for every Libyan Arabic recording. The recording tool pages, the audio inventory and the game's expected file names are all generated from this file by tools/voice_build.py. English educational audio is separate (assets/audio/en). Wording changes proposed by voice actors are reviewed by the owner and then made HERE, never applied automatically.",
+ "note": "Single source for every Libyan Arabic recording. The recording tool pages, the audio inventory and the game's expected file names are all generated from this file by tools/voice_build.py. English educational audio is separate (assets/audio/en). Wording changes proposed by voice actors are reviewed by the owner and then made HERE, never applied automatically. | 16 Dec 2026: Salem's 10 English lines added (owner approved) so the shopkeeper has one voice.",
  "voices": {
   "shatour": {
    "pack": "ar-shatour",
@@ -529,6 +529,106 @@
    "b": "عطيني الفلوس. شن تقول وانت تعطيهالي؟",
    "g": "عطيني الفلوس. شن تقولي وانتي تعطيهالي؟",
    "tip": "يبتسم، يمد يده."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_welcome",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: When the child walks into the shop",
+   "n": "Hello! Welcome to my shop!",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. فرحان ومرحّب، كأنك تستقبل زبون صغير تحبّه."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_howareyou",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: Salem asks the child how they are",
+   "n": "How are you?",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. سؤال لطيف وهادي."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_want",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: Salem asks what the child wants to buy",
+   "n": "What do you want?",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. سؤال لطيف، مستني الجواب."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_list",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: Picking the things on the list",
+   "n": "Look at your list!",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. تشجيع، كأنك تأشّر على الورقة."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_howmany",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: Counting the apples",
+   "n": "How many apples?",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. سؤال واضح وبطيء شوية."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_three",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: Reminder when the child counts too many",
+   "n": "Three apples.",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. هادي ولطيف، تذكير مش زعل."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_price",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: Paying: Salem says the price",
+   "n": "That's five dinars, please.",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. واضح، وقف شوية بعد five."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_great",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: After the child pays",
+   "n": "Great job!",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. فرحان وفخور."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_thanks",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: After the child gives the money",
+   "n": "Thank you!",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. بابتسامة."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_bye",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: Salem says goodbye at the end",
+   "n": "Goodbye! See you soon!",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. حنين وفرحان، كأنك تودّع صاحبك."
   }
  ]
 }

@@ -46,7 +46,7 @@ in them on a phone moves into the new page automatically the first time it is op
 for Shatour and once for Shatoura. With phonics off they are never played, so 58 were needed.
 **12 Dec (owner decision):** the letter-card help line «حرف جديد! اسمع اسمه وصوته» (q_aL) mentions the sound, so V1.0
 does not play it; the card shows «حرف جديد! اسمع اسم الحرف» as text only (no existing recording fits, and no new
-recording is requested). That removes 2 more: **56 are needed for V1.0 (28 Shatour + 28 Shatoura)**. Any q_aL
+recording is requested). That removes 2 more: **56 are needed for V1.0 (28 Shatour + 28 Shatoura)**, plus At the Shop: 24 (2 children + Uncle Salem's 12 Arabic and, since 16 Dec, his 10 English lines, read slowly and clearly). Any q_aL
 recording already made is kept for the phonics update. The recording site is unchanged (it still shows them as essential; recording them does no harm and they will be used
 when phonics is switched on).
 

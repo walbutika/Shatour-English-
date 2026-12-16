@@ -93,6 +93,16 @@ i_adv_pay_b_ar-salem,Uncle Salem (adult male),b,v1a,adv_pay,ادفع خمسة د
 i_adv_pay_g_ar-salem,Uncle Salem (adult male),g,v1a,adv_pay,ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة.,Pay five dinars,assets/audio/ar-salem/i_adv_pay_g_ar-salem.m4a
 i_adv_give_b_ar-salem,Uncle Salem (adult male),b,v1a,adv_give,عطيني الفلوس. شن تقول وانت تعطيهالي؟,Give me the money: what do you say?,assets/audio/ar-salem/i_adv_give_b_ar-salem.m4a
 i_adv_give_g_ar-salem,Uncle Salem (adult male),g,v1a,adv_give,عطيني الفلوس. شن تقولي وانتي تعطيهالي؟,Give me the money: what do you say?,assets/audio/ar-salem/i_adv_give_g_ar-salem.m4a
+i_adv_en_welcome_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_welcome,Hello! Welcome to my shop!,"At the shop, Salem speaks English: When the child walks into the shop",assets/audio/ar-salem/i_adv_en_welcome_ar-salem.m4a
+i_adv_en_howareyou_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_howareyou,How are you?,"At the shop, Salem speaks English: Salem asks the child how they are",assets/audio/ar-salem/i_adv_en_howareyou_ar-salem.m4a
+i_adv_en_want_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_want,What do you want?,"At the shop, Salem speaks English: Salem asks what the child wants to buy",assets/audio/ar-salem/i_adv_en_want_ar-salem.m4a
+i_adv_en_list_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_list,Look at your list!,"At the shop, Salem speaks English: Picking the things on the list",assets/audio/ar-salem/i_adv_en_list_ar-salem.m4a
+i_adv_en_howmany_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_howmany,How many apples?,"At the shop, Salem speaks English: Counting the apples",assets/audio/ar-salem/i_adv_en_howmany_ar-salem.m4a
+i_adv_en_three_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_three,Three apples.,"At the shop, Salem speaks English: Reminder when the child counts too many",assets/audio/ar-salem/i_adv_en_three_ar-salem.m4a
+i_adv_en_price_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_price,"That's five dinars, please.","At the shop, Salem speaks English: Paying: Salem says the price",assets/audio/ar-salem/i_adv_en_price_ar-salem.m4a
+i_adv_en_great_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_great,Great job!,"At the shop, Salem speaks English: After the child pays",assets/audio/ar-salem/i_adv_en_great_ar-salem.m4a
+i_adv_en_thanks_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_thanks,Thank you!,"At the shop, Salem speaks English: After the child gives the money",assets/audio/ar-salem/i_adv_en_thanks_ar-salem.m4a
+i_adv_en_bye_ar-salem,Uncle Salem (adult male),n,v1a,adv_en_bye,Goodbye! See you soon!,"At the shop, Salem speaks English: Salem says goodbye at the end",assets/audio/ar-salem/i_adv_en_bye_ar-salem.m4a
 i_adv_mum_b_ar-mum,Mum (adult female),b,v1a,adv_mum,يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.,"At the shop, start: Mum sends the child to the shop",assets/audio/ar-mum/i_adv_mum_b_ar-mum.m4a
 i_adv_mum_g_ar-mum,Mum (adult female),g,v1a,adv_mum,يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.,"At the shop, start: Mum sends the child to the shop",assets/audio/ar-mum/i_adv_mum_g_ar-mum.m4a
 i_adv_list_b_ar-mum,Mum (adult female),b,v1a,adv_list,دوس على كل حاجة واسمع اسمها بالإنجليزي.,Shopping list: tap each thing,assets/audio/ar-mum/i_adv_list_b_ar-mum.m4a

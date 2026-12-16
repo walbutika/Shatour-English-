@@ -1,18 +1,18 @@
 [
  {
-  "test": "One page holds all four characters (41 + 41 + 12 + 9 = 103 lines)",
+  "test": "One page holds all four characters (41 + 41 + 22 + 9 = 113 lines; Salem +10 English, 16 Dec)",
   "status": "PASS",
-  "detail": "[41, 41, 12, 9]"
+  "detail": "[41, 41, 22, 9]"
  },
  {
   "test": "Audio IDs, wording and priorities are exactly those of the approved script",
   "status": "PASS",
-  "detail": "103 ids"
+  "detail": "113 ids"
  },
  {
   "test": "Essential, conditional (adventure, Sounds 1) and later lines are labelled apart",
   "status": "PASS",
-  "detail": "[64, 21, 14, 4]"
+  "detail": "[64, 31, 14, 4]"
  },
  {
   "test": "A link with #shatour opens Shatour directly",
@@ -32,12 +32,12 @@
  {
   "test": "Original take: record, stop, status; other recording buttons wait meanwhile",
   "status": "PASS",
-  "detail": "{'size': 17379, 'dur': 1.61}; 🔴 قاعد يسجّل…"
+  "detail": "{'size': 18659, 'dur': 1.63}; 🔴 قاعد يسجّل…"
  },
  {
   "test": "Suggestion take is saved on its own, next to the original",
   "status": "PASS",
-  "detail": "{'main': 1.61, 'alt': 2.35}"
+  "detail": "{'main': 1.63, 'alt': 2.35}"
  },
  {
   "test": "Both takes play",
@@ -47,7 +47,7 @@
  {
   "test": "Re-recording the suggestion leaves the original untouched",
   "status": "PASS",
-  "detail": "{'main': 1.61, 'alt': 1.23}"
+  "detail": "{'main': 1.63, 'alt': 1.25}"
  },
  {
   "test": "Notes and written suggestion save",
@@ -55,19 +55,19 @@
   "detail": ""
  },
  {
-  "test": "Switching to Uncle Salem: his 12 lines, no guardian box, records",
+  "test": "Switching to Uncle Salem: his 22 lines (12 Arabic + 10 English), no guardian box, records",
   "status": "PASS",
-  "detail": "{'vk': 'salem', 'hash': '#salem', 'gate': 'none', 'n': 12}"
+  "detail": "{'vk': 'salem', 'hash': '#salem', 'gate': 'none', 'n': 22}"
  },
  {
   "test": "Resume after closing: last character reopens, both takes, notes and suggestion kept",
   "status": "PASS",
-  "detail": "{'vk': 'salem', 'first': True, 'alt': True, 'prop': 'أهلاً! أنا شطور، تعالوا نتعلّموا إنجليزي مع بعض!', 'notes': 'نقولوها بفرحة', 's2': 20870, 'mig': 'old note'}"
+  "detail": "{'vk': 'salem', 'first': True, 'alt': True, 'prop': 'أهلاً! أنا شطور، تعالوا نتعلّموا إنجليزي مع بعض!', 'notes': 'نقولوها بفرحة', 's2': 22454, 'mig': 'old note'}"
  },
  {
   "test": "A take cut off by closing the page is recovered and marked for checking",
   "status": "PASS",
-  "detail": "20870"
+  "detail": "22454"
  },
  {
   "test": "Work saved by the earlier one-character pages moves into the combined page",
