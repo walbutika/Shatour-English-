@@ -19,11 +19,11 @@ jobs:
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
           pip install kokoro==0.9.4 soundfile==0.12.1 'misaki[en]==0.9.4' transformers==4.51.3 imageio-ffmpeg==0.6.0
-      - name: Three American male voices plus the current teaching voice for reference
-        run: python tools/audio_gen.py audio/audition-salem.json out am_michael am_fenrir am_puck af_heart
+      - name: Uncle Salem English lines in the chosen voice (am_puck)
+        run: python tools/audio_gen.py audio/salem-en.json out am_puck
       - name: Publish to the audio-audition-salem branch
         run: |
-          cp audio/audition-salem.json out/
+          cp audio/salem-en.json out/
           cd out && git init -q -b a && git add -A
-          git -c user.name='shatour-bot' -c user.email='actions@users.noreply.github.com' commit -qm "Uncle Salem English voice audition"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "a:audio-audition-salem"
+          git -c user.name='shatour-bot' -c user.email='actions@users.noreply.github.com' commit -qm "Uncle Salem English lines (am_puck), provisional"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "a:audio-salem-en"
