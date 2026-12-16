@@ -1,0 +1,8 @@
+{"note": "Versions of the word 'no' in the teaching voice (af_heart), owner request 17 Dec 2026: the current clip is not clear. For review only.",
+ "items": [
+  {"id": "no_a_full_stop", "kind": "word", "say": "No."},
+  {"id": "no_b_exclaim", "kind": "word", "say": "No!"},
+  {"id": "no_c_phonemes", "kind": "word", "say": "No.", "ipa": {"a": "nˈO"}},
+  {"id": "no_d_slower", "kind": "word", "say": "No.", "speed": 0.8},
+  {"id": "no_e_respelled", "kind": "word", "say": "Noh."}
+ ]}
