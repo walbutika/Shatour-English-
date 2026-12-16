@@ -1,3 +1,5 @@
+/* JAWNA startup logo (16 Dec 2026): tests start from the game itself, so end the 3 s studio logo at once (as a tap does) */
+if(window.JW&&JW.on){const s=document.getElementById('jwSplash');if(s)s.click()}
 /* Test helpers injected into the game page. Nothing here ships to players.
    Exposes window.T with an auto-player that answers like a child (right or wrong). */
 window.QA = {

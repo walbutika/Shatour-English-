@@ -2,6 +2,37 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/* JAWNA startup (16 Dec 2026): white from the first frame until the startup logo has finished; never longer than 7 s */
+document.documentElement.classList.add('jwS');setTimeout(function(){var d=document.documentElement;d.classList.remove('jwS');var s=document.getElementById('jwSplash');if(s&&s.parentNode)s.parentNode.removeChild(s);if(window.JW)JW.on=false},7000)</script>
+<style>html.jwS,html.jwS body{background:#fff!important}
+/* JAWNA startup logo: the exact supplied logo, revealed region by region in the reference video's order (no redrawing) */
+#jwSplash{position:fixed;inset:0;z-index:2147483000;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease;-webkit-tap-highlight-color:transparent}
+#jwSplash.out{opacity:0}
+#jwSplash.skip{transition-duration:.15s}
+.jwBox{position:relative;width:min(82vw,56vh,460px);height:min(82vw,56vh,460px)}
+.jwL{position:absolute;inset:0;display:block}
+.jwL img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
+.jw1{clip-path:polygon(32.3% 18.5%,45.1% 18.5%,45.1% 22.3%,44% 23.4%,32.3% 23.4%)}
+.jw2{clip-path:polygon(43.1% 24.9%,43.1% 8.8%,72.6% 8.8%,72.6% 22.5%,67.6% 22.9%,57.1% 28.3%,56.2% 28.3%,56.2% 24.9%)}
+.jw3{clip-path:inset(0 0 48.9% 0)}
+.jw4{clip-path:inset(51.1% 0 27.8% 0)}
+.jw5{clip-path:inset(72.2% 0 19.8% 0)}
+.jw6{clip-path:inset(80.2% 0 0 0)}
+.jw1 img{--r0:67.7%;--r1:54.9%}.jw2 img{--r0:56.9%;--r1:27.4%}
+@keyframes jwWipe{from{opacity:1;clip-path:inset(0 var(--r0) 0 0)}to{opacity:1;clip-path:inset(0 var(--r1) 0 0)}}
+@keyframes jwFade{from{opacity:0}to{opacity:1}}
+#jwSplash.go .jw1 img{animation:jwWipe .3s ease-out 0s both}
+#jwSplash.go .jw2 img{animation:jwWipe .45s ease-out .4s both}
+#jwSplash.go .jw3 img{animation:jwFade .4s ease-out .9s both}
+#jwSplash.go .jw4 img{animation:jwFade .4s ease-out 1.4s both}
+#jwSplash.go .jw5 img{animation:jwFade .4s ease-out 1.8s both}
+#jwSplash.go .jw6 img{animation:jwFade .4s ease-out 2.2s both}
+#jwSplash.still .jwL img{opacity:1;animation:none!important}
+/* small studio mark on the main menu, full logo in the parents area (never during play) */
+.jwMark{display:flex;justify-content:center;margin:16px 0 2px;pointer-events:none}
+.jwMark img{width:60px;height:60px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.18);background:#fff}
+.jwPar{display:flex;justify-content:center;margin:14px 0 6px}
+.jwPar img{width:120px;height:120px;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شطور إنجليزي</title>
 <style>/* fonts bundled with the game (SIL Open Font License, see fonts/OFL-*.txt) — no outside requests */
@@ -579,6 +610,8 @@ input[type=checkbox]{width:28px!important;height:28px!important;flex:none;margin
 <link rel="stylesheet" href="moves.css"><script src="rig.js"></script><script src="skel.js"></script>
 </head>
 <body>
+<div id="jwSplash" aria-hidden="true"><div class="jwBox"><i class="jwL jw1"><img src="assets/studio/jawna_logo.webp" alt="" decoding="async"></i><i class="jwL jw2"><img src="assets/studio/jawna_logo.webp" alt="" decoding="async"></i><i class="jwL jw3"><img src="assets/studio/jawna_logo.webp" alt="" decoding="async"></i><i class="jwL jw4"><img src="assets/studio/jawna_logo.webp" alt="" decoding="async"></i><i class="jwL jw5"><img src="assets/studio/jawna_logo.webp" alt="" decoding="async"></i><i class="jwL jw6"><img src="assets/studio/jawna_logo.webp" alt="" decoding="async"></i></div></div>
+<script>window.__startup={t0:performance.now()};requestAnimationFrame(function(){__startup.firstFrame=performance.now()})</script>
 <div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1671,7 +1704,7 @@ function home(){
   <button class="sbS" id="hHelp">${sbIcon('help','#1F7550',22)}${tx('كيف نلعب','How to play')}</button>
   <button class="sbS" id="hParent">${sbIcon('parents','#2A1E4A',22)}${tx('للوالدين','Parents')}</button>
   ${S.fam?`<button class="sbS" id="hInbox">${sbIcon('mail','#C2541E',22)}${tx('رسالة من العيلة','Family message')}</button><button class="sbS" id="hRep">${sbIcon('send','#1E6FB8',22)}${tx('ابعث تقريري','Send my report')}</button>`:''}
- </div></div>`;
+ </div><div class="jwMark" aria-hidden="true"><img src="assets/studio/jawna_logo_s.webp" alt="" width="60" height="60"></div></div>`;
  const av=$('#stageAv');av.onclick=()=>{S.st.moves++;S.st.tickle++;save();playMove(av,L.move,L);checkBadges()};
  if(!S.welcomed&&S.tut&&voiceLine('welcome',900)){S.welcomed=1;save()}
  $('#hLearn').onclick=map;$('#hCont').onclick=()=>{sTap();const n=nextLesson();if(n)lesson(n.i,n.j);else map()};$('#hShop').onclick=()=>shop('hair');$('#hStyle').onclick=closet;$('#hBadge').onclick=badges;$('#hParent').onclick=()=>parent();$('#hGames').onclick=()=>{sTap();games()};$$('.ggo').forEach(b=>b.onclick=()=>{sTap();const[a,c]=b.dataset.go.split(',').map(Number);lesson(a,c)});if($('#boxB'))$('#boxB').onclick=()=>{if(dqDone())openBox();else{sBad();guideSay&&0}};if($('#hInbox'))$('#hInbox').onclick=()=>famInbox();if($('#hRep'))$('#hRep').onclick=famSendReport;$('#hShare').onclick=()=>shareCard();$('#hHelp').onclick=()=>tutorial(false);
@@ -2149,7 +2182,7 @@ function dash(focusGoal){
  <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="micT" ${S.noMic?'':'checked'} style="width:24px;height:24px"><span>🗣️ ${tx('تمارين النطق (يسمع الكلمة ويعاودها)','Speaking practice (listen and repeat)')}<br><small style="color:#5f4f73">${tx('اللعبة ما تسجّلش صوت الطفل وما تستعملش المايك','The game never records your child\'s voice and never uses the microphone')}</small></span></label>
  <div class="card" id="devSt" style="margin-bottom:10px;font-size:15px;line-height:1.7"><div id="auSt">🔊 ${audioLine()}</div><div id="stP">💾 ${tx('حماية التخزين: نتأكدو…','Storage protection: checking…')}</div></div>
  <label class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px"><input type="checkbox" id="shN" ${S.shareName?'checked':''} style="width:24px;height:24px"><span>🪪 ${tx('حط اسم الطفل في التقارير والكروت اللي تتبعث','Include the child\'s name in reports and cards that are sent')}</span></label>
- <a href="privacy.html" ${IS_NATIVE?'':'target="_blank" rel="noopener"'} style="display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;color:var(--ink2);margin:0 0 10px;font-size:15px">🔒 ${tx('سياسة الخصوصية','Privacy policy')}</a><div id="bldV" style="text-align:center;color:var(--ink2);font-size:13px;margin:-4px 0 12px" dir="ltr">${esc((document.querySelector('meta[name=shatour-build]')||{}).content||'web')}</div>
+ <div class="jwPar"><img src="assets/studio/jawna_logo.webp" alt="JAWNA Studios · جوّنا" width="120" height="120"></div><a href="privacy.html" ${IS_NATIVE?'':'target="_blank" rel="noopener"'} style="display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;color:var(--ink2);margin:0 0 10px;font-size:15px">🔒 ${tx('سياسة الخصوصية','Privacy policy')}</a><div id="bldV" style="text-align:center;color:var(--ink2);font-size:13px;margin:-4px 0 12px" dir="ltr">${esc((document.querySelector('meta[name=shatour-build]')||{}).content||'web')}</div>
  <button class="btn wh" id="lng" style="margin-bottom:10px;font-size:16px">🌐 ${tx('غيّر لغة التطبيق إلى English','Switch app to Arabic (عربي)')}</button>
  <div class="card" id="setMo" style="margin-bottom:10px"><b>🎞️ ${tx('الحركة في اللعبة','Movement in the game')}</b><div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('«حركة أقل» توقّف الرقص والزينة المتحركة. الدروس تقعد زي ما هي.','"Less movement" stops dancing and moving decorations. Lessons stay the same.')}</div>
  <div class="row2" role="radiogroup">${[['auto',tx('زي التلفون','Like the phone')],['less',tx('حركة أقل','Less movement')],['full',tx('حركة كاملة','Full movement')]].map(([k,l])=>`<button class="say moB ${(S.motion||'auto')===k?'ok':''}" role="radio" aria-checked="${(S.motion||'auto')===k}" data-m="${k}">${l}</button>`).join('')}</div>
@@ -2779,6 +2812,53 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127
  addEventListener('load',()=>setTimeout(reg,3000));
  /* an interrupted download continues as soon as the connection is back */
  addEventListener('online',()=>navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>reg()):reg()))}</script>
+<script>
+/* ================= JAWNA STUDIO STARTUP (owner + ChatGPT, 16 Dec 2026) =================
+   Every cold start: on white, the exact supplied JAWNA logo is revealed in the reference video's order (flag stripes,
+   gold ribbon, play-mark, «جوّنا», JAWNA STUDIOS, tagline) while the official sonic logo (Libyan Game Studio Logo-1.wav)
+   plays, then it fades into the game: 3.2 s in all. A tap skips it and stops its sound at once. With less motion the
+   still logo shows for the same time. The game starts loading underneath at the same time, so the animation adds no
+   loading work; window.__startup records the real timings (first frame, game ready) apart from the animation.
+   While it shows, game voices and sound effects wait (the last voice line plays when it ends) so nothing overlaps the
+   sonic logo. The sound is skipped when Music is off (S.music, parents area), and when the phone has not allowed sound
+   yet. Offline: the image and the sound are inside the app. Never on returning from the background. */
+(()=>{const sp=document.getElementById('jwSplash'),st=window.__startup||{};
+ const JW=window.JW={on:!!sp,ctx:null,later:null,musicOn:()=>S.music!=='off'};
+ /* the game's sound waits while the studio logo shows */
+ const say0=AUDIO.say.bind(AUDIO);
+ AUDIO.say=function(text,o){if(!JW.on)return say0(text,o);
+  if(JW.later)JW.later.res({ok:false,how:'clip',interrupted:true});
+  return new Promise(res=>{JW.later={res,run:()=>say0(text,o).then(res)}})};
+ const tone0=tone;tone=function(){if(JW.on)return;return tone0.apply(this,arguments)};
+ const app=document.getElementById('app');
+ const ready=()=>{if(!st.appReady&&app.children.length){st.appReady=performance.now();try{performance.mark('shatour-app-ready')}catch(e){}}};
+ ready();if(!st.appReady)new MutationObserver((m,o)=>{ready();if(st.appReady)o.disconnect()}).observe(app,{childList:true});
+ try{JW.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ if(!sp){JW.on=false;document.documentElement.classList.remove('jwS');return}
+ let src=null,gain=null,started=false,ended=false;const T=performance.now();
+ const finish=skip=>{if(ended)return;ended=true;st.splashEnd=performance.now();st.skipped=!!skip;
+  if(src)try{const c=JW.ctx;gain.gain.cancelScheduledValues(c.currentTime);gain.gain.setValueAtTime(gain.gain.value,c.currentTime);gain.gain.linearRampToValueAtTime(0,c.currentTime+.06);src.stop(c.currentTime+.07)}catch(e){try{src.stop()}catch(_){}}
+  src=null;sp.classList.add('out');if(skip)sp.classList.add('skip');document.documentElement.classList.remove('jwS');
+  JW.on=false;const l=JW.later;JW.later=null;if(l)setTimeout(l.run,skip?0:250);
+  setTimeout(()=>{sp.remove();if(JW.onEnd)JW.onEnd()},skip?160:420)};
+ /* a tap skips (on click, so the same tap never presses a game button underneath) */
+ sp.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();finish(true)});
+ const begin=buf=>{if(started||ended)return;started=true;st.animStart=performance.now();
+  if(lessMotion())sp.classList.add('still');else sp.classList.add('go');
+  const c=JW.ctx;
+  if(buf&&c&&JW.musicOn()){const play=()=>{if(ended||c.state!=='running')return;src=c.createBufferSource();gain=c.createGain();src.buffer=buf;src.connect(gain);gain.connect(c.destination);src.start();st.sound=true};
+   if(c.state==='running')play();else c.resume().then(play,()=>{})}
+  setTimeout(()=>finish(false),2800)};
+ const img=sp.querySelector('img'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const pic=img.decode?img.decode().catch(()=>{}):Promise.resolve();
+ const snd=JW.ctx&&JW.musicOn()?fetch('assets/studio/sonic_logo.m4a').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&new Promise((ok,no)=>JW.ctx.decodeAudioData(b,ok,no))).catch(()=>null):Promise.resolve(null);
+ let B=null;snd.then(b=>B=b);
+ /* start together when the picture and the sound are ready; never wait more than 0.7 s */
+ Promise.race([Promise.all([pic,snd]),wait(700)]).then(()=>begin(B));
+ /* leaving the app while the logo shows: stop its sound and go straight to the game */
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&JW.on)finish(true)});
+})();
+</script>
 <script>
 /* Screen readers (TalkBack / VoiceOver), 11 Dec 2026: no visual change.
    1) every pop-up is announced as a dialog with its title, and focus moves into it and comes back when it closes;

@@ -5,6 +5,7 @@
   "android": {
     "allowMixedContent": false,
     "captureInput": false,
-    "minWebViewVersion": 88
+    "minWebViewVersion": 88,
+    "backgroundColor": "#ffffff"
   }
 }

@@ -1,0 +1,102 @@
+{
+ "results": [
+  {
+   "test": "white from the very first frame: the startup screen is the first element of the page and the page background is white while it shows",
+   "status": "PASS",
+   "detail": "{'jwS': True, 'bg': 'rgb(255, 255, 255)', 'sp': True, 'spBg': 'rgb(255, 255, 255)', 'first': 'jwSplash'}"
+  },
+  {
+   "test": "six layers of the one supplied logo, revealed in the reference video order (stripes, ribbon, play-mark, جوّنا, JAWNA STUDIOS, tagline)",
+   "status": "PASS",
+   "detail": "[0, 0.4, 0.9, 1.4, 1.8, 2.2]"
+  },
+  {
+   "test": "at the end of the reveal the screen shows exactly the supplied logo (every region present, nothing added)",
+   "status": "PASS",
+   "detail": "[0.75, 0.77, 0.82]"
+  },
+  {
+   "test": "the official sonic logo (2.8 s) plays with the animation, once",
+   "status": "PASS",
+   "detail": "[{'dur': 2.7999773242630384, 'ran': 2800.5}]"
+  },
+  {
+   "test": "about 3.2 s in all, then the game is on screen with its own colours",
+   "status": "PASS",
+   "detail": "{'t0': 44.300000000046566, 'firstFrame': 95.30000000004657, 'appReady': 125.80000000004657, 'animStart': 198.40000000002328, 'sound': True, 'splashEnd': 2998.9000000000233, 'skipped': False}"
+  },
+  {
+   "test": "no page errors, no network requests",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "test": "returning from the background never shows the logo again",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "a tap skips the logo and stops its sound at once (within 0.1 s)",
+   "status": "PASS",
+   "detail": "{'gone': True, 'skipped': True, 'stop': 699.8000000000466, 'home': True, 'jwS': False}"
+  },
+  {
+   "test": "the skipping tap does not press the game button underneath it (still on the main menu)",
+   "status": "PASS",
+   "detail": "{'gone': True, 'skipped': True, 'stop': 699.8000000000466, 'home': True, 'jwS': False}"
+  },
+  {
+   "test": "while the logo shows, no voice and no sound effect plays; afterwards only the last voice line asked for plays",
+   "status": "PASS",
+   "detail": "[{'id2': 'w_am', 'on': True, 'saidNow': 0, 'tones': 0}, {'said': ['w_am.m4a'], 'tones': 0}]"
+  },
+  {
+   "test": "Music off in the parents area: the logo animates silently (sound not even loaded)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "less motion (phone setting): the still logo shows for the same time, no animation",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "less motion (game setting) is respected too",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "switching away during the logo stops its sound and goes straight to the game",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "main menu: small exact logo (60 px) below every button, not tappable",
+   "status": "PASS",
+   "detail": "{'src': 'assets/studio/jawna_logo_s.webp', 'w': 60, 'below': True, 'click': 'none'}"
+  },
+  {
+   "test": "parents area: the full logo (120 px) just above the privacy link",
+   "status": "PASS",
+   "detail": "{'src': 'assets/studio/jawna_logo.webp', 'w': 120, 'before': True}"
+  },
+  {
+   "test": "no studio logo in lessons, the map or games",
+   "status": "PASS",
+   "detail": "{'lesson': True, 'map': True, 'games': True}"
+  },
+  {
+   "test": "start-up recorded apart from the animation: first white frame, game ready underneath, animation start",
+   "status": "PASS",
+   "detail": "{'first_frame_ms': 153, 'game_ready_ms': 423, 'animation_start_ms': 568}"
+  }
+ ],
+ "startup": {
+  "cpu_slowdown": 4,
+  "runs": 7,
+  "game_ready_ms_median": 423,
+  "first_frame_ms_median": 153,
+  "animation_start_ms_median": 568,
+  "animation_length_s": 3.2
+ }
+}

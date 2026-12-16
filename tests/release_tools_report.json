@@ -7,7 +7,7 @@
  {
   "test": "dev: project prepared (backup off, no cleartext, INTERNET removed, version set)",
   "status": "PASS",
-  "detail": "android project ready (dev): ly.jawna.shatour.dev «Shatour Dev», version 1.0.0 (10001); cloud backup off; permissions requested by the app: none (INTERNET removed); adaptive icon + 3 launch images, launch colour #7224C2"
+  "detail": "android project ready (dev): ly.jawna.shatour.dev «Shatour Dev», version 1.0.0 (10001); cloud backup off; permissions requested by the app: none (INTERNET removed); adaptive icon + 3 launch images, launch colour #FFFFFF"
  },
  {
   "test": "dev: adaptive icon: 108 dp layers at every density, artwork inside the 66 dp safe zone, opaque background, XML points at them",
@@ -20,9 +20,9 @@
   "detail": ""
  },
  {
-  "test": "dev: launch screen: every splash image redrawn at its own size in the artwork purple; Android 12+ launch colour set",
+  "test": "dev: launch screen (16 Dec): every splash image redrawn plain white at its own size; Android 12+ white with no icon, so no purple flash before the JAWNA logo",
   "status": "PASS",
-  "detail": "   <color name=\"shatour_splash\">#7224C2</color>\n</resources>"
+  "detail": "   <color name=\"shatour_splash\">#FFFFFF</color>\n</resources>"
  },
  {
   "test": "release: --config writes the app id and name for `cap add`",
@@ -32,7 +32,7 @@
  {
   "test": "release: project prepared (backup off, no cleartext, INTERNET removed, version set)",
   "status": "PASS",
-  "detail": "android project ready (release): ly.jawna.shatour «شطور إنجليزي», version 1.0.0 (10001); cloud backup off; permissions requested by the app: none (INTERNET removed); adaptive icon + 3 launch images, launch colour #7224C2"
+  "detail": "android project ready (release): ly.jawna.shatour «شطور إنجليزي», version 1.0.0 (10001); cloud backup off; permissions requested by the app: none (INTERNET removed); adaptive icon + 3 launch images, launch colour #FFFFFF"
  },
  {
   "test": "release: adaptive icon: 108 dp layers at every density, artwork inside the 66 dp safe zone, opaque background, XML points at them",
@@ -45,9 +45,9 @@
   "detail": ""
  },
  {
-  "test": "release: launch screen: every splash image redrawn at its own size in the artwork purple; Android 12+ launch colour set",
+  "test": "release: launch screen (16 Dec): every splash image redrawn plain white at its own size; Android 12+ white with no icon, so no purple flash before the JAWNA logo",
   "status": "PASS",
-  "detail": "   <color name=\"shatour_splash\">#7224C2</color>\n</resources>"
+  "detail": "   <color name=\"shatour_splash\">#FFFFFF</color>\n</resources>"
  },
  {
   "test": "release setup refuses a project generated with the development app id",
@@ -57,7 +57,7 @@
  {
   "test": "build_www --features writes the release switches before the game reads them",
   "status": "PASS",
-  "detail": "voice package: 0 Arabic recordings, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nwww/ ready: 1190 files, version 1.0.0 (local), features {'adventure': False, 'phonics': False}, no service worker, no remote code"
+  "detail": "voice package: 0 Arabic recordings, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nwww/ ready: 1193 files, version 1.0.0 (local), features {'adventure': False, 'phonics': False}, no service worker, no remote code"
  },
  {
   "test": "build_www refuses unknown switches",
@@ -77,7 +77,7 @@
  {
   "test": "merge: approved takes converted to the game format (test build allows missing lines); log shows counts only, no audio IDs, names or notes",
   "status": "PASS",
-  "detail": "oice files in this build: 3\n  approved download shatour-voice-approved-202612200900.zip sha256 0f791a0941a7ed80f4d7a137b2d92ad54ea688591bcf3204e9bb0a3a6b895d16\n  v1: 2 of 56 recorded\n  v1a: 0 of 24 recorded\n  shown as text only (not needed): mum\nvoice check passed (test build: missing lines allowed)"
+  "detail": "oice files in this build: 3\n  approved download shatour-voice-approved-202612200900.zip sha256 73290ecb47865842650cbbb30f32c814943d5bc61e60bc805f5eb278f66ed3dd\n  v1: 2 of 56 recorded\n  v1a: 0 of 24 recorded\n  shown as text only (not needed): mum\nvoice check passed (test build: missing lines allowed)"
  },
  {
   "test": "merge: converted voice files carry no metadata from the take (title, artist, comment: none; name bytes absent)",
@@ -92,7 +92,7 @@
  {
   "test": "merge: a release build with missing essential lines is refused",
   "status": "PASS",
-  "detail": "16\n  v1: 2 of 56 recorded\n  v1a: 0 of 24 recorded\n  shown as text only (not needed): mum\nmerge_private_audio: STOP: 78 needed lines have no approved recording (use allow_missing only for a test build)"
+  "detail": "dd\n  v1: 2 of 56 recorded\n  v1a: 0 of 24 recorded\n  shown as text only (not needed): mum\nmerge_private_audio: STOP: 78 needed lines have no approved recording (use allow_missing only for a test build)"
  },
  {
   "test": "merge: At the Shop counts 24 needed lines (Shatour/Shatoura 2 + Salem 12 Arabic + 10 English); Mum is text only for V1.0 (owner 15 Dec) and is not required",
@@ -173,6 +173,36 @@
   "test": "promo guard: the repository is clean today",
   "status": "PASS",
   "detail": ""
+ },
+ {
+  "test": "promo guard: all five originals of the JAWNA branding package (logo PNG, reference MP4, three WAVs) are banned by checksum",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "promo guard: each approved studio audio file is in the repository with exactly its approved checksum, and passes (also inside an AAB/APK)",
+  "status": "PASS",
+  "detail": "['assets/studio/sonic_logo.m4a']"
+ },
+ {
+  "test": "promo guard: an approved path with different content (e.g. a re-encode) is blocked",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "promo guard: an approved file copied to any other path is blocked",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "assets/studio holds only the exact logo pictures and the approved audio files",
+  "status": "PASS",
+  "detail": "['jawna_logo.webp', 'jawna_logo_s.webp', 'sonic_logo.m4a']"
+ },
+ {
+  "test": "promo guard: the real package originals are blocked even renamed to look like game files",
+  "status": "PASS",
+  "detail": "5"
  },
  {
   "test": "promo guard: the app-file build stops and leaves no app files when a music file is present",

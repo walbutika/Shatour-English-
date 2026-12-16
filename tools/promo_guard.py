@@ -4,8 +4,11 @@
 The trailer soundtracks are promotional assets only. This check fails if, in the repository, the app files (www/)
 or a release file (.aab / .apk):
   - any audio file sits outside the game's own audio folders. The only audio the game ships is
-    assets/audio/en/*.m4a (English words, letters, sentences) and assets/audio/ar-<voice>/*.m4a (Arabic voices);
-  - any file, under any name or extension, is byte-identical to one of the trailer soundtracks.
+    assets/audio/en/*.m4a (English words, letters, sentences), assets/audio/ar-<voice>/*.m4a (Arabic voices) and the
+    few approved studio files in APPROVED_MUSIC (exact path + exact checksum);
+  - any file, under any name or extension, is byte-identical to one of the trailer soundtracks or to an original
+    from the JAWNA branding package (16 Dec 2026);
+  - a file at an approved music path (APPROVED_MUSIC) differs from its approved checksum.
 
 Usage:
   promo_guard.py --repo                 files tracked by git in this repository
@@ -21,6 +24,21 @@ GAME_AUDIO = re.compile(r'(^|/)assets/audio/(en|ar-[a-z]+)/[^/]+\.m4a$')
 PROMO_SHA256 = {
     'e80d387cae330c218e95f6407eed347b4de63320e29b3579c1177122cf749028': 'trailer soundtrack A (Libyan Adventure)',
     '8785561d4a0b1774a9966cbc6843f1b53f8fdb26ffa684b916e26fbae52fd46b': 'trailer soundtrack B (Libya\'s Magical Journey)',
+}
+# JAWNA branding package (owner, 16 Dec 2026): the originals never ship and never enter this repository,
+# under any name. Only the small derived files in APPROVED_MUSIC below may ship.
+PROMO_SHA256.update({
+    'c902ac1d8773f66acf31bd53495c4478a5ec1c5279ff3e969f26c59adfab3931': 'JAWNA branding package original (JAWNA_Logo_Source.png)',
+    '23a676c96d10937bcb777c1638bb6dcc24a96a40d57580a7a0d42cb531c4bf1f': 'JAWNA branding package original (JAWNA_New_Sonic_Logo_Test_1.mp4, reference only)',
+    '7588cbfac1d3aa45efc52a5f0d469f348e1af41fc135d46f506df829600de204': 'JAWNA branding package original (Libyan Game Studio Logo-1.wav)',
+    '8e3bb0b13e0eeef0f575f969e683541b7166c406023cb68ef02bd21ddae7c959': 'JAWNA branding package original (Libyan Discovery.wav)',
+    '93d0d84bd18c56e6bfad3a425ac19eea3d9612ba59d8797cbe3361e52f8a3ab3': 'JAWNA branding package original (Sunlit Adventure.wav)',
+})
+# Approved game audio outside the voice folders: one fixed path, one exact checksum each (made by tools/brand_audio.py).
+# The same path with any other content is blocked, so a re-encode cannot slip through: changing a checksum here
+# is a reviewed, owner-approved change. Provisional until the owner approves the previews and licensing evidence.
+APPROVED_MUSIC = {
+    'assets/studio/sonic_logo.m4a': '543d62098948e2d7663913777d16a4cdeb53fee8fa4eab2fc98a3a812fe38da6',  # Logo-1.wav, startup
 }
 SMALLEST = 100_000   # the soundtracks are about 1.6 MB; smaller files cannot match, so they are not hashed
 
@@ -44,6 +62,11 @@ def check(entries):
     out = []
     for path, size, read in entries:
         p = path.replace('\\', '/')
+        ok_path = next((k for k in APPROVED_MUSIC if p == k or p.endswith('/' + k)), None)
+        if ok_path:
+            if hashlib.sha256(read()).hexdigest() != APPROVED_MUSIC[ok_path]:
+                out.append(f'{p}: not the approved {ok_path} (checksum differs; a new edit needs the owner\'s approval)')
+            continue
         if p.lower().endswith(AUDIO_EXT) and not GAME_AUDIO.search(p):
             out.append(f'{p}: audio file outside the game audio folders (promotional music must never ship)')
             continue
@@ -80,7 +103,7 @@ def main(argv):
         src = from_repo() if a == '--repo' else from_folder(a) if os.path.isdir(a) else from_zip(a)
         problems += [f'{a}: {x}' for x in check(src)]
     for x in problems: print('promo_guard: BLOCKED', x)
-    if not problems: print('promo_guard: clean (no promotional music, all audio in the game audio folders)')
+    if not problems: print('promo_guard: clean (no promotional music; audio only in the game audio folders or the approved music list)')
     return 1 if problems else 0
 
 

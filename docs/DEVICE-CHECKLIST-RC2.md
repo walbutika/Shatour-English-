@@ -56,6 +56,14 @@ The full script (`tests/DEVICE-TEST-SCRIPT.md`) still applies before the product
 - [ ] G2 Phone on silent/vibrate: the game is quiet; back to normal: sound returns.
 - [ ] G3 An incoming call or switching apps mid-sentence: audio stops; returning to the game works.
 
+## I. JAWNA startup logo and studio branding (added 16 Dec)
+
+- [ ] I1 Close the game fully (swipe it away), open it: **no purple screen**; white, then the JAWNA logo builds up (stripes, gold ribbon, play-mark, «جوّنا», JAWNA STUDIOS, «جوّنا غير») with the studio sound, then the game. About 3 seconds.
+- [ ] I2 Open it again and **tap** during the logo: it disappears at once, the sound stops at once, and the tap does not press anything in the game.
+- [ ] I3 Switch to another app and back (without closing the game): **no** logo again.
+- [ ] I4 Main menu: a small JAWNA logo at the very bottom, below all buttons. Parents area: the full logo above the privacy link. No logo inside lessons, games or At the Shop.
+- [ ] I5 The first screen appears no slower than before (the logo plays while the game loads underneath).
+
 ## H. Out of scope for V1.0 (should not appear)
 
 - [ ] H1 No Sounds 1, Sound pop, letter sounds or "Hear the difference" anywhere.

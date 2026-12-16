@@ -50,14 +50,15 @@ def round_icon(px):
     im = src().resize((px, px), Image.LANCZOS); m = Image.new('L', (px * 4, px * 4), 0)
     ImageDraw.Draw(m).ellipse([0, 0, px * 4 - 1, px * 4 - 1], fill=255); im.putalpha(m.resize((px, px), Image.LANCZOS)); return im
 
+SPLASH = (255, 255, 255)   # 16 Dec 2026 (owner): the JAWNA startup logo plays on white, so the launch screen is plain
+                           # white too: no purple flash between Android's launch screen and the startup animation
+
 def splash(w, h):
-    """Launch screen: the artwork's purple with the icon in the middle (about 40% of the short side), rounded."""
-    c = edge_colour(src()); im = Image.new('RGB', (w, h), c); s = int(min(w, h) * 0.4)
-    art = src().resize((s, s), Image.LANCZOS); m = Image.new('L', (s, s), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, s - 1, s - 1], radius=s // 5, fill=255)
-    art.putalpha(m); im.paste(art, ((w - s) // 2, (h - s) // 2), art); return im
+    """Launch screen (Android 11 and older): plain white, the same white as the startup animation that follows."""
+    return Image.new('RGB', (w, h), SPLASH)
 
 def android_res(res):
-    """Write launcher icons, adaptive icon XML and splash images into an Android res/ folder. Returns the splash colour."""
+    """Write launcher icons, adaptive icon XML and splash images into an Android res/ folder. Returns (splash colour, n)."""
     for d, k in DENS.items():
         p = os.path.join(res, f'mipmap-{d}'); os.makedirs(p, exist_ok=True)
         px = round(48 * k); src().resize((px, px), Image.LANCZOS).convert('RGB').save(os.path.join(p, 'ic_launcher.png'))
@@ -83,7 +84,7 @@ def android_res(res):
             w, h = Image.open(f).size; splash(w, h).save(f); n += 1
     if n == 0:
         p = os.path.join(res, 'drawable'); os.makedirs(p, exist_ok=True); splash(1080, 1920).save(os.path.join(p, 'splash.png')); n = 1
-    return hexc(edge_colour(src())), n
+    return hexc(SPLASH), n
 
 def web():
     im = src()
@@ -99,7 +100,7 @@ def web():
     import json, hashlib
     mp = os.path.join(ROOT, 'assets', 'manifest.json'); m = json.load(open(mp)); b = open(os.path.join(ROOT, 'assets', 'icon.webp'), 'rb').read()
     m['assets/icon.webp'] = {'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()}; json.dump(m, open(mp, 'w'), separators=(',', ':'))
-    print('web icons written; splash/adaptive background colour', hexc(edge_colour(im)))
+    print('web icons written; adaptive background colour', hexc(edge_colour(im)))
 
 if __name__ == '__main__':
     web()

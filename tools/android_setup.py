@@ -11,7 +11,7 @@ Changes (each one fails loudly if the template no longer matches):
   - Signing: debug builds use ~/.android/debug.keystore. CI writes the shared development key there from a
     GitHub secret, so every test APK can update the previous one without losing progress.
   - Version code and name from the CI run (version code always grows, so updates install).
-  - Launcher icon (legacy, round and adaptive) and launch screen from the approved artwork (tools/brand_assets.py).
+  - Launcher icon (legacy, round and adaptive) from the approved artwork; plain white launch screen (tools/brand_assets.py).
   - Development: app id ly.jawna.shatour.dev, label "Shatour Dev". Release (--release): ly.jawna.shatour,
     label «شطور إنجليزي»; the build fails if the generated project does not carry exactly these.
   - NO permissions at all (6 Dec 2026): the template's INTERNET permission is removed, also from every library's
@@ -38,15 +38,18 @@ def write_config(kind):
     print(f"capacitor.config.json: {c['appId']} «{c['appName']}»")
 
 def splash_theme(res, colour):
-    """Android 12+ draws its own launch screen (app icon on a colour): give it the artwork's purple too."""
-    v = os.path.join(res, 'values'); os.makedirs(v, exist_ok=True)
+    """Android 12+ always draws its own launch screen (an icon on a colour) before the app's first frame. Since 16 Dec 2026
+    it is plain white with no icon (a transparent one), so it flows straight into the white JAWNA startup animation
+    instead of flashing the purple app icon first."""
+    v = os.path.join(res, 'values'); os.makedirs(v, exist_ok=True); dr = os.path.join(res, 'drawable'); os.makedirs(dr, exist_ok=True)
+    open(os.path.join(dr, 'shatour_splash_blank.xml'), 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<!-- Android 12+ launch screen icon: nothing (white screen, then the JAWNA startup animation) -->\n<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">\n    <solid android:color="#00000000" />\n    <size android:width="108dp" android:height="108dp" />\n</shape>\n')
     open(os.path.join(v, 'shatour_colors.xml'), 'w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="shatour_splash">{colour}</color>\n</resources>\n')
     st = os.path.join(v, 'styles.xml')
     if not os.path.exists(st): print('android_setup: note: no styles.xml, Android 12+ keeps its default launch colour'); return
     t = open(st, encoding='utf-8').read(); m = re.search(r'<style name="AppTheme\.NoActionBarLaunch"[^>]*>.*?</style>', t, re.S)
     if not m: print('android_setup: note: launch theme not found, Android 12+ keeps its default launch colour'); return
-    block = re.sub(r'\s*<item name="android:windowSplashScreenBackground">[^<]*</item>', '', m.group(0))
-    block = block.replace('</style>', '    <item name="android:windowSplashScreenBackground">@color/shatour_splash</item>\n    </style>')
+    block = re.sub(r'\s*<item name="android:windowSplashScreen(Background|AnimatedIcon)">[^<]*</item>', '', m.group(0))
+    block = block.replace('</style>', '    <item name="android:windowSplashScreenBackground">@color/shatour_splash</item>\n        <item name="android:windowSplashScreenAnimatedIcon">@drawable/shatour_splash_blank</item>\n    </style>')
     v31 = os.path.join(res, 'values-v31'); os.makedirs(v31, exist_ok=True)
     open(os.path.join(v31, 'styles.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    ' + block + '\n</resources>\n')
 

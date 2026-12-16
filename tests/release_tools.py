@@ -55,7 +55,7 @@ android {{
     </style>
 </resources>''')
     open(os.path.join(res, 'drawable', 'ic_launcher_background.xml'), 'w').write('<vector/>'); open(os.path.join(res, 'drawable-v24', 'ic_launcher_foreground.xml'), 'w').write('<vector/>')
-    for d, sz in (('drawable', (480, 320)), ('drawable-port-xxhdpi', (960, 1600)), ('drawable-land-hdpi', (800, 480))): Image.new('RGB', sz, 'white').save(os.path.join(res, d, 'splash.png'))
+    for d, sz in (('drawable', (480, 320)), ('drawable-port-xxhdpi', (960, 1600)), ('drawable-land-hdpi', (800, 480))): Image.new('RGB', sz, (114, 36, 194)).save(os.path.join(res, d, 'splash.png'))  # the template's own (non-white) splash
     return res
 def setup(t, *args):
     return subprocess.run([sys.executable, os.path.join(t, 'tools', 'android_setup.py'), *args], capture_output=True, text=True)
@@ -81,9 +81,11 @@ for kind, appid, name in (('dev', 'ly.jawna.shatour.dev', 'Shatour Dev'), ('rele
     rec(f'{kind}: legacy square and round launcher icons (Android 7)', leg.size == (192, 192) and rnd.size == (192, 192) and rnd.getpixel((0, 0))[3] == 0 and rnd.getpixel((96, 96))[3] == 255)
     sp = [Image.open(os.path.join(res, d, 'splash.png')) for d in ('drawable', 'drawable-port-xxhdpi', 'drawable-land-hdpi')]
     v31 = open(os.path.join(res, 'values-v31', 'styles.xml')).read(); col = open(os.path.join(res, 'values', 'shatour_colors.xml')).read()
-    ok = ([s.size for s in sp] == [(480, 320), (960, 1600), (800, 480)] and all(s.getpixel((3, 3))[:3] != (255, 255, 255) for s in sp)
-          and 'Theme.SplashScreen' in v31 and 'windowSplashScreenBackground">@color/shatour_splash' in v31 and '@drawable/splash' in v31 and '#7224C2' in col)
-    rec(f'{kind}: launch screen: every splash image redrawn at its own size in the artwork purple; Android 12+ launch colour set', ok, col.strip()[-60:])
+    blank = os.path.join(res, 'drawable', 'shatour_splash_blank.xml'); bx = open(blank).read() if os.path.exists(blank) else ''
+    ok = ([s.size for s in sp] == [(480, 320), (960, 1600), (800, 480)] and all(s.convert('RGB').getextrema() == ((255, 255), (255, 255), (255, 255)) for s in sp)
+          and 'Theme.SplashScreen' in v31 and 'windowSplashScreenBackground">@color/shatour_splash' in v31 and '@drawable/splash' in v31 and '#FFFFFF' in col
+          and 'windowSplashScreenAnimatedIcon">@drawable/shatour_splash_blank' in v31 and '#00000000' in bx)
+    rec(f'{kind}: launch screen (16 Dec): every splash image redrawn plain white at its own size; Android 12+ white with no icon, so no purple flash before the JAWNA logo', ok, col.strip()[-60:])
     shutil.rmtree(t)
 t = sandbox(); setup(t, '--config', 'dev'); template(t, 'ly.jawna.shatour.dev', 'Shatour Dev'); r = setup(t, '--version-code', '2', '--version-name', '1.0.0', '--release')
 rec('release setup refuses a project generated with the development app id', r.returncode != 0 and 'expected' in (r.stderr + r.stdout), (r.stderr + r.stdout).strip()[-200:]); shutil.rmtree(t)
@@ -250,6 +252,26 @@ rec('promo guard: an .mp3 anywhere, or audio outside the game audio folders, is 
 rec('promo guard: a soundtrack renamed to look like a picture is still blocked by its checksum',
     any('test soundtrack' in x for x in PG.check([E('assets/bg/tripoli2.webp', blob)])))
 rec('promo guard: the repository is clean today', PG.main(['--repo']) == 0)
+# --- JAWNA branding package (owner 16 Dec 2026): narrow allowlist, originals banned ---
+BRAND_ORIG = {'c902ac1d8773f66acf31bd53495c4478a5ec1c5279ff3e969f26c59adfab3931', '23a676c96d10937bcb777c1638bb6dcc24a96a40d57580a7a0d42cb531c4bf1f',
+              '7588cbfac1d3aa45efc52a5f0d469f348e1af41fc135d46f506df829600de204', '8e3bb0b13e0eeef0f575f969e683541b7166c406023cb68ef02bd21ddae7c959',
+              '93d0d84bd18c56e6bfad3a425ac19eea3d9612ba59d8797cbe3361e52f8a3ab3'}
+rec('promo guard: all five originals of the JAWNA branding package (logo PNG, reference MP4, three WAVs) are banned by checksum', BRAND_ORIG <= set(PG.PROMO_SHA256))
+appr = {k: open(os.path.join(ROOT, k), 'rb').read() for k in PG.APPROVED_MUSIC if os.path.exists(os.path.join(ROOT, k))}
+rec('promo guard: each approved studio audio file is in the repository with exactly its approved checksum, and passes (also inside an AAB/APK)',
+    len(appr) == len(PG.APPROVED_MUSIC) and all(hashlib.sha256(b).hexdigest() == PG.APPROVED_MUSIC[k] for k, b in appr.items())
+    and PG.check([E(k, b) for k, b in appr.items()] + [E('base/assets/public/' + k, b) for k, b in appr.items()]) == [], sorted(PG.APPROVED_MUSIC))
+k0, b0 = next(iter(appr.items()))
+rec('promo guard: an approved path with different content (e.g. a re-encode) is blocked', len(PG.check([E(k0, b0 + b'\0')])) == 1)
+rec('promo guard: an approved file copied to any other path is blocked', len(PG.check([E('assets/bg/' + os.path.basename(k0), b0), E('assets/studio/extra.m4a', b0)])) == 2)
+st_ = sorted(os.listdir(os.path.join(ROOT, 'assets', 'studio')))
+rec('assets/studio holds only the exact logo pictures and the approved audio files',
+    all(f.endswith('.webp') or 'assets/studio/' + f in PG.APPROVED_MUSIC for f in st_), st_)
+pkg_ = os.environ.get('BRAND_PKG')
+if pkg_ and os.path.isdir(pkg_):
+    orig = [os.path.join(b_, f) for b_, _, fs in os.walk(pkg_) for f in fs if not f.endswith('.json') and not f.endswith('.txt')]
+    rec('promo guard: the real package originals are blocked even renamed to look like game files',
+        all(PG.check([E('assets/audio/en/w_x.m4a' if o.endswith('.wav') else 'assets/bg/x.webp', open(o, 'rb').read())]) for o in orig), len(orig))
 probe = os.path.join(ROOT, 'assets', 'bg', '_promo_guard_test.mp3')
 try:
     open(probe, 'wb').write(b'ID3 test')
