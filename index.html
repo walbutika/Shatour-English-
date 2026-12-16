@@ -340,6 +340,8 @@ body:has(.pad.sb),html:has(.pad.sb),#app:has(>.pad.sb){background:var(--cream)}
 .advKid{position:absolute;bottom:-8px;width:110px}
 .advBub{background:#fff;border-radius:var(--r2);padding:12px 14px;box-shadow:0 5px 0 var(--sand-d);margin:8px 0;display:flex;gap:10px;align-items:center}
 .advBub .en{font-size:24px;font-weight:700;color:var(--sea-d)}.advBub .ar{font-size:16px;color:var(--ink2)}
+.advPaper{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:8px 0;padding:8px 12px;background:#fffdf3;border:2px dashed #e2cf9b;border-radius:14px;font-size:20px;font-weight:800;color:#2b1d3a}
+.advPaper .pl{padding:2px 6px;border-radius:8px}.advPaper .pl.got{color:#2e9b5e;text-decoration:line-through}.advPaper .pl.got::after{content:"✓";display:inline-block;margin-inline-start:4px}
 .advOpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .advOpt{border:0;border-radius:var(--r2);background:#fff;color:var(--ink);font:inherit;font-size:18px;font-weight:800;min-height:64px;padding:8px;box-shadow:0 5px 0 var(--sand-d);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .advOpt .pv{width:64px;height:64px;display:flex;align-items:center;justify-content:center;overflow:hidden}.advOpt .pv img,.advBask .bi img{width:100%!important;height:100%!important;object-fit:contain;position:static!important}.advOpt .pv>*,.advBask .bi>*{max-width:100%;max-height:100%;font-size:40px}.advOpt.ok{background:#E3F5EA;box-shadow:0 5px 0 #BFE3CC}.advOpt.bad{animation:shake .35s}
@@ -1632,8 +1634,11 @@ function tutorial(first){
   </div>${!first?`<button class="btn wh" id="skip" style="margin-top:10px">${tx('سكّر','Close')}</button>`:''}</div>`;
   if(s.av)setTimeout(()=>{},0);
   const sn=$('#snd');if(sn)sn.onclick=()=>{sGood();if(!speechOK()){if(!$('#nvMsg'))sn.insertAdjacentHTML('afterend',noVoiceMsg());return}
-   let started=false;AUDIO.say('Hello! Let us learn English!',{rate:.85,onStart:()=>{started=true}});
-   setTimeout(()=>{if(!started&&!$('#nvMsg'))sn.insertAdjacentHTML('afterend',noVoiceMsg())},2500)};
+   /* plays a recording that is always in the game (16 Dec: the old test asked for a sentence with no recording,
+      so it always showed the "sounds did not load" warning). The warning now appears only if sound really fails. */
+   let started=false;const wc=instrClip('welcome'),warn=()=>{if(!started&&!$('#nvMsg'))sn.insertAdjacentHTML('afterend',noVoiceMsg())};
+   AUDIO.say(wc?'':'hello',{ids:wc?[wc]:['w_hello'],lang:wc?'ar':'en',onStart:()=>{started=true}}).then(r=>{if(r&&!r.ok&&!r.interrupted)warn()});
+   setTimeout(warn,8000)};
   const pn=$('#pinNow');if(pn)pn.onclick=()=>pinSetup(()=>{i++;draw()},'setup');
   const nx=$('#nxt');if(nx)nx.onclick=()=>{i++;sTap();draw()};const pv=$('#prev');if(pv)pv.onclick=()=>{i--;draw()};
   const fin=()=>{S.tut=1;save()};
@@ -2574,8 +2579,8 @@ function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;AV.a
   const draw=()=>{$('#slot').textContent=got.map(i=>T[i]).join(' ');$$('.tiles .tile').forEach(t=>t.classList.toggle('used',got.includes(+t.dataset.i)))};$('#undo').onclick=()=>{got.pop();draw()};
   $$('.tiles .tile').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(got.includes(i))return;got.push(i);draw();if(got.length===st.words.length){const ok=got.map(i=>T[i]).join(' ')===st.words.join(' ');
    if(ok){sGood();advSay(st.en);$('#slot').classList.add('ok');setTimeout(advNext,1500)}else{sBad();AV.wrong++;$('#slot').classList.add('bad');setTimeout(()=>{got=[];$('#slot').classList.remove('bad');draw();advSay(st.en,.75)},900)}}});return}
- if(st.t==='pick'){const need=new Set(st.want);advShell('keeper',`${advBub('keeper','Look at your list!',tg('اضغط على الحاجات اللي في الورقة باش تحطها في السلة.','اضغطي على الحاجات اللي في الورقة باش تحطيها في السلة.','Tap the things on your list to put them in the basket.'))}<div class="advOpts">${st.shelf.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${k}</span></button>`).join('')}</div>`);advBind();
-  $$('.advOpt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;advSay(k);const ok=need.has(k);advCredit(F[k],ok);if(ok){need.delete(k);AV.bask[k]=1;sGood();b.disabled=true;b.classList.add('ok');const bk=document.querySelector('.advBask');if(bk)bk.outerHTML=advBasket();if(!need.size)setTimeout(advNext,900)}
+ if(st.t==='pick'){const need=new Set(st.want);advShell('keeper',`${advBub('keeper','Look at your list!',tg('اضغط على الحاجات اللي في الورقة باش تحطها في السلة.','اضغطي على الحاجات اللي في الورقة باش تحطيها في السلة.','Tap the things on your list to put them in the basket.'))}<div class="advPaper" role="list" aria-label="${tx('الورقة','Your list')}"><span aria-hidden="true">📝</span>${st.want.map(k=>`<span class="pl" role="listitem" data-k="${k}" dir="ltr">${k}</span>`).join('')}</div><div class="advOpts">${st.shelf.map(k=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${k}</span></button>`).join('')}</div>`);advBind();
+  $$('.advOpt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;advSay(k);const ok=need.has(k);advCredit(F[k],ok);if(ok){need.delete(k);AV.bask[k]=1;sGood();b.disabled=true;b.classList.add('ok');const pl=document.querySelector(`.advPaper .pl[data-k="${k}"]`);if(pl){pl.classList.add('got');pl.setAttribute('aria-label',k+' ✓')}const bk=document.querySelector('.advBask');if(bk)bk.outerHTML=advBasket();if(!need.size)setTimeout(advNext,900)}
    else{sBad();AV.wrong++;b.classList.add('bad');setTimeout(()=>{b.classList.remove('bad');advSay('Look at your list!')},500)}});return}
  if(st.t==='count'){let c=0;const w=F[st.item];advShell('keeper',`${advBub('keeper',st.q,tg('حطّ التفاح في السلة، وحدة وحدة.','حطّي التفاح في السلة، وحدة وحدة.','Put the apples in the basket, one by one.'))}<div class="advOpts" id="apl">${Array.from({length:5},(_,i)=>`<button class="advOpt" data-i="${i}" aria-label="apple"><div class="pv">${WP(w)}</div></button>`).join('')}</div><div id="cnt"></div>`);advBind();advSay(st.q);
   const NUM=['one','two','three','four','five'];
