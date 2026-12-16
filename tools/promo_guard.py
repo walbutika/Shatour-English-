@@ -39,6 +39,8 @@ PROMO_SHA256.update({
 # is a reviewed, owner-approved change. Provisional until the owner approves the previews and licensing evidence.
 APPROVED_MUSIC = {
     'assets/studio/sonic_logo.m4a': '543d62098948e2d7663913777d16a4cdeb53fee8fa4eab2fc98a3a812fe38da6',  # Logo-1.wav, startup
+    'assets/studio/menu_loop.m4a': '0530eda8e03810db44baa37bc717b309b403b79d54bba112ceb6b178646af1fb',   # Libyan Discovery, loop B 40 s, 64 kbps, crossfaded join
+    'assets/studio/achievement.m4a': 'fba72548a5ab5d65369fe71ffde498f5f4e97b3f962ce18cdc558740dbd07a3b', # Sunlit Adventure, cue 1 (song ending)
 }
 SMALLEST = 100_000   # the soundtracks are about 1.6 MB; smaller files cannot match, so they are not hashed
 

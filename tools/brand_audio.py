@@ -26,7 +26,7 @@ LOGO = '01_Branding/JAWNA_Logo_Source.png'
 SONIC = '02_Audio_Sources/Libyan Game Studio Logo-1.wav'
 MENU = '02_Audio_Sources/Libyan Discovery.wav'
 CUE = '02_Audio_Sources/Sunlit Adventure.wav'
-MENU_LOOP = {'start': 29.88, 'len': 40.00, 'pad': 0.5}   # the game uses loopStart = pad, loopEnd = pad + len
+MENU_LOOP = {'start': 29.88, 'len': 40.00, 'pad': 0.5, 'xf': 0.12}   # the game uses loopStart = pad, loopEnd = pad + len
 CUE_CUT = (20.86, 24.90)
 AAC = ['-c:a', 'aac', '-ar', '48000', '-ac', '2', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-movflags', '+faststart']
 
@@ -58,9 +58,34 @@ def branding(get):
         print(f'  assets/studio/{name}: {os.path.getsize(p)} bytes, sha256 {sha(p)}')
     enc(get(SONIC), os.path.join(OUT, 'sonic_logo.m4a'), 96, -19.0, fade='afade=t=in:d=0.005')
 
+def seamless_loop(src, dst):
+    """The loop file: 0.5 s of the song before the loop, the 40 s loop, then 0.5 s of the loop's own start.
+    The last 0.12 s of the loop are an equal-power crossfade into the 0.12 s of song just before the loop start, so the
+    jump from loopEnd back to loopStart continues the waveform exactly (no click), even if a phone's decoder shifts
+    the file by a few milliseconds (both sides of the join then still hold the same music)."""
+    import numpy as np
+    L = MENU_LOOP; sr = 48000
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', src, '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype='<f4').reshape(-1, 2).astype(np.float64)
+    s, n, pad, xf = round(L['start'] * sr), round(L['len'] * sr), round(L['pad'] * sr), round(L['xf'] * sr)
+    loop = x[s:s + n].copy(); a = np.linspace(0, np.pi / 2, xf)[:, None]
+    loop[-xf:] = loop[-xf:] * np.cos(a) + x[s - xf:s] * np.sin(a)
+    y = np.concatenate([x[s - pad:s], loop, x[s:s + pad]]).astype('<f4')
+    tmp = dst + '.f32'; y.tofile(tmp)
+    try:
+        g = -32.0 - lufs_raw(tmp, sr)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', tmp, '-af', f'volume={g:.2f}dB', *AAC, '-b:a', '64k', dst], check=True)
+    finally:
+        os.remove(tmp)
+    print(f'  {os.path.relpath(dst, ROOT)}: {os.path.getsize(dst)} bytes, {lufs(dst):.1f} LUFS, sha256 {sha(dst)}')
+
+def lufs_raw(path, sr):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True)
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)[-1])
+
 def music(get):
-    os.makedirs(OUT, exist_ok=True); L = MENU_LOOP
-    enc(get(MENU), os.path.join(OUT, 'menu_loop.m4a'), 64, -32.0, cut=(L['start'] - L['pad'], L['start'] + L['len'] + L['pad']))
+    os.makedirs(OUT, exist_ok=True)
+    seamless_loop(get(MENU), os.path.join(OUT, 'menu_loop.m4a'))
     enc(get(CUE), os.path.join(OUT, 'achievement.m4a'), 96, -20.0, cut=CUE_CUT, fade=f'afade=t=in:d=0.01,afade=t=out:st={CUE_CUT[1] - CUE_CUT[0] - 0.15:.2f}:d=0.15')
 
 if __name__ == '__main__':

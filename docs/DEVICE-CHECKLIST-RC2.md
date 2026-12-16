@@ -64,6 +64,17 @@ The full script (`tests/DEVICE-TEST-SCRIPT.md`) still applies before the product
 - [ ] I4 Main menu: a small JAWNA logo at the very bottom, below all buttons. Parents area: the full logo above the privacy link. No logo inside lessons, games or At the Shop.
 - [ ] I5 The first screen appears no slower than before (the logo plays while the game loads underneath).
 
+## J. Menu music and achievement cue (added 16 Dec; only if this build includes them)
+
+- [ ] J1 Main menu, map, shop, wardrobe, badges: quiet music; it **never** plays in a lesson, review, a game, At the Shop, the parents area or the welcome tour.
+- [ ] J2 Music is clearly quieter than the voices, and drops further whenever anyone speaks; no voice is ever hard to hear.
+- [ ] J3 Leave the music on the main menu for over a minute: no click, gap or jump where it loops.
+- [ ] J4 Earn a badge (or level up): after the usual jingle, a short musical cue; it never plays over a voice, and two badges in a row never play two cues at once.
+- [ ] J5 Lock the screen, take or make a call, switch apps: the music stops at once; come back to the main menu: it fades back in. Come back to a lesson: silence.
+- [ ] J6 Parents area → 🎵 Music → Off: no menu music, no cue, and the startup logo is silent next time; voices and the usual sound effects still work. Turn it back on.
+- [ ] J7 Phone on silent / volume down: the music follows the phone, like all game sound.
+- [ ] J8 With other music playing on the phone (e.g. YouTube in the background), opening the game: note what happens (Android may keep both playing; this is recorded, not a failure).
+
 ## H. Out of scope for V1.0 (should not appear)
 
 - [ ] H1 No Sounds 1, Sound pop, letter sounds or "Hear the difference" anywhere.

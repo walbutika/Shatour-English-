@@ -2186,7 +2186,7 @@ function dash(focusGoal){
  <button class="btn wh" id="lng" style="margin-bottom:10px;font-size:16px">🌐 ${tx('غيّر لغة التطبيق إلى English','Switch app to Arabic (عربي)')}</button>
  <div class="card" id="setMo" style="margin-bottom:10px"><b>🎞️ ${tx('الحركة في اللعبة','Movement in the game')}</b><div style="font-size:14px;color:#5f4f73;margin:4px 0 8px">${tx('«حركة أقل» توقّف الرقص والزينة المتحركة. الدروس تقعد زي ما هي.','"Less movement" stops dancing and moving decorations. Lessons stay the same.')}</div>
  <div class="row2" role="radiogroup">${[['auto',tx('زي التلفون','Like the phone')],['less',tx('حركة أقل','Less movement')],['full',tx('حركة كاملة','Full movement')]].map(([k,l])=>`<button class="say moB ${(S.motion||'auto')===k?'ok':''}" role="radio" aria-checked="${(S.motion||'auto')===k}" data-m="${k}">${l}</button>`).join('')}</div>
- ${Object.keys(AUDIO.clips).some(k=>k.startsWith('i_'))?`<div style="margin-top:10px"><b>🗣️ ${tx('الشرح بالليبي','Spoken help in Libyan Arabic')}</b> <button class="say" id="insT">${instrOn()?tx('شغّال ✅','On ✅'):tx('مطفي','Off')}</button></div>`:''}</div>
+ ${Object.keys(AUDIO.clips).some(k=>k.startsWith('i_'))?`<div style="margin-top:10px"><b>🗣️ ${tx('الشرح بالليبي','Spoken help in Libyan Arabic')}</b> <button class="say" id="insT">${instrOn()?tx('شغّال ✅','On ✅'):tx('مطفي','Off')}</button></div>`:''}${window.MUS?`<div style="margin-top:10px"><b>🎵 ${tx('الموسيقى','Music')}</b> <button class="say" id="musT" aria-pressed="${S.music!=='off'}">${S.music!=='off'?tx('شغّالة ✅','On ✅'):tx('مطفية','Off')}</button><div style="font-size:13px;color:var(--ink2);margin-top:2px">${tx('موسيقى هادية في القوائم بس، ما تطلعش وقت التعلّم','Quiet music on the menus only, never while learning')}</div></div>`:''}</div>
  <button class="btn gy" id="cpin" style="margin-bottom:10px;font-size:16px">🔑 ${tx('غيّر الرقم السري','Change PIN')}</button>
  <button class="btn gy" id="rst" style="background:#ff7a8a;box-shadow:0 5px 0 #c94a5a;font-size:16px">🗑️ ${tx('امسح كل التقدّم','Reset all progress')}</button></div>`;
  $('#back').onclick=home;
@@ -2201,7 +2201,7 @@ function dash(focusGoal){
  $$('.wkS').forEach(b=>b.onclick=()=>speak(b.dataset.w,.7));$('#micT').onchange=e=>{S.noMic=!e.target.checked;save()};bkBind();
  $('#lng').onclick=()=>{S.lang=AR()?'en':'ar';save();applyLang();dash()};
  $$('.moB').forEach(b=>b.onclick=()=>{sTap();S.motion=b.dataset.m;save();applyMotion();$$('.moB').forEach(x=>{x.classList.toggle('ok',x===b);x.setAttribute('aria-checked',x===b)})});
- const it=$('#insT');if(it)it.onclick=()=>{sTap();S.ins=instrOn()?'off':'on';save();it.textContent=instrOn()?tx('شغّال ✅','On ✅'):tx('مطفي','Off')};famBind();lgBind();
+ const mt=$('#musT');if(mt)mt.onclick=()=>{sTap();S.music=S.music==='off'?'on':'off';save();const on=S.music!=='off';mt.textContent=on?tx('شغّالة ✅','On ✅'):tx('مطفية','Off');mt.setAttribute('aria-pressed',on);if(window.MUS)MUS.update()};const it=$('#insT');if(it)it.onclick=()=>{sTap();S.ins=instrOn()?'off':'on';save();it.textContent=instrOn()?tx('شغّال ✅','On ✅'):tx('مطفي','Off')};famBind();lgBind();
  $('#cpin').onclick=()=>pinSetup(()=>dash());
  $('#rst').onclick=()=>{const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><div style="font-size:50px">⚠️</div><h2 style="color:#5a2a82">${tx('تمسحوا كل شي؟','Erase everything?')}</h2><div>${tx('كل النجوم واللبسات والأوسمة بتنمسح.','All stars, items and badges will be deleted.')}</div><div class="row2" style="margin-top:12px"><button class="btn gy" id="n">${tx('لا','No')}</button><button class="btn" id="y" style="background:#e04a5a;box-shadow:0 5px 0 #a02a3a">${tx('إيه، امسح','Yes, erase')}</button></div></div>`;document.body.append(d);d.querySelector('#n').onclick=()=>d.remove();d.querySelector('#y').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}location.reload()}};
  if(focusGoal)setTimeout(()=>{$('#goalCard').scrollIntoView({block:'start',behavior:'smooth'})},200);
@@ -2857,6 +2857,71 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127
  Promise.race([Promise.all([pic,snd]),wait(700)]).then(()=>begin(B));
  /* leaving the app while the logo shows: stop its sound and go straight to the game */
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&JW.on)finish(true)});
+})();
+</script>
+<script>
+/* ================= MENU MUSIC AND ACHIEVEMENT CUE (owner + ChatGPT, 16 Dec 2026; provisional until the owner approves
+   the previews and licensing evidence is confirmed) =================
+   Libyan Discovery, loop B (40 s, 16 bars), very quiet (-32 LUFS, about 13 dB under the voices), only on menu screens:
+   main menu, journey map, shop, wardrobe, badge wall. Never in lessons, reviews, games, At the Shop, the parents area,
+   the welcome tour or under the startup logo. Exact gapless loop with Web Audio loop points (the file carries 0.5 s of
+   the song on each side). Rules:
+   - speech always wins: the music drops 16 dB in 0.25 s whenever a voice starts and comes back 0.6 s after it ends;
+   - achievement cue (Sunlit Adventure, the song's ending, about 4 s) for a new badge or a level-up only, right after the
+     existing win jingle, never two at once, never while a voice plays, skipped when a celebration voice line is due, and stopped at once if any voice starts;
+   - the Music switch in the parents area (S.music, default on) covers the music, the cue and the startup sound;
+   - background, screen lock, a call (the app is paused): everything stops; on return it fades back in only on a menu screen;
+   - existing sound effects (tones) and voices are untouched; files load only after the first menu screen, from inside
+     the app (no network). */
+(()=>{const JW=window.JW||(window.JW={on:false,musicOn:()=>S.music!=='off'});
+ let C=JW.ctx;if(!C)try{C=JW.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ const LOOP={pad:.5,len:40};const DUCK=Math.pow(10,-16/20);
+ const MUS=window.MUS={menu:false,eligible:false,buf:null,cueBuf:null,src:null,pos:LOOP.pad,t0:0,off:0,cue:null,ducks:0,log:[]};
+ if(!C)return;
+ const out=C.createGain(),duck=C.createGain();out.gain.value=0;duck.connect(out);out.connect(C.destination);MUS.out=out;MUS.duckNode=duck;
+ const ramp=(g,v,s)=>{const n=C.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(v,n+s)};
+ const load=(f)=>fetch(f).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&new Promise((ok,no)=>C.decodeAudioData(b,ok,no))).catch(()=>null);
+ let loading=null;const getLoop=()=>loading||(loading=load('assets/studio/menu_loop.m4a').then(b=>MUS.buf=b));
+ let cueLoading=null;const getCue=()=>cueLoading||(cueLoading=load('assets/studio/achievement.m4a').then(b=>MUS.cueBuf=b));
+ const visible=()=>document.visibilityState!=='hidden'&&!MUS.paused;
+ const wantMusic=()=>MUS.eligible&&JW.musicOn()&&visible()&&!JW.on;
+ /* where in the loop the music is now (so it resumes from where it was) */
+ const where=()=>{if(!MUS.src)return MUS.pos;let p=MUS.off+(C.currentTime-MUS.t0);const a=LOOP.pad,e=LOOP.pad+LOOP.len;if(p>=e)p=a+((p-a)%LOOP.len);return p};
+ function start(){if(MUS.src||!MUS.buf||C.state!=='running')return;
+  const s=C.createBufferSource();s.buffer=MUS.buf;s.loop=true;s.loopStart=LOOP.pad;s.loopEnd=LOOP.pad+LOOP.len;s.connect(duck);
+  MUS.off=MUS.pos;MUS.t0=C.currentTime;s.start(0,MUS.pos);MUS.src=s;out.gain.setValueAtTime(0,C.currentTime);ramp(out.gain,1,1.2);MUS.log.push('start')}
+ function stop(fast){if(!MUS.src)return;MUS.pos=where();const s=MUS.src;MUS.src=null;const d=fast?.05:.5;ramp(out.gain,0,d);try{s.stop(C.currentTime+d+.02)}catch(e){}MUS.log.push('stop')}
+ MUS.update=()=>{if(wantMusic()){if(C.state!=='running')C.resume().then(()=>MUS.update(),()=>{});else if(!MUS.buf)getLoop().then(()=>{if(wantMusic())start()});else start()}else stop(!visible()||!JW.musicOn())};
+ /* menu screens: the screen functions mark themselves; any other full-screen change means no music */
+ ['home','map','shop','closet','badges'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){MUS.menu=true;try{return f.apply(this,arguments)}finally{queueMicrotask(()=>{MUS.menu=false})}}});
+ const app=document.getElementById('app');
+ new MutationObserver(()=>{const e=MUS.menu;MUS.menu=false;if(e!==MUS.eligible||!e){MUS.eligible=e;MUS.update()}}).observe(app,{childList:true});
+ /* the parents' lock opens over the main menu: no music from the lock onwards */
+ ['parent','parentGate'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){MUS.eligible=false;MUS.update();return f.apply(this,arguments)}});
+ /* speech always wins */
+ let undk=null;
+ function cueStop(){const c=MUS.cue;if(!c)return;MUS.cue=null;try{c.g.gain.cancelScheduledValues(C.currentTime);c.g.gain.setValueAtTime(c.g.gain.value,C.currentTime);c.g.gain.linearRampToValueAtTime(0,C.currentTime+.02);c.s.stop(C.currentTime+.03)}catch(e){}MUS.log.push('cue-stop')}
+ function duckOn(){clearTimeout(undk);MUS.ducks++;ramp(duck.gain,DUCK,.25)}
+ function duckOff(){clearTimeout(undk);undk=setTimeout(()=>{if(!AUDIO.busy()&&!MUS.cue)ramp(duck.gain,1,.8)},600)}
+ const say1=AUDIO.say.bind(AUDIO);
+ AUDIO.say=function(text,o){cueStop();duckOn();const p=say1(text,o);p.then(duckOff,duckOff);return p};
+ /* achievement cue */
+ MUS.cueNow=()=>{if(!JW.musicOn()||JW.on||!visible()||MUS.cue||AUDIO.busy())return false;
+  /* after the existing win jingle (sWin, 0.8 s), so both are heard clearly */
+  const due=performance.now()+800;getCue().then(b=>setTimeout(()=>{if(!b||MUS.cue||AUDIO.busy()||!JW.musicOn()||!visible()||C.state!=='running')return;
+   const s=C.createBufferSource(),g=C.createGain();s.buffer=b;s.connect(g);g.connect(C.destination);duckOn();
+   const c=MUS.cue={s,g};s.onended=()=>{if(MUS.cue===c){MUS.cue=null;duckOff()}};s.start();MUS.log.push('cue')},Math.max(0,due-performance.now())));return true};
+ const vl0=voiceLine;voiceLine=function(id){const r=vl0.apply(this,arguments);if(!r&&(id==='badge_new'||id==='cel_level'))MUS.cueNow();return r};
+ /* the app goes to the background / screen locks / a call: stop; back: fade in again on a menu screen only */
+ const away=()=>{MUS.paused=true;cueStop();stop(true);setTimeout(()=>{if(MUS.paused&&!MUS.src&&!MUS.cue)C.suspend().catch(()=>{})},80)};
+ const back=()=>{MUS.paused=false;if(document.visibilityState==='hidden')return;C.resume().then(()=>MUS.update(),()=>{})};
+ document.addEventListener('visibilitychange',()=>{document.visibilityState==='hidden'?away():back()});
+ addEventListener('pagehide',away);
+ if(IS_NATIVE)try{const A=window.Capacitor.registerPlugin('App');A.addListener('pause',away);A.addListener('resume',back)}catch(e){}
+ /* phones may need one tap before sound: start then */
+ const tap=()=>{if(C.state!=='running'&&visible())C.resume().then(()=>MUS.update(),()=>{})};addEventListener('touchend',tap,{passive:true});addEventListener('click',tap);
+ /* after the startup logo */
+ const e0=JW.onEnd;JW.onEnd=()=>{if(e0)e0();MUS.update()};
 })();
 </script>
 <script>

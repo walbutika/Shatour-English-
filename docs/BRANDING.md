@@ -19,6 +19,11 @@ every source against the package manifest. Output is byte-for-byte reproducible.
 | `assets/studio/jawna_logo.webp` | JAWNA_Logo_Source.png, resized only (1024 px) | startup animation, parents area |
 | `assets/studio/jawna_logo_s.webp` | same (240 px) | main menu mark |
 | `assets/studio/sonic_logo.m4a` | Libyan Game Studio Logo-1.wav (official sonic logo; not the video's audio), whole 2.8 s, −19 LUFS, AAC 96 kbps | startup |
+| `assets/studio/menu_loop.m4a` (music commit) | Libyan Discovery, loop B: 16 bars from 29.88 s (40 s), −32 LUFS, AAC **64 kbps**, 0.5 s of song each side, 0.12 s crossfade built into the join | menu music |
+| `assets/studio/achievement.m4a` (music commit) | Sunlit Adventure, cue 1: the song's natural ending 20.86–24.90 s, −20 LUFS, AAC 96 kbps | badge / level-up |
+
+Size: all five files 0.44 MB. The owner asked for 96 kbps if everything stays within 0.5 MB; at 96 kbps the menu
+loop alone is 0.49 MB and the total about 0.61 MB, so the loop ships at 64 kbps (both were in the previews).
 
 ## Startup (every cold start)
 
@@ -39,3 +44,22 @@ every source against the package manifest. Output is byte-for-byte reproducible.
 
 Main menu: a 60 px mark at the very bottom (after every button). Parents area: the 120 px logo above the privacy
 link. Nothing in lessons, games, At the Shop or the map.
+
+## Menu music and achievement cue (separate commit: can be left out of V1.0 on its own)
+
+- Plays only on the main menu, journey map, shop, wardrobe and badge wall; silent (gain 0, nothing playing) in lessons,
+  review, games, At the Shop, the parents lock and area, the welcome tour, and under the startup logo. The files load
+  only after the first menu screen.
+- Exact gapless loop with Web Audio `loopStart`/`loopEnd` (0.5 s / 40.5 s of the file).
+- Speech always wins: −16 dB in 0.25 s whenever a voice starts; back 0.6 s after it ends.
+- Achievement cue for a new badge or a level-up only, 0.8 s after the existing win jingle (all sound effects are kept),
+  never two at once, never while a voice plays, skipped when a celebration voice line («وسام جديد» / level) is due,
+  and stopped within 0.03 s if any voice starts.
+- Parents area: 🎵 Music switch beside the Arabic-instructions switch, on by default, saved with the game and in
+  backup codes; off = no menu music, no cue and a silent startup logo. Voices and sound effects are not affected.
+- Background, screen lock, calls (`visibilitychange`, `pagehide`, Capacitor App `pause`): music and cue stop and the
+  audio engine is suspended; on return (`resume`) the music fades back in from where it was, on a menu screen only.
+- Android audio focus: Web Audio in the Android WebView is not expected to request audio focus (voices, which use an
+  audio element, may), so another app's music could keep playing alongside the menu music. To be confirmed on the
+  phone (device check J8). No new permission or plugin is added.
+- Tests: `python3 tests/music.py` (19 checks).

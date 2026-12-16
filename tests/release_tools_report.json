@@ -57,7 +57,7 @@
  {
   "test": "build_www --features writes the release switches before the game reads them",
   "status": "PASS",
-  "detail": "voice package: 0 Arabic recordings, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nwww/ ready: 1193 files, version 1.0.0 (local), features {'adventure': False, 'phonics': False}, no service worker, no remote code"
+  "detail": "voice package: 0 Arabic recordings, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nwww/ ready: 1195 files, version 1.0.0 (local), features {'adventure': False, 'phonics': False}, no service worker, no remote code"
  },
  {
   "test": "build_www refuses unknown switches",
@@ -77,7 +77,7 @@
  {
   "test": "merge: approved takes converted to the game format (test build allows missing lines); log shows counts only, no audio IDs, names or notes",
   "status": "PASS",
-  "detail": "oice files in this build: 3\n  approved download shatour-voice-approved-202612200900.zip sha256 73290ecb47865842650cbbb30f32c814943d5bc61e60bc805f5eb278f66ed3dd\n  v1: 2 of 56 recorded\n  v1a: 0 of 24 recorded\n  shown as text only (not needed): mum\nvoice check passed (test build: missing lines allowed)"
+  "detail": "oice files in this build: 3\n  approved download shatour-voice-approved-202612200900.zip sha256 6daa34862d4e4bb4184db2d0f4a8d99f13f4bd6c8c093b3d815b6d608dbe03f5\n  v1: 2 of 56 recorded\n  v1a: 0 of 24 recorded\n  shown as text only (not needed): mum\nvoice check passed (test build: missing lines allowed)"
  },
  {
   "test": "merge: converted voice files carry no metadata from the take (title, artist, comment: none; name bytes absent)",
@@ -92,7 +92,7 @@
  {
   "test": "merge: a release build with missing essential lines is refused",
   "status": "PASS",
-  "detail": "dd\n  v1: 2 of 56 recorded\n  v1a: 0 of 24 recorded\n  shown as text only (not needed): mum\nmerge_private_audio: STOP: 78 needed lines have no approved recording (use allow_missing only for a test build)"
+  "detail": "f5\n  v1: 2 of 56 recorded\n  v1a: 0 of 24 recorded\n  shown as text only (not needed): mum\nmerge_private_audio: STOP: 78 needed lines have no approved recording (use allow_missing only for a test build)"
  },
  {
   "test": "merge: At the Shop counts 24 needed lines (Shatour/Shatoura 2 + Salem 12 Arabic + 10 English); Mum is text only for V1.0 (owner 15 Dec) and is not required",
@@ -182,7 +182,7 @@
  {
   "test": "promo guard: each approved studio audio file is in the repository with exactly its approved checksum, and passes (also inside an AAB/APK)",
   "status": "PASS",
-  "detail": "['assets/studio/sonic_logo.m4a']"
+  "detail": "['assets/studio/achievement.m4a', 'assets/studio/menu_loop.m4a', 'assets/studio/sonic_logo.m4a']"
  },
  {
   "test": "promo guard: an approved path with different content (e.g. a re-encode) is blocked",
@@ -197,7 +197,7 @@
  {
   "test": "assets/studio holds only the exact logo pictures and the approved audio files",
   "status": "PASS",
-  "detail": "['jawna_logo.webp', 'jawna_logo_s.webp', 'sonic_logo.m4a']"
+  "detail": "['achievement.m4a', 'jawna_logo.webp', 'jawna_logo_s.webp', 'menu_loop.m4a', 'sonic_logo.m4a']"
  },
  {
   "test": "promo guard: the real package originals are blocked even renamed to look like game files",

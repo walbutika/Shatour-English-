@@ -70,14 +70,14 @@ with sync_playwright() as p:
     diff = ImageStat.Stat(ImageChops.difference(shot, ref)).mean
     rec('at the end of the reveal the screen shows exactly the supplied logo (every region present, nothing added)', max(diff) < 2.0, [round(d, 2) for d in diff])
     pg.wait_for_function("()=>!document.getElementById('jwSplash')", timeout=3000)
-    st = pg.evaluate("()=>({s:__startup,src:__src.map(x=>({dur:x.dur,ran:(x.stopped||performance.now())-x.started})),jwS:document.documentElement.classList.contains('jwS'),bg:getComputedStyle(document.body).backgroundColor,app:!!document.querySelector('#app .sbNav')})")
+    st = pg.evaluate("()=>({s:__startup,src:__src.filter(x=>Math.abs(x.dur-2.8)<.05).map(x=>({dur:x.dur,ran:(x.stopped||performance.now())-x.started})),jwS:document.documentElement.classList.contains('jwS'),bg:getComputedStyle(document.body).backgroundColor,app:!!document.querySelector('#app .sbNav')})")
     rec('the official sonic logo (2.8 s) plays with the animation, once', st['s'].get('sound') and len(st['src']) == 1 and abs(st['src'][0]['dur'] - 2.8) < .05, st['src'])
     rec('about 3.2 s in all, then the game is on screen with its own colours', 2.7 < (st['s']['splashEnd'] - st['s']['animStart']) / 1000 < 3.0 and not st['jwS'] and st['bg'] != 'rgb(255, 255, 255)' and st['app'], st['s'])
     rec('no page errors, no network requests', not pg._errs and not pg._net, (pg._errs + pg._net)[:3])
     # never again on return from the background
     pg.evaluate("()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));Object.defineProperty(document,'visibilityState',{value:'visible',configurable:true});document.dispatchEvent(new Event('visibilitychange'))}")
     pg.wait_for_timeout(300)
-    rec('returning from the background never shows the logo again', pg.evaluate("()=>!document.getElementById('jwSplash')&&__src.length===1"))
+    rec('returning from the background never shows the logo again', pg.evaluate("()=>!document.getElementById('jwSplash')&&__src.filter(x=>Math.abs(x.dur-2.8)<.05).length===1"))
     ctx.close()
 
     # 2. tap to skip: sound stops at once, the tap never presses the game underneath
@@ -109,7 +109,7 @@ with sync_playwright() as p:
     # 4. Music off -> silent logo (no sound file loaded); less motion -> still logo
     ctx, pg = open_page(b, URL, player(music='off'))
     pg.wait_for_function("()=>__startup.animStart", timeout=5000); pg.wait_for_timeout(400)
-    rec('Music off in the parents area: the logo animates silently (sound not even loaded)', pg.evaluate("()=>__src.length===0&&!performance.getEntriesByType('resource').some(e=>/sonic_logo/.test(e.name))"))
+    rec('Music off in the parents area: the logo animates silently (sound not even loaded)', pg.evaluate("()=>__src.filter(x=>Math.abs(x.dur-2.8)<.05).length===0&&!performance.getEntriesByType('resource').some(e=>/sonic_logo/.test(e.name))"))
     ctx.close()
     ctx, pg = open_page(b, URL, player(motion='auto'), rm=True)
     pg.wait_for_function("()=>__startup.animStart", timeout=5000)

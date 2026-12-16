@@ -1,0 +1,97 @@
+[
+ {
+  "test": "all studio files together stay within the 0.5 MB budget (menu loop at 64 kbps: at 96 kbps the total would be about 0.61 MB)",
+  "status": "PASS",
+  "detail": "{'sonic_logo.m4a': 34979, 'achievement.m4a': 50137, 'jawna_logo.webp': 26778, 'jawna_logo_s.webp': 5236, 'menu_loop.m4a': 340761, 'total': 457891}"
+ },
+ {
+  "test": "no music under the startup logo, and the music files are not even loaded yet (first screen not slowed)",
+  "status": "PASS",
+  "detail": "{'src': False, 'loaded': False}"
+ },
+ {
+  "test": "Music is on by default and the loop starts on the main menu, fading in",
+  "status": "PASS",
+  "detail": "{'dur': 41, 'ls': 0.5, 'le': 40.5, 'default': None}"
+ },
+ {
+  "test": "music on menu screens only: map, shop, wardrobe, badges; silent (gain 0, nothing playing) in a lesson, review, games, At the Shop, the parents lock and area, the welcome tour",
+  "status": "PASS",
+  "detail": "['journey map', 'shop', 'wardrobe', 'badge wall', 'a lesson', 'main menu again', 'review', 'main menu again', 'games', 'main menu again', 'At the Shop', 'main menu again', 'parents lock', 'parents area', 'main menu again', 'welcome tour', 'main menu again']"
+ },
+ {
+  "test": "a voice on a menu screen: the music drops at least 15 dB within 0.25 s, and comes back after the voice ends",
+  "status": "PASS",
+  "detail": "{'during_dB': -16.0, 'after': 1}"
+ },
+ {
+  "test": "no celebration voice recorded: the cue plays once, right after the existing win jingle (which still plays)",
+  "status": "PASS",
+  "detail": "{'log': ['cue'], 'cue': True, 'cues': 2, 'osc': 6, 'duck': 0.15848931670188904}"
+ },
+ {
+  "test": "a second achievement while the cue plays never starts a second cue (no overlap)",
+  "status": "PASS",
+  "detail": "['cue']"
+ },
+ {
+  "test": "educational speech starting during the cue stops the cue at once",
+  "status": "PASS",
+  "detail": "{'cue': False, 'log': ['cue', 'cue-stop']}"
+ },
+ {
+  "test": "no cue while a voice is playing",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "a celebration voice line is due: the voice plays and the cue is skipped",
+  "status": "PASS",
+  "detail": "{'log': [], 'voices': ['i_badge_new_ar-shatour.m4a']}"
+ },
+ {
+  "test": "the app goes to the background (screen lock, call, other app): music and cue stop and the audio engine is suspended",
+  "status": "PASS",
+  "detail": "{'src': False, 'state': 'suspended', 'pos': 24.57038548752835}"
+ },
+ {
+  "test": "back on a menu screen: the music fades in again from where it was",
+  "status": "PASS",
+  "detail": "{'src': False, 'state': 'suspended', 'pos': 24.57038548752835}"
+ },
+ {
+  "test": "back on a lesson screen: no music",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "parents area: Music switch, on by default; turning it off saves «off»",
+  "status": "PASS",
+  "detail": "{'t0': 'شغّالة ✅', 't1': 'مطفية', 'val': 'off', 'pressed': 'false', 'beside': True}"
+ },
+ {
+  "test": "Music off: no menu music, no cue; voices and existing sound effects still play",
+  "status": "PASS",
+  "detail": "{'src': False, 'cue': False, 'voice': True, 'sfx': True}"
+ },
+ {
+  "test": "Music off is kept after closing and opening the game, and the startup logo is silent too",
+  "status": "PASS",
+  "detail": "{'music': 'off', 'src': False, 'logo': 0}"
+ },
+ {
+  "test": "a backup code carries the Music setting (restoring brings it back)",
+  "status": "PASS",
+  "detail": "off"
+ },
+ {
+  "test": "the loop is exact: at the join the waveform steps no more than the music itself does around it (no click, no gap)",
+  "status": "PASS",
+  "detail": "{'dur': 41, 'join_jump': 0.008080262690782547, 'largest_step_within_half_a_second': 0.008235009387135506, 'mean_step': 0.0008494822318244696}"
+ },
+ {
+  "test": "no network requests, no page errors",
+  "status": "PASS",
+  "detail": "[]"
+ }
+]
