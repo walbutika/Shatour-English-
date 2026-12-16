@@ -68,6 +68,31 @@ The full list, with owners and dependencies, is in `docs/ISSUES.md`.
   «دوس» (q_pic, g_spd), plus 3 At the Shop lines (adv_pick, adv_pay, adv_list) — owner to decide whether
   to re-record them later or accept the difference for V1.0.
 
+## RELEASE STABILISATION MODE (owner + ChatGPT review, 16 Dec 2026, 02:37) — current phase
+
+**Scope is frozen to V1.0.** No new features or unnecessary redesigns; only fixes for problems found in testing.
+
+Decisions
+- **At the Shop stays in V1.0, provisionally**: final if its recordings are approved and real-device testing passes.
+- Mum's 7 lines stay **text only** for V1.0. **Phonics stays off.**
+- Priority recordings: the remaining **Shatour and Shatoura** lines (Shatour 7/28 approved, Shatoura 22/28) and
+  **Uncle Salem's 10 English lines**.
+- No trailer production and nothing published without the owner's approval.
+
+Next release candidate (RC2) — when the owner provides the updated approved ZIP
+1. Build the signed RC from an exact game **commit SHA** (never a branch name).
+2. Track for every RC: game commit, **voice package checksum** (`build-info.json` → `voice_package_sha256`, recomputed
+   from the AAB by `verify_release.py`), approved ZIP checksums (private build log), and the **build identifier**
+   (draft release tag `v<name>-<code>-run<run id>`).
+3. Repeat the **full audio regression** with the merged recordings and the **production AAB verification**
+   (`docs/RC1-VERIFICATION.md` is the template).
+4. Device test with `docs/DEVICE-CHECKLIST-RC2.md` (previous issues, At the Shop, offline, saving, parents, sharing
+   and backup, audio consistency).
+5. Declarations and privacy: `docs/PLAY-DECLARATIONS.md` — in-game policy matches the build; the website policy
+   needs two corrections (PIN reset wording; pre-release notice).
+6. **Version code:** 100 has **not** been uploaded to Google Play, so RC2 may still use 100. After any upload, every
+   later build uses a higher number (101, 102, …).
+
 ## Device test and Salem's voice (owner, 16 Dec 2026)
 
 - First phone test (Samsung S25 Ultra, RC1 APK): false "sounds did not load" on the welcome sound test (fixed);

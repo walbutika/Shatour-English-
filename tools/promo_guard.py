@@ -25,6 +25,20 @@ PROMO_SHA256 = {
 SMALLEST = 100_000   # the soundtracks are about 1.6 MB; smaller files cannot match, so they are not hashed
 
 
+VOICE = re.compile(r'(^|/)(assets/audio/ar-[a-z]+/[^/]+\.m4a)$')
+
+def voice_package(entries):
+    """Traceability (16 Dec 2026): one checksum for exactly which Arabic recordings a build contains.
+    sha256 over the sorted lines '<assets/audio/ar-…/file.m4a> <sha256 of the file>'. The same value is written by
+    build_www.py into build-info.json and recomputed by verify_release.py from the finished AAB. Returns (count, sha256)."""
+    rows = []
+    for path, size, read in entries:
+        m = VOICE.search(path.replace('\\', '/'))
+        if m: rows.append(f'{m.group(2)} {hashlib.sha256(read()).hexdigest()}')
+    rows.sort()
+    return len(rows), hashlib.sha256('\n'.join(rows).encode()).hexdigest()
+
+
 def check(entries):
     """entries: iterable of (path, size, read) where read() returns the bytes. Returns a list of problems."""
     out = []

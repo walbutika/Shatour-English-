@@ -49,7 +49,10 @@ def main():
                 if not ALLOWED_REMOTE.match(m.group(0)): bad.append(f'{os.path.relpath(os.path.join(d, f), out)}: {m.group(0)[:80]}')
     if bad: sys.exit('remote addresses found in the app files:\n' + '\n'.join(bad[:20]))
     n = sum(len(fs) for _, _, fs in os.walk(out))
-    json.dump({'version': a.version, 'commit': a.commit, 'files': n, 'features': feats}, open(os.path.join(out, 'build-info.json'), 'w'))
+    vn, vsha = promo_guard.voice_package(promo_guard.from_folder(out))
+    json.dump({'version': a.version, 'commit': a.commit, 'files': n, 'features': feats, 'voice_files': vn, 'voice_package_sha256': vsha},
+              open(os.path.join(out, 'build-info.json'), 'w'))
+    print(f'voice package: {vn} Arabic recordings, sha256 {vsha}')
     print(f'www/ ready: {n} files, version {a.version} ({a.commit[:7]}), features {feats or "default (At the Shop on, phonics off)"}, no service worker, no remote code')
 
 if __name__ == '__main__':

@@ -19,6 +19,7 @@ inspection only: **no installation on a physical device** is claimed here (that 
 | Privacy | No contributor name or note anywhere in the file; the 39 Arabic recordings carry only technical container tags; no review copies, consent files, keys or private paths packaged |
 | Content | 724 English clips; 39 Arabic recordings (Shatour 7, Shatoura 22, Salem 10; missing lines shown as text, owner decision 15 Dec); At the Shop on, phonics off (`build-info.json`) |
 | Promotional music | `promo_guard`: clean (no music, all audio in the game folders) |
+| Voice package (traceability, computed afterwards) | 39 Arabic recordings, sha256 `fe7dea12ad9e3d071bb80f95d9fd5367e0722fba7119989d229293ed87f4a9ee`; build identifier: run #7 draft release `v1.0.0-100-run…` |
 
 ## Related automated results
 

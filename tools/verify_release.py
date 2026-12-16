@@ -10,7 +10,7 @@ Checks, on the APK and on the universal APK that bundletool makes from the AAB (
   signing certificate = the upload certificate (AAB and APK), no recording or document files inside, and the
   number of Arabic voice files. Prints only public facts (certificate fingerprint, counts, sizes).
 """
-import os, re, sys, glob, zipfile, argparse, subprocess, tempfile, hashlib
+import os, re, sys, glob, json, zipfile, argparse, subprocess, tempfile, hashlib
 CLIP_KEYS = {'p', 'k', 't', 'src', 'status', 'note'}          # the only fields a clip entry may carry inside the app
 FORBIDDEN_PATHS = re.compile(r'(^|/)(audio/private|voice-review|approved|signing|consent)(/|$)|review\.csv$|notes\.csv$', re.I)
 FORBIDDEN = ('.wav', '.webm', '.ogg', '.flac', '.zip', '.pdf', '.doc', '.docx', '.jks', '.p12', '.keystore', '.pem', '.key', '.env', '.csv')
@@ -137,6 +137,12 @@ def main():
                 zipfile.ZipFile(f'{t}/u.apks').extract('universal.apk', t)
                 check_apk(f'{t}/universal.apk', a, 'AAB (universal APK from bundletool)', problems)
         print(f'AAB: {os.path.getsize(a.aab) // 1024} KB, sha256 {hashlib.sha256(open(a.aab, "rb").read()).hexdigest()}')
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import promo_guard
+        vn, vsha = promo_guard.voice_package(promo_guard.from_zip(a.aab))
+        try: bi = json.loads(zipfile.ZipFile(a.aab).read('base/assets/public/build-info.json'))
+        except Exception: bi = {}
+        print(f"Build: game commit {bi.get('commit')}, features {bi.get('features')}; voice package {vn} recordings, sha256 {vsha}")
+        if bi.get('voice_package_sha256') and bi['voice_package_sha256'] != vsha: problems.append('voice package in the AAB does not match build-info.json')
     if problems: print('\nSTOP — release checks failed:\n  - ' + '\n  - '.join(problems)); sys.exit(1)
     print('\nAll release checks passed.')
 

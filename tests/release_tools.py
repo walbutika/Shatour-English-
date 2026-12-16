@@ -225,6 +225,20 @@ fmt_bt36 = (f"Verifies\nVerified using v3 scheme (APK Signature Scheme v3): true
 rec('verify_release reads "V3.0 Signer: certificate SHA-256 digest" (build-tools 36 on GitHub, run #6) and ignores the public-key digest',
     VR.apk_signer_certs(fmt_bt36) == [c_], VR.apk_signer_certs(fmt_bt36))
 
+# --- traceability: the same voice package checksum from the app files and from the finished AAB (16 Dec 2026) ---
+import promo_guard as PGt
+d_ = tempfile.mkdtemp(); os.makedirs(os.path.join(d_, 'assets', 'audio', 'ar-salem')); os.makedirs(os.path.join(d_, 'assets', 'audio', 'en'))
+for f_, b_ in (('ar-salem/i_a.m4a', b'one'), ('ar-salem/i_b.m4a', b'two'), ('en/w_x.m4a', b'english')):
+    open(os.path.join(d_, 'assets', 'audio', f_), 'wb').write(b_)
+zp_ = os.path.join(d_, 't.aab')
+with zipfile.ZipFile(zp_, 'w') as z_:
+    for f_ in ('ar-salem/i_b.m4a', 'en/w_x.m4a', 'ar-salem/i_a.m4a'): z_.write(os.path.join(d_, 'assets', 'audio', f_), 'base/assets/public/assets/audio/' + f_)
+fw_ = PGt.voice_package(PGt.from_folder(d_)); fz_ = PGt.voice_package(PGt.from_zip(zp_))
+open(os.path.join(d_, 'assets', 'audio', 'ar-salem', 'i_b.m4a'), 'wb').write(b'changed')
+rec('traceability: the voice package checksum is the same from the app files and from the AAB (English clips excluded); any changed recording changes it',
+    fw_ == fz_ and fw_[0] == 2 and PGt.voice_package(PGt.from_folder(d_)) != fw_, (fw_, fz_))
+shutil.rmtree(d_)
+
 # --- promotional music guard (owner 15 Dec 2026, ISSUES P1-8) ---
 sys.path.insert(0, os.path.join(ROOT, 'tools')); import promo_guard as PG
 blob = os.urandom(200_000); PG.PROMO_SHA256[hashlib.sha256(blob).hexdigest()] = 'test soundtrack'

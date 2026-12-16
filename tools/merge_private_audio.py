@@ -18,7 +18,7 @@ Then it checks, and stops the build if anything is wrong:
 It prints counts only, never file names or contributors (build logs of the private repository stay clean).
 Runs in the private repository's release build; the public repository never holds real recordings.
 """
-import os, sys, json, glob, subprocess, argparse, contextlib, io
+import os, sys, json, glob, subprocess, argparse, contextlib, io, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import voice_import
@@ -63,6 +63,7 @@ def main():
             n += 1; p = probe(f)
             if not p or p[0] != 'aac' or p[1] != 1 or p[2] != 24000 or not 0.3 <= p[3] <= 15 or p[4] != 1 or p[5]: bad += 1
     print(f'approved downloads applied: {len(zips)}; Arabic voice files in this build: {n}')
+    for z in zips: print(f'  approved download {os.path.basename(z)} sha256 {hashlib.sha256(open(z, "rb").read()).hexdigest()}')
     for p in total: print(f'  {p}: {total[p] - missing[p]} of {total[p]} recorded')
     if TEXT_ONLY_VOICES: print('  shown as text only (not needed): ' + ', '.join(sorted(TEXT_ONLY_VOICES)))
     errs = []
