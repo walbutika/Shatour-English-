@@ -1,0 +1,13 @@
+{"note": "Versions of the letter names H and I in the teaching voice (af_heart), owner request 17 Dec 2026: the current clips are hard to understand. For review only.",
+ "items": [
+  {"id": "h_a_letter", "kind": "letter", "say": "H."},
+  {"id": "h_b_aitch_stop", "kind": "letter", "say": "Aitch."},
+  {"id": "h_c_phonemes", "kind": "letter", "say": "H.", "ipa": {"a": "ˈAʧ"}},
+  {"id": "h_d_aych", "kind": "letter", "say": "Aych."},
+  {"id": "h_e_slower", "kind": "letter", "say": "Aitch.", "speed": 0.8},
+  {"id": "i_a_letter", "kind": "letter", "say": "I."},
+  {"id": "i_b_eye_stop", "kind": "letter", "say": "Eye."},
+  {"id": "i_c_phonemes", "kind": "letter", "say": "I.", "ipa": {"a": "ˈI"}},
+  {"id": "i_d_aye", "kind": "letter", "say": "Aye."},
+  {"id": "i_e_slower", "kind": "letter", "say": "Eye.", "speed": 0.8}
+ ]}
