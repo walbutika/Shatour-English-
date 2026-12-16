@@ -1,0 +1,8 @@
+{"note": "Uncle Salem English voice audition (owner, 16 Dec 2026). Same five sentences for each candidate voice; not game audio.",
+ "items": [
+  {"id": "1_welcome", "kind": "sentence", "say": "Hello! Welcome to my shop!"},
+  {"id": "2_want", "kind": "sentence", "say": "What do you want?"},
+  {"id": "3_howmany", "kind": "sentence", "say": "How many apples?"},
+  {"id": "4_price", "kind": "sentence", "say": "That's five dinars, please."},
+  {"id": "5_bye", "kind": "sentence", "say": "Goodbye! See you soon!"}
+ ]}
