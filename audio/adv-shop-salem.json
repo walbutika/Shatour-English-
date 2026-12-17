@@ -1,0 +1,55 @@
+{
+ "note": "Everyday English Adventure 1, At the shop: Uncle Salem's English lines (Salem speaks English only, owner decision 16 Dec 2026). Voice am_puck (owner choice C). PROVISIONAL: AI voice, for review.",
+ "items": [
+  {
+   "id": "s_salem_welcome",
+   "kind": "sentence",
+   "say": "Hello! Welcome to my shop!"
+  },
+  {
+   "id": "s_salem_howareyou",
+   "kind": "sentence",
+   "say": "How are you?"
+  },
+  {
+   "id": "s_salem_want",
+   "kind": "sentence",
+   "say": "What do you want?"
+  },
+  {
+   "id": "s_salem_list",
+   "kind": "sentence",
+   "say": "Look at your list!"
+  },
+  {
+   "id": "s_salem_howmany",
+   "kind": "sentence",
+   "say": "How many apples?"
+  },
+  {
+   "id": "s_salem_three",
+   "kind": "sentence",
+   "say": "Three apples."
+  },
+  {
+   "id": "s_salem_price",
+   "kind": "sentence",
+   "say": "That's five dinars, please."
+  },
+  {
+   "id": "s_salem_money",
+   "kind": "sentence",
+   "say": "Can I have the money, please?"
+  },
+  {
+   "id": "s_salem_thanks",
+   "kind": "sentence",
+   "say": "Thank you!"
+  },
+  {
+   "id": "s_salem_bye",
+   "kind": "sentence",
+   "say": "Goodbye! See you soon!"
+  }
+ ]
+}

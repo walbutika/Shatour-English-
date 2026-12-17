@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Uncle Salem speaks his English lines in his own recorded voice (owner decision 16 Dec 2026).
 
-Checks, with simulated recordings (the real ones live only in the private repository):
-  - each of Salem's 10 English lines plays i_adv_en_*_ar-salem when that recording exists
-  - the child's answers (even "How are you?", which Salem also says) never use Salem's voice
-  - without Salem's recordings everything falls back to the game's English voice, with no errors
-  - the 10 lines in the game match the 10 lines on the recording site (audio/voice-script/lines.json)
+Salem speaks English only (16 Dec 2026). Checks, with simulated recordings (the real ones live only in the private repository):
+  - each of Salem's 10 English lines plays his human take (i_adv_en_*_ar-salem) when that recording exists
+  - without a human take, the provisional AI voice chosen on 16 Dec (am_puck, s_salem_*) plays
+  - the child's answers never use Salem's voice
+  - the game's lines match the recording site, apart from the one known, approved difference: "Great job!" moved to
+    Mum (the site still lists it; its recording stays archived) and "Can I have the money, please?" is new (added to
+    the site only when the owner approves the site change)
 Run: python3 tests/salem_voice.py
 """
 import json, os, sys
@@ -27,27 +29,28 @@ with sync_playwright() as p:
     pg.goto('file://' + os.path.join(ROOT, 'index.html')); pg.wait_for_function("typeof TOPICS!=='undefined'", timeout=20000)
     pg.add_script_tag(content=H)
     game = pg.evaluate("()=>SALEM_EN")
-    rec('the game and the recording site list the same 10 Salem English lines', game == site and len(site) == 10, sorted(set(game) ^ set(site)))
+    diff = sorted(set(game) ^ set(site))
+    rec('the game and the recording site share 9 Salem lines; the only difference is the known one (Great job! on the site only, Can I have the money, please? in the game only)',
+        len(game) == 10 and diff == sorted(['Great job!', 'Can I have the money, please?']) and all(game[k] == site[k] for k in set(game) & set(site)), diff)
 
     pg.evaluate("""()=>{window.__said=[];AUDIO.say=(t,o)=>{__said.push({t,ids:(o&&o.ids)||null,lang:(o&&o.lang)||'en'});return Promise.resolve({ok:true})}}""")
     before = pg.evaluate("""()=>{QA.fresh('boy');__said=[];Object.keys(SALEM_EN).forEach(t=>advSay(t));return __said}""")
-    rec('without Salem recordings, his lines use the game English voice (no Salem clip, no error)',
-        all(not (x['ids'] or [''])[0].endswith('_ar-salem') for x in before) and len(before) == 10, before[:2])
+    rec("without Salem's human recordings, his 10 lines use the provisional AI voice (am_puck), no error",
+        [(x['ids'] or [''])[0] for x in before] == [pg.evaluate("l=>SALEM_AI[l]", l) for l in game.values()], before[:2])
 
     pg.evaluate("""()=>{Object.values(SALEM_EN).forEach(l=>AUDIO.clips['i_'+l+'_ar-salem']={p:'en',k:'instr',t:'x'})}""")
     after = pg.evaluate("""()=>{__said=[];return Object.entries(SALEM_EN).map(([t,l])=>{advSay(t);return [l,(__said[__said.length-1].ids||[])[0]]})}""")
     rec('with recordings, each of the 10 lines plays Salem\'s own take', all(c == f'i_{l}_ar-salem' for l, c in after), after[:3])
 
-    # the real adventure: the "How are you?" question (Salem) and the child's answers
+    # the real adventure: Salem asks "How are you?" in his voice; the child's answer stays in the learning voice
     r = pg.evaluate("""()=>{QA.fresh('girl');adventure('shop');const A=AV.A;
        const iQ=A.steps.findIndex(s=>s.t==='choose'&&s.en==='How are you?');AV.i=iQ;__said=[];advStep();
-       const q=__said.map(x=>(x.ids||[])[0]||x.t);
-       const iG=A.steps.findIndex(s=>s.t==='choose'&&s.ask);AV.i=iG;advStep();
-       const k=[...document.querySelectorAll('.advOpt')].findIndex(e=>e.textContent.trim()==='How are you?');__said=[];
+       const q=__said.map(x=>(x.ids||[])[0]||x.t);__said=[];
+       const k=[...document.querySelectorAll('.advOpt')].findIndex(e=>e.textContent.trim()==="I'm fine, thank you.");
        document.querySelectorAll('.advOpt')[k].click();
        return {question:q,kid:__said.map(x=>(x.ids||[])[0]||x.t)}}""")
-    rec('in the adventure, Salem asks "How are you?" in his voice; the child choosing "How are you?" stays in the learning voice',
-        'i_adv_en_howareyou_ar-salem' in r['question'] and not any(str(x).endswith('_ar-salem') for x in r['kid']), r)
+    rec('in the adventure, Salem asks "How are you?" in his voice; the child answering stays in the learning voice',
+        'i_adv_en_howareyou_ar-salem' in r['question'] and r['kid'] and not any(str(x).endswith('_ar-salem') or str(x).startswith('s_salem') for x in r['kid']), r)
     rec('no page errors', not errs, errs[:2])
     b.close()
 
