@@ -268,7 +268,7 @@ body{font:600 17px/1.35 Fredoka,Tajawal,"Trebuchet MS","Segoe UI",system-ui,sans
 .opts.pics .opt .wp{width:100%;height:84px;max-width:none}.mi .wp{width:auto;height:52px;max-width:100%}
 .gcard{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:22px;background:#fff;padding:14px;margin-bottom:12px;font:inherit;color:#3b2a60;box-shadow:0 6px 0 rgba(40,10,90,.3);cursor:pointer}.gcard small{color:#5f4f73;font-size:14px}.gic{font-size:50px}
 .mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mc{position:relative;aspect-ratio:1/1;border:0;border-radius:16px;background:linear-gradient(135deg,#a77bff,#7b4bd6);box-shadow:0 5px 0 #4f2a9a;font:inherit;cursor:pointer;padding:4px;overflow:hidden}
-.mc .mf{font-size:40px}.mc .mk{display:none;color:#3b2a60;font-size:22px}.mc .mk .wp{width:82%;height:82%;max-width:none}.mc.on{background:#fff}.mc.on .mf{display:none}.mc.on .mk{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.mc.ok{background:#d9fbe6;box-shadow:0 5px 0 #2fbf74}
+.mc .mf{font-size:40px}.mc .mk{display:none;color:#3b2a60;font-size:22px}.mc .mk .wp{width:90%;height:90%;max-width:none}.mc.on{background:#fff}.mc.on .mf{display:none}.mc.on .mk{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.mc.ok{background:#d9fbe6;box-shadow:0 5px 0 #2fbf74}
 .pond{position:relative;height:420px;border-radius:24px;background:linear-gradient(#bfe9ff,#7cc8ff);overflow:hidden}.bub{position:absolute;width:40%;aspect-ratio:1/1;border-radius:50%;border:3px solid rgba(255,255,255,.9);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.35) 40%,rgba(160,220,255,.35));box-shadow:inset 0 0 18px rgba(255,255,255,.8);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:flo 2.6s ease-in-out infinite alternate}.bub .wp{width:62%;height:62%;max-width:none}
 .bub.bad{animation:shk .3s}.bub.popd{animation:pp .5s forwards}@keyframes flo{from{transform:translateY(0)}to{transform:translateY(-16px)}}@keyframes pp{to{transform:scale(1.5);opacity:0}}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .rwd{margin-top:6px;text-align:start;padding:10px 14px}.rw-l{display:flex;align-items:center;gap:12px;padding:4px 0 8px;border-bottom:1px solid #f0e8ff}.rw-l small,.rw-c small{display:block;color:#5f4f73;font-size:14px}
@@ -576,7 +576,7 @@ html.rm .it .pv:after{animation:none;opacity:0}
 .obPick .hb{background:linear-gradient(#DFF1FF,#fff 70%);border:3px solid #fff;border-radius:var(--r3);box-shadow:0 6px 0 var(--sand-d);min-height:56px}
 .obPick .hb b{color:var(--ink)}.obPick .hb small{font-size:15px;color:var(--ink2)}
 .onb .inp{min-height:56px}
-.gm-mem .mc .mf{display:grid;place-items:center;width:62%;aspect-ratio:1;margin:auto;border-radius:50%;background:#fff;font-size:30px;box-shadow:0 3px 0 #C99100}
+.gm-mem .mc .mf{display:grid;place-items:center;width:62%;aspect-ratio:1;margin:auto;border-radius:50%;background:#fff;font-size:30px;box-shadow:0 3px 0 #C99100}.gm-mem .mc.on .mf{display:none}
 input[type=checkbox]{width:28px!important;height:28px!important;flex:none;margin:10px}
 
 /* adventure stage (3:2, matches the art specification) */
@@ -2718,7 +2718,9 @@ const gLvTag=g=>`<small style="opacity:.9">${'⭐'.repeat(gLevel(g))}${S.gRelax?
 function gMem(){const lv=gLevel('mem'),np=[3,4,6][lv-1],mode=['pp','ps','pw'][lv-1],ws=gWords(np);
  const cards=shuffle([].concat(...ws.map(w=>[{w,t:'p'},{w,t:mode==='pp'?'p':mode==='ps'?'s':'w'}])));let open=[],moves=0,found=0,lock=false;
  const face=c=>c.t==='p'?WP(c.w):c.t==='s'?'<span style="font-size:44px">🔊</span>':`<b dir="ltr">${c.w.en}</b>`;
- gShell('🃏 '+tx('لعبة الذاكرة','Memory'),`<div style="text-align:center;color:var(--ink);margin:8px 0"><span id="mv">${tx('حركات','Moves')}: 0</span> · ${gLvTag('mem')} · ${mode==='pp'?tx('صورة وصورة','picture + picture'):mode==='ps'?tx('صورة وصوت','picture + sound'):tx('صورة وكلمة','picture + word')}</div><div class="mem" style="${np<6?'grid-template-columns:repeat('+(np===3?3:4)+',1fr)':''}">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="${tx('كرت','card')} ${i+1}"><span class="mf">⭐</span><span class="mk">${face(c)}</span></button>`).join('')}</div>`);
+ gShell('🃏 '+tx('لعبة الذاكرة','Memory'),`<div style="text-align:center;color:var(--ink);margin:8px 0"><span id="mv">${tx('حركات','Moves')}: 0</span> · ${gLvTag('mem')} · ${mode==='pp'?tx('صورة وصورة','picture + picture'):mode==='ps'?tx('صورة وصوت','picture + sound'):tx('صورة وكلمة','picture + word')}</div><div class="mem" style="${(()=>{/* the column count that gives the biggest cards on this screen (owner review 17 Dec: cards were small) */
+  const n=np*2,W=Math.min(innerWidth,560)-48,Hh=innerHeight-230;let best=[3,0];for(const c of[2,3,4]){const r=Math.ceil(n/c),z=Math.min(W/c,Hh/r)*(n%c?.88:1);if(z>best[1])best=[c,z]}
+  const cols=best[0],rows=Math.ceil(n/cols);return`grid-template-columns:repeat(${cols},1fr);max-width:calc((100dvh - 230px)*${cols}/${rows} + 24px);margin:0 auto`})()}">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="${tx('كرت','card')} ${i+1}"><span class="mf">⭐</span><span class="mk">${face(c)}</span></button>`).join('')}</div>`);
  instrThen('g_mem');
  $$('.mc').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('on'))return;const c=cards[+b.dataset.i];b.classList.add('on');sTap();speak(c.w.en,.8);open.push([b,c]);
   if(open.length===2){moves++;$('#mv').textContent=tx('حركات','Moves')+': '+moves;const[[b1,c1],[b2,c2]]=open;open=[];
