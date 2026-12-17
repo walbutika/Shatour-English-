@@ -40,3 +40,6 @@ Phonics screens are still covered with the switch on by tests/phonics_off.py and
 ## 12 Dec 2026 — letter-card heading (owner decision)
 letter (4 sizes): heading «حرف جديد! ✨» → «حرف جديد! اسمع اسم الحرف ✨» while phonics is off. The tablet baseline still
 showed the old sound line and button (it had stayed under tolerance on 11 Dec) and is now current. Reviewed side by side.
+
+## 17 Dec 2026 — map (owner decisions)
+map (4 sizes): the At the Shop card left the top of the map (it is now a stop at the end of the Food section, opened by the Food challenge) and lesson names stay under every circle with stars in a badge on top (owner decisions). No other screen changed (44 compared, 4 changed).
