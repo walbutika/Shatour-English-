@@ -1,0 +1,122 @@
+[
+ {
+  "voice": "af_heart",
+  "id": "juice_a_stop",
+  "how": "text",
+  "bytes": 4809
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_a_stop.slow",
+  "how": "text",
+  "bytes": 6160
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_b_exclaim",
+  "how": "text",
+  "bytes": 5185
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_b_exclaim.slow",
+  "how": "text",
+  "bytes": 6340
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_c_phonemes",
+  "how": "phonemes",
+  "bytes": 4784
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_c_phonemes.slow",
+  "how": "phonemes",
+  "bytes": 5908
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_d_joose",
+  "how": "text",
+  "bytes": 4918
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_d_joose.slow",
+  "how": "text",
+  "bytes": 6125
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_e_slower",
+  "how": "text",
+  "bytes": 5613
+ },
+ {
+  "voice": "af_heart",
+  "id": "juice_e_slower.slow",
+  "how": "text",
+  "bytes": 7399
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_a_letter",
+  "how": "text",
+  "bytes": 4064
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_a_letter.slow",
+  "how": "text",
+  "bytes": 5097
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_b_kay_stop",
+  "how": "text",
+  "bytes": 4257
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_b_kay_stop.slow",
+  "how": "text",
+  "bytes": 5818
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_c_phonemes",
+  "how": "phonemes",
+  "bytes": 4013
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_c_phonemes.slow",
+  "how": "phonemes",
+  "bytes": 5130
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_d_kaye",
+  "how": "text",
+  "bytes": 4226
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_d_kaye.slow",
+  "how": "text",
+  "bytes": 5863
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_e_slower",
+  "how": "text",
+  "bytes": 5105
+ },
+ {
+  "voice": "af_heart",
+  "id": "k_e_slower.slow",
+  "how": "text",
+  "bytes": 6651
+ }
+]
