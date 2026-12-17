@@ -1,8 +1,16 @@
 # JAWNA studio branding in the game
 
-Owner + ChatGPT selections, 16 Dec 2026. Plan: the "JAWNA branding and music plan" Claude doc. **Provisional**: the
-music choices still need the owner's approval of the actual previews, and commercial licensing evidence for these
-specific tracks must be confirmed before distribution.
+Owner + ChatGPT selections, 16 Dec 2026. Plan: the "JAWNA branding and music plan" Claude doc. The owner approved the
+startup animation, the sonic logo and 64 kbps on 16 Dec; the music loop is approved provisionally, pending the RC2
+phone test.
+
+## Music licence (confirmed by the owner, 17 Dec 2026)
+
+The loop, the achievement cue and the sonic logo were made by the owner with Suno in November 2026, on a paid Suno
+plan the owner has held for about two years. Suno grants commercial use rights for songs created while subscribed to
+a paid plan and downloaded through Suno, and those rights survive cancelling. The owner keeps the proof privately (the
+Suno invoices and the songs' creation dates in the Suno library), never in this repository. Suno's grant is not a
+copyright registration: whether AI-made music is protected by copyright is a matter for each country's law.
 
 ## Source package (private, never in this repository)
 
