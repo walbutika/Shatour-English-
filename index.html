@@ -357,12 +357,13 @@ body:has(.pad.sb),html:has(.pad.sb),#app:has(>.pad.sb){background:var(--cream)}
 .cc .cityT{background:linear-gradient(rgba(42,30,74,.55),rgba(42,30,74,.88));text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .cc .curTag{position:absolute;top:10px;inset-inline-start:10px;background:var(--coral);color:var(--ink);border-radius:12px;padding:3px 10px;font-size:14px;font-weight:800;z-index:2}
 .cc .lockTag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:12px;padding:3px 10px;font-size:14px;font-weight:800;z-index:2}
-.cc .path{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 8px 14px}
+.cc .path{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:34px 10px;padding:20px 8px 32px}
 .cc .node{width:68px;height:68px;font-size:30px;transform:none!important;box-shadow:0 5px 0 var(--sand-d);background:var(--cream)}
 .cc .node.done{background:#E3F5EA;box-shadow:0 5px 0 #BFE3CC}
 .cc .node:not(.lock):not(.done){background:var(--coral);box-shadow:0 5px 0 var(--coral-d)}
 .cc .node.lock{background:#F2EEE6;box-shadow:0 5px 0 var(--sand-d);opacity:.85}
-.cc .node .ns{color:var(--ink);font-size:12px}
+.advStop{display:flex;align-items:center;gap:10px;margin:0 12px 14px;padding:10px 12px;border-radius:18px;background:#FFF4DA;box-shadow:0 4px 0 var(--sand-d)}.advStop b{font-size:17px;color:var(--ink)}.advStop .advSi{font-size:34px}.advStop .advSs{font-size:15px;color:#5f4f73}.advStop.lock{background:#F2EEE6;opacity:.85}.advStop .say{font-size:16px}
+.cc .node .ns{color:var(--ink);font-size:12px;bottom:-24px;line-height:1.2;z-index:1}.node .nst{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:11px;line-height:1.5;white-space:nowrap;background:#fff;border-radius:10px;padding:0 4px;box-shadow:0 2px 0 var(--sand-d);z-index:1}
 @media (max-width:340px){.cc .node{width:58px;height:58px;font-size:26px}}
 .adv{min-height:100vh}.advSc{position:relative;border-radius:var(--r3);overflow:hidden;height:250px;margin:8px 0;background:linear-gradient(#FFE9C7,#F6E7C8 60%,#E8D3A8);box-shadow:0 6px 0 var(--sand-d)}
 .advAw{position:absolute;top:0;left:0;right:0;height:34px;background:repeating-linear-gradient(90deg,#FF7A59 0 28px,#fff 28px 56px);border-bottom:4px solid #C2541E}
@@ -1837,6 +1838,10 @@ function badges(){
 
 /* ================= LEARN MAP ================= */
 function unlockedTopic(i){return i<2||(S.lessons[TOPICS[i-1].id+'0']||0)>0||Object.keys(S.lessons).some(k=>k.startsWith(TOPICS[i].id)&&/\d$/.test(k)&&k.slice(TOPICS[i].id.length).length===1)}
+/* The At the shop adventure (owner decision 17 Dec): a stop at the end of the Food section, opened by the Food challenge,
+   because it uses the greetings, food words and numbers learned before it. No longer marked as a trial. */
+function advStop(t,un){const done=S.adv&&S.adv.shop,open=done||un&&(S.lessons[t.id+t.seq[t.seq.length-1]]||0)>0;
+ return`<div class="advStop ${open?'':'lock'}" id="advCard"><div class="advSi">${open?'🛒':'🔒'}</div><div style="flex:1"><b>${tx('مغامرة: في البقالة','Adventure: At the shop')}</b><div class="advSs">${open?tx('اشري فطور بالإنجليزي','Buy breakfast in English')+(done?' · ✅':''):tx('تفتح بعد تحدّي الماكلة','Opens after the Food challenge')}</div></div>${open?`<button class="say" id="advGo">${tx('العب','Play')} ▶</button>`:''}</div>`}
 function map(){
  window.scrollTo(0,0);const NL=nextLesson(),sky=cityImg(NL?NL.t:TOPICS[0]);
  $('#app').innerHTML=`<div class="pad sb">${sky?`<div class="sbSky" style="background-image:url('${sky}')"></div>`:''}${topbar(1)}<div class="h2">🗺️ ${tx('يلا نتعلّم','Learn')}</div><div class="sub">${tx('كل درس = نجوم ⭐ · بدون غلط = +15 زيادة!','Every lesson = stars ⭐ · perfect = +15 bonus!')}</div>
@@ -1845,13 +1850,12 @@ function map(){
  <div class="card" id="sndCard" style="margin-bottom:12px;border:3px dashed #7b4bd6"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">🔊 ${tx('الأصوات 1: s a t p i n','Sounds 1: s a t p i n')}</b><small style="background:#fff3c4;border-radius:10px;padding:2px 8px">🧪 ${tx('تجريبي','Trial')}</small></div>
  <div style="font-size:15px;color:#5f4f73;margin:4px 0 8px">${tx('ننصحوا بيها: أصوات الحروف وكيف نركّبوها كلمات. (تجريبية، قاعدين نراجعوها مع معلّمة)','Recommended: letter sounds and how to put them together into words. (A trial, being reviewed with a teacher)')}</div>
  <div class="row2">${SOUNDS.seq.map(j=>{const st=S.lessons['ph'+j]||0;return`<button class="say snode" data-j="${j}" style="font-size:16px">${j?'🔗 '+tx('ركّب واقرا','Blend & read'):'👂 '+tx('تعرّف على الأصوات','Meet the sounds')} ${st?'⭐'.repeat(st):''}</button>`}).join('')}</div></div>
- <div class="card" id="advCard" style="margin-bottom:12px;border:3px dashed #1E6FB8;display:flex;align-items:center;gap:12px"><div style="font-size:40px">🛒</div><div style="flex:1"><b style="font-size:18px">${tx('مغامرة: في البقالة','Adventure: At the shop')}</b><div style="font-size:15px;color:#5f4f73">🧪 ${tx('تجريبية · اشري فطور بالإنجليزي','Trial · buy breakfast in English')}${S.adv&&S.adv.shop?' · ✅':''}</div></div><button class="say" id="advGo" style="font-size:16px">${tx('العب','Play')} ▶</button></div>
  ${TOPICS.map((t,i)=>{const un=unlockedTopic(i),cur=NL&&NL.i===i,pc=i>0&&(CITIES[TOPICS[i-1].id]||[TOPICS[i-1].ar,TOPICS[i-1].n]);return`<section class="cc ${un?'':'lock'} ${cur?'cur':''}" id="cc${i}">${cur?`<span class="curTag">${tx('إنت هنا','You are here')}</span>`:!un&&pc?`<span class="lockTag">🔒 ${tx('بعد','after')} ${AR()?pc[0]:pc[1]}</span>`:''}${cityBanner(t,i,un)}<div class="path">${t.seq.map((j,k)=>{const s=S.lessons[t.id+j]||0;const avail=un&&(k===0||(S.lessons[t.id+t.seq[k-1]]||0)>0);const last=k===t.seq.length-1;
   const ic=t.abc?(last?'🏆':j===6?'👂':'🔤'):t.id==='hello'&&j===3?'🗣️':['📘','📗','🏆','💬'][j];const lb=last?tx('تحدّي','Challenge'):t.abc?(j===6?'p·b f·v':ABC.w[ABC_GROUPS[j][0]].e+'–'+ABC.w[ABC_GROUPS[j][1]-1].e):j===3?(t.id==='hello'?tx('محادثة','Talk'):tx('جمل','Sentences')):tx('درس','Lesson')+' '+(j+1);
-  return`<button class="node ${avail?'':'lock'} ${s?'done':''}" data-t="${i}" data-j="${j}" style="transform:translateX(${[-80,0,80][(i+k)%3]}px)" aria-label="${esc(topN(t))} · ${esc(lb)}">${avail?ic:'🔒'}<span class="ns" dir="auto">${s?'⭐'.repeat(s):lb}</span></button>`}).join('')}</div></section>`}).join('')}</div>`;
+  return`<button class="node ${avail?'':'lock'} ${s?'done':''}" data-t="${i}" data-j="${j}" style="transform:translateX(${[-80,0,80][(i+k)%3]}px)" aria-label="${esc(topN(t))} · ${esc(lb)}">${avail?ic:'🔒'}<span class="ns" dir="auto">${lb}</span>${s?`<span class="nst">${'⭐'.repeat(s)}</span>`:''}</button>`}).join('')}</div>${t.id==='food'&&FEATURES.adventure?advStop(t,un):''}</section>`}).join('')}</div>`;
  $('#back').onclick=home;if($('#revB'))$('#revB').onclick=()=>lesson('review',0);
  $$('.node').forEach(n=>n.onclick=()=>{if(n.classList.contains('lock')){sBad();return}lesson(+n.dataset.t,+n.dataset.j)});
- $$('.snode').forEach(n=>n.onclick=()=>{sTap();lesson('ph',+n.dataset.j)});$('#advGo').onclick=()=>{sTap();adventure('shop')};
+ $$('.snode').forEach(n=>n.onclick=()=>{sTap();lesson('ph',+n.dataset.j)});const ag=$('#advGo');if(ag)ag.onclick=()=>{sTap();adventure('shop')};
  if(!FEATURES.phonics){const c=$('#sndCard');if(c)c.remove()}if(!FEATURES.adventure){const c=$('#advCard');if(c)c.remove()}
  const nx=NL&&$(`.node[data-t="${NL.i}"][data-j="${NL.j}"]`)||$$('.node:not(.lock):not(.done)')[0];if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:lessMotion()?'auto':'smooth'}),200);
 }

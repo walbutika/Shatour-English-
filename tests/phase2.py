@@ -501,8 +501,13 @@ ADV_RUN = """async(wrongs)=>{const W=ms=>new Promise(z=>setTimeout(z,ms));const 
 async def adv(b):
     P = 'Adventure'
     pg = await page(b, fast=True)
-    await pg.evaluate("()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.prac={d:'2000-01-01',n:0};save();map()}")
-    card = await pg.evaluate("()=>{const c=document.getElementById('advCard');return !!c&&c.innerText.includes('🧪')}")
+    # the adventure is a stop at the end of the Food section, opened by the Food challenge (owner decision 17 Dec)
+    lk = await pg.evaluate("()=>{QA.fresh('boy');S.tut=1;S.name='Ali';S.prac={d:'2000-01-01',n:0};save();map();const c=document.getElementById('advCard');return {sec:c&&c.closest('section').id,lock:!!c&&c.classList.contains('lock'),play:!!document.getElementById('advGo')}}")
+    fi = await pg.evaluate("()=>TOPICS.findIndex(t=>t.id==='food')")
+    await pg.evaluate("()=>{const t=TOPICS.find(t=>t.id==='food');t.seq.forEach(j=>S.lessons['food'+j]=2);save();map()}")
+    card = await pg.evaluate("()=>{const c=document.getElementById('advCard');return !!c&&!c.classList.contains('lock')&&!!document.getElementById('advGo')&&!c.innerText.includes('🧪')&&c.closest('section').id}")
+    rec(P, 'The shop adventure sits at the end of the Food section: locked with «تفتح بعد تحدّي الماكلة» for a new player, open (no Trial label) once the Food challenge is done',
+        lk['sec'] == f'cc{fi}' and lk['lock'] and not lk['play'] and card == f'cc{fi}', json.dumps({'new': lk, 'after food': card}))
     r = await pg.evaluate(ADV_RUN, 0)
     rec(P, 'At the shop plays start to finish: list, shopkeeper greeting, reply, the new pattern taught first (I want … , please) before building it, picking bread and milk into the basket, counting 3 apples, paying 5 coins while saying Here you are (shopkeeper: Thank you!), goodbye, home ending',
         card and r['ended'] and r['steps'] == ['say', 'list', 'say', 'choose', 'model', 'say', 'build', 'pick', 'count', 'pay', 'choose', 'choose', 'home'] and not pg._e, json.dumps(r) + f' errors {pg._e[:2]}')
