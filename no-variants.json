@@ -1,0 +1,8 @@
+{"note": "Versions of the word yellow in the teaching voice (af_heart), owner request 17 Dec 2026: the current clip is unclear. For review only.",
+ "items": [
+  {"id": "yellow_a_stop", "kind": "word", "say": "Yellow."},
+  {"id": "yellow_b_exclaim", "kind": "word", "say": "Yellow!"},
+  {"id": "yellow_c_phonemes", "kind": "word", "say": "Yellow.", "ipa": {"a": "jˈɛlO"}},
+  {"id": "yellow_d_yelloh", "kind": "word", "say": "Yell-oh."},
+  {"id": "yellow_e_slower", "kind": "word", "say": "Yellow.", "speed": 0.8}
+ ]}
