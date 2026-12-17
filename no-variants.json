@@ -1,0 +1,8 @@
+{"note": "Versions of the letter name T in the teaching voice (af_heart), owner request 17 Dec 2026: the current clip is unclear. For review only.",
+ "items": [
+  {"id": "t_a_letter", "kind": "letter", "say": "T."},
+  {"id": "t_b_tee_stop", "kind": "letter", "say": "Tee."},
+  {"id": "t_c_phonemes", "kind": "letter", "say": "T.", "ipa": {"a": "tˈi"}},
+  {"id": "t_d_tea", "kind": "letter", "say": "Tea."},
+  {"id": "t_e_slower", "kind": "letter", "say": "Tee.", "speed": 0.8}
+ ]}
