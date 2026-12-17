@@ -5,9 +5,8 @@ Salem speaks English only (16 Dec 2026). Checks, with simulated recordings (the 
   - each of Salem's 10 English lines plays his human take (i_adv_en_*_ar-salem) when that recording exists
   - without a human take, the provisional AI voice chosen on 16 Dec (am_puck, s_salem_*) plays
   - the child's answers never use Salem's voice
-  - the game's lines match the recording site, apart from the one known, approved difference: "Great job!" moved to
-    Mum (the site still lists it; its recording stays archived) and "Can I have the money, please?" is new (added to
-    the site only when the owner approves the site change)
+  - the game's 10 lines match the recording site's 10 current Salem English lines ("Great job!" moved to Mum on
+    17 Dec and is archived on the site; "Can I have the money, please?" was added to the site that day)
 Run: python3 tests/salem_voice.py
 """
 import json, os, sys
@@ -21,7 +20,7 @@ def rec(name, ok, info=''):
     RES.append(ok); print(('ok  ' if ok else 'FAIL'), name, ('-- ' + str(info)[:200]) if info else '')
 
 lines = json.load(open(os.path.join(ROOT, 'audio', 'voice-script', 'lines.json'), encoding='utf-8'))
-site = {L['n']: L['line'] for L in lines['adult_lines'] if L['voice'] == 'salem' and L.get('lang') == 'en'}
+site = {L['n']: L['line'] for L in lines['adult_lines'] if L['voice'] == 'salem' and L.get('lang') == 'en' and L['priority'] != 'later'}  # 'later' = archived
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
@@ -29,9 +28,8 @@ with sync_playwright() as p:
     pg.goto('file://' + os.path.join(ROOT, 'index.html')); pg.wait_for_function("typeof TOPICS!=='undefined'", timeout=20000)
     pg.add_script_tag(content=H)
     game = pg.evaluate("()=>SALEM_EN")
-    diff = sorted(set(game) ^ set(site))
-    rec('the game and the recording site share 9 Salem lines; the only difference is the known one (Great job! on the site only, Can I have the money, please? in the game only)',
-        len(game) == 10 and diff == sorted(['Great job!', 'Can I have the money, please?']) and all(game[k] == site[k] for k in set(game) & set(site)), diff)
+    rec('the game and the recording site list the same 10 Salem English lines (Great job! archived on the site, 17 Dec)',
+        game == site and len(site) == 10, sorted(set(game) ^ set(site)))
 
     pg.evaluate("""()=>{window.__said=[];AUDIO.say=(t,o)=>{__said.push({t,ids:(o&&o.ids)||null,lang:(o&&o.lang)||'en'});return Promise.resolve({ok:true})}}""")
     before = pg.evaluate("""()=>{QA.fresh('boy');__said=[];Object.keys(SALEM_EN).forEach(t=>advSay(t));return __said}""")

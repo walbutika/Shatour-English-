@@ -6,11 +6,11 @@ English educational audio (words, letters, sentences, adventure English lines) i
 
 | Character | Essential V1.0 | If At the Shop ships | If Sounds 1 ships | Later |
 |---|---|---|---|---|
-| شطور — Shatour (boy's voice) | 32 | 1 | 7 | 1 |
-| شطورة — Shatoura (girl's voice) | 32 | 1 | 7 | 1 |
-| عمّي سالم — Uncle Salem (adult male) | 0 | 22 | 0 | 0 |
+| شطور — Shatour (boy's voice) | 33 | 9 | 7 | 2 |
+| شطورة — Shatoura (girl's voice) | 33 | 9 | 7 | 2 |
+| عمّي سالم — Uncle Salem (adult male) | 0 | 10 | 0 | 13 |
 | الأم — Mum (adult female) | 0 | 7 | 0 | 2 |
-| **All** | **64** | **31** | **14** | **4** |
+| **All** | **66** | **35** | **14** | **19** |
 
 Recording site: `cloudflare/shatour-voice/` (V3, one Cloudflare Worker with private R2 storage; see its DEPLOY.md).
 
@@ -25,44 +25,54 @@ Heard by: boys who play the game. Pack `ar-shatour`.
 | 1 | `i_welcome_ar-shatour` | — | Essential for V1.0 | أهلاً! أنا شطور، يلا نتعلّموا إنجليزي مع بعض! | Once, on the home screen after the child finishes setting up |
 | 2 | `i_q_learn_ar-shatour` | — | Essential for V1.0 | كلمة جديدة! اسمعها وقولها معاي. | New word card (start of a word lesson) |
 | 3 | `i_q_aL_ar-shatour` | — | Essential for V1.0 | حرف جديد! اسمع اسمه وصوته. | New letter card (alphabet lessons) |
-| 4 | `i_q_sI_ar-shatour` | — | Essential for V1.0 | جملة جديدة! اسمعها وقولها معاي. | New sentence card |
-| 5 | `i_q_cI_ar-shatour` | — | Essential for V1.0 | محادثة جديدة! اسمعها وقولها معاي. | New conversation card (greetings) |
-| 6 | `i_q_mpI_ar-shatour` | — | Essential for V1.0 | انتبه للفرق! اسمع الصوتين مزيان. | Card that shows two similar sounds (p / b, f / v) |
-| 7 | `i_q_listen_ar-shatour` | — | Essential for V1.0 | اسمع الكلمة واختار الصورة الصح. | Hear a word, choose its picture |
-| 8 | `i_q_pic_ar-shatour` | — | Essential for V1.0 | وين الصورة الصح؟ دوس عليها. | Where is …? Tap the right picture |
-| 9 | `i_q_word_ar-shatour` | — | Essential for V1.0 | شن اسم هذا بالإنجليزي؟ اختار الكلمة الصح. | See a picture, choose the English word |
-| 10 | `i_q_say_ar-shatour` | — | Essential for V1.0 | اسمع كويس، وقول الكلمة معاي. | Say the word out loud |
-| 11 | `i_q_spell_ar-shatour` | — | Essential for V1.0 | رتّب الحروف باش تكتب الكلمة. | Put the letters in order to spell the word |
-| 12 | `i_q_match_ar-shatour` | — | Essential for V1.0 | وصّل كل صورة باللي يناسبها. | Match pictures to words (also letters to pictures) |
-| 13 | `i_q_sb_ar-shatour` | — | Essential for V1.0 | رتّب الكلمات باش تركّب الجملة. | Put the words in order to build the sentence |
-| 14 | `i_q_sl_ar-shatour` | — | Essential for V1.0 | اسمع الجملة واختار الصورة الصح. | Hear a sentence, choose its picture |
-| 15 | `i_q_sr_ar-shatour` | — | Essential for V1.0 | اقرا الجملة واختار الصورة الصح. | Read a sentence, choose its picture |
-| 16 | `i_q_cv_ar-shatour` | — | Essential for V1.0 | نسألك سؤال، شن تجاوبني؟ اختار الجواب. | Conversation question: choose the right answer |
-| 17 | `i_q_aS_ar-shatour` | — | Essential for V1.0 | اسمع الحرف واختاره. | Hear a letter name, choose the letter |
-| 18 | `i_q_aF_ar-shatour` | — | Essential for V1.0 | الصورة هذي تبدا بأي حرف؟ اسمع واختار. | Which letter does this picture start with? |
-| 19 | `i_q_mp_ar-shatour` | — | Essential for V1.0 | الكلمة تبدا بأي صوت؟ اسمع واختار. | Which sound does the word start with? (p/b, f/v) |
-| 20 | `i_q_phH_ar-shatour` | — | Essential for V1.0 | اسمع الصوت واختار الحرف متاعه. | Hear a sound, choose the letter (alphabet sounds; also Sounds 1) |
-| 21 | `i_g_mem_ar-shatour` | — | Essential for V1.0 | قلّب الكروت ودوّر على اللي زي بعض. | Memory game, first time |
-| 22 | `i_g_pop_ar-shatour` | — | Essential for V1.0 | اسمع الكلمة وفقّع الفقاعة الصح! | Bubble game, first time |
-| 23 | `i_g_spd_ar-shatour` | — | Essential for V1.0 | اقرا الكلمة ودوس على الصورة الصح! | Speed game, first time |
-| 24 | `i_good_1_ar-shatour` | — | Essential for V1.0 | برافو عليك! كمّل هكي! | After the first right answer of a lesson, then every 4th |
-| 25 | `i_good_2_ar-shatour` | — | Essential for V1.0 | عفية عليك يا بطل! | Same moments as good_1 (they take turns) |
-| 26 | `i_oops_1_ar-shatour` | — | Essential for V1.0 | مش مشكلة، خلّينا نجرّبوا مرة ثانية. | After every 2nd mistake |
-| 27 | `i_oops_2_ar-shatour` | — | Essential for V1.0 | حاول مرة ثانية، واسمع كويس. | Same moments as oops_1 (they take turns) |
-| 28 | `i_cel_perfect_ar-shatour` | — | Essential for V1.0 | ممتاز! برافو يا بطل! | Lesson finished with no mistakes |
-| 29 | `i_done_ar-shatour` | — | Essential for V1.0 | برافو! كمّلت الدرس! | Lesson finished (with some mistakes) |
-| 30 | `i_better_ar-shatour` | — | Essential for V1.0 | أحسن من المرة اللي فاتت! برافو عليك! | A replay with fewer mistakes than before |
-| 31 | `i_cel_level_ar-shatour` | — | Essential for V1.0 | مستوى جديد! برافو يا بطل! | Level up |
-| 32 | `i_badge_new_ar-shatour` | — | Essential for V1.0 | وسام جديد! | A new badge |
-| 33 | `i_adv_model_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | لما تبي حاجة، قول: I want… please. | At the shop: Shatour teaches the pattern |
-| 34 | `i_q_phI_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | هذا صوت جديد، اسمعه وقوله معاي. | Sounds 1: a new sound |
-| 35 | `i_q_phB_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | دوس على كل حرف واسمع صوته، وبعدين دوس على «مع بعض». | Sounds 1: blend the sounds into a word |
-| 36 | `i_q_phS_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اسمع الكلمة وركّبها حرف حرف. | Sounds 1: build the word letter by letter |
-| 37 | `i_q_phR_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اقرا الكلمة واختار الصورة متاعها. | Sounds 1: read the word, choose its picture |
-| 38 | `i_q_phU_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | هذي كلمة جديدة! اسمعها واختار كيف تنكتب. | Sounds 1: hear a new word, choose its spelling |
-| 39 | `i_q_phV_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اقرا الكلمة، واسمع الاختيارات، واختار النطق الصح. | Sounds 1: read a new word without help, choose how it sounds |
-| 40 | `i_g_snd_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اسمع الصوت وفقّع الفقاعة اللي فيها الصورة اللي تبدأ بيه. | Sound pop game (trial), first time |
-| 41 | `i_review_ar-shatour` | — | Later (after V1.0) | يلا نراجعوا شوية كلمات باش ما ننسوهمش. | Start of the daily review (not played in V1.0) |
+| 4 | `i_q_aN_ar-shatour` | — | Essential for V1.0 | حرف جديد! اسمع اسمه وقوله معاي. | New letter card while letter sounds (phonics) are off: the letter name only (17 Dec 2026) |
+| 5 | `i_q_sI_ar-shatour` | — | Essential for V1.0 | جملة جديدة! اسمعها وقولها معاي. | New sentence card |
+| 6 | `i_q_cI_ar-shatour` | — | Essential for V1.0 | محادثة جديدة! اسمعها وقولها معاي. | New conversation card (greetings) |
+| 7 | `i_q_mpI_ar-shatour` | — | Essential for V1.0 | انتبه للفرق! اسمع الصوتين مزيان. | Card that shows two similar sounds (p / b, f / v) |
+| 8 | `i_q_listen_ar-shatour` | — | Essential for V1.0 | اسمع الكلمة واختار الصورة الصح. | Hear a word, choose its picture |
+| 9 | `i_q_pic_ar-shatour` | — | Essential for V1.0 | وين الصورة الصح؟ دوس عليها. | Where is …? Tap the right picture |
+| 10 | `i_q_word_ar-shatour` | — | Essential for V1.0 | شن اسم هذا بالإنجليزي؟ اختار الكلمة الصح. | See a picture, choose the English word |
+| 11 | `i_q_say_ar-shatour` | — | Essential for V1.0 | اسمع كويس، وقول الكلمة معاي. | Say the word out loud |
+| 12 | `i_q_spell_ar-shatour` | — | Essential for V1.0 | رتّب الحروف باش تكتب الكلمة. | Put the letters in order to spell the word |
+| 13 | `i_q_match_ar-shatour` | — | Essential for V1.0 | وصّل كل صورة باللي يناسبها. | Match pictures to words (also letters to pictures) |
+| 14 | `i_q_sb_ar-shatour` | — | Essential for V1.0 | رتّب الكلمات باش تركّب الجملة. | Put the words in order to build the sentence |
+| 15 | `i_q_sl_ar-shatour` | — | Essential for V1.0 | اسمع الجملة واختار الصورة الصح. | Hear a sentence, choose its picture |
+| 16 | `i_q_sr_ar-shatour` | — | Essential for V1.0 | اقرا الجملة واختار الصورة الصح. | Read a sentence, choose its picture |
+| 17 | `i_q_cv2_ar-shatour` | — | Essential for V1.0 | شطورة تسألك… شن تجاوبها؟ اختار الجواب. | Conversation question: the other hero asks, choose the answer (replaces q_cv, 17 Dec 2026) |
+| 18 | `i_q_aS_ar-shatour` | — | Essential for V1.0 | اسمع الحرف واختاره. | Hear a letter name, choose the letter |
+| 19 | `i_q_aF_ar-shatour` | — | Essential for V1.0 | الصورة هذي تبدا بأي حرف؟ اسمع واختار. | Which letter does this picture start with? |
+| 20 | `i_q_mp_ar-shatour` | — | Essential for V1.0 | الكلمة تبدا بأي صوت؟ اسمع واختار. | Which sound does the word start with? (p/b, f/v) |
+| 21 | `i_q_phH_ar-shatour` | — | Essential for V1.0 | اسمع الصوت واختار الحرف متاعه. | Hear a sound, choose the letter (alphabet sounds; also Sounds 1) |
+| 22 | `i_g_mem_ar-shatour` | — | Essential for V1.0 | قلّب الكروت ودوّر على اللي زي بعض. | Memory game, first time |
+| 23 | `i_g_pop_ar-shatour` | — | Essential for V1.0 | اسمع الكلمة وفقّع الفقاعة الصح! | Bubble game, first time |
+| 24 | `i_g_spd_ar-shatour` | — | Essential for V1.0 | اقرا الكلمة ودوس على الصورة الصح! | Speed game, first time |
+| 25 | `i_good_1_ar-shatour` | — | Essential for V1.0 | برافو عليك! كمّل هكي! | After the first right answer of a lesson, then every 4th |
+| 26 | `i_good_2_ar-shatour` | — | Essential for V1.0 | عفية عليك يا بطل! | Same moments as good_1 (they take turns) |
+| 27 | `i_oops_1_ar-shatour` | — | Essential for V1.0 | مش مشكلة، خلّينا نجرّبوا مرة ثانية. | After every 2nd mistake |
+| 28 | `i_oops_2_ar-shatour` | — | Essential for V1.0 | حاول مرة ثانية، واسمع كويس. | Same moments as oops_1 (they take turns) |
+| 29 | `i_cel_perfect_ar-shatour` | — | Essential for V1.0 | ممتاز! برافو يا بطل! | Lesson finished with no mistakes |
+| 30 | `i_done_ar-shatour` | — | Essential for V1.0 | برافو! كمّلت الدرس! | Lesson finished (with some mistakes) |
+| 31 | `i_better_ar-shatour` | — | Essential for V1.0 | أحسن من المرة اللي فاتت! برافو عليك! | A replay with fewer mistakes than before |
+| 32 | `i_cel_level_ar-shatour` | — | Essential for V1.0 | مستوى جديد! برافو يا بطل! | Level up |
+| 33 | `i_badge_new_ar-shatour` | — | Essential for V1.0 | وسام جديد! | A new badge |
+| 34 | `i_adv_list_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | اضغط على كل حاجة في ورقة ماما واسمع اسمها بالإنجليزي. | At the shop: tap each thing on Mum's list to hear its English name (the hero guides, 17 Dec 2026) |
+| 35 | `i_adv_how_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | عمّي سالم يسألك: كيف حالك؟ قول له إنك بخير. اختار الجواب. | At the shop: Uncle Salem asks how you are; choose the answer (the hero guides, 17 Dec 2026) |
+| 36 | `i_adv_model_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | لما نبوا حاجة، نقولوا لعمّي سالم جملة بالإنجليزي. اسمعها، واضغط على كل جملة. | At the shop: how we ask Uncle Salem in English ('I want …, please.') (the hero guides, 17 Dec 2026) |
+| 37 | `i_adv_build_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | عمّي سالم يسألك شن تبي. رتّب الكلمات باش تقول له إنك تبي حليب. | At the shop: build the sentence to ask for milk (the hero guides, 17 Dec 2026) |
+| 38 | `i_adv_pick_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | جيب الخبزة والحليب: اضغط عليهم باش تحطهم في السلة. | At the shop: put the bread and the milk in the basket (the hero guides, 17 Dec 2026) |
+| 39 | `i_adv_count_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | حط ثلاث تفاحات في السلة، وحدة وحدة، وبعدين اختار قدّاش. | At the shop: three apples, one by one, then how many (the hero guides, 17 Dec 2026) |
+| 40 | `i_adv_pay_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | ادفع لعمّي سالم خمسة دينار: اضغط على خمس قطع، وحدة وحدة. | At the shop: pay five dinars, coin by coin (the hero guides, 17 Dec 2026) |
+| 41 | `i_adv_give_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | عمّي سالم يبي الفلوس. شن نقولوا لما نعطوه الفلوس؟ اختار. | At the shop: Uncle Salem asks for the money; what do we say? (the hero guides, 17 Dec 2026) |
+| 42 | `i_adv_bye_ar-shatour` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | عمّي سالم يودّعك. اشكره وودّعه. اختار الجواب. | At the shop: thank Uncle Salem and say goodbye (the hero guides, 17 Dec 2026) |
+| 43 | `i_q_phI_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | هذا صوت جديد، اسمعه وقوله معاي. | Sounds 1: a new sound |
+| 44 | `i_q_phB_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | دوس على كل حرف واسمع صوته، وبعدين دوس على «مع بعض». | Sounds 1: blend the sounds into a word |
+| 45 | `i_q_phS_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اسمع الكلمة وركّبها حرف حرف. | Sounds 1: build the word letter by letter |
+| 46 | `i_q_phR_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اقرا الكلمة واختار الصورة متاعها. | Sounds 1: read the word, choose its picture |
+| 47 | `i_q_phU_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | هذي كلمة جديدة! اسمعها واختار كيف تنكتب. | Sounds 1: hear a new word, choose its spelling |
+| 48 | `i_q_phV_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اقرا الكلمة، واسمع الاختيارات، واختار النطق الصح. | Sounds 1: read a new word without help, choose how it sounds |
+| 49 | `i_g_snd_ar-shatour` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اسمع الصوت وفقّع الفقاعة اللي فيها الصورة اللي تبدأ بيه. | Sound pop game (trial), first time |
+| 50 | `i_q_cv_ar-shatour` | — | Later (after V1.0) | نسألك سؤال، شن تجاوبني؟ اختار الجواب. | Archived 17 Dec 2026: replaced by q_cv2 (the other hero asks). Approved takes stay archived. |
+| 51 | `i_review_ar-shatour` | — | Later (after V1.0) | يلا نراجعوا شوية كلمات باش ما ننسوهمش. | Start of the daily review (not played in V1.0) |
 
 ## شطورة — Shatoura (girl's voice)
 
@@ -73,44 +83,54 @@ Heard by: girls who play the game. Pack `ar-shatoura`.
 | 1 | `i_welcome_ar-shatoura` | — | Essential for V1.0 | أهلاً! أنا شطورة، يلا نتعلّموا إنجليزي مع بعض! | Once, on the home screen after the child finishes setting up |
 | 2 | `i_q_learn_ar-shatoura` | — | Essential for V1.0 | كلمة جديدة! اسمعيها وقوليها معاي. | New word card (start of a word lesson) |
 | 3 | `i_q_aL_ar-shatoura` | — | Essential for V1.0 | حرف جديد! اسمعي اسمه وصوته. | New letter card (alphabet lessons) |
-| 4 | `i_q_sI_ar-shatoura` | — | Essential for V1.0 | جملة جديدة! اسمعيها وقوليها معاي. | New sentence card |
-| 5 | `i_q_cI_ar-shatoura` | — | Essential for V1.0 | محادثة جديدة! اسمعيها وقوليها معاي. | New conversation card (greetings) |
-| 6 | `i_q_mpI_ar-shatoura` | — | Essential for V1.0 | انتبهي للفرق! اسمعي الصوتين مزيان. | Card that shows two similar sounds (p / b, f / v) |
-| 7 | `i_q_listen_ar-shatoura` | — | Essential for V1.0 | اسمعي الكلمة واختاري الصورة الصح. | Hear a word, choose its picture |
-| 8 | `i_q_pic_ar-shatoura` | — | Essential for V1.0 | وين الصورة الصح؟ دوسي عليها. | Where is …? Tap the right picture |
-| 9 | `i_q_word_ar-shatoura` | — | Essential for V1.0 | شن اسم هذا بالإنجليزي؟ اختاري الكلمة الصح. | See a picture, choose the English word |
-| 10 | `i_q_say_ar-shatoura` | — | Essential for V1.0 | اسمعي كويس، وقولي الكلمة معاي. | Say the word out loud |
-| 11 | `i_q_spell_ar-shatoura` | — | Essential for V1.0 | رتّبي الحروف باش تكتبي الكلمة. | Put the letters in order to spell the word |
-| 12 | `i_q_match_ar-shatoura` | — | Essential for V1.0 | وصّلي كل صورة باللي يناسبها. | Match pictures to words (also letters to pictures) |
-| 13 | `i_q_sb_ar-shatoura` | — | Essential for V1.0 | رتّبي الكلمات باش تركّبي الجملة. | Put the words in order to build the sentence |
-| 14 | `i_q_sl_ar-shatoura` | — | Essential for V1.0 | اسمعي الجملة واختاري الصورة الصح. | Hear a sentence, choose its picture |
-| 15 | `i_q_sr_ar-shatoura` | — | Essential for V1.0 | اقري الجملة واختاري الصورة الصح. | Read a sentence, choose its picture |
-| 16 | `i_q_cv_ar-shatoura` | — | Essential for V1.0 | نسألك سؤال، شن تجاوبيني؟ اختاري الجواب. | Conversation question: choose the right answer |
-| 17 | `i_q_aS_ar-shatoura` | — | Essential for V1.0 | اسمعي الحرف واختاريه. | Hear a letter name, choose the letter |
-| 18 | `i_q_aF_ar-shatoura` | — | Essential for V1.0 | الصورة هذي تبدا بأي حرف؟ اسمعي واختاري. | Which letter does this picture start with? |
-| 19 | `i_q_mp_ar-shatoura` | — | Essential for V1.0 | الكلمة تبدا بأي صوت؟ اسمعي واختاري. | Which sound does the word start with? (p/b, f/v) |
-| 20 | `i_q_phH_ar-shatoura` | — | Essential for V1.0 | اسمعي الصوت واختاري الحرف متاعه. | Hear a sound, choose the letter (alphabet sounds; also Sounds 1) |
-| 21 | `i_g_mem_ar-shatoura` | — | Essential for V1.0 | قلّبي الكروت ودوّري على اللي زي بعض. | Memory game, first time |
-| 22 | `i_g_pop_ar-shatoura` | — | Essential for V1.0 | اسمعي الكلمة وفقّعي الفقاعة الصح! | Bubble game, first time |
-| 23 | `i_g_spd_ar-shatoura` | — | Essential for V1.0 | اقري الكلمة ودوسي على الصورة الصح! | Speed game, first time |
-| 24 | `i_good_1_ar-shatoura` | — | Essential for V1.0 | برافو عليك! كمّلي هكي! | After the first right answer of a lesson, then every 4th |
-| 25 | `i_good_2_ar-shatoura` | — | Essential for V1.0 | عفية عليك يا بطلة! | Same moments as good_1 (they take turns) |
-| 26 | `i_oops_1_ar-shatoura` | — | Essential for V1.0 | مش مشكلة، خلّينا نجرّبوا مرة ثانية. | After every 2nd mistake |
-| 27 | `i_oops_2_ar-shatoura` | — | Essential for V1.0 | حاولي مرة ثانية، واسمعي كويس. | Same moments as oops_1 (they take turns) |
-| 28 | `i_cel_perfect_ar-shatoura` | — | Essential for V1.0 | ممتاز! برافو يا بطلة! | Lesson finished with no mistakes |
-| 29 | `i_done_ar-shatoura` | — | Essential for V1.0 | برافو! كمّلتي الدرس! | Lesson finished (with some mistakes) |
-| 30 | `i_better_ar-shatoura` | — | Essential for V1.0 | أحسن من المرة اللي فاتت! برافو عليك! | A replay with fewer mistakes than before |
-| 31 | `i_cel_level_ar-shatoura` | — | Essential for V1.0 | مستوى جديد! برافو يا بطلة! | Level up |
-| 32 | `i_badge_new_ar-shatoura` | — | Essential for V1.0 | وسام جديد! | A new badge |
-| 33 | `i_adv_model_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | لما تبي حاجة، قولي: I want… please. | At the shop: Shatour teaches the pattern |
-| 34 | `i_q_phI_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | هذا صوت جديد، اسمعيه وقوليه معاي. | Sounds 1: a new sound |
-| 35 | `i_q_phB_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | دوسي على كل حرف واسمعي صوته، وبعدين دوسي على «مع بعض». | Sounds 1: blend the sounds into a word |
-| 36 | `i_q_phS_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اسمعي الكلمة وركّبيها حرف حرف. | Sounds 1: build the word letter by letter |
-| 37 | `i_q_phR_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اقري الكلمة واختاري الصورة متاعها. | Sounds 1: read the word, choose its picture |
-| 38 | `i_q_phU_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | هذي كلمة جديدة! اسمعيها واختاري كيف تنكتب. | Sounds 1: hear a new word, choose its spelling |
-| 39 | `i_q_phV_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اقري الكلمة، واسمعي الاختيارات، واختاري النطق الصح. | Sounds 1: read a new word without help, choose how it sounds |
-| 40 | `i_g_snd_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اسمعي الصوت وفقّعي الفقاعة اللي فيها الصورة اللي تبدأ بيه. | Sound pop game (trial), first time |
-| 41 | `i_review_ar-shatoura` | — | Later (after V1.0) | يلا نراجعوا شوية كلمات باش ما ننسوهمش. | Start of the daily review (not played in V1.0) |
+| 4 | `i_q_aN_ar-shatoura` | — | Essential for V1.0 | حرف جديد! اسمعي اسمه وقوليه معاي. | New letter card while letter sounds (phonics) are off: the letter name only (17 Dec 2026) |
+| 5 | `i_q_sI_ar-shatoura` | — | Essential for V1.0 | جملة جديدة! اسمعيها وقوليها معاي. | New sentence card |
+| 6 | `i_q_cI_ar-shatoura` | — | Essential for V1.0 | محادثة جديدة! اسمعيها وقوليها معاي. | New conversation card (greetings) |
+| 7 | `i_q_mpI_ar-shatoura` | — | Essential for V1.0 | انتبهي للفرق! اسمعي الصوتين مزيان. | Card that shows two similar sounds (p / b, f / v) |
+| 8 | `i_q_listen_ar-shatoura` | — | Essential for V1.0 | اسمعي الكلمة واختاري الصورة الصح. | Hear a word, choose its picture |
+| 9 | `i_q_pic_ar-shatoura` | — | Essential for V1.0 | وين الصورة الصح؟ دوسي عليها. | Where is …? Tap the right picture |
+| 10 | `i_q_word_ar-shatoura` | — | Essential for V1.0 | شن اسم هذا بالإنجليزي؟ اختاري الكلمة الصح. | See a picture, choose the English word |
+| 11 | `i_q_say_ar-shatoura` | — | Essential for V1.0 | اسمعي كويس، وقولي الكلمة معاي. | Say the word out loud |
+| 12 | `i_q_spell_ar-shatoura` | — | Essential for V1.0 | رتّبي الحروف باش تكتبي الكلمة. | Put the letters in order to spell the word |
+| 13 | `i_q_match_ar-shatoura` | — | Essential for V1.0 | وصّلي كل صورة باللي يناسبها. | Match pictures to words (also letters to pictures) |
+| 14 | `i_q_sb_ar-shatoura` | — | Essential for V1.0 | رتّبي الكلمات باش تركّبي الجملة. | Put the words in order to build the sentence |
+| 15 | `i_q_sl_ar-shatoura` | — | Essential for V1.0 | اسمعي الجملة واختاري الصورة الصح. | Hear a sentence, choose its picture |
+| 16 | `i_q_sr_ar-shatoura` | — | Essential for V1.0 | اقري الجملة واختاري الصورة الصح. | Read a sentence, choose its picture |
+| 17 | `i_q_cv2_ar-shatoura` | — | Essential for V1.0 | شطور يسألك… شن تجاوبيه؟ اختاري الجواب. | Conversation question: the other hero asks, choose the answer (replaces q_cv, 17 Dec 2026) |
+| 18 | `i_q_aS_ar-shatoura` | — | Essential for V1.0 | اسمعي الحرف واختاريه. | Hear a letter name, choose the letter |
+| 19 | `i_q_aF_ar-shatoura` | — | Essential for V1.0 | الصورة هذي تبدا بأي حرف؟ اسمعي واختاري. | Which letter does this picture start with? |
+| 20 | `i_q_mp_ar-shatoura` | — | Essential for V1.0 | الكلمة تبدا بأي صوت؟ اسمعي واختاري. | Which sound does the word start with? (p/b, f/v) |
+| 21 | `i_q_phH_ar-shatoura` | — | Essential for V1.0 | اسمعي الصوت واختاري الحرف متاعه. | Hear a sound, choose the letter (alphabet sounds; also Sounds 1) |
+| 22 | `i_g_mem_ar-shatoura` | — | Essential for V1.0 | قلّبي الكروت ودوّري على اللي زي بعض. | Memory game, first time |
+| 23 | `i_g_pop_ar-shatoura` | — | Essential for V1.0 | اسمعي الكلمة وفقّعي الفقاعة الصح! | Bubble game, first time |
+| 24 | `i_g_spd_ar-shatoura` | — | Essential for V1.0 | اقري الكلمة ودوسي على الصورة الصح! | Speed game, first time |
+| 25 | `i_good_1_ar-shatoura` | — | Essential for V1.0 | برافو عليك! كمّلي هكي! | After the first right answer of a lesson, then every 4th |
+| 26 | `i_good_2_ar-shatoura` | — | Essential for V1.0 | عفية عليك يا بطلة! | Same moments as good_1 (they take turns) |
+| 27 | `i_oops_1_ar-shatoura` | — | Essential for V1.0 | مش مشكلة، خلّينا نجرّبوا مرة ثانية. | After every 2nd mistake |
+| 28 | `i_oops_2_ar-shatoura` | — | Essential for V1.0 | حاولي مرة ثانية، واسمعي كويس. | Same moments as oops_1 (they take turns) |
+| 29 | `i_cel_perfect_ar-shatoura` | — | Essential for V1.0 | ممتاز! برافو يا بطلة! | Lesson finished with no mistakes |
+| 30 | `i_done_ar-shatoura` | — | Essential for V1.0 | برافو! كمّلتي الدرس! | Lesson finished (with some mistakes) |
+| 31 | `i_better_ar-shatoura` | — | Essential for V1.0 | أحسن من المرة اللي فاتت! برافو عليك! | A replay with fewer mistakes than before |
+| 32 | `i_cel_level_ar-shatoura` | — | Essential for V1.0 | مستوى جديد! برافو يا بطلة! | Level up |
+| 33 | `i_badge_new_ar-shatoura` | — | Essential for V1.0 | وسام جديد! | A new badge |
+| 34 | `i_adv_list_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | اضغطي على كل حاجة في ورقة ماما واسمعي اسمها بالإنجليزي. | At the shop: tap each thing on Mum's list to hear its English name (the hero guides, 17 Dec 2026) |
+| 35 | `i_adv_how_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | عمّي سالم يسألك: كيف حالك؟ قولي له إنك بخير. اختاري الجواب. | At the shop: Uncle Salem asks how you are; choose the answer (the hero guides, 17 Dec 2026) |
+| 36 | `i_adv_model_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | لما نبوا حاجة، نقولوا لعمّي سالم جملة بالإنجليزي. اسمعيها، واضغطي على كل جملة. | At the shop: how we ask Uncle Salem in English ('I want …, please.') (the hero guides, 17 Dec 2026) |
+| 37 | `i_adv_build_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | عمّي سالم يسألك شن تبي. رتّبي الكلمات باش تقولي له إنك تبي حليب. | At the shop: build the sentence to ask for milk (the hero guides, 17 Dec 2026) |
+| 38 | `i_adv_pick_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | جيبي الخبزة والحليب: اضغطي عليهم باش تحطيهم في السلة. | At the shop: put the bread and the milk in the basket (the hero guides, 17 Dec 2026) |
+| 39 | `i_adv_count_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | حطّي ثلاث تفاحات في السلة، وحدة وحدة، وبعدين اختاري قدّاش. | At the shop: three apples, one by one, then how many (the hero guides, 17 Dec 2026) |
+| 40 | `i_adv_pay_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | ادفعي لعمّي سالم خمسة دينار: اضغطي على خمس قطع، وحدة وحدة. | At the shop: pay five dinars, coin by coin (the hero guides, 17 Dec 2026) |
+| 41 | `i_adv_give_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | عمّي سالم يبي الفلوس. شن نقولوا لما نعطوه الفلوس؟ اختاري. | At the shop: Uncle Salem asks for the money; what do we say? (the hero guides, 17 Dec 2026) |
+| 42 | `i_adv_bye_ar-shatoura` | — | Conditional: needed only if the At the Shop adventure ships in V1.0 | عمّي سالم يودّعك. اشكريه وودّعيه. اختاري الجواب. | At the shop: thank Uncle Salem and say goodbye (the hero guides, 17 Dec 2026) |
+| 43 | `i_q_phI_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | هذا صوت جديد، اسمعيه وقوليه معاي. | Sounds 1: a new sound |
+| 44 | `i_q_phB_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | دوسي على كل حرف واسمعي صوته، وبعدين دوسي على «مع بعض». | Sounds 1: blend the sounds into a word |
+| 45 | `i_q_phS_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اسمعي الكلمة وركّبيها حرف حرف. | Sounds 1: build the word letter by letter |
+| 46 | `i_q_phR_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اقري الكلمة واختاري الصورة متاعها. | Sounds 1: read the word, choose its picture |
+| 47 | `i_q_phU_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | هذي كلمة جديدة! اسمعيها واختاري كيف تنكتب. | Sounds 1: hear a new word, choose its spelling |
+| 48 | `i_q_phV_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اقري الكلمة، واسمعي الاختيارات، واختاري النطق الصح. | Sounds 1: read a new word without help, choose how it sounds |
+| 49 | `i_g_snd_ar-shatoura` | — | Conditional: needed only if Sounds 1 (phonics trial) ships in V1.0 | اسمعي الصوت وفقّعي الفقاعة اللي فيها الصورة اللي تبدأ بيه. | Sound pop game (trial), first time |
+| 50 | `i_q_cv_ar-shatoura` | — | Later (after V1.0) | نسألك سؤال، شن تجاوبيني؟ اختاري الجواب. | Archived 17 Dec 2026: replaced by q_cv2 (the other hero asks). Approved takes stay archived. |
+| 51 | `i_review_ar-shatoura` | — | Later (after V1.0) | يلا نراجعوا شوية كلمات باش ما ننسوهمش. | Start of the daily review (not played in V1.0) |
 
 ## عمّي سالم — Uncle Salem (adult male)
 
@@ -118,28 +138,29 @@ Heard by: every child in the shop adventure (a boy and a girl version of each li
 
 | # | Audio ID | Form | Priority | Arabic | Used in the game |
 |---|---|---|---|---|---|
-| 1 | `i_adv_choose_b_ar-salem` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | شن تقول؟ اختار. | After Salem's English question: choose your answer (used twice) |
-| 2 | `i_adv_choose_g_ar-salem` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | شن تقولي؟ اختاري. | After Salem's English question: choose your answer (used twice) |
-| 3 | `i_adv_build_b_ar-salem` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | ركّب الجملة: تبي حليب. | Build the sentence: you want milk |
-| 4 | `i_adv_build_g_ar-salem` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | ركّبي الجملة: تبي حليب. | Build the sentence: you want milk |
-| 5 | `i_adv_pick_b_ar-salem` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | دوس على الحاجات اللي في الورقة باش تحطها في السلة. | Pick the things on the list |
-| 6 | `i_adv_pick_g_ar-salem` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | دوسي على الحاجات اللي في الورقة باش تحطيها في السلة. | Pick the things on the list |
-| 7 | `i_adv_count_b_ar-salem` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | حطّ التفاح في السلة، وحدة وحدة. | Put the apples in the basket, one by one |
-| 8 | `i_adv_count_g_ar-salem` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | حطّي التفاح في السلة، وحدة وحدة. | Put the apples in the basket, one by one |
-| 9 | `i_adv_pay_b_ar-salem` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | ادفع خمسة دينار: دوس على خمس قطع، وحدة وحدة. | Pay five dinars |
-| 10 | `i_adv_pay_g_ar-salem` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة. | Pay five dinars |
-| 11 | `i_adv_give_b_ar-salem` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | عطيني الفلوس. شن تقول وانت تعطيهالي؟ | Give me the money: what do you say? |
-| 12 | `i_adv_give_g_ar-salem` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | عطيني الفلوس. شن تقولي وانتي تعطيهالي؟ | Give me the money: what do you say? |
-| 13 | `i_adv_en_welcome_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Hello! Welcome to my shop! | At the shop, Salem speaks English: When the child walks into the shop |
-| 14 | `i_adv_en_howareyou_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | How are you? | At the shop, Salem speaks English: Salem asks the child how they are |
-| 15 | `i_adv_en_want_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | What do you want? | At the shop, Salem speaks English: Salem asks what the child wants to buy |
-| 16 | `i_adv_en_list_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Look at your list! | At the shop, Salem speaks English: Picking the things on the list |
-| 17 | `i_adv_en_howmany_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | How many apples? | At the shop, Salem speaks English: Counting the apples |
-| 18 | `i_adv_en_three_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Three apples. | At the shop, Salem speaks English: Reminder when the child counts too many |
-| 19 | `i_adv_en_price_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | That's five dinars, please. | At the shop, Salem speaks English: Paying: Salem says the price |
-| 20 | `i_adv_en_great_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Great job! | At the shop, Salem speaks English: After the child pays |
-| 21 | `i_adv_en_thanks_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Thank you! | At the shop, Salem speaks English: After the child gives the money |
-| 22 | `i_adv_en_bye_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Goodbye! See you soon! | At the shop, Salem speaks English: Salem says goodbye at the end |
+| 1 | `i_adv_en_welcome_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Hello! Welcome to my shop! | At the shop, Salem speaks English: When the child walks into the shop |
+| 2 | `i_adv_en_howareyou_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | How are you? | At the shop, Salem speaks English: Salem asks the child how they are |
+| 3 | `i_adv_en_want_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | What do you want? | At the shop, Salem speaks English: Salem asks what the child wants to buy |
+| 4 | `i_adv_en_list_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Look at your list! | At the shop, Salem speaks English: Picking the things on the list |
+| 5 | `i_adv_en_howmany_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | How many apples? | At the shop, Salem speaks English: Counting the apples |
+| 6 | `i_adv_en_three_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Three apples. | At the shop, Salem speaks English: Reminder when the child counts too many |
+| 7 | `i_adv_en_price_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | That's five dinars, please. | At the shop, Salem speaks English: Paying: Salem says the price |
+| 8 | `i_adv_en_money_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Can I have the money, please? | At the shop, Salem speaks English: he asks for the money (17 Dec 2026) |
+| 9 | `i_adv_en_thanks_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Thank you! | At the shop, Salem speaks English: After the child gives the money |
+| 10 | `i_adv_en_bye_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Goodbye! See you soon! | At the shop, Salem speaks English: Salem says goodbye at the end |
+| 11 | `i_adv_choose_b_ar-salem` | b | Later (after V1.0) | شن تقول؟ اختار. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (After Salem's English question: choose your answer (used twice)) |
+| 12 | `i_adv_choose_g_ar-salem` | g | Later (after V1.0) | شن تقولي؟ اختاري. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (After Salem's English question: choose your answer (used twice)) |
+| 13 | `i_adv_build_b_ar-salem` | b | Later (after V1.0) | ركّب الجملة: تبي حليب. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Build the sentence: you want milk) |
+| 14 | `i_adv_build_g_ar-salem` | g | Later (after V1.0) | ركّبي الجملة: تبي حليب. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Build the sentence: you want milk) |
+| 15 | `i_adv_pick_b_ar-salem` | b | Later (after V1.0) | دوس على الحاجات اللي في الورقة باش تحطها في السلة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pick the things on the list) |
+| 16 | `i_adv_pick_g_ar-salem` | g | Later (after V1.0) | دوسي على الحاجات اللي في الورقة باش تحطيها في السلة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pick the things on the list) |
+| 17 | `i_adv_count_b_ar-salem` | b | Later (after V1.0) | حطّ التفاح في السلة، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Put the apples in the basket, one by one) |
+| 18 | `i_adv_count_g_ar-salem` | g | Later (after V1.0) | حطّي التفاح في السلة، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Put the apples in the basket, one by one) |
+| 19 | `i_adv_pay_b_ar-salem` | b | Later (after V1.0) | ادفع خمسة دينار: دوس على خمس قطع، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pay five dinars) |
+| 20 | `i_adv_pay_g_ar-salem` | g | Later (after V1.0) | ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pay five dinars) |
+| 21 | `i_adv_give_b_ar-salem` | b | Later (after V1.0) | عطيني الفلوس. شن تقول وانت تعطيهالي؟ | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Give me the money: what do you say?) |
+| 22 | `i_adv_give_g_ar-salem` | g | Later (after V1.0) | عطيني الفلوس. شن تقولي وانتي تعطيهالي؟ | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Give me the money: what do you say?) |
+| 23 | `i_adv_en_great_ar-salem` | n | Later (after V1.0) | Great job! | No longer used (17 Dec 2026): Great job! moved to Mum. Kept for the archive. |
 
 ## الأم — Mum (adult female)
 

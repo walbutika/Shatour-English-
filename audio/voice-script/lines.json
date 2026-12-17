@@ -70,6 +70,15 @@
    "tip": "واضح وهادي."
   },
   {
+   "line": "q_aN",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "New letter card while letter sounds (phonics) are off: the letter name only (17 Dec 2026)",
+   "b": "حرف جديد! اسمع اسمه وقوله معاي.",
+   "g": "حرف جديد! اسمعي اسمه وقوليه معاي.",
+   "tip": "واضح وهادي."
+  },
+  {
    "line": "q_sI",
    "group": "تعليمات الدروس",
    "priority": "v1",
@@ -180,10 +189,19 @@
   {
    "line": "q_cv",
    "group": "تعليمات الدروس",
-   "priority": "v1",
-   "use": "Conversation question: choose the right answer",
+   "priority": "later",
+   "use": "Archived 17 Dec 2026: replaced by q_cv2 (the other hero asks). Approved takes stay archived.",
    "b": "نسألك سؤال، شن تجاوبني؟ اختار الجواب.",
    "g": "نسألك سؤال، شن تجاوبيني؟ اختاري الجواب.",
+   "tip": "كأنك تلعب مع صاحبك."
+  },
+  {
+   "line": "q_cv2",
+   "group": "تعليمات الدروس",
+   "priority": "v1",
+   "use": "Conversation question: the other hero asks, choose the answer (replaces q_cv, 17 Dec 2026)",
+   "b": "شطورة تسألك… شن تجاوبها؟ اختار الجواب.",
+   "g": "شطور يسألك… شن تجاوبيه؟ اختاري الجواب.",
    "tip": "كأنك تلعب مع صاحبك."
   },
   {
@@ -394,13 +412,85 @@
    "tip": "مفاجأة حلوة."
   },
   {
+   "line": "adv_list",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1a",
+   "use": "At the shop: tap each thing on Mum's list to hear its English name (the hero guides, 17 Dec 2026)",
+   "b": "اضغط على كل حاجة في ورقة ماما واسمع اسمها بالإنجليزي.",
+   "g": "اضغطي على كل حاجة في ورقة ماما واسمعي اسمها بالإنجليزي.",
+   "tip": "واضح وحنين، كأنك تساعد صاحبك."
+  },
+  {
+   "line": "adv_how",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1a",
+   "use": "At the shop: Uncle Salem asks how you are; choose the answer (the hero guides, 17 Dec 2026)",
+   "b": "عمّي سالم يسألك: كيف حالك؟ قول له إنك بخير. اختار الجواب.",
+   "g": "عمّي سالم يسألك: كيف حالك؟ قولي له إنك بخير. اختاري الجواب.",
+   "tip": "واضح وحنين، كأنك تساعد صاحبك."
+  },
+  {
    "line": "adv_model",
    "group": "مغامرة: في البقالة",
    "priority": "v1a",
-   "use": "At the shop: Shatour teaches the pattern",
-   "b": "لما تبي حاجة، قول: I want… please.",
-   "g": "لما تبي حاجة، قولي: I want… please.",
+   "use": "At the shop: how we ask Uncle Salem in English ('I want …, please.') (the hero guides, 17 Dec 2026)",
+   "b": "لما نبوا حاجة، نقولوا لعمّي سالم جملة بالإنجليزي. اسمعها، واضغط على كل جملة.",
+   "g": "لما نبوا حاجة، نقولوا لعمّي سالم جملة بالإنجليزي. اسمعيها، واضغطي على كل جملة.",
    "tip": "الكلمات الإنجليزية (آي وانت… بليز) بشوية وواضحة."
+  },
+  {
+   "line": "adv_build",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1a",
+   "use": "At the shop: build the sentence to ask for milk (the hero guides, 17 Dec 2026)",
+   "b": "عمّي سالم يسألك شن تبي. رتّب الكلمات باش تقول له إنك تبي حليب.",
+   "g": "عمّي سالم يسألك شن تبي. رتّبي الكلمات باش تقولي له إنك تبي حليب.",
+   "tip": "واضح وحنين، كأنك تساعد صاحبك."
+  },
+  {
+   "line": "adv_pick",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1a",
+   "use": "At the shop: put the bread and the milk in the basket (the hero guides, 17 Dec 2026)",
+   "b": "جيب الخبزة والحليب: اضغط عليهم باش تحطهم في السلة.",
+   "g": "جيبي الخبزة والحليب: اضغطي عليهم باش تحطيهم في السلة.",
+   "tip": "واضح وحنين، كأنك تساعد صاحبك."
+  },
+  {
+   "line": "adv_count",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1a",
+   "use": "At the shop: three apples, one by one, then how many (the hero guides, 17 Dec 2026)",
+   "b": "حط ثلاث تفاحات في السلة، وحدة وحدة، وبعدين اختار قدّاش.",
+   "g": "حطّي ثلاث تفاحات في السلة، وحدة وحدة، وبعدين اختاري قدّاش.",
+   "tip": "واضح وحنين، كأنك تساعد صاحبك."
+  },
+  {
+   "line": "adv_pay",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1a",
+   "use": "At the shop: pay five dinars, coin by coin (the hero guides, 17 Dec 2026)",
+   "b": "ادفع لعمّي سالم خمسة دينار: اضغط على خمس قطع، وحدة وحدة.",
+   "g": "ادفعي لعمّي سالم خمسة دينار: اضغطي على خمس قطع، وحدة وحدة.",
+   "tip": "واضح وحنين، كأنك تساعد صاحبك."
+  },
+  {
+   "line": "adv_give",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1a",
+   "use": "At the shop: Uncle Salem asks for the money; what do we say? (the hero guides, 17 Dec 2026)",
+   "b": "عمّي سالم يبي الفلوس. شن نقولوا لما نعطوه الفلوس؟ اختار.",
+   "g": "عمّي سالم يبي الفلوس. شن نقولوا لما نعطوه الفلوس؟ اختاري.",
+   "tip": "واضح وحنين، كأنك تساعد صاحبك."
+  },
+  {
+   "line": "adv_bye",
+   "group": "مغامرة: في البقالة",
+   "priority": "v1a",
+   "use": "At the shop: thank Uncle Salem and say goodbye (the hero guides, 17 Dec 2026)",
+   "b": "عمّي سالم يودّعك. اشكره وودّعه. اختار الجواب.",
+   "g": "عمّي سالم يودّعك. اشكريه وودّعيه. اختاري الجواب.",
+   "tip": "واضح وحنين، كأنك تساعد صاحبك."
   },
   {
    "line": "review",
@@ -474,8 +564,8 @@
    "voice": "salem",
    "line": "adv_choose",
    "group": "مغامرة: في البقالة",
-   "priority": "v1a",
-   "use": "After Salem's English question: choose your answer (used twice)",
+   "priority": "later",
+   "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (After Salem's English question: choose your answer (used twice))",
    "b": "شن تقول؟ اختار.",
    "g": "شن تقولي؟ اختاري.",
    "tip": "عمّ حنين، يبتسم."
@@ -484,8 +574,8 @@
    "voice": "salem",
    "line": "adv_build",
    "group": "مغامرة: في البقالة",
-   "priority": "v1a",
-   "use": "Build the sentence: you want milk",
+   "priority": "later",
+   "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Build the sentence: you want milk)",
    "b": "ركّب الجملة: تبي حليب.",
    "g": "ركّبي الجملة: تبي حليب.",
    "tip": "واضح."
@@ -494,8 +584,8 @@
    "voice": "salem",
    "line": "adv_pick",
    "group": "مغامرة: في البقالة",
-   "priority": "v1a",
-   "use": "Pick the things on the list",
+   "priority": "later",
+   "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pick the things on the list)",
    "b": "دوس على الحاجات اللي في الورقة باش تحطها في السلة.",
    "g": "دوسي على الحاجات اللي في الورقة باش تحطيها في السلة.",
    "tip": "هادي، مساعد."
@@ -504,8 +594,8 @@
    "voice": "salem",
    "line": "adv_count",
    "group": "مغامرة: في البقالة",
-   "priority": "v1a",
-   "use": "Put the apples in the basket, one by one",
+   "priority": "later",
+   "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Put the apples in the basket, one by one)",
    "b": "حطّ التفاح في السلة، وحدة وحدة.",
    "g": "حطّي التفاح في السلة، وحدة وحدة.",
    "tip": "بشوية، «وحدة وحدة» ببطء."
@@ -514,8 +604,8 @@
    "voice": "salem",
    "line": "adv_pay",
    "group": "مغامرة: في البقالة",
-   "priority": "v1a",
-   "use": "Pay five dinars",
+   "priority": "later",
+   "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pay five dinars)",
    "b": "ادفع خمسة دينار: دوس على خمس قطع، وحدة وحدة.",
    "g": "ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة.",
    "tip": "ودود، مش تاجر قاسي."
@@ -524,8 +614,8 @@
    "voice": "salem",
    "line": "adv_give",
    "group": "مغامرة: في البقالة",
-   "priority": "v1a",
-   "use": "Give me the money: what do you say?",
+   "priority": "later",
+   "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Give me the money: what do you say?)",
    "b": "عطيني الفلوس. شن تقول وانت تعطيهالي؟",
    "g": "عطيني الفلوس. شن تقولي وانتي تعطيهالي؟",
    "tip": "يبتسم، يمد يده."
@@ -604,11 +694,21 @@
    "voice": "salem",
    "line": "adv_en_great",
    "group": "مغامرة: في البقالة — إنجليزي",
-   "priority": "v1a",
+   "priority": "later",
    "lang": "en",
-   "use": "At the shop, Salem speaks English: After the child pays",
+   "use": "No longer used (17 Dec 2026): Great job! moved to Mum. Kept for the archive.",
    "n": "Great job!",
    "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. فرحان وفخور."
+  },
+  {
+   "voice": "salem",
+   "line": "adv_en_money",
+   "group": "مغامرة: في البقالة — إنجليزي",
+   "priority": "v1a",
+   "lang": "en",
+   "use": "At the shop, Salem speaks English: he asks for the money (17 Dec 2026)",
+   "n": "Can I have the money, please?",
+   "tip": "بالإنجليزي، بشوية وبوضوح، بصوت عمّي سالم. مؤدّب ولطيف."
   },
   {
    "voice": "salem",

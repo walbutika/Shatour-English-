@@ -46,13 +46,13 @@ async def main():
            r.onsuccess=()=>{const t=r.result.transaction(['meta'],'readwrite');t.objectStore('meta').put({notes:'old note',proposal:''},'i_ob_name_ar-mum');t.oncomplete=()=>{r.result.close();ok()}}})""")
         await pg.goto(url + '#shatour'); await pg.wait_for_timeout(900)
         tot = await pg.evaluate("()=>__VR.ALL.length"); per = await pg.evaluate("()=>['shatour','shatoura','salem','mum'].map(k=>__VR.ALL.filter(x=>x.voice===k).length)")
-        rec('One page holds all four characters (41 + 41 + 22 + 9 = 113 lines; Salem +10 English, 16 Dec)', tot == 113 and per == [41, 41, 22, 9], per)
+        rec('One page holds all four characters (51 + 51 + 23 + 9 = 134 lines; 17 Dec: shop guidance, q_cv2, q_aN, Salem money line)', tot == 134 and per == [51, 51, 23, 9], per)
         ids = await pg.evaluate("()=>__VR.ALL.map(x=>x.id)")
         sys.path.insert(0, os.path.join(ROOT, 'tools')); from voice_build import recordings
         exp = [x['id'] for v in ('shatour', 'shatoura', 'salem', 'mum') for x in recordings(lines)[v]]
         rec('Audio IDs, wording and priorities are exactly those of the approved script', ids == exp and await pg.evaluate("()=>__VR.ALL.every(x=>x.text&&['v1','v1a','v1s','later'].includes(x.priority))"), f'{len(ids)} ids')
         pr = await pg.evaluate("()=>['v1','v1a','v1s','later'].map(p=>__VR.ALL.filter(x=>x.priority===p).length)")
-        rec('Essential, conditional (adventure, Sounds 1) and later lines are labelled apart', pr == [64, 31, 14, 4], pr)
+        rec('Essential, conditional (adventure, Sounds 1) and later lines are labelled apart', pr == [66, 35, 14, 19], pr)
         vk = await pg.evaluate("()=>__VR.VK"); rec('A link with #shatour opens Shatour directly', vk == 'shatour', vk)
         first = await pg.evaluate("()=>__VR.items()[0].id")
         vis = await pg.evaluate(f"""()=>{{const a=document.getElementById('it-{first}');const v=e=>!!(e&&e.offsetParent);return {{main:v(a.querySelector('[data-a=rec]')),alt:v(a.querySelector('[data-a=arec]')),prop:v(a.querySelector('[data-p]')),notes:v(a.querySelector('[data-n]')),save:v(a.querySelector('[data-a=save]'))}}}}""")
@@ -87,7 +87,7 @@ async def main():
         sal = await pg.evaluate("()=>({vk:__VR.VK,hash:location.hash,gate:getComputedStyle(document.getElementById('gate')).display,n:__VR.items().length})")
         s1 = await pg.evaluate("()=>__VR.items()[0].id")
         await take(pg, f'#it-{s1} [data-a=rec]', f'#it-{s1} [data-a=stop]')
-        rec('Switching to Uncle Salem: his 22 lines (12 Arabic + 10 English), no guardian box, records', sal['vk'] == 'salem' and sal['n'] == 22 and sal['gate'] == 'none' and await pg.evaluate(f"()=>!!__VR.REC['{s1}']"), sal)
+        rec('Switching to Uncle Salem: his 23 lines (12 archived Arabic + 11 English), no guardian box, records', sal['vk'] == 'salem' and sal['n'] == 23 and sal['gate'] == 'none' and await pg.evaluate(f"()=>!!__VR.REC['{s1}']"), sal)
         # interruption on Salem
         s2 = await pg.evaluate("()=>__VR.items()[1].id")
         await pg.click(f'#it-{s2} [data-a=rec]'); await pg.wait_for_timeout(1700)

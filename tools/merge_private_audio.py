@@ -11,7 +11,8 @@ download replaces an earlier recording of the same line. Only approved ORIGINAL 
 Then it checks, and stops the build if anything is wrong:
   - every line the shipped parts need has a recording, unless --allow-missing (a test build). Needed = essential (v1)
     + At the Shop lines (v1a) if the adventure ships + phonics lines if phonics ships. The three essential lines that
-    only phonics uses (q_phH, q_mpI, q_mp; 6 recordings) are not needed while phonics is off (V1.0: 58 essential);
+    only phonics uses (q_phH, q_mpI, q_mp; 6 recordings) are not needed while phonics is off; Mum (text only) and Uncle
+    Salem (AI voice) are not needed in V1.0;
   - every Arabic file decodes, is one AAC mono 24 kHz track, 0.3-15 s long, with no metadata tags (no titles,
     names, comments or encoder strings from the original take);
   - nothing but .m4a files was written into the voice folders.
@@ -28,6 +29,10 @@ PHONICS_LINES = {'q_aL', 'q_phH', 'q_mpI', 'q_mp'}   # essential in the script, 
 # voices shown as text only in V1.0 (owner decision 15 Dec 2026: Mum's At the Shop lines are not recorded yet).
 # Their lines are not counted as needed; any approved Mum recording that does exist is still included.
 TEXT_ONLY_VOICES = {'mum'}
+# Uncle Salem speaks English with the provisional AI voice in V1.0 (owner decision 17 Dec 2026); his lines stay on the
+# recording site in case human takes are wanted later. Not counted as needed; any approved take is still included.
+AI_VOICES = {'salem'}
+NOT_PHONICS_LINES = {'q_aN'}   # letter-name line used only while phonics is off (17 Dec)
 TECH_TAGS = {'major_brand', 'minor_version', 'compatible_brands', 'handler_name', 'vendor_id', 'language'}   # container bookkeeping only
 
 def probe(f):
@@ -53,7 +58,8 @@ def main():
     for v, xs in recordings(d).items():
         for x in xs:
             if a.phonics == 'off' and x['line'] in PHONICS_LINES: continue
-            if x['priority'] in need and v not in TEXT_ONLY_VOICES:
+            if a.phonics == 'on' and x['line'] in NOT_PHONICS_LINES: continue
+            if x['priority'] in need and v not in TEXT_ONLY_VOICES and v not in AI_VOICES:
                 total[x['priority']] += 1
                 if x['id'] not in have: missing[x['priority']] += 1
     bad = 0; other = 0; n = 0
@@ -66,6 +72,7 @@ def main():
     for z in zips: print(f'  approved download {os.path.basename(z)} sha256 {hashlib.sha256(open(z, "rb").read()).hexdigest()}')
     for p in total: print(f'  {p}: {total[p] - missing[p]} of {total[p]} recorded')
     if TEXT_ONLY_VOICES: print('  shown as text only (not needed): ' + ', '.join(sorted(TEXT_ONLY_VOICES)))
+    if AI_VOICES: print('  AI voice in this version (not needed): ' + ', '.join(sorted(AI_VOICES)))
     errs = []
     if bad: errs.append(f'{bad} voice files are not a single AAC mono 24 kHz track of 0.3-15 s without metadata tags')
     if other: errs.append(f'{other} unexpected non-.m4a files in the voice folders')
