@@ -2573,7 +2573,7 @@ const ADV_FOOD=()=>{const t=TOPICS.find(t=>t.id==='food');const g=k=>t.w.find(w=
 const ADV={shop:{id:'shop',ic:'🛒',n:'At the shop',ar:'في البقالة',list:[['bread',1],['milk',1],['apple',3]],price:5,steps:[
  /* Voice roles (owner + ChatGPT, 16 Dec 2026): Uncle Salem speaks English only (male voice); the child's own hero
     (Shatour / Shatoura) gives every Arabic tip (tip: [line id, boy form, girl form, English UI]); the English teaching
-    voice models everything the child says; Mum is text only. Conversation: Salem's English, then the tip.
+    voice models everything the child says; Mum speaks Libyan Arabic once recorded (17 Dec), text until then. Conversation: Salem's English, then the tip.
     Teaching (list, model, build): the tip first, then the English. */
  {t:'say',who:'mum',ar:'يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.',arf:'يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.'},
  {t:'list',tip:['adv_list','اضغط على كل حاجة في ورقة ماما واسمع اسمها بالإنجليزي.','اضغطي على كل حاجة في ورقة ماما واسمعي اسمها بالإنجليزي.',"Tap each thing on Mum's list to hear its English name."]},
@@ -2597,7 +2597,7 @@ const tg=(b,g,en)=>tx(S.g==='girl'?g:b,en);
 const ADV_PACK={mum:'ar-mum',keeper:'ar-salem'};
 function advClip(line,who){if(!line)return null;if(who==='guide')return instrClip(line);const p=ADV_PACK[who];if(!p)return null;
  const a=`i_${line}_${S.g==='girl'?'g':'b'}_${p}`,b=`i_${line}_${p}`;return AUDIO.clips[a]?a:AUDIO.clips[b]?b:null}
-function advVoice(line,who,force,then){const c=advClip(line,who);if(!c||!instrOn())return then&&then();let n=0;const go=()=>{if(!AV)return;if(AUDIO.busy()&&!force&&n++<60)return setTimeout(go,150);const h=$('#advHero');if(h)h.classList.add('on');AUDIO.say('',{ids:[c],lang:'ar'}).then(()=>{const h2=$('#advHero');if(h2)h2.classList.remove('on');then&&then()})};setTimeout(go,force?0:400)}
+function advVoice(line,who,force,then){const c=advClip(line,who);if(!c||!instrOn())return then&&then();let n=0;const go=()=>{if(!AV)return;if(AUDIO.busy()&&!force&&n++<60)return setTimeout(go,150);const h=who==='guide'&&$('#advHero');if(h)h.classList.add('on');AUDIO.say('',{ids:[c],lang:'ar'}).then(()=>{const h2=$('#advHero');if(h2)h2.classList.remove('on');then&&then()})};setTimeout(go,force?0:400)}
 /* Uncle Salem speaks English only, in his own male voice (Kokoro am_puck, owner choice 16 Dec 2026; provisional until the
    English teacher's review). Clips s_salem_* (kind "salem") are never found by text, so the child's answers and every
    other English line stay in the teaching voice. */
@@ -2632,7 +2632,7 @@ function advBasket(){const F=ADV_FOOD();const it=Object.entries(AV.bask);return`
 function advShell(who,body){const A=AV.A,n=A.steps.length;window.scrollTo(0,0);
  $('#app').innerHTML=`<div class="pad sb adv"><div class="tb"><button class="x" id="back" aria-label="${tx('خروج','Leave')}">${AR()?'→':'←'}</button><div style="flex:1;height:14px;background:#fff;border-radius:8px;overflow:hidden"><div style="height:100%;width:${Math.round(AV.i/n*100)}%;background:var(--palm)"></div></div><b>${A.ic}</b></div>
  ${advScene(who)}${body}${advBasket()}</div>`;$('#back').onclick=()=>{AV=null;map()}}
-const advNext=()=>{AV.i++;advStep()};
+const advNext=()=>{if(!AV)return;AV.i++;advStep()};   /* a step's delayed advance may fire after the child left the shop */
 /* Who speaks is always visible: the speaker's bubble (Salem's English or Mum's text, with 🔊) and, separately, the hero
    card: the child's own avatar face and name with the Arabic tip and 🔁. No mouth movement anywhere. */
 const advTip=st=>st&&st.tip?tg(st.tip[1],st.tip[2],st.tip[3]):'';
@@ -2642,7 +2642,9 @@ function advTalk(who,en,ar,tip){const L=AV&&AV.ar,nm={keeper:tx('عمّي سال
  return bub+card}
 function advBind(){$$('[data-say]').forEach(b=>b.onclick=()=>advSay(b.dataset.say));$$('[data-arv]').forEach(b=>b.onclick=()=>{sTap();if(AV&&AV.ar)advVoice(AV.ar[0],AV.ar[1],true)})}
 
-function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;AV.ar=st.tip?[st.tip[0],'guide']:st.t==='home'&&!AV.wrong?['cel_perfect','guide']:null;if(AV.ar){const[l,w]=AV.ar;setTimeout(()=>{if(AV&&AV.A.steps[AV.i]===st)advVoice(l,w,false)},50)}const ar=S.g==='girl'&&st.arf?st.arf:st.ar;
+function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;AV.ar=st.tip?[st.tip[0],'guide']:st.t==='home'&&!AV.wrong?['cel_perfect','guide']:null;/* Mum's Arabic, when recorded (owner, 17 Dec): sends the child off; at home "you got everything" (+ "no mistakes"), then the hero */
+ const mum=st.t==='say'&&st.who==='mum'?['adv_mum']:st.t==='home'?['adv_done',...(AV.wrong?[]:['adv_perfect'])]:[];
+ const vq=mum.map(l=>[l,'mum']).concat(AV.ar?[AV.ar]:[]);if(vq.length){const go=i=>{if(i>=vq.length||!AV||AV.A.steps[AV.i]!==st)return;advVoice(vq[i][0],vq[i][1],false,()=>go(i+1))};setTimeout(()=>go(0),50)}const ar=S.g==='girl'&&st.arf?st.arf:st.ar;
  if(st.t==='say'){advShell(st.who,`${advTalk(st.who,st.en,ar,'')}<button class="advNext" id="an">${tx('يلا ▶','Next ▶')}</button>`);advBind();advSay(st.en);$('#an').onclick=()=>{sTap();advNext()};return}
  if(st.t==='list'){const heard=new Set();advShell('mum',`${advTalk('mum','','',advTip(st))}
   <div class="advOpts">${A.list.map(([k,n])=>`<button class="advOpt" data-k="${k}"><div class="pv">${WP(F[k])}</div><span dir="ltr">${n>1?n+' ':''}${F[k].en}${n>1?'s':''}</span></button>`).join('')}</div><button class="advNext" id="an" disabled>${tx('يلا للبقالة 🛒','To the shop 🛒')}</button>`);
@@ -2661,7 +2663,7 @@ function advStep(){const A=AV.A,st=A.steps[AV.i],F=ADV_FOOD();if(!st)return;AV.a
  if(st.t==='count'){let c=0;const w=F[st.item];advShell('keeper',`${advTalk('keeper',st.q,'',advTip(st))}<div class="advOpts" id="apl">${Array.from({length:5},(_,i)=>`<button class="advOpt" data-i="${i}" aria-label="apple"><div class="pv">${WP(w)}</div></button>`).join('')}</div><div id="cnt"></div>`);advBind();advSay(st.q);
   const NUM=['one','two','three','four','five'];
   $$('#apl .advOpt').forEach(b=>b.onclick=()=>{if(c>=st.n){sBad();advSay('Three apples.');return}c++;b.style.visibility='hidden';AV.bask[st.item]=c;advSay(NUM[c-1]);const bk=document.querySelector('.advBask');if(bk)bk.outerHTML=advBasket();
-   if(c===st.n){$('#apl').querySelectorAll('.advOpt').forEach(x=>x.onclick=null);setTimeout(()=>{$('#cnt').innerHTML=`<div class="advBub"><div class="en" dir="ltr">${st.q}</div></div><div class="advOpts">${['two','three','four'].map(x=>`<button class="advOpt nOpt" data-a="${x}" dir="ltr">${x}</button>`).join('')}</div>`;
+   if(c===st.n){$('#apl').querySelectorAll('.advOpt').forEach(x=>x.onclick=null);setTimeout(()=>{if(!AV||!$('#cnt'))return;$('#cnt').innerHTML=`<div class="advBub"><div class="en" dir="ltr">${st.q}</div></div><div class="advOpts">${['two','three','four'].map(x=>`<button class="advOpt nOpt" data-a="${x}" dir="ltr">${x}</button>`).join('')}</div>`;
     $$('.nOpt').forEach(o=>o.onclick=()=>{const ok=o.dataset.a==='three';advSay(o.dataset.a);advCredit(TOPICS.find(t=>t.id==='numbers').w.find(x=>x.en==='three'),ok);if(ok){o.classList.add('ok');sGood();setTimeout(advNext,1100)}else{o.classList.add('bad');sBad();AV.wrong++;setTimeout(()=>o.classList.remove('bad'),400)}})},700)}});return}
  if(st.t==='pay'){let paid=0;const P=A.price;advShell('keeper',`${advTalk('keeper',st.en,'',advTip(st))}<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center" id="coins">${Array.from({length:7},(_,i)=>`<button class="coin" data-i="${i}" aria-label="1 dinar">1</button>`).join('')}</div><div style="text-align:center;font:700 28px Fredoka,sans-serif;margin-top:8px" dir="ltr" id="paid">0 / ${P}</div>`);advBind();advSay(st.en);
   const NUM=['one','two','three','four','five','six','seven'];$$('.coin').forEach(c=>c.onclick=()=>{if(paid>=P){sBad();advSay('five');return}paid++;c.classList.add('used');sCoin();advSay(NUM[paid-1]);$('#paid').textContent=`${paid} / ${P}`;if(paid===P){$$('.coin').forEach(x=>x.onclick=null);setTimeout(advNext,1100)}});return}

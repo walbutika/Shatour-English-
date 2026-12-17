@@ -52,7 +52,7 @@ async def main():
         exp = [x['id'] for v in ('shatour', 'shatoura', 'salem', 'mum') for x in recordings(lines)[v]]
         rec('Audio IDs, wording and priorities are exactly those of the approved script', ids == exp and await pg.evaluate("()=>__VR.ALL.every(x=>x.text&&['v1','v1a','v1s','later'].includes(x.priority))"), f'{len(ids)} ids')
         pr = await pg.evaluate("()=>['v1','v1a','v1s','later'].map(p=>__VR.ALL.filter(x=>x.priority===p).length)")
-        rec('Essential, conditional (adventure, Sounds 1) and later lines are labelled apart', pr == [66, 35, 14, 19], pr)
+        rec('Essential, conditional (adventure, Sounds 1) and later lines are labelled apart', pr == [66, 33, 14, 21], pr)
         vk = await pg.evaluate("()=>__VR.VK"); rec('A link with #shatour opens Shatour directly', vk == 'shatour', vk)
         first = await pg.evaluate("()=>__VR.items()[0].id")
         vis = await pg.evaluate(f"""()=>{{const a=document.getElementById('it-{first}');const v=e=>!!(e&&e.offsetParent);return {{main:v(a.querySelector('[data-a=rec]')),alt:v(a.querySelector('[data-a=arec]')),prop:v(a.querySelector('[data-p]')),notes:v(a.querySelector('[data-n]')),save:v(a.querySelector('[data-a=save]'))}}}}""")

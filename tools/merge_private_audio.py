@@ -26,7 +26,7 @@ import voice_import
 from voice_build import recordings
 
 PHONICS_LINES = {'q_aL', 'q_phH', 'q_mpI', 'q_mp'}   # essential in the script, not used while phonics is off: 3 letter-sound steps (11 Dec) + q_aL letter-card help line (12 Dec)
-# voices shown as text only in V1.0 (owner decision 15 Dec 2026: Mum's At the Shop lines are not recorded yet).
+# voices shown as text until recorded in V1.0 (owner 15 Dec; Mum's Arabic lines are on the recording site since 17 Dec and play once approved).
 # Their lines are not counted as needed; any approved Mum recording that does exist is still included.
 TEXT_ONLY_VOICES = {'mum'}
 # Uncle Salem speaks English with the provisional AI voice in V1.0 (owner decision 17 Dec 2026); his lines stay on the

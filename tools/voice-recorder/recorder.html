@@ -38,7 +38,9 @@ details.card>summary{font-weight:800;cursor:pointer;min-height:44px;display:flex
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:14px}
 h2{font-size:19px;margin:22px 4px 4px}
 .it{background:#fff;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 4px 0 var(--sandd);border-inline-start:8px solid var(--sandd)}
-.it.done{border-inline-start-color:var(--palm)}.it.rec{border-inline-start-color:var(--red)}.it.cut{border-inline-start-color:var(--gold)}
+.it.done{border-inline-start-color:var(--palm)}.it.redo{border-inline-start-color:var(--coral)}
+.redoB{background:#FFE9DE;border:2px solid var(--coral);border-radius:14px;padding:8px 12px;margin:8px 0;font-weight:800}.redoB .n{font-weight:400;display:block}
+.it.rec{border-inline-start-color:var(--red)}.it.cut{border-inline-start-color:var(--gold)}
 .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
 .num{font-weight:800;background:var(--sand);border-radius:10px;padding:0 8px}
 .aid{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink2);overflow-wrap:anywhere}
@@ -123,7 +125,7 @@ input[type=text]{width:100%;min-height:52px;border-radius:14px;border:2px solid 
 <div class="prog" id="prog">
 <div class="bar"><i id="barI"></i></div>
 <div class="ptxt"><span id="pMain" aria-live="polite"></span><span id="pOpt"></span></div>
-<div class="chips" role="group" aria-label="عرض"><button data-f="all" aria-pressed="true">الكل</button><button data-f="left" aria-pressed="false">الباقي</button><button data-f="done" aria-pressed="false">المسجّل</button><button data-f="v1" aria-pressed="false">الأساسي بس</button></div>
+<div class="chips" role="group" aria-label="عرض"><button data-f="all" aria-pressed="true">الكل</button><button data-f="left" aria-pressed="false">الباقي</button><button data-f="done" aria-pressed="false">المسجّل</button><button data-f="v1" aria-pressed="false">الأساسي بس</button><button data-f="redo" aria-pressed="false">🔁 للإعادة</button></div>
 <div class="legend"><span class="pr pr-v1">أساسي</span><span class="pr pr-v1a">مشروط: المغامرة</span><span class="pr pr-v1s">مشروط: أصوات ١</span><span class="pr pr-later">بعدين</span></div>
 </div>
 
@@ -203,8 +205,10 @@ function section(it,kind){const key=kind==='alt'?it.id+'#alt':it.id,r=REC[key],o
   <button data-a="${p}redo" data-id="${esc(it.id)}" ${r&&!on&&!lock?'':'disabled'}>🔁 إعادة التسجيل</button>
  </div>${r&&!on?`<div class="row"><button class="del" data-a="${p}del" data-id="${esc(it.id)}">🗑️ امسح ${kind==='alt'?'تسجيل الاقتراح':'التسجيل'}</button></div>`:''}`}
 function itemHTML(it,i){const r=REC[it.id],m=META[it.id]||{},on=CUR&&(CUR.id===it.id);
- return`<article class="it ${on?'rec':r?(r.interrupted?'cut':'done'):''}" id="it-${esc(it.id)}" data-i="${i}">
+ const rq=REDO[it.id];
+ return`<article class="it ${on?'rec':rq?'redo':r?(r.interrupted?'cut':'done'):''}" id="it-${esc(it.id)}" data-i="${i}">
  <div class="top"><span class="num">${AR(i+1)}</span><span class="pr pr-${it.priority}">${PRN[it.priority]}</span>${it.form?`<span class="pr form">${it.form==='b'?'👦 الكلام لولد':it.form==='g'?'👧 الكلام لبنت':'👦👧 للولد والبنت'}</span>`:''}<span class="aid">${esc(it.id)}</span></div>
+ ${rq?`<div class="redoB" role="note">🔁 صاحب اللعبة طالب نعاودوا تسجيل الجملة هذي<span class="n" dir="auto">${rq.note?'📝 '+esc(rq.note):''}</span></div>`:''}
  <div class="txt" dir="auto">${esc(it.text)}</div><div class="tip">💡 ${esc(it.tip)}</div>
  <div class="sec"><h3>🎙️ التسجيل الأصلي <span class="sub">(الجملة كيف مكتوبة)</span></h3>${section(it,'main')}<div class="row">${sendBtn(it,'main')}</div></div>
  <div class="sec alt"><h3>💬 تسجيل الاقتراح <span class="sub">(اختياري: كلمة أو نطق ليبي مختلف)</span></h3>
@@ -220,8 +224,9 @@ function render(only){if(only){const L=items(),i=L.findIndex(x=>x.id===only);con
  renderAll()}
 function drafts(el){const o={};el.querySelectorAll('textarea').forEach(t=>o[t.id]=t.value);return o}
 function restore(o){for(const k in o){const t=document.getElementById(k);if(t&&t.value!==o[k])t.value=o[k]}}
-function renderAll(){const L=items(),groups=[];L.forEach((it,i)=>{const done=!!REC[it.id];if(FILTER==='left'&&done)return;if(FILTER==='done'&&!done)return;if(FILTER==='v1'&&it.priority!=='v1')return;let g=groups.find(x=>x.n===it.group);if(!g)groups.push(g={n:it.group,h:[]});g.h.push(itemHTML(it,i))});
- $('#list').innerHTML=groups.length?groups.map(g=>`<h2>${esc(g.n)}</h2>${g.h.join('')}`).join(''):`<div class="card">${FILTER==='left'?'🎉 كمّلت كل التسجيلات! دوس «تصدير».':'ما فيش جمل هنا.'}</div>`;
+function renderAll(){const L=items(),groups=[];L.forEach((it,i)=>{const done=!!REC[it.id];if(FILTER==='left'&&done)return;if(FILTER==='done'&&!done)return;if(FILTER==='v1'&&it.priority!=='v1')return;if(FILTER==='redo'&&!REDO[it.id])return;let g=groups.find(x=>x.n===it.group);if(!g)groups.push(g={n:it.group,h:[]});g.h.push(itemHTML(it,i))});
+ const nRq=ALL.filter(x=>x.voice===VK&&REDO[x.id]).length;
+ $('#list').innerHTML=(nRq&&FILTER!=='redo'?`<div class="card redoB">🔁 صاحب اللعبة طالب إعادة تسجيل ${AR(nRq)} ${nRq===1?'جملة':nRq===2?'جملتين':nRq<=10?'جمل':'جملة'} لـ«${esc(VOICES[VK].name_ar)}». دوس «🔁 للإعادة» تشوفهم.</div>`:'')+(groups.length?groups.map(g=>`<h2>${esc(g.n)}</h2>${g.h.join('')}`).join(''):`<div class="card">${FILTER==='left'?'🎉 كمّلت كل التسجيلات! دوس «تصدير».':FILTER==='redo'?'ما فيش طلبات إعادة لـ«'+esc(VOICES[VK].name_ar)+'».':'ما فيش جمل هنا.'}</div>`);
  $('#gate').classList.toggle('hide',!VOICES[VK].child);$('#gateOk').checked=!!GATE[VK];$('#childClosed').classList.toggle('hide',!childLocked());
  $('#wipeOne').textContent=`امسح تسجيلات «${VOICES[VK].name_ar}» من الجهاز`;progress()}
 function counts(k){const L=ALL.filter(x=>x.voice===k),c=p=>L.filter(x=>x.priority===p),d=p=>c(p).filter(x=>REC[x.id]).length;return{v1:[d('v1'),c('v1').length],v1a:[d('v1a'),c('v1a').length],v1s:[d('v1s'),c('v1s').length],later:[d('later'),c('later').length],any:L.filter(x=>REC[x.id]).length,n:L.length}}
@@ -259,7 +264,8 @@ function grabKey(){const m=location.hash.slice(1).match(/^(k|r)=([A-Za-z0-9_\-]{
 grabKey();
 let KEY=LSG('shatour-key'),ROLE='',CHILDOPEN=false,ONLINE=false;
 let OWNER=LSG('shatour-owner');if(!/^[0-9a-f]{64}$/.test(OWNER)){OWNER=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');LSS('shatour-owner',OWNER)}
-const SRV={};  // audio id -> entries stored on the website
+const SRV={};let REDO={};  // re-record requests from the owner: audio id -> {note, at}
+  // audio id -> entries stored on the website
 const H=()=>({'X-Key':KEY,'X-Owner':OWNER});
 async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{...H(),...(opt.headers||{})},cache:'no-store'});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||('http_'+r.status)),{status:r.status,code:j.error});return j}
 const ERR={invite_needed:'الرابط الخاص ناقص أو تبدّل. افتح الرابط اللي بعتهولك صاحب اللعبة.',child_recording_closed:'تسجيل أصوات الأطفال مقفول حاليًا.',guardian_needed:'لازم ولي الأمر يأكّد فوق.',name_needed:'اكتب اسمك أو رمز العائلة فوق.',too_large:'التسجيل كبير بزاف.',reviewers_listen_only:'رابط المراجعين للاستماع بس.',not_yours:'تقدر تسحب تسجيلاتك انت بس.',already_approved:'التسجيل هذا تقبّل، ما يتسحبش.',private:'التسجيل هذا خاص.',not_configured:'الموقع مش مجهّز بعد. كلّم صاحب اللعبة.'};
@@ -268,7 +274,7 @@ async function hello(){if(!KEY){$('#noKey').classList.remove('hide');return}
  try{const j=await api('/api/hello');ROLE=j.role;CHILDOPEN=!!j.childOpen;ONLINE=true;$('#noKey').classList.add('hide');
   $('#roleTxt').textContent=ROLE==='reviewer'?'👀 انت داخل كمراجع: تسمع كل التسجيلات، وما تبعثش.':ROLE==='admin'?'🛠️ مفتاح المدير.':''}
  catch(e){if(e.code==='invite_needed'){KEY='';LSS('shatour-key','');$('#noKey').classList.remove('hide')}else say(errTxt(e))}}
-async function loadSrv(k){if(!ONLINE)return;try{const j=await api('/api/list?voice='+k);for(const it of ALL.filter(x=>x.voice===k))SRV[it.id]=[];for(const e of j.items)(SRV[e.id]=SRV[e.id]||[]).push(e);for(const id in SRV)SRV[id].sort((a,b)=>a.at<b.at?-1:1)}catch(e){say(errTxt(e))}}
+async function loadSrv(k){if(!ONLINE)return;try{const[j,rq]=await Promise.all([api('/api/list?voice='+k),api('/api/redo').catch(()=>({redo:{}}))]);REDO=rq.redo||{};for(const it of ALL.filter(x=>x.voice===k))SRV[it.id]=[];for(const e of j.items)(SRV[e.id]=SRV[e.id]||[]).push(e);for(const id in SRV)SRV[id].sort((a,b)=>a.at<b.at?-1:1)}catch(e){say(errTxt(e))}}
 const KL={main:'🎙️ أصلي',alt:'💬 اقتراح',note:'📝 ملاحظة'},SL={pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض'};
 function srvHTML(it){if(!KEY)return'';const L=SRV[it.id]||[];
  return`<div class="srv"><h3>📡 على الموقع (${AR(L.length)})</h3>${L.length?L.map(e=>`<div class="ent"><span>${KL[e.kind]||''}</span><span class="nm">${e.by!=null?esc(e.by):'🔒 تسجيل طفل'}</span>${e.mine?'<span class="chip c-approved">انت</span>':''}<span class="chip c-${e.status}">${SL[e.status]||''}</span>
@@ -307,7 +313,7 @@ async function migrate(){if(!indexedDB.databases)return;let dbs=[];try{dbs=await
   await hello();const h=location.hash.slice(1);VK=VOICES[h]?h:(await get('kv','voice'))||'shatour';if(!VOICES[VK])VK='shatour';
  }catch(e){VK=VOICES[location.hash.slice(1)]?location.hash.slice(1):'shatour';say('التلفون ما سمحش نحفظ التسجيلات (ممكن الوضع الخاص/Incognito). افتح الصفحة عادي من غير الوضع الخاص.')}
  if(!ONLINE&&KEY&&!ROLE)await hello();renderAll();await loadSrv(VK);renderAll()})();
-window.__VR={REC,META,ALL,SRV,get VK(){return VK},items,choose,send,get CUR(){return CUR},get ROLE(){return ROLE},get ONLINE(){return ONLINE}};
+window.__VR={REC,META,ALL,SRV,get REDO(){return REDO},get VK(){return VK},items,choose,send,get CUR(){return CUR},get ROLE(){return ROLE},get ONLINE(){return ONLINE}};
 }
 </script>
 </body>

@@ -28,6 +28,10 @@ function clean(s, n) {   // strip control characters, then cut to n UTF-8 bytes 
   while (e.encode(t).length > n) t = [...t].slice(0, -1).join('');
   return t;
 }
+// Re-record requests (owner, 17 Dec 2026): one small map, audio ID -> { note, at }. The owner writes them on /admin;
+// everyone with the link sees them on the recording page. Approving a newer original take of that line clears it.
+async function redoMap(env) { const o = await env.BUCKET.get('redo.json'); return o ? await o.json() : {}; }
+async function redoSave(env, r) { await env.BUCKET.put('redo.json', JSON.stringify(r), { httpMetadata: { contentType: 'application/json' } }); }
 async function config(env) { const o = await env.BUCKET.get('cfg.json'); return o ? await o.json() : { childOpen: false }; }
 // What a caller may see of one stored recording
 function view(o, who, tokenHash) {
@@ -92,6 +96,8 @@ export default {
       return json({ ok: true, key });
     }
 
+    if (p === '/api/redo' && req.method === 'GET') return json({ redo: await redoMap(env) });
+
     const keyOf = async () => { const k = req.method === 'GET' ? url.searchParams.get('key') : (await req.json().catch(() => ({}))).key; return /^r\/[a-z]+\/[A-Za-z0-9_-]+\/[0-9a-f-]+$/.test(k || '') ? k : null; };
 
     if (p === '/api/audio' && req.method === 'GET') {
@@ -124,7 +130,15 @@ export default {
         const o = await env.BUCKET.get(key); if (!o) return err(404, 'not_found');
         const data = await o.arrayBuffer();
         await env.BUCKET.put(key, data, { httpMetadata: o.httpMetadata, customMetadata: { ...o.customMetadata, status: b.status, reviewedAt: new Date().toISOString() } });
+        const m = o.customMetadata || {};
+        if (b.status === 'approved' && m.kind === 'main') { const r = await redoMap(env); if (r[m.id] && (m.at || '') > (r[m.id].at || '')) { delete r[m.id]; await redoSave(env, r); return json({ ok: true, redoCleared: m.id }); } }
         return json({ ok: true });
+      }
+      if (p === '/api/admin/redo' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({})); const id = String(b.id || ''); if (!ITEMS[id]) return err(400, 'unknown_line');
+        const r = await redoMap(env);
+        if (b.clear === true) delete r[id]; else r[id] = { note: clean(b.note, MAX_TEXT), at: new Date().toISOString() };
+        await redoSave(env, r); return json({ redo: r });
       }
       if (p === '/api/admin/delete' && req.method === 'POST') { const key = await keyOf(); if (!key) return err(400, 'bad_key'); await env.BUCKET.delete(key); return json({ ok: true }); }
     }

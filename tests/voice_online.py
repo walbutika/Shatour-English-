@@ -147,6 +147,29 @@ async def main():
         rec('Fits a 320 px phone; buttons at least 44 px', ow <= 0 and small == 0, f'overflow {ow}, small {small}')
         h = await api(C, '/'); hd = await C.evaluate("async()=>{const r=await fetch('/');return Object.fromEntries(r.headers)}")
         rec('Security headers: same-site connections only, microphone for this site only, not indexed, nothing cached', "connect-src 'self'" in hd.get('content-security-policy', '') and 'microphone=(self)' in hd.get('permissions-policy', '') and 'noindex' in hd.get('x-robots-tag', '') and hd.get('cache-control') == 'no-store', hd.get('content-security-policy'))
+        # --- re-record requests (owner, 17 Dec 2026): the owner writes a note on /admin, everyone sees it on the recording page
+        await AD.click('#reload'); await AD.wait_for_timeout(700)
+        await AD.click(f'#list [data-rd="{S1}"]'); await AD.wait_for_selector('#rdlg.on'); await AD.fill('#rdN', '<b>الصوت واطي</b>، عاودها بشوية'); await AD.click('#rdYes'); await AD.wait_for_timeout(700)
+        ro = await api(AD, '/api/admin/status', ADM, 'POST', {'key': ak, 'status': 'approved'})   # re-approving the OLD take must not clear it
+        rq = (await api(A, '/api/redo', INV))['j']['redo']
+        rec('Admin asks for a line to be re-recorded, with a note; everyone with the link can read it; re-approving the old take keeps the request',
+            S1 in rq and 'الصوت واطي' in rq[S1]['note'] and not ro['j'].get('redoCleared') and 'مطلوب إعادتها' in await AD.inner_text('#sum'), rq)
+        await A.reload(); await A.wait_for_timeout(1000); await A.click('#who [data-v=salem]'); await A.wait_for_timeout(900)
+        ban = await A.evaluate(f"()=>{{const e=document.querySelector('#it-{S1} .redoB');return e?[e.innerText,!!e.querySelector('b'),document.querySelector('#it-{S1}').classList.contains('redo')]:null}}")
+        top = await A.evaluate("()=>(document.querySelector('#list > .redoB')||{}).innerText||''")
+        await A.click('.chips [data-f=redo]'); await A.wait_for_timeout(300); shown = await A.evaluate("()=>[...document.querySelectorAll('.it')].map(a=>a.id)")
+        rec('The recording page shows the request and its note on that line (as plain text, never as HTML), a count at the top, and «🔁 للإعادة» lists only those lines',
+            bool(ban) and 'الصوت واطي' in ban[0] and '<b>' in ban[0] and not ban[1] and ban[2] and 'جملة' in top and shown == [f'it-{S1}'], [ban, top[:80], shown])
+        r16 = await api(A, '/api/admin/redo', INV, 'POST', {'id': S1, 'clear': True}); r17 = await api(AD, '/api/admin/redo', ADM, 'POST', {'id': 'i_not_a_line', 'note': 'x'})
+        rec('Only the admin key can change requests; unknown lines are refused', r16['s'] == 403 and r17['s'] == 400, [r16['s'], r17['s']])
+        nk = (await api(B, '/api/submit', INV, 'POST', owner=ownB, form={'id': S1, 'kind': 'main', 'by': 'x', 'confirm': '1', 'audio': 1}))['j']['key']
+        await AD.click('#reload'); await AD.wait_for_timeout(700); await AD.click(f'[data-s=approved][data-k="{nk}"]'); await AD.wait_for_timeout(600)
+        rec('Approving a new original take recorded after the request clears it, on the site and on the admin page',
+            S1 not in (await api(A, '/api/redo', INV))['j']['redo'] and not await AD.evaluate(f"()=>!!__AD.REDO['{S1}']"), await AD.evaluate("()=>__AD.REDO"))
+        await AD.select_option('#rl', 'i_q_pic_ar-shatoura'); await AD.click('#rlGo'); await AD.wait_for_selector('#rdlg.on'); await AD.fill('#rdN', 'عاوديها بهدوء'); await AD.click('#rdYes'); await AD.wait_for_timeout(600)
+        await AD.select_option('#fs', 'redo'); await AD.wait_for_timeout(300)
+        rec('Admin can ask for a re-record on any line from a list, even one with no take on the site; the 🔁 filter shows it',
+            'i_q_pic_ar-shatoura' in await AD.evaluate("()=>__AD.REDO") and 'i_q_pic_ar-shatoura' in await AD.inner_text('#list'), await AD.evaluate("()=>Object.keys(__AD.REDO)"))
         rec('No connection to any other website', not ext, ext[:3])
         rec('No page errors', not errs, errs[:3])
         await b.close()

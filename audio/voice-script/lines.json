@@ -508,7 +508,7 @@
    "line": "adv_mum",
    "group": "مغامرة: في البقالة",
    "priority": "v1a",
-   "use": "At the shop, start: Mum sends the child to the shop",
+   "use": "At the shop, start: Mum sends the child to the shop (Mum speaks Libyan Arabic; plays once approved, 17 Dec 2026)",
    "b": "يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة.",
    "g": "يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة.",
    "tip": "أم حنينة وفخورة."
@@ -517,8 +517,8 @@
    "voice": "mum",
    "line": "adv_list",
    "group": "مغامرة: في البقالة",
-   "priority": "v1a",
-   "use": "Shopping list: tap each thing",
+   "priority": "later",
+   "use": "Archived 17 Dec 2026: the hero now guides the list (kid line adv_list). (Shopping list: tap each thing)",
    "b": "دوس على كل حاجة واسمع اسمها بالإنجليزي.",
    "g": "دوسي على كل حاجة واسمعي اسمها بالإنجليزي.",
    "tip": "واضح وهادي."
@@ -528,7 +528,7 @@
    "line": "adv_done",
    "group": "مغامرة: في البقالة",
    "priority": "v1a",
-   "use": "Back home: everything brought",
+   "use": "Back home: everything brought (Mum speaks Libyan Arabic; plays once approved, 17 Dec 2026)",
    "b": "جبت كل شي: خبزة، حليب، وثلاث تفاحات!",
    "g": "جبتي كل شي: خبزة، حليب، وثلاث تفاحات!",
    "tip": "فرحانة جداً."
@@ -538,7 +538,7 @@
    "line": "adv_perfect",
    "group": "مغامرة: في البقالة",
    "priority": "v1a",
-   "use": "Back home, only when there were no mistakes (plays after adv_done)",
+   "use": "Back home, only when there were no mistakes (plays after adv_done) (Mum speaks Libyan Arabic; plays once approved, 17 Dec 2026)",
    "n": "وبدون ولا غلطة!",
    "tip": "فخر. نفس الجملة للولد والبنت، تتسجّل مرة وحدة."
   },

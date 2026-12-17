@@ -49,6 +49,18 @@ with sync_playwright() as p:
        return {question:q,kid:__said.map(x=>(x.ids||[])[0]||x.t)}}""")
     rec('in the adventure, Salem asks "How are you?" in his voice; the child answering stays in the learning voice',
         'i_adv_en_howareyou_ar-salem' in r['question'] and r['kid'] and not any(str(x).endswith('_ar-salem') or str(x).startswith('s_salem') for x in r['kid']), r)
+    # Mum speaks Libyan Arabic once recorded (17 Dec): start of the adventure and at home, then the hero's praise
+    m = pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const out={};AV=null;await W(4000);  /* let the previous check's timers finish */
+       for(const g of['boy','girl']){QA.fresh(g);S.ins='on';const s=g==='girl'?'g':'b';
+         ['adv_mum','adv_done'].forEach(l=>AUDIO.clips[`i_${l}_${s}_ar-mum`]={p:'ar-mum',k:'instr',t:'x'});AUDIO.clips['i_adv_perfect_ar-mum']={p:'ar-mum',k:'instr',t:'x'};
+         AUDIO.clips['i_cel_perfect_ar-'+(g==='girl'?'shatoura':'shatour')]={p:'x',k:'instr',t:'x'};
+         __said=[];adventure('shop');await W(1200);const start=__said.map(x=>(x.ids||[])[0]||x.t);
+         AV.i=AV.A.steps.length-1;AV.wrong=0;__said=[];advStep();await W(7000);out[g]={start,home:__said.map(x=>(x.ids||[])[0]||x.t)}}
+       return out}""")
+    rec('Mum, when recorded, sends the child off in Arabic and at home says «جبت كل شي» + «وبدون ولا غلطة» before the hero praises (boy and girl forms)',
+        m['boy']['start'] == ['i_adv_mum_b_ar-mum'] and m['girl']['start'] == ['i_adv_mum_g_ar-mum']
+        and m['boy']['home'][-3:] == ['i_adv_done_b_ar-mum', 'i_adv_perfect_ar-mum', 'i_cel_perfect_ar-shatour']
+        and m['girl']['home'][-3:] == ['i_adv_done_g_ar-mum', 'i_adv_perfect_ar-mum', 'i_cel_perfect_ar-shatoura'], m)
     rec('no page errors', not errs, errs[:2])
     b.close()
 

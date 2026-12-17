@@ -22,6 +22,8 @@ input[type=password]{flex:1 1 240px}
 .ok{background:var(--palm);color:#fff;box-shadow:0 3px 0 #0f3d29}.no{background:#fff;color:var(--red)}.dl{background:var(--coral);box-shadow:0 3px 0 var(--corald)}
 .warn{background:#FFF0C2;border-radius:12px;padding:8px 10px;font-weight:700}.sub{color:var(--ink2);font-size:14px}
 label.ck{display:flex;gap:10px;align-items:center;font-weight:800;min-height:48px}label.ck input{width:26px;height:26px}
+.redo{background:#FFE9DE;border:2px solid var(--coral);border-radius:12px;padding:8px 10px;margin:6px 0;font-weight:700}.redo .n{font-weight:400}.rq{background:#FFE9DE;box-shadow:0 3px 0 var(--corald)}
+textarea{width:100%;min-height:96px;border-radius:12px;border:2px solid var(--sandd);padding:8px;font:inherit}
 .dlg{position:fixed;inset:0;background:rgba(42,30,74,.55);display:none;align-items:center;justify-content:center;padding:16px}.dlg.on{display:flex}.dlg .card{max-width:440px;width:100%}
 </style>
 </head>
@@ -36,13 +38,17 @@ label.ck{display:flex;gap:10px;align-items:center;font-weight:800;min-height:48p
 </div>
 <div class="card"><div class="row">
 <select id="fv" aria-label="الشخصية"><option value="">كل الشخصيات</option></select>
-<select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">مقبول</option><option value="rejected">مرفوض</option></select>
+<select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">مقبول</option><option value="rejected">مرفوض</option><option value="redo">🔁 مطلوب إعادة</option></select>
 <button id="reload">🔄 تحديث</button></div>
+<div class="row" style="margin-top:8px"><select id="rl" aria-label="جملة لإعادة التسجيل" style="flex:1 1 260px"></select><button class="rq" id="rlGo">🔁 اطلب إعادة</button></div>
 <div class="row" style="margin-top:8px"><button class="dl" id="zipAll">📦 تنزيل الكل (ZIP)</button><button class="dl" id="zipOk">📦 تنزيل المقبول بس</button><span id="sum" class="sub"></span></div></div>
 <div id="list"></div>
 </div>
 <div class="card warn" id="msg" hidden></div>
 </div>
+<div class="dlg" id="rdlg" role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="card"><b id="rdT">🔁 طلب إعادة التسجيل</b><p class="sub" id="rdL" dir="auto"></p>
+<label for="rdN" class="sub">شن مش عاجبك؟ (يظهر لكل اللي يسجّلوا الجملة هذي)</label><textarea id="rdN" maxlength="280" placeholder="مثلاً: الصوت واطي، أو الكلمة الأخيرة مقطوعة، أو قولها بشوية أكثر"></textarea>
+<div class="row"><button class="ok" id="rdYes">💾 حفظ الطلب</button><button id="rdNo">رجوع</button></div></div></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card"><b id="dlgT"></b><p id="dlgP"></p><div class="row"><button class="no" id="dlgYes"></button><button id="dlgNo">لا، رجّع</button></div></div></div>
 <script>
 {
@@ -50,7 +56,7 @@ const DATA=__DATA__;const V=DATA.voices,BY={};DATA.items.forEach(x=>BY[x.id]=x);
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SL={pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض'},KL={main:'🎙️ أصلي',alt:'💬 اقتراح',note:'📝 ملاحظة'};
 let KEY='';try{KEY=sessionStorage.getItem('shatour-admin')||''}catch(e){}
-let ALLR=[];
+let ALLR=[],REDO={};
 function say(t){const m=$('#msg');m.hidden=false;m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>m.hidden=true,7000)}
 async function api(p,o={}){const r=await fetch(p,{...o,headers:{'X-Key':KEY,...(o.headers||{})},cache:'no-store'});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||r.status),{status:r.status});return j}
 const post=(p,b)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
@@ -59,18 +65,25 @@ Object.keys(V).forEach(k=>$('#fv').insertAdjacentHTML('beforeend',`<option value
 async function login(){try{const h=await api('/api/hello');if(h.role!=='admin')throw Object.assign(new Error(),{status:403});try{sessionStorage.setItem('shatour-admin',KEY)}catch(e){}
   $('#login').hidden=true;$('#app').hidden=false;$('#childOpen').checked=!!h.childOpen;await load()}catch(e){KEY='';say(e.status===401||e.status===403?'المفتاح غلط.':'الموقع ما ردّش: '+(e.message||''))}}
 $('#go').onclick=()=>{KEY=$('#key').value.trim();login()};$('#key').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
-async function load(){const j=await api('/api/list?voice=all');ALLR=j.items.sort((a,b)=>a.at<b.at?-1:1);render()}
-function render(){const fv=$('#fv').value,fs=$('#fs').value,order=DATA.items.map(x=>x.id);const L=ALLR.filter(e=>(!fv||e.voice===fv)&&(!fs||e.status===fs));
- const g={};L.forEach(e=>(g[e.id]=g[e.id]||[]).push(e));const ids=Object.keys(g).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
- const c=s=>ALLR.filter(e=>e.status===s).length;$('#sum').textContent=`${ALLR.length} محفوظة · ${c('pending')} قيد المراجعة · ${c('approved')} مقبولة · ${c('rejected')} مرفوضة`;
+async function load(){const[j,r]=await Promise.all([api('/api/list?voice=all'),api('/api/redo')]);ALLR=j.items.sort((a,b)=>a.at<b.at?-1:1);REDO=r.redo||{};render()}
+function render(){lines();const fv=$('#fv').value,fs=$('#fs').value,order=DATA.items.map(x=>x.id);const L=ALLR.filter(e=>(!fv||e.voice===fv)&&(!fs||(fs==='redo'?!!REDO[e.id]:e.status===fs)));
+ const g={};L.forEach(e=>(g[e.id]=g[e.id]||[]).push(e));if(fs==='redo')Object.keys(REDO).forEach(id=>{if(!g[id]&&(!fv||(BY[id]||{}).voice===fv))g[id]=[]});const ids=Object.keys(g).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+ const c=s=>ALLR.filter(e=>e.status===s).length;$('#sum').textContent=`${ALLR.length} محفوظة · ${c('pending')} قيد المراجعة · ${c('approved')} مقبولة · ${c('rejected')} مرفوضة · 🔁 ${Object.keys(REDO).length} مطلوب إعادتها`;
  $('#list').innerHTML=ids.length?ids.map(id=>{const it=BY[id]||{};return`<div class="ln"><div class="t" dir="auto">${esc(it.text||id)}</div><div class="aid">${esc(id)} · ${esc((V[it.voice]||{}).name_ar||'')} · ${esc(it.priority||'')}</div>
+  ${REDO[id]?`<div class="redo">🔁 مطلوب إعادة التسجيل: <span class="n" dir="auto">${esc(REDO[id].note||'(بدون ملاحظة)')}</span><div class="row"><button data-rd="${esc(id)}">✏️ تعديل الملاحظة</button><button class="no" data-rc="${esc(id)}">✖ إلغاء الطلب</button></div></div>`:`<div class="row"><button class="rq" data-rd="${esc(id)}">🔁 اطلب إعادة التسجيل</button></div>`}
   ${g[id].map(e=>`<div class="ent"><span>${KL[e.kind]}</span><b>${esc(e.by)}</b><span class="chip c-${e.status}">${SL[e.status]}</span><span class="sub">${esc(e.at.slice(0,16).replace('T',' '))}${e.dur?' · '+e.dur+' ث':''}${e.share?' · مسموح للمجموعة':''}${e.guardian?' · ولي الأمر أكّد':''}</span>
    ${e.kind!=='note'?`<button data-p="${esc(e.key)}">▶️</button>`:''}<button class="ok" data-s="approved" data-k="${esc(e.key)}" ${e.status==='approved'?'disabled':''}>✔ قبول</button><button class="no" data-s="rejected" data-k="${esc(e.key)}" ${e.status==='rejected'?'disabled':''}>✖ رفض</button><button class="no" data-d="${esc(e.key)}">🗑️ مسح</button>
    ${e.proposal||e.notes?`<div class="tx">${e.proposal?'💬 '+esc(e.proposal):''}${e.proposal&&e.notes?' · ':''}${e.notes?'📝 '+esc(e.notes):''}</div>`:''}</div>`).join('')}</div>`}).join(''):'<div class="card">ما فيش تسجيلات.</div>'}
+function redoAsk(line,note){return new Promise(ok=>{$('#rdL').textContent=line;$('#rdN').value=note;$('#rdlg').classList.add('on');$('#rdN').focus();
+ const d=v=>{$('#rdlg').classList.remove('on');ok(v)};$('#rdYes').onclick=()=>d($('#rdN').value.trim());$('#rdNo').onclick=()=>d(null)})}
+function lines(){const fv=$('#fv').value;$('#rl').innerHTML='<option value="">اختار جملة (حتى لو ما عندهاش تسجيل على الموقع)…</option>'+DATA.items.filter(x=>(!fv||x.voice===fv)&&x.priority!=='later').map(x=>`<option value="${esc(x.id)}">${REDO[x.id]?'🔁 ':''}${esc((V[x.voice]||{}).name_ar||'')}: ${esc(x.text)}</option>`).join('')}
+$('#rlGo').onclick=async()=>{const id=$('#rl').value;if(!id){say('اختار الجملة أول.');return}try{const note=await redoAsk((BY[id]||{}).text||id,(REDO[id]||{}).note||'');if(note===null)return;const j=await post('/api/admin/redo',{id,note});REDO=j.redo||{};render();say('تم: الطلب يظهر في صفحة التسجيل.')}catch(e){say('ما نجحش: '+e.message)}};
 let PL=null;
 $('#list').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;try{
  if(b.dataset.p){const r=await fetch('/api/audio?key='+encodeURIComponent(b.dataset.p),{headers:{'X-Key':KEY}});if(!r.ok)throw new Error(r.status);if(PL){PL.pause();URL.revokeObjectURL(PL.src)}PL=new Audio(URL.createObjectURL(await r.blob()));await PL.play();return}
- if(b.dataset.s){await post('/api/admin/status',{key:b.dataset.k,status:b.dataset.s});const e=ALLR.find(x=>x.key===b.dataset.k);if(e)e.status=b.dataset.s;render();return}
+ if(b.dataset.rd){const id=b.dataset.rd,it=BY[id]||{};const note=await redoAsk(it.text||id,(REDO[id]||{}).note||'');if(note===null)return;const j=await post('/api/admin/redo',{id,note});REDO=j.redo||{};render();say('تم: الطلب يظهر في صفحة التسجيل.');return}
+ if(b.dataset.rc){if(!await ask('نلغوا طلب الإعادة؟','يختفي من صفحة التسجيل.','إيوه، ألغي'))return;const j=await post('/api/admin/redo',{id:b.dataset.rc,clear:true});REDO=j.redo||{};render();return}
+ if(b.dataset.s){const res=await post('/api/admin/status',{key:b.dataset.k,status:b.dataset.s});if(res.redoCleared){delete REDO[res.redoCleared];say('طلب الإعادة اتشال: التسجيل الجديد انقبل.')}const e=ALLR.find(x=>x.key===b.dataset.k);if(e)e.status=b.dataset.s;render();return}
  if(b.dataset.d){if(!await ask('نمسحوا التسجيل نهائيًا؟','يتمسح من التخزين ومايرجعش.','إيه، امسح'))return;await post('/api/admin/delete',{key:b.dataset.d});ALLR=ALLR.filter(x=>x.key!==b.dataset.d);render()}}catch(e){say('ما نجحش: '+e.message)}};
 $('#fv').onchange=$('#fs').onchange=render;$('#reload').onclick=()=>load().catch(e=>say(e.message));
 $('#childOpen').onchange=async e=>{const want=e.target.checked;if(want&&!await ask('نفتحوا تسجيل الأطفال؟','تأكّد إن المتطلبات القانونية وموافقات أولياء الأمور المكتوبة جاهزة.','إيه، افتح')){e.target.checked=false;return}
@@ -101,7 +114,7 @@ async function download(onlyOk){const L=ALLR.filter(e=>!onlyOk||e.status==='appr
  const z=await zip(files),a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=`shatour-voice-${onlyOk?'approved':'all'}-${stamp}.zip`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);render()}
 $('#zipAll').onclick=()=>download(false).catch(e=>say('التنزيل ما نجحش: '+e.message));$('#zipOk').onclick=()=>download(true).catch(e=>say('التنزيل ما نجحش: '+e.message));
 if(KEY)login();
-window.__AD={get ALLR(){return ALLR},load,download};
+window.__AD={get ALLR(){return ALLR},get REDO(){return REDO},load,download};
 }
 </script>
 </body></html>

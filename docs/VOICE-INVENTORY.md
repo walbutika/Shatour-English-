@@ -9,8 +9,8 @@ English educational audio (words, letters, sentences, adventure English lines) i
 | شطور — Shatour (boy's voice) | 33 | 9 | 7 | 2 |
 | شطورة — Shatoura (girl's voice) | 33 | 9 | 7 | 2 |
 | عمّي سالم — Uncle Salem (adult male) | 0 | 10 | 0 | 13 |
-| الأم — Mum (adult female) | 0 | 7 | 0 | 2 |
-| **All** | **66** | **35** | **14** | **19** |
+| الأم — Mum (adult female) | 0 | 5 | 0 | 4 |
+| **All** | **66** | **33** | **14** | **21** |
 
 Recording site: `cloudflare/shatour-voice/` (V3, one Cloudflare Worker with private R2 storage; see its DEPLOY.md).
 
@@ -168,13 +168,13 @@ Heard by: every child in the shop adventure (a boy and a girl version of each li
 
 | # | Audio ID | Form | Priority | Arabic | Used in the game |
 |---|---|---|---|---|---|
-| 1 | `i_adv_mum_b_ar-mum` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة. | At the shop, start: Mum sends the child to the shop |
-| 2 | `i_adv_mum_g_ar-mum` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة. | At the shop, start: Mum sends the child to the shop |
-| 3 | `i_adv_list_b_ar-mum` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | دوس على كل حاجة واسمع اسمها بالإنجليزي. | Shopping list: tap each thing |
-| 4 | `i_adv_list_g_ar-mum` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | دوسي على كل حاجة واسمعي اسمها بالإنجليزي. | Shopping list: tap each thing |
-| 5 | `i_adv_done_b_ar-mum` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | جبت كل شي: خبزة، حليب، وثلاث تفاحات! | Back home: everything brought |
-| 6 | `i_adv_done_g_ar-mum` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | جبتي كل شي: خبزة، حليب، وثلاث تفاحات! | Back home: everything brought |
-| 7 | `i_adv_perfect_ar-mum` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | وبدون ولا غلطة! | Back home, only when there were no mistakes (plays after adv_done) |
+| 1 | `i_adv_mum_b_ar-mum` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | يا بطل، امشي للبقالة وجيب الحاجات اللي في الورقة. | At the shop, start: Mum sends the child to the shop (Mum speaks Libyan Arabic; plays once approved, 17 Dec 2026) |
+| 2 | `i_adv_mum_g_ar-mum` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | يا بطلة، امشي للبقالة وجيبي الحاجات اللي في الورقة. | At the shop, start: Mum sends the child to the shop (Mum speaks Libyan Arabic; plays once approved, 17 Dec 2026) |
+| 3 | `i_adv_done_b_ar-mum` | b | Conditional: needed only if the At the Shop adventure ships in V1.0 | جبت كل شي: خبزة، حليب، وثلاث تفاحات! | Back home: everything brought (Mum speaks Libyan Arabic; plays once approved, 17 Dec 2026) |
+| 4 | `i_adv_done_g_ar-mum` | g | Conditional: needed only if the At the Shop adventure ships in V1.0 | جبتي كل شي: خبزة، حليب، وثلاث تفاحات! | Back home: everything brought (Mum speaks Libyan Arabic; plays once approved, 17 Dec 2026) |
+| 5 | `i_adv_perfect_ar-mum` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | وبدون ولا غلطة! | Back home, only when there were no mistakes (plays after adv_done) (Mum speaks Libyan Arabic; plays once approved, 17 Dec 2026) |
+| 6 | `i_adv_list_b_ar-mum` | b | Later (after V1.0) | دوس على كل حاجة واسمع اسمها بالإنجليزي. | Archived 17 Dec 2026: the hero now guides the list (kid line adv_list). (Shopping list: tap each thing) |
+| 7 | `i_adv_list_g_ar-mum` | g | Later (after V1.0) | دوسي على كل حاجة واسمعي اسمها بالإنجليزي. | Archived 17 Dec 2026: the hero now guides the list (kid line adv_list). (Shopping list: tap each thing) |
 | 8 | `i_ob_gender_ar-mum` | n | Later (after V1.0) | انت ولد ولا بنت؟ | First launch: boy or girl? (before the game knows) |
 | 9 | `i_ob_name_ar-mum` | n | Later (after V1.0) | شن اسمك؟ | First launch: what is your name? |
 
