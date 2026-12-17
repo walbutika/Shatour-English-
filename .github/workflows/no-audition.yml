@@ -19,11 +19,11 @@ jobs:
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
           pip install kokoro==0.9.4 soundfile==0.12.1 'misaki[en]==0.9.4' transformers==4.51.3 imageio-ffmpeg==0.6.0
-      - name: Versions of juice and the letter K in the teaching voice (af_heart)
+      - name: Versions of the letter O in the teaching voice (af_heart)
         run: python tools/audio_gen.py audio/no-variants.json out af_heart
       - name: Publish to the audio-no-variants branch
         run: |
           cp audio/no-variants.json out/
           cd out && git init -q -b a && git add -A
-          git -c user.name='shatour-bot' -c user.email='actions@users.noreply.github.com' commit -qm "Versions of juice and K (af_heart), for review"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "a:audio-juice-k-variants"
+          git -c user.name='shatour-bot' -c user.email='actions@users.noreply.github.com' commit -qm "Versions of letter O (af_heart), for review"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "a:audio-letter-o-variants"
