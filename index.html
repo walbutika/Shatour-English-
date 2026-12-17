@@ -1884,7 +1884,11 @@ const BAD_LINES=()=>AR()?['ما عليش، تجيك مرة ثانية 💪','ق�
 /* Storybook lesson: the city of the topic sits softly behind the top of the screen; the question card stays plain white */
 const lsSky=()=>{const u=LS&&LS.t&&cityImg(LS.t);return u?`<div class="sbSky lsSky" style="background-image:url(${u})" aria-hidden="true"></div>`:''};
 function lessonTop(){return`<div class="tb"><button class="x" id="back" aria-label="${tx('اطلع من الدرس','Leave the lesson')}">✖</button><div class="lbar" role="progressbar" aria-valuenow="${LS.done}" aria-valuemax="${LS.total}"><i style="width:${LS.done/LS.total*100}%"></i><span class="lstar" style="inset-inline-start:calc(${LS.done/LS.total*100}% - 14px)">⭐</span></div><div class="chip">⭐ <b id="lsE">${LS.earned}</b></div></div>`}
-function distract(w,n=2){return shuffle(LS.t.w.filter(x=>x.en!==w.en)).slice(0,n)}
+/* Pictures that are easy to mix up (owner review 17 Dec: the hello picture also reads as goodbye) are never offered
+   together as choices, in lessons or games. */
+const LOOKALIKE=[['hello','goodbye']];
+const lookAlike=(a,b)=>LOOKALIKE.some(g=>g.includes(a.en)&&g.includes(b.en)&&a.en!==b.en);
+function distract(w,n=2){return shuffle(LS.t.w.filter(x=>x.en!==w.en&&!lookAlike(x,w))).slice(0,n)}
 function miniGuide(){return`<div class="mini"><div class="avw" id="mgAv">${avatarSVG(S.look)}</div></div><div class="mb" id="mgB"></div>`}
 let mbT;function guideSay(t,move){t=fem(t);const b=$('#mgB');if(b){b.textContent=t;b.classList.add('on');clearTimeout(mbT);mbT=setTimeout(()=>b.classList.remove('on'),2200)}if(move&&!lessMotion()){const a=$('#mgAv');if(a)playMove(a,move,Object.assign({},S.look,{aura:'none'}))}}
 function step(){
@@ -2661,7 +2665,10 @@ function gWords(n){const un=TOPICS.filter((t,i)=>!t.abc&&unlockedTopic(i));let p
  const seen={};pool=pool.filter(w=>!seen[w.en]&&(seen[w.en]=1));
  /* words due for revision come first (up to half the round), so the games help the spaced review */
  const now=Date.now(),isDue=w=>S.mast&&S.mast[mKey(w)]&&S.mast[mKey(w)].d<=now,due=shuffle(pool.filter(isDue)).slice(0,Math.ceil(n/2));
- return shuffle(due.concat(shuffle(pool.filter(w=>!due.includes(w))).slice(0,n-due.length)))}
+ const cand=due.concat(shuffle(pool.filter(w=>!due.includes(w)))),out=[];
+ for(const w of cand){if(out.length>=n)break;if(!out.some(x=>lookAlike(x,w)))out.push(w)}
+ for(const w of cand){if(out.length>=n)break;if(!out.includes(w))out.push(w)}
+ return shuffle(out)}
 function gDay(){const d=today();if(!S.gd||S.gd.d!==d)S.gd={d,n:0};return S.gd}
 function gReward(n){const G=gDay();dqInc('games');if(G.n>=3)return 0;G.n++;save();return n}
 function gShell(title,inner){window.scrollTo(0,0);$('#app').innerHTML=`<div class="pad sb gm gm-${GCUR}"><div class="tb"><button class="x" id="back">✖</button><div style="flex:1;text-align:center;color:var(--ink);font-weight:700;font-size:20px">${title}</div><div class="chip" id="gS">⭐ 0</div></div>${inner}</div>`;$('#back').onclick=games}
