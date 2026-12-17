@@ -1,0 +1,8 @@
+{"note": "Versions of the letter name O in the teaching voice (af_heart), owner request 17 Dec 2026: the current clip is unclear. For review only.",
+ "items": [
+  {"id": "o_a_letter", "kind": "letter", "say": "O."},
+  {"id": "o_b_oh_stop", "kind": "letter", "say": "Oh."},
+  {"id": "o_c_phonemes", "kind": "letter", "say": "O.", "ipa": {"a": "ˈO"}},
+  {"id": "o_d_owe", "kind": "letter", "say": "Owe."},
+  {"id": "o_e_slower", "kind": "letter", "say": "Oh.", "speed": 0.8}
+ ]}

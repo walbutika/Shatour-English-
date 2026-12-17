@@ -1,0 +1,62 @@
+[
+ {
+  "voice": "af_heart",
+  "id": "o_a_letter",
+  "how": "text",
+  "bytes": 3234
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_a_letter.slow",
+  "how": "text",
+  "bytes": 3736
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_b_oh_stop",
+  "how": "text",
+  "bytes": 3989
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_b_oh_stop.slow",
+  "how": "text",
+  "bytes": 5327
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_c_phonemes",
+  "how": "phonemes",
+  "bytes": 3219
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_c_phonemes.slow",
+  "how": "phonemes",
+  "bytes": 3748
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_d_owe",
+  "how": "text",
+  "bytes": 3902
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_d_owe.slow",
+  "how": "text",
+  "bytes": 5292
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_e_slower",
+  "how": "text",
+  "bytes": 4781
+ },
+ {
+  "voice": "af_heart",
+  "id": "o_e_slower.slow",
+  "how": "text",
+  "bytes": 5810
+ }
+]
