@@ -170,6 +170,15 @@ async def main():
         await AD.select_option('#fs', 'redo'); await AD.wait_for_timeout(300)
         rec('Admin can ask for a re-record on any line from a list, even one with no take on the site; the 🔁 filter shows it',
             'i_q_pic_ar-shatoura' in await AD.evaluate("()=>__AD.REDO") and 'i_q_pic_ar-shatoura' in await AD.inner_text('#list'), await AD.evaluate("()=>Object.keys(__AD.REDO)"))
+        # --- lines still to do (owner, 18 Dec): not recorded at all / no approved take yet
+        await AD.select_option('#fv', 'salem'); await AD.select_option('#fs', 'none'); await AD.wait_for_timeout(300)
+        none_ids = await AD.evaluate("()=>[...document.querySelectorAll('#list .aid')].map(x=>x.textContent.split(' ')[0])")
+        await AD.select_option('#fs', 'noapp'); await AD.wait_for_timeout(300)
+        noapp_ids = await AD.evaluate("()=>[...document.querySelectorAll('#list .aid')].map(x=>x.textContent.split(' ')[0])")
+        rec('Admin: «⚪ ما تسجّلتش» lists the lines with no take on the site, «⏳ ما عندهاش تسجيل مقبول» those without an approved one (archived lines left out); counts in the summary',
+            'i_adv_en_welcome_ar-salem' in none_ids and S1 not in none_ids and 'i_adv_en_welcome_ar-salem' in noapp_ids and S1 not in noapp_ids
+            and len(noapp_ids) >= len(none_ids) and all('salem' in x for x in none_ids) and 'ما تسجّلتش' in await AD.inner_text('#sum'), [len(none_ids), len(noapp_ids), none_ids[:3]])
+        await AD.select_option('#fv', ''); await AD.select_option('#fs', '')
         rec('No connection to any other website', not ext, ext[:3])
         rec('No page errors', not errs, errs[:3])
         await b.close()
