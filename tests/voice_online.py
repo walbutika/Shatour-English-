@@ -188,6 +188,14 @@ async def main():
         await AD.select_option('#fs', 'none'); await AD.wait_for_timeout(300)
         left2 = await AD.evaluate("()=>[...document.querySelectorAll('#list .aid')].map(x=>x.textContent.split(' ')[0])")
         rec('Admin: a line whose suggestion is accepted counts as done, even with the original rejected', L9 not in left and L9 not in left2 and 'i_adv_en_welcome_ar-salem' in left, [len(left), len(left2)])
+        # accepted suggestions (owner, 22 Dec): listed with what they say, and a final wording saved for the game
+        await AD.select_option('#fs', 'altok'); await AD.wait_for_timeout(300)
+        shown = await AD.evaluate("()=>[...document.querySelectorAll('#list .aid')].map(x=>x.textContent.split(' ')[0])")
+        pre = await AD.evaluate(f"()=>document.getElementById('fx-{L9}').value")
+        await AD.fill(f'#fx-{L9}', 'Bye bye! See you!'); await AD.click(f'[data-fx="{L9}"]'); await AD.wait_for_timeout(500)
+        fx = (await api(AD, '/api/admin/fixtext', ADM))['j']['fix']; nf = await api(A, '/api/admin/fixtext', INV)
+        rec('Admin: «💬 اقتراحات مقبولة» lists lines with an accepted suggestion, prefilled with what it says; the final text is saved (admin only); copy button shown',
+            shown == [L9] and pre == 'Bye bye!' and fx.get(L9, {}).get('text') == 'Bye bye! See you!' and nf['s'] == 403 and await AD.is_visible('#fxCopy'), [shown, pre, fx, nf['s']])
         await AD.select_option('#fv', ''); await AD.select_option('#fs', '')
         rec('No connection to any other website', not ext, ext[:3])
         rec('No page errors', not errs, errs[:3])

@@ -32,6 +32,9 @@ function clean(s, n) {   // strip control characters, then cut to n UTF-8 bytes 
 // everyone with the link sees them on the recording page. Approving a newer take of that line (original or suggestion) clears it.
 async function redoMap(env) { const o = await env.BUCKET.get('redo.json'); return o ? await o.json() : {}; }
 async function redoSave(env, r) { await env.BUCKET.put('redo.json', JSON.stringify(r), { httpMetadata: { contentType: 'application/json' } }); }
+// Final wording for accepted suggestions (owner, 22 Dec): audio ID -> { text, at }, written on /admin so the game's text
+// can be aligned with what the accepted recording says. Staff only.
+async function fixMap(env) { const o = await env.BUCKET.get('fixtext.json'); return o ? await o.json() : {}; }
 async function config(env) { const o = await env.BUCKET.get('cfg.json'); return o ? await o.json() : { childOpen: false }; }
 // What a caller may see of one stored recording
 function view(o, who, tokenHash) {
@@ -133,6 +136,13 @@ export default {
         const m = o.customMetadata || {};
         if (b.status === 'approved' && (m.kind === 'main' || m.kind === 'alt')) { const r = await redoMap(env); if (r[m.id] && (m.at || '') > (r[m.id].at || '')) { delete r[m.id]; await redoSave(env, r); return json({ ok: true, redoCleared: m.id }); } }
         return json({ ok: true });
+      }
+      if (p === '/api/admin/fixtext' && req.method === 'GET') return json({ fix: await fixMap(env) });
+      if (p === '/api/admin/fixtext' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({})); const id = String(b.id || ''); if (!ITEMS[id]) return err(400, 'unknown_line');
+        const r = await fixMap(env); const t = clean(b.text, MAX_TEXT);
+        if (t) r[id] = { text: t, at: new Date().toISOString() }; else delete r[id];
+        await env.BUCKET.put('fixtext.json', JSON.stringify(r), { httpMetadata: { contentType: 'application/json' } }); return json({ fix: r });
       }
       if (p === '/api/admin/redo' && req.method === 'POST') {
         const b = await req.json().catch(() => ({})); const id = String(b.id || ''); if (!ITEMS[id]) return err(400, 'unknown_line');
