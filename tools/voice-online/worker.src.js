@@ -29,7 +29,7 @@ function clean(s, n) {   // strip control characters, then cut to n UTF-8 bytes 
   return t;
 }
 // Re-record requests (owner, 17 Dec 2026): one small map, audio ID -> { note, at }. The owner writes them on /admin;
-// everyone with the link sees them on the recording page. Approving a newer original take of that line clears it.
+// everyone with the link sees them on the recording page. Approving a newer take of that line (original or suggestion) clears it.
 async function redoMap(env) { const o = await env.BUCKET.get('redo.json'); return o ? await o.json() : {}; }
 async function redoSave(env, r) { await env.BUCKET.put('redo.json', JSON.stringify(r), { httpMetadata: { contentType: 'application/json' } }); }
 async function config(env) { const o = await env.BUCKET.get('cfg.json'); return o ? await o.json() : { childOpen: false }; }
@@ -131,7 +131,7 @@ export default {
         const data = await o.arrayBuffer();
         await env.BUCKET.put(key, data, { httpMetadata: o.httpMetadata, customMetadata: { ...o.customMetadata, status: b.status, reviewedAt: new Date().toISOString() } });
         const m = o.customMetadata || {};
-        if (b.status === 'approved' && m.kind === 'main') { const r = await redoMap(env); if (r[m.id] && (m.at || '') > (r[m.id].at || '')) { delete r[m.id]; await redoSave(env, r); return json({ ok: true, redoCleared: m.id }); } }
+        if (b.status === 'approved' && (m.kind === 'main' || m.kind === 'alt')) { const r = await redoMap(env); if (r[m.id] && (m.at || '') > (r[m.id].at || '')) { delete r[m.id]; await redoSave(env, r); return json({ ok: true, redoCleared: m.id }); } }
         return json({ ok: true });
       }
       if (p === '/api/admin/redo' && req.method === 'POST') {

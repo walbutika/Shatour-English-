@@ -178,6 +178,16 @@ async def main():
         rec('Admin: «⚪ ما تسجّلتش» lists the lines with no take on the site, «⏳ ما عندهاش تسجيل مقبول» those without an approved one (archived lines left out); counts in the summary',
             'i_adv_en_welcome_ar-salem' in none_ids and S1 not in none_ids and 'i_adv_en_welcome_ar-salem' in noapp_ids and S1 not in noapp_ids
             and len(noapp_ids) >= len(none_ids) and all('salem' in x for x in none_ids) and 'ما تسجّلتش' in await AD.inner_text('#sum'), [len(none_ids), len(noapp_ids), none_ids[:3]])
+        # an accepted suggestion completes the line even when the original was rejected (owner, 21 Dec)
+        L9 = 'i_adv_en_bye_ar-salem'
+        k_main = (await api(B, '/api/submit', INV, 'POST', owner=ownB, form={'id': L9, 'kind': 'main', 'by': 'x', 'confirm': '1', 'audio': 1}))['j']['key']
+        k_alt = (await api(B, '/api/submit', INV, 'POST', owner=ownB, form={'id': L9, 'kind': 'alt', 'by': 'x', 'confirm': '1', 'proposal': 'Bye bye!', 'audio': 1}))['j']['key']
+        await api(AD, '/api/admin/status', ADM, 'POST', {'key': k_main, 'status': 'rejected'}); await api(AD, '/api/admin/status', ADM, 'POST', {'key': k_alt, 'status': 'approved'})
+        await AD.click('#reload'); await AD.wait_for_timeout(700); await AD.select_option('#fv', 'salem'); await AD.select_option('#fs', 'noapp'); await AD.wait_for_timeout(300)
+        left = await AD.evaluate("()=>[...document.querySelectorAll('#list .aid')].map(x=>x.textContent.split(' ')[0])")
+        await AD.select_option('#fs', 'none'); await AD.wait_for_timeout(300)
+        left2 = await AD.evaluate("()=>[...document.querySelectorAll('#list .aid')].map(x=>x.textContent.split(' ')[0])")
+        rec('Admin: a line whose suggestion is accepted counts as done, even with the original rejected', L9 not in left and L9 not in left2 and 'i_adv_en_welcome_ar-salem' in left, [len(left), len(left2)])
         await AD.select_option('#fv', ''); await AD.select_option('#fs', '')
         rec('No connection to any other website', not ext, ext[:3])
         rec('No page errors', not errs, errs[:3])
