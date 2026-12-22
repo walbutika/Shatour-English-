@@ -22,7 +22,7 @@ input[type=password]{flex:1 1 240px}
 .ok{background:var(--palm);color:#fff;box-shadow:0 3px 0 #0f3d29}.no{background:#fff;color:var(--red)}.dl{background:var(--coral);box-shadow:0 3px 0 var(--corald)}
 .warn{background:#FFF0C2;border-radius:12px;padding:8px 10px;font-weight:700}.sub{color:var(--ink2);font-size:14px}
 label.ck{display:flex;gap:10px;align-items:center;font-weight:800;min-height:48px}label.ck input{width:26px;height:26px}
-.hide{display:none!important}.fix{background:#EEF7FF;border:2px solid #9CC7F0;border-radius:12px;padding:8px 10px;margin:6px 0}.fix .k{font-weight:800}.fix textarea{min-height:64px;margin-top:4px}
+.hide{display:none!important}.mic{background:#EAF7EE;box-shadow:0 3px 0 #9BCBA9}.pv{background:#F3EEFF;border-radius:10px;padding:1px 8px;font-size:14px;font-weight:700}#rcT{font-size:28px;font-weight:800;text-align:center;margin:8px 0}.fix{background:#EEF7FF;border:2px solid #9CC7F0;border-radius:12px;padding:8px 10px;margin:6px 0}.fix .k{font-weight:800}.fix textarea{min-height:64px;margin-top:4px}
 .redo{background:#FFE9DE;border:2px solid var(--coral);border-radius:12px;padding:8px 10px;margin:6px 0;font-weight:700}.redo .n{font-weight:400}.rq{background:#FFE9DE;box-shadow:0 3px 0 var(--corald)}
 textarea{width:100%;min-height:96px;border-radius:12px;border:2px solid var(--sandd);padding:8px;font:inherit}
 .dlg{position:fixed;inset:0;background:rgba(42,30,74,.55);display:none;align-items:center;justify-content:center;padding:16px}.dlg.on{display:flex}.dlg .card{max-width:440px;width:100%}
@@ -41,12 +41,17 @@ textarea{width:100%;min-height:96px;border-radius:12px;border:2px solid var(--sa
 <select id="fv" aria-label="الشخصية"><option value="">كل الشخصيات</option></select>
 <select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">مقبول</option><option value="rejected">مرفوض</option><option value="redo">🔁 مطلوب إعادة</option><option value="none">⚪ ما تسجّلتش لتوّا</option><option value="noapp">⏳ ما عندهاش تسجيل مقبول</option><option value="altok">💬 اقتراحات مقبولة</option></select><button id="fxCopy" class="hide">📋 نسخ كل النصوص النهائية</button>
 <button id="reload">🔄 تحديث</button></div>
-<div class="row" style="margin-top:8px"><select id="rl" aria-label="جملة لإعادة التسجيل" style="flex:1 1 260px"></select><button class="rq" id="rlGo">🔁 اطلب إعادة</button></div>
+<div class="row" style="margin-top:8px"><select id="rl" aria-label="جملة لإعادة التسجيل" style="flex:1 1 260px"></select><button class="rq" id="rlGo">🔁 اطلب إعادة</button><button class="mic" id="rlRec">🎙️ سجّل</button></div>
 <div class="row" style="margin-top:8px"><button class="dl" id="zipAll">📦 تنزيل الكل (ZIP)</button><button class="dl" id="zipOk">📦 تنزيل المقبول بس</button><span id="sum" class="sub"></span></div></div>
 <div id="list"></div>
 </div>
 <div class="card warn" id="msg" hidden></div>
 </div>
+<div class="dlg" id="mdlg" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="card"><b id="mdT">🎙️ سجّل بصوتك (خاص بيك)</b><p class="t" id="mdL" dir="auto"></p>
+<p class="sub">التسجيلات هذي تشوفها وتسمعها انت بس، المسجّلين والمراجعين ما يشوفوهاش.</p><div id="rcT">0.0 ث</div>
+<div class="row"><button class="mic" id="rcGo">⏺ تسجيل</button><button id="rcStop" disabled>⏹ إيقاف</button><button id="rcPlay" disabled>▶️ استماع</button></div>
+<label class="sub"><input type="checkbox" id="rcOk" checked> اقبلها مباشرة (تدخل في اللعبة مع التسجيلات المقبولة)</label>
+<div class="row"><button class="ok" id="rcSave" disabled>💾 حفظ</button><button id="rcNo">رجوع</button></div></div></div>
 <div class="dlg" id="rdlg" role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="card"><b id="rdT">🔁 طلب إعادة التسجيل</b><p class="sub" id="rdL" dir="auto"></p>
 <label for="rdN" class="sub">شن مش عاجبك؟ (يظهر لكل اللي يسجّلوا الجملة هذي)</label><textarea id="rdN" maxlength="280" placeholder="مثلاً: الصوت واطي، أو الكلمة الأخيرة مقطوعة، أو قولها بشوية أكثر"></textarea>
 <div class="row"><button class="ok" id="rdYes">💾 حفظ الطلب</button><button id="rdNo">رجوع</button></div></div></div>
@@ -84,8 +89,8 @@ function render(){lines();$('#fxCopy').classList.toggle('hide',$('#fs').value!==
  const g={};L.forEach(e=>(g[e.id]=g[e.id]||[]).push(e));if(fs==='redo')Object.keys(REDO).forEach(id=>{if(!g[id]&&(!fv||(BY[id]||{}).voice===fv))g[id]=[]});if(todo)live().forEach(x=>{if(todo(x.id)&&!g[x.id]&&(!fv||x.voice===fv))g[x.id]=[]});const ids=Object.keys(g).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
  const c=s=>ALLR.filter(e=>e.status===s).length;const LV=live().filter(x=>!fv||x.voice===fv);$('#sum').textContent=`${ALLR.length} محفوظة · ${c('pending')} قيد المراجعة · ${c('approved')} مقبولة · ${c('rejected')} مرفوضة · 🔁 ${Object.keys(REDO).length} مطلوب إعادتها · ⚪ ${LV.filter(x=>!hasTake(x.id)).length} ما تسجّلتش · ⏳ ${LV.filter(x=>!hasOk(x.id)).length} بدون مقبول${fv?' («'+(V[fv]||{}).name_ar+'»)':''}`;
  $('#list').innerHTML=ids.length?ids.map(id=>{const it=BY[id]||{};return`<div class="ln"><div class="t" dir="auto">${esc(it.text||id)}</div><div class="aid">${esc(id)} · ${esc((V[it.voice]||{}).name_ar||'')} · ${esc(PRL[it.priority]||it.priority||'')}</div>
-  ${REDO[id]?`<div class="redo">🔁 مطلوب إعادة التسجيل: <span class="n" dir="auto">${esc(REDO[id].note||'(بدون ملاحظة)')}</span><div class="row"><button data-rd="${esc(id)}">✏️ تعديل الملاحظة</button><button class="no" data-rc="${esc(id)}">✖ إلغاء الطلب</button></div></div>`:`<div class="row"><button class="rq" data-rd="${esc(id)}">${g[id].some(rec)?'🔁 اطلب إعادة التسجيل':'📝 ملاحظة للي يسجّلها'}</button></div>`}
-  ${fs==='altok'?fixHTML(id):''}${g[id].length?'':'<div class="sub">⚪ ما فيش تسجيل على الموقع للجملة هذي.</div>'}${g[id].map(e=>`<div class="ent"><span>${KL[e.kind]}</span><b>${esc(e.by)}</b><span class="chip c-${e.status}">${SL[e.status]}</span><span class="sub">${esc(e.at.slice(0,16).replace('T',' '))}${e.dur?' · '+e.dur+' ث':''}${e.share?' · مسموح للمجموعة':''}${e.guardian?' · ولي الأمر أكّد':''}</span>
+  ${REDO[id]?`<div class="redo">🔁 مطلوب إعادة التسجيل: <span class="n" dir="auto">${esc(REDO[id].note||'(بدون ملاحظة)')}</span><div class="row"><button class="mic" data-mic="${esc(id)}">🎙️ سجّل</button><button data-rd="${esc(id)}">✏️ تعديل الملاحظة</button><button class="no" data-rc="${esc(id)}">✖ إلغاء الطلب</button></div></div>`:`<div class="row"><button class="mic" data-mic="${esc(id)}">🎙️ سجّل</button><button class="rq" data-rd="${esc(id)}">${g[id].some(rec)?'🔁 اطلب إعادة التسجيل':'📝 ملاحظة للي يسجّلها'}</button></div>`}
+  ${fs==='altok'?fixHTML(id):''}${g[id].length?'':'<div class="sub">⚪ ما فيش تسجيل على الموقع للجملة هذي.</div>'}${g[id].map(e=>`<div class="ent"><span>${KL[e.kind]}</span><b>${esc(e.by)}</b>${e.private?'<span class="pv">🔒 خاص بيك</span>':''}<span class="chip c-${e.status}">${SL[e.status]}</span><span class="sub">${esc(e.at.slice(0,16).replace('T',' '))}${e.dur?' · '+e.dur+' ث':''}${e.share?' · مسموح للمجموعة':''}${e.guardian?' · ولي الأمر أكّد':''}</span>
    ${e.kind!=='note'?`<button data-p="${esc(e.key)}">▶️</button>`:''}<button class="ok" data-s="approved" data-k="${esc(e.key)}" ${e.status==='approved'?'disabled':''}>✔ قبول</button><button class="no" data-s="rejected" data-k="${esc(e.key)}" ${e.status==='rejected'?'disabled':''}>✖ رفض</button><button class="no" data-d="${esc(e.key)}">🗑️ مسح</button>
    ${e.proposal||e.notes?`<div class="tx">${e.proposal?'💬 '+esc(e.proposal):''}${e.proposal&&e.notes?' · ':''}${e.notes?'📝 '+esc(e.notes):''}</div>`:''}</div>`).join('')}</div>`}).join(''):'<div class="card">ما فيش تسجيلات.</div>'}
 function redoAsk(line,note){return new Promise(ok=>{$('#rdL').textContent=line;$('#rdN').value=note;$('#rdlg').classList.add('on');$('#rdN').focus();
@@ -95,9 +100,31 @@ $('#fxCopy').onclick=async()=>{const ids=Object.keys(FIX);if(!ids.length){say('�
  const t=ids.map(id=>`${id}\n  اللعبة: ${(BY[id]||{}).text||''}\n  النهائي: ${FIX[id].text}`).join('\n\n');
  try{await navigator.clipboard.writeText(t);say(`تم نسخ ${ids.length} نص. حطهم في الشات مع Claude.`)}catch(e){say('ما نقدرش ننسخ هني؛ استعمل «تنزيل».')}};
 $('#rlGo').onclick=async()=>{const id=$('#rl').value;if(!id){say('اختار الجملة أول.');return}try{const note=await redoAsk((BY[id]||{}).text||id,(REDO[id]||{}).note||'');if(note===null)return;const j=await post('/api/admin/redo',{id,note});REDO=j.redo||{};render();say('تم: الطلب يظهر في صفحة التسجيل.')}catch(e){say('ما نجحش: '+e.message)}};
+/* The owner records from /admin (22 Dec): saved as private (admin only), optionally approved at once */
+let OWN='';try{OWN=localStorage.getItem('shatour-admin-owner')||''}catch(e){}
+if(OWN.length<32){OWN=[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('shatour-admin-owner',OWN)}catch(e){}}
+const MIME=(()=>{if(!window.MediaRecorder)return'';for(const m of['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/aac'])try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}return''})();
+function recAsk(id){return new Promise(done=>{const it=BY[id]||{};$('#mdL').textContent=(it.text||id)+'  ·  '+((V[it.voice]||{}).name_ar||'');
+ let st=null,mr=null,blob=null,t0=0,tm=null,au=null;const T=x=>$('#rcT').textContent=x.toFixed(1)+' ث';T(0);
+ const btn=(g,s,p,v)=>{$('#rcGo').disabled=!g;$('#rcStop').disabled=!s;$('#rcPlay').disabled=!p;$('#rcSave').disabled=!v};btn(1,0,0,0);
+ const end=()=>{clearInterval(tm);if(st)st.getTracks().forEach(t=>t.stop());st=null;if(au){au.pause();URL.revokeObjectURL(au.src)}au=null};
+ $('#rcGo').onclick=async()=>{try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(e){say('ما قدرناش نفتحوا المايك. اسمح بيه من المتصفح.');return}
+  const ch=[];mr=MIME?new MediaRecorder(st,{mimeType:MIME,audioBitsPerSecond:128000}):new MediaRecorder(st);mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  mr.onstop=()=>{blob=new Blob(ch,{type:(mr.mimeType||MIME||'audio/webm').split(';')[0]});clearInterval(tm);if(st)st.getTracks().forEach(t=>t.stop());st=null;btn(1,0,1,1)};
+  mr.start();t0=performance.now();tm=setInterval(()=>{const d=(performance.now()-t0)/1000;T(d);if(d>=60)mr.stop()},100);btn(0,1,0,0)};
+ $('#rcStop').onclick=()=>{if(mr&&mr.state==='recording')mr.stop()};
+ $('#rcPlay').onclick=()=>{if(!blob)return;if(au){au.pause();URL.revokeObjectURL(au.src)}au=new Audio(URL.createObjectURL(blob));au.play()};
+ $('#rcSave').onclick=async()=>{if(!blob)return;const fd=new FormData();fd.append('id',id);fd.append('kind','main');fd.append('by','صاحب اللعبة');fd.append('confirm','1');fd.append('private','1');
+  if($('#rcOk').checked)fd.append('approve','1');fd.append('dur',String(Math.round(((performance.now()-t0)/1000)*10)/10));fd.append('audio',blob,'take.'+(/mp4|aac/.test(blob.type)?'m4a':'webm'));
+  try{$('#rcSave').disabled=true;const r=await fetch('/api/submit',{method:'POST',headers:{'X-Key':KEY,'X-Owner':OWN},body:fd});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);
+   end();$('#mdlg').classList.remove('on');done(true)}catch(e){$('#rcSave').disabled=false;say('ما تحفظش: '+e.message)}};
+ $('#rcNo').onclick=()=>{if(mr&&mr.state==='recording')mr.stop();end();$('#mdlg').classList.remove('on');done(false)};
+ $('#mdlg').classList.add('on')})}
+$('#rlRec').onclick=async()=>{const id=$('#rl').value;if(!id){say('اختار الجملة أول.');return}if(await recAsk(id)){await load();say('تم: تسجيلك محفوظ، تشوفه انت بس.')}};
 let PL=null;
 $('#list').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;try{
  if(b.dataset.p){const r=await fetch('/api/audio?key='+encodeURIComponent(b.dataset.p),{headers:{'X-Key':KEY}});if(!r.ok)throw new Error(r.status);if(PL){PL.pause();URL.revokeObjectURL(PL.src)}PL=new Audio(URL.createObjectURL(await r.blob()));await PL.play();return}
+ if(b.dataset.mic){if(await recAsk(b.dataset.mic)){await load();say('تم: تسجيلك محفوظ، تشوفه انت بس.')}return}
  if(b.dataset.fx){const id=b.dataset.fx;const j=await post('/api/admin/fixtext',{id,text:$('#fx-'+CSS.escape(id)).value.trim()});FIX=j.fix||{};render();say('تم حفظ النص.');return}
  if(b.dataset.rd){const id=b.dataset.rd,it=BY[id]||{};const note=await redoAsk(it.text||id,(REDO[id]||{}).note||'');if(note===null)return;const j=await post('/api/admin/redo',{id,note});REDO=j.redo||{};render();say('تم: الطلب يظهر في صفحة التسجيل.');return}
  if(b.dataset.rc){if(!await ask('نلغوا طلب الإعادة؟','يختفي من صفحة التسجيل.','إيوه، ألغي'))return;const j=await post('/api/admin/redo',{id:b.dataset.rc,clear:true});REDO=j.redo||{};render();return}

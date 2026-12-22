@@ -196,6 +196,21 @@ async def main():
         fx = (await api(AD, '/api/admin/fixtext', ADM))['j']['fix']; nf = await api(A, '/api/admin/fixtext', INV)
         rec('Admin: «💬 اقتراحات مقبولة» lists lines with an accepted suggestion, prefilled with what it says; the final text is saved (admin only); copy button shown',
             shown == [L9] and pre == 'Bye bye!' and fx.get(L9, {}).get('text') == 'Bye bye! See you!' and nf['s'] == 403 and await AD.is_visible('#fxCopy'), [shown, pre, fx, nf['s']])
+        # the owner records from /admin (22 Dec): private to the admin, approved at once if chosen
+        M1 = 'i_adv_mum_b_ar-mum'
+        await AD.select_option('#fv', ''); await AD.select_option('#fs', ''); await AD.wait_for_timeout(200)
+        await AD.select_option('#rl', M1); await AD.click('#rlRec'); await AD.wait_for_selector('#mdlg.on')
+        await AD.click('#rcGo'); await AD.wait_for_timeout(1300); await AD.click('#rcStop'); await AD.wait_for_timeout(500); await AD.click('#rcSave'); await AD.wait_for_timeout(1200)
+        mine = [e for e in (await api(AD, '/api/list?voice=all', ADM))['j']['items'] if e['id'] == M1]
+        badge = await AD.evaluate(f"()=>[...document.querySelectorAll('.ln')].some(l=>l.innerText.includes('{M1}')&&l.innerText.includes('خاص بيك'))")
+        rec('Admin records a line from /admin: saved as the owner\'s private take, approved at once, marked «🔒 خاص بيك»',
+            len(mine) == 1 and mine[0]['private'] and mine[0]['status'] == 'approved' and mine[0]['dur'] > 0 and badge, mine)
+        seenA = [e for e in (await api(A, '/api/list?voice=mum', INV))['j']['items'] if e['id'] == M1]
+        seenR = [e for e in (await api(R, '/api/list?voice=mum', REV, owner=ownR))['j']['items'] if e['id'] == M1]
+        pA = await api(A, '/api/audio?key=' + mine[0]['key'], INV); pR = await api(R, '/api/audio?key=' + mine[0]['key'], REV, owner=ownR)
+        pAD = await AD.evaluate("async k=>{const r=await fetch('/api/audio?key='+encodeURIComponent(k),{headers:{'X-Key':'%s'}});return r.status}" % ADM, mine[0]['key'])
+        rec('Nobody but the admin sees or hears it: contributors and reviewers get neither the entry nor the audio; the admin can play it',
+            not seenA and not seenR and pA['s'] == 403 and pR['s'] == 403 and pAD == 200, [len(seenA), len(seenR), pA['s'], pR['s'], pAD])
         await AD.select_option('#fv', ''); await AD.select_option('#fs', '')
         rec('No connection to any other website', not ext, ext[:3])
         rec('No page errors', not errs, errs[:3])

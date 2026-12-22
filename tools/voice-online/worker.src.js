@@ -39,11 +39,12 @@ async function config(env) { const o = await env.BUCKET.get('cfg.json'); return 
 // What a caller may see of one stored recording
 function view(o, who, tokenHash) {
   const m = o.customMetadata || {}, mine = !!tokenHash && m.owner === tokenHash, child = m.child === '1', staff = who === 'admin' || who === 'reviewer';
+  if (m.private === '1' && who !== 'admin') return null;   // the owner's own takes from /admin (22 Dec): nobody else sees them
   if (!staff && !mine && m.status === 'rejected') return null;
   const canPlay = m.kind !== 'note' && (staff || mine || (!child && m.share === '1'));
   const v = { key: o.key, id: m.id, voice: m.voice, kind: m.kind, status: m.status, at: m.at, dur: +m.dur || 0, mine, canPlay };
   if (staff || mine || !child) Object.assign(v, { by: m.by, share: m.share === '1', proposal: m.proposal || '', notes: m.notes || '' });
-  if (who === 'admin') Object.assign(v, { mime: m.mime, guardian: m.guardian === '1', size: o.size });
+  if (who === 'admin') Object.assign(v, { mime: m.mime, guardian: m.guardian === '1', size: o.size, private: m.private === '1' });
   return v;
 }
 async function listAll(env, prefix) {
@@ -79,7 +80,8 @@ export default {
       const id = String(f.get('id') || ''), it = ITEMS[id]; if (!it) return err(400, 'unknown_line');
       const kind = String(f.get('kind') || ''); if (!['main', 'alt', 'note'].includes(kind)) return err(400, 'bad_kind');
       const by = clean(f.get('by'), MAX_NAME); if (!by) return err(400, 'name_needed');
-      const child = it[1] === 1;
+      const mine_ = who === 'admin' && f.get('private') === '1';   // owner recording from /admin: private, no child gate (it is the owner's own voice)
+      const child = it[1] === 1 && !mine_;
       if (child) { const c = await config(env); if (!c.childOpen) return err(403, 'child_recording_closed'); if (f.get('guardian') !== '1') return err(403, 'guardian_needed'); }
       if (f.get('confirm') !== '1') return err(400, 'not_confirmed');
       const proposal = clean(f.get('proposal'), MAX_TEXT), notes = clean(f.get('notes'), MAX_TEXT);
@@ -94,8 +96,8 @@ export default {
       const at = new Date().toISOString();
       const key = `r/${it[0]}/${id}/${at.replace(/[-:.TZ]/g, '')}-${crypto.randomUUID().slice(0, 8)}`;   // new key every time: nothing is ever overwritten
       await env.BUCKET.put(key, body, { httpMetadata: { contentType: mime || 'application/octet-stream' }, customMetadata: {
-        id, voice: it[0], kind, by, at, status: 'pending', owner: tokenHash, child: child ? '1' : '0', guardian: child ? '1' : '0',
-        share: !child && kind !== 'note' && f.get('share') === '1' ? '1' : '0', proposal, notes, dur: String(dur), mime } });
+        id, voice: it[0], kind, by, at, status: mine_ && f.get('approve') === '1' ? 'approved' : 'pending', owner: tokenHash, child: child ? '1' : '0', guardian: child ? '1' : '0',
+        share: !mine_ && !child && kind !== 'note' && f.get('share') === '1' ? '1' : '0', private: mine_ ? '1' : '0', proposal, notes, dur: String(dur), mime } });
       return json({ ok: true, key });
     }
 
