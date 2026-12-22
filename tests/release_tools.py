@@ -171,7 +171,7 @@ m2 = subprocess.run([sys.executable, os.path.join(t, 'tools', 'merge_private_aud
 rec('merge: a release build with missing essential lines is refused', m2.returncode != 0 and 'STOP' in (m2.stdout + m2.stderr), (m2.stdout + m2.stderr).strip()[-200:])
 m3 = subprocess.run([sys.executable, os.path.join(t, 'tools', 'merge_private_audio.py'), os.path.join(t, 'approved'), '--allow-missing', '--phonics', 'on'], capture_output=True, text=True)
 rec('merge: At the Shop counts 18 needed lines (the hero guidance, 9 each for Shatour and Shatoura); Mum is text only (15 Dec) and Uncle Salem the AI voice (17 Dec), neither required',
-    'v1a:' in out and 'of 18 recorded' in out and 'text only (not needed): mum' in out and 'AI voice in this version (not needed): salem' in out, [l for l in out.splitlines() if 'v1a' in l or 'text only' in l])
+    'v1a:' in out and 'of 18 recorded' in out and 'optional, used when approved (not counted): mum, salem' in out, [l for l in out.splitlines() if 'v1a' in l or 'text only' in l])
 rec('merge: essential Arabic lines counted for V1.0 = 58 with phonics off (64 with phonics on): letter-sound lines skipped when off, the name-only letter line when on',
     'of 58 recorded' in out and 'of 64 recorded' in (m3.stdout + m3.stderr), [l for l in (out + m3.stdout).splitlines() if 'v1:' in l])
 shutil.rmtree(t)

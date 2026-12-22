@@ -28,7 +28,7 @@ Heard by: boys who play the game. Pack `ar-shatour`.
 | 4 | `i_q_aN_ar-shatour` | — | Essential for V1.0 | حرف جديد! اسمع اسمه وقوله معاي. | New letter card while letter sounds (phonics) are off: the letter name only (17 Dec 2026) |
 | 5 | `i_q_sI_ar-shatour` | — | Essential for V1.0 | جملة جديدة! اسمعها وقولها معاي. | New sentence card |
 | 6 | `i_q_cI_ar-shatour` | — | Essential for V1.0 | محادثة جديدة! اسمعها وقولها معاي. | New conversation card (greetings) |
-| 7 | `i_q_mpI_ar-shatour` | — | Essential for V1.0 | انتبه للفرق! اسمع الصوتين مزيان. | Card that shows two similar sounds (p / b, f / v) |
+| 7 | `i_q_mpI_ar-shatour` | — | Essential for V1.0 | انتبه للفرق! اسمع الصوتين كويس. | Card that shows two similar sounds (p / b, f / v) |
 | 8 | `i_q_listen_ar-shatour` | — | Essential for V1.0 | اسمع الكلمة واختار الصورة الصح. | Hear a word, choose its picture |
 | 9 | `i_q_pic_ar-shatour` | — | Essential for V1.0 | وين الصورة الصح؟ دوس عليها. | Where is …? Tap the right picture |
 | 10 | `i_q_word_ar-shatour` | — | Essential for V1.0 | شن اسم هذا بالإنجليزي؟ اختار الكلمة الصح. | See a picture, choose the English word |
@@ -86,7 +86,7 @@ Heard by: girls who play the game. Pack `ar-shatoura`.
 | 4 | `i_q_aN_ar-shatoura` | — | Essential for V1.0 | حرف جديد! اسمعي اسمه وقوليه معاي. | New letter card while letter sounds (phonics) are off: the letter name only (17 Dec 2026) |
 | 5 | `i_q_sI_ar-shatoura` | — | Essential for V1.0 | جملة جديدة! اسمعيها وقوليها معاي. | New sentence card |
 | 6 | `i_q_cI_ar-shatoura` | — | Essential for V1.0 | محادثة جديدة! اسمعيها وقوليها معاي. | New conversation card (greetings) |
-| 7 | `i_q_mpI_ar-shatoura` | — | Essential for V1.0 | انتبهي للفرق! اسمعي الصوتين مزيان. | Card that shows two similar sounds (p / b, f / v) |
+| 7 | `i_q_mpI_ar-shatoura` | — | Essential for V1.0 | انتبهي للفرق! اسمع الصوتين كويس. | Card that shows two similar sounds (p / b, f / v) |
 | 8 | `i_q_listen_ar-shatoura` | — | Essential for V1.0 | اسمعي الكلمة واختاري الصورة الصح. | Hear a word, choose its picture |
 | 9 | `i_q_pic_ar-shatoura` | — | Essential for V1.0 | وين الصورة الصح؟ دوسي عليها. | Where is …? Tap the right picture |
 | 10 | `i_q_word_ar-shatoura` | — | Essential for V1.0 | شن اسم هذا بالإنجليزي؟ اختاري الكلمة الصح. | See a picture, choose the English word |
@@ -105,7 +105,7 @@ Heard by: girls who play the game. Pack `ar-shatoura`.
 | 23 | `i_g_pop_ar-shatoura` | — | Essential for V1.0 | اسمعي الكلمة وفقّعي الفقاعة الصح! | Bubble game, first time |
 | 24 | `i_g_spd_ar-shatoura` | — | Essential for V1.0 | اقري الكلمة ودوسي على الصورة الصح! | Speed game, first time |
 | 25 | `i_good_1_ar-shatoura` | — | Essential for V1.0 | برافو عليك! كمّلي هكي! | After the first right answer of a lesson, then every 4th |
-| 26 | `i_good_2_ar-shatoura` | — | Essential for V1.0 | عفية عليك يا بطلة! | Same moments as good_1 (they take turns) |
+| 26 | `i_good_2_ar-shatoura` | — | Essential for V1.0 | فخورة بكي يا بطلة! | Same moments as good_1 (they take turns) |
 | 27 | `i_oops_1_ar-shatoura` | — | Essential for V1.0 | مش مشكلة، خلّينا نجرّبوا مرة ثانية. | After every 2nd mistake |
 | 28 | `i_oops_2_ar-shatoura` | — | Essential for V1.0 | حاولي مرة ثانية، واسمعي كويس. | Same moments as oops_1 (they take turns) |
 | 29 | `i_cel_perfect_ar-shatoura` | — | Essential for V1.0 | ممتاز! برافو يا بطلة! | Lesson finished with no mistakes |
@@ -148,14 +148,14 @@ Heard by: every child in the shop adventure (a boy and a girl version of each li
 | 8 | `i_adv_en_money_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Can I have the money, please? | At the shop, Salem speaks English: he asks for the money (17 Dec 2026) |
 | 9 | `i_adv_en_thanks_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Thank you! | At the shop, Salem speaks English: After the child gives the money |
 | 10 | `i_adv_en_bye_ar-salem` | n | Conditional: needed only if the At the Shop adventure ships in V1.0 | Goodbye! See you soon! | At the shop, Salem speaks English: Salem says goodbye at the end |
-| 11 | `i_adv_choose_b_ar-salem` | b | Later (after V1.0) | شن تقول؟ اختار. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (After Salem's English question: choose your answer (used twice)) |
-| 12 | `i_adv_choose_g_ar-salem` | g | Later (after V1.0) | شن تقولي؟ اختاري. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (After Salem's English question: choose your answer (used twice)) |
+| 11 | `i_adv_choose_b_ar-salem` | b | Later (after V1.0) | نعم يا شطور هيا اختار | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (After Salem's English question: choose your answer (used twice)) |
+| 12 | `i_adv_choose_g_ar-salem` | g | Later (after V1.0) | نعم يا شطورة! هيا اختاري. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (After Salem's English question: choose your answer (used twice)) |
 | 13 | `i_adv_build_b_ar-salem` | b | Later (after V1.0) | ركّب الجملة: تبي حليب. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Build the sentence: you want milk) |
 | 14 | `i_adv_build_g_ar-salem` | g | Later (after V1.0) | ركّبي الجملة: تبي حليب. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Build the sentence: you want milk) |
-| 15 | `i_adv_pick_b_ar-salem` | b | Later (after V1.0) | دوس على الحاجات اللي في الورقة باش تحطها في السلة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pick the things on the list) |
-| 16 | `i_adv_pick_g_ar-salem` | g | Later (after V1.0) | دوسي على الحاجات اللي في الورقة باش تحطيها في السلة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pick the things on the list) |
+| 15 | `i_adv_pick_b_ar-salem` | b | Later (after V1.0) | اضغط على الحاجات اللي في الورقة باش تحطها في السلة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pick the things on the list) |
+| 16 | `i_adv_pick_g_ar-salem` | g | Later (after V1.0) | اضغطي على الحاجات اللي في الورقة باش تحطيها في السلة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pick the things on the list) |
 | 17 | `i_adv_count_b_ar-salem` | b | Later (after V1.0) | حطّ التفاح في السلة، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Put the apples in the basket, one by one) |
-| 18 | `i_adv_count_g_ar-salem` | g | Later (after V1.0) | حطّي التفاح في السلة، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Put the apples in the basket, one by one) |
+| 18 | `i_adv_count_g_ar-salem` | g | Later (after V1.0) | توا حطّي التفاح في السلة، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Put the apples in the basket, one by one) |
 | 19 | `i_adv_pay_b_ar-salem` | b | Later (after V1.0) | ادفع خمسة دينار: دوس على خمس قطع، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pay five dinars) |
 | 20 | `i_adv_pay_g_ar-salem` | g | Later (after V1.0) | ادفعي خمسة دينار: دوسي على خمس قطع، وحدة وحدة. | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pay five dinars) |
 | 21 | `i_adv_give_b_ar-salem` | b | Later (after V1.0) | عطيني الفلوس. شن تقول وانت تعطيهالي؟ | Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Give me the money: what do you say?) |

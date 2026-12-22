@@ -71,8 +71,8 @@ def main():
     print(f'approved downloads applied: {len(zips)}; Arabic voice files in this build: {n}')
     for z in zips: print(f'  approved download {os.path.basename(z)} sha256 {hashlib.sha256(open(z, "rb").read()).hexdigest()}')
     for p in total: print(f'  {p}: {total[p] - missing[p]} of {total[p]} recorded')
-    if TEXT_ONLY_VOICES: print('  shown as text only (not needed): ' + ', '.join(sorted(TEXT_ONLY_VOICES)))
-    if AI_VOICES: print('  AI voice in this version (not needed): ' + ', '.join(sorted(AI_VOICES)))
+    opt = sorted(TEXT_ONLY_VOICES | AI_VOICES)
+    if opt: print('  optional, used when approved (not counted): ' + ', '.join(opt) + '  [Mum otherwise text only, Salem otherwise the AI voice]')
     errs = []
     if bad: errs.append(f'{bad} voice files are not a single AAC mono 24 kHz track of 0.3-15 s without metadata tags')
     if other: errs.append(f'{other} unexpected non-.m4a files in the voice folders')

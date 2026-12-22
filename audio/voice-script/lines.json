@@ -101,8 +101,8 @@
    "group": "تعليمات الدروس",
    "priority": "v1",
    "use": "Card that shows two similar sounds (p / b, f / v)",
-   "b": "انتبه للفرق! اسمع الصوتين مزيان.",
-   "g": "انتبهي للفرق! اسمعي الصوتين مزيان.",
+   "b": "انتبه للفرق! اسمع الصوتين كويس.",
+   "g": "انتبهي للفرق! اسمع الصوتين كويس.",
    "tip": "بهدوء، كأنك تقول سر صغير."
   },
   {
@@ -345,7 +345,7 @@
    "priority": "v1",
    "use": "Same moments as good_1 (they take turns)",
    "b": "عفية عليك يا بطل!",
-   "g": "عفية عليك يا بطلة!",
+   "g": "فخورة بكي يا بطلة!",
    "tip": "فخور."
   },
   {
@@ -566,8 +566,8 @@
    "group": "مغامرة: في البقالة",
    "priority": "later",
    "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (After Salem's English question: choose your answer (used twice))",
-   "b": "شن تقول؟ اختار.",
-   "g": "شن تقولي؟ اختاري.",
+   "b": "نعم يا شطور هيا اختار",
+   "g": "نعم يا شطورة! هيا اختاري.",
    "tip": "عمّ حنين، يبتسم."
   },
   {
@@ -586,8 +586,8 @@
    "group": "مغامرة: في البقالة",
    "priority": "later",
    "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Pick the things on the list)",
-   "b": "دوس على الحاجات اللي في الورقة باش تحطها في السلة.",
-   "g": "دوسي على الحاجات اللي في الورقة باش تحطيها في السلة.",
+   "b": "اضغط على الحاجات اللي في الورقة باش تحطها في السلة.",
+   "g": "اضغطي على الحاجات اللي في الورقة باش تحطيها في السلة.",
    "tip": "هادي، مساعد."
   },
   {
@@ -597,7 +597,7 @@
    "priority": "later",
    "use": "Archived 16 Dec 2026: Uncle Salem speaks English only. Approved takes are kept, not used. (Put the apples in the basket, one by one)",
    "b": "حطّ التفاح في السلة، وحدة وحدة.",
-   "g": "حطّي التفاح في السلة، وحدة وحدة.",
+   "g": "توا حطّي التفاح في السلة، وحدة وحدة.",
    "tip": "بشوية، «وحدة وحدة» ببطء."
   },
   {
