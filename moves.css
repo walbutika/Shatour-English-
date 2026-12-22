@@ -102,7 +102,7 @@
 [class*="mv-"] .sk{display:block}[class*="mv-"] .armL:has(>.sk)>:not(.sk),[class*="mv-"] .armR:has(>.sk)>:not(.sk){visibility:hidden}
 /* R1: the same rule without :has(), for older Android web views and iPhones before iOS 15.4 */
 [class*="mv-"] .armL.hassk>:not(.sk),[class*="mv-"] .armR.hassk>:not(.sk){visibility:hidden}
-.mv-thumbs .armL{animation:skThU 2s both}.mv-thumbs .armL .skf{animation:skThF 2s both}
+.mv-thumbs .armL{animation:skThU 2s both;z-index:2}/* thumbs hand in front of the other sleeve so its fingers show (23 Dec 2026) */.mv-thumbs .armL .skf{animation:skThF 2s both}
 .mv-thumbs .armL .sko{animation:skThO 2s steps(1,end) both}.mv-thumbs .armL .skh-thumb{animation:skThT 2s steps(1,end) both}
 @keyframes skThO{0%{opacity:1}16%{opacity:0}80%{opacity:1}}@keyframes skThT{0%{opacity:0}16%{opacity:1}80%{opacity:0}}
 @keyframes skThU{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,0,.2,1)}26%{transform:rotate(-10deg);animation-timing-function:ease-in-out}48%{transform:rotate(-10deg)}56%{transform:rotate(-10deg)}64%{transform:rotate(-10deg);animation-timing-function:cubic-bezier(.5,0,.6,1)}92%,100%{transform:rotate(0)}}
