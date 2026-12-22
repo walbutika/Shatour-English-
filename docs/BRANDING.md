@@ -12,6 +12,16 @@ a paid plan and downloaded through Suno, and those rights survive cancelling. Th
 Suno invoices and the songs' creation dates in the Suno library), never in this repository. Suno's grant is not a
 copyright registration: whether AI-made music is protected by copyright is a matter for each country's law.
 
+### Store trailer music (promotional use only)
+
+The store trailers (V1 and V2, 22 Dec 2026) use one of two tracks the owner made with Suno in November 2026 on the
+same paid plan and downloaded through Suno: "Libya's Magical Journey" (track B, used in every trailer) and
+"A Libyan Adventure" (track A, not used). Under Suno's terms in force since 3 September 2026, songs made on a paid
+plan and downloaded through Suno carry commercial use rights, so the trailers may be published and promoted. Both
+tracks are promotional only: they are never in this repository, the game or any build (`tools/promo_guard.py`), and
+the trailer files themselves are kept outside the repository. Proof (invoice, creation dates in the Suno library) is
+kept privately by the owner with the branding proof above.
+
 ## Source package (private, never in this repository)
 
 The owner's branding package (logo PNG, reference MP4, three WAVs, `asset_manifest.json`) stays outside the public
