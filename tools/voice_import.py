@@ -20,8 +20,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from voice_build import recordings
 
-def convert(src, dst):
-    af = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,'
+def voice_fx(voice):
+    """The voice change chosen for this character (audio/voice-script/voice_fx.json), or '' for none."""
+    try: V = json.load(open(os.path.join(ROOT, 'audio', 'voice-script', 'voice_fx.json'), encoding='utf-8'))['voices'].get(voice) or {}
+    except FileNotFoundError: return ''
+    return (V.get('presets') or {}).get(V.get('preset') or '', '') if V.get('preset') else ''
+
+def convert(src, dst, voice=''):
+    fx = voice_fx(voice)
+    af = ((fx + ',') if fx else '') + ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,'
           'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,'
           'loudnorm=I=-18:TP=-2:LRA=11,apad=pad_dur=0.08')
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map', '0:a:0', '-map_metadata', '-1', '-map_chapters', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-af', af, '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', '48k', '-movflags', '+faststart', dst], capture_output=True, text=True)
@@ -32,6 +39,9 @@ def convert(src, dst):
 def main(argv):
     dry = '--dry-run' in argv; zips = [a for a in argv if a.endswith('.zip')]
     if not zips: print(__doc__); return 2
+    if any('rubberband' in voice_fx(v) for v in ('mum', 'salem', 'shatour', 'shatoura')):   # a build must never ship the owner's own voice unchanged
+        f = subprocess.run(['ffmpeg', '-hide_banner', '-filters'], capture_output=True, text=True).stdout
+        if ' rubberband ' not in f: raise SystemExit('ffmpeg has no rubberband filter: the voice changes in audio/voice-script/voice_fx.json cannot be applied')
     d = json.load(open(os.path.join(ROOT, 'audio', 'voice-script', 'lines.json'), encoding='utf-8'))
     inv = {x['id']: dict(x, voice=v) for v, xs in recordings(d).items() for x in xs}
     mpath = os.path.join(ROOT, 'assets', 'audio', 'manifest.json'); M = json.load(open(mpath, encoding='utf-8'))
@@ -101,7 +111,7 @@ def import_part(z, zf, man, d, inv, M, review_dir, report, dry):
             if not dry:
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 with tempfile.NamedTemporaryFile(suffix=os.path.splitext(it['file'])[1]) as t:
-                    t.write(zf.read(it['file'])); t.flush(); dur = convert(t.name, dst)
+                    t.write(zf.read(it['file'])); t.flush(); dur = convert(t.name, dst, vkey)
                 M['clips'][aid] = {'p': pack, 'k': 'instr', 't': inv[aid]['text'], 'src': f'human:{vkey}', 'status': it.get('status', 'recorded-unreviewed')}
                 row['result'] = (row['result'] + '; ' if row['result'] else '') + f'imported {dur:.2f} s'
             else: row['result'] = (row['result'] + '; ' if row['result'] else '') + 'would import'

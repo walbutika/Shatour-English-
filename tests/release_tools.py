@@ -282,4 +282,17 @@ finally:
     os.path.exists(probe) and os.remove(probe)
 
 json.dump(RES, open(os.path.join(ROOT, 'tests', 'release_tools_report.json'), 'w'), ensure_ascii=False, indent=1)
+# voice changes at import (owner, 22 Dec): Mum made female, Uncle Salem disguised; checked on a 200 Hz tone
+import numpy as _np, tempfile as _tf
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import voice_import as _VI
+_d = _tf.mkdtemp(); _src = os.path.join(_d, 't.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=f=200:d=1.5,volume=0.5', '-ar', '48000', _src], check=True)
+def _f0(p):
+    a = _np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', '24000', '-'], capture_output=True).stdout, _np.float32)
+    X = _np.abs(_np.fft.rfft(a * _np.hanning(len(a)))); return float(_np.fft.rfftfreq(len(a), 1 / 24000)[X.argmax()])
+_hz = {}
+for _v in ('', 'mum', 'salem', 'shatour'):
+    _o = os.path.join(_d, f'o{_v}.m4a'); _VI.convert(_src, _o, _v); _hz[_v or 'none'] = round(_f0(_o))
+rec('import: Mum\'s recordings are made female (higher), Uncle Salem\'s disguised (lower), the heroes unchanged (voice_fx.json)',
+    _hz['none'] == 200 and _hz['shatour'] == 200 and _hz['mum'] > 240 and _hz['salem'] < 185, _hz)
+
 bad = [x for x in RES if x['status'] != 'PASS']; print(f'{len(RES)} tests: {len(RES) - len(bad)} PASS, {len(bad)} FAIL'); sys.exit(1 if bad else 0)
