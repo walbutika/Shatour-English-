@@ -86,7 +86,7 @@ Heard by: girls who play the game. Pack `ar-shatoura`.
 | 4 | `i_q_aN_ar-shatoura` | — | Essential for V1.0 | حرف جديد! اسمعي اسمه وقوليه معاي. | New letter card while letter sounds (phonics) are off: the letter name only (17 Dec 2026) |
 | 5 | `i_q_sI_ar-shatoura` | — | Essential for V1.0 | جملة جديدة! اسمعيها وقوليها معاي. | New sentence card |
 | 6 | `i_q_cI_ar-shatoura` | — | Essential for V1.0 | محادثة جديدة! اسمعيها وقوليها معاي. | New conversation card (greetings) |
-| 7 | `i_q_mpI_ar-shatoura` | — | Essential for V1.0 | انتبهي للفرق! اسمع الصوتين كويس. | Card that shows two similar sounds (p / b, f / v) |
+| 7 | `i_q_mpI_ar-shatoura` | — | Essential for V1.0 | انتبهي للفرق! اسمعي الصوتين كويس. | Card that shows two similar sounds (p / b, f / v) |
 | 8 | `i_q_listen_ar-shatoura` | — | Essential for V1.0 | اسمعي الكلمة واختاري الصورة الصح. | Hear a word, choose its picture |
 | 9 | `i_q_pic_ar-shatoura` | — | Essential for V1.0 | وين الصورة الصح؟ دوسي عليها. | Where is …? Tap the right picture |
 | 10 | `i_q_word_ar-shatoura` | — | Essential for V1.0 | شن اسم هذا بالإنجليزي؟ اختاري الكلمة الصح. | See a picture, choose the English word |
@@ -105,7 +105,7 @@ Heard by: girls who play the game. Pack `ar-shatoura`.
 | 23 | `i_g_pop_ar-shatoura` | — | Essential for V1.0 | اسمعي الكلمة وفقّعي الفقاعة الصح! | Bubble game, first time |
 | 24 | `i_g_spd_ar-shatoura` | — | Essential for V1.0 | اقري الكلمة ودوسي على الصورة الصح! | Speed game, first time |
 | 25 | `i_good_1_ar-shatoura` | — | Essential for V1.0 | برافو عليك! كمّلي هكي! | After the first right answer of a lesson, then every 4th |
-| 26 | `i_good_2_ar-shatoura` | — | Essential for V1.0 | فخورة بكي يا بطلة! | Same moments as good_1 (they take turns) |
+| 26 | `i_good_2_ar-shatoura` | — | Essential for V1.0 | فخورة بيك يا بطلة! | Same moments as good_1 (they take turns) |
 | 27 | `i_oops_1_ar-shatoura` | — | Essential for V1.0 | مش مشكلة، خلّينا نجرّبوا مرة ثانية. | After every 2nd mistake |
 | 28 | `i_oops_2_ar-shatoura` | — | Essential for V1.0 | حاولي مرة ثانية، واسمعي كويس. | Same moments as oops_1 (they take turns) |
 | 29 | `i_cel_perfect_ar-shatoura` | — | Essential for V1.0 | ممتاز! برافو يا بطلة! | Lesson finished with no mistakes |

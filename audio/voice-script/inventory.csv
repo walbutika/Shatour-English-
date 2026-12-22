@@ -56,7 +56,7 @@ i_q_aL_ar-shatoura,Shatoura (girl's voice),—,v1,q_aL,حرف جديد! اسمع
 i_q_aN_ar-shatoura,Shatoura (girl's voice),—,v1,q_aN,حرف جديد! اسمعي اسمه وقوليه معاي.,New letter card while letter sounds (phonics) are off: the letter name only (17 Dec 2026),assets/audio/ar-shatoura/i_q_aN_ar-shatoura.m4a
 i_q_sI_ar-shatoura,Shatoura (girl's voice),—,v1,q_sI,جملة جديدة! اسمعيها وقوليها معاي.,New sentence card,assets/audio/ar-shatoura/i_q_sI_ar-shatoura.m4a
 i_q_cI_ar-shatoura,Shatoura (girl's voice),—,v1,q_cI,محادثة جديدة! اسمعيها وقوليها معاي.,New conversation card (greetings),assets/audio/ar-shatoura/i_q_cI_ar-shatoura.m4a
-i_q_mpI_ar-shatoura,Shatoura (girl's voice),—,v1,q_mpI,انتبهي للفرق! اسمع الصوتين كويس.,"Card that shows two similar sounds (p / b, f / v)",assets/audio/ar-shatoura/i_q_mpI_ar-shatoura.m4a
+i_q_mpI_ar-shatoura,Shatoura (girl's voice),—,v1,q_mpI,انتبهي للفرق! اسمعي الصوتين كويس.,"Card that shows two similar sounds (p / b, f / v)",assets/audio/ar-shatoura/i_q_mpI_ar-shatoura.m4a
 i_q_listen_ar-shatoura,Shatoura (girl's voice),—,v1,q_listen,اسمعي الكلمة واختاري الصورة الصح.,"Hear a word, choose its picture",assets/audio/ar-shatoura/i_q_listen_ar-shatoura.m4a
 i_q_pic_ar-shatoura,Shatoura (girl's voice),—,v1,q_pic,وين الصورة الصح؟ دوسي عليها.,Where is …? Tap the right picture,assets/audio/ar-shatoura/i_q_pic_ar-shatoura.m4a
 i_q_word_ar-shatoura,Shatoura (girl's voice),—,v1,q_word,شن اسم هذا بالإنجليزي؟ اختاري الكلمة الصح.,"See a picture, choose the English word",assets/audio/ar-shatoura/i_q_word_ar-shatoura.m4a
@@ -75,7 +75,7 @@ i_g_mem_ar-shatoura,Shatoura (girl's voice),—,v1,g_mem,قلّبي الكروت
 i_g_pop_ar-shatoura,Shatoura (girl's voice),—,v1,g_pop,اسمعي الكلمة وفقّعي الفقاعة الصح!,"Bubble game, first time",assets/audio/ar-shatoura/i_g_pop_ar-shatoura.m4a
 i_g_spd_ar-shatoura,Shatoura (girl's voice),—,v1,g_spd,اقري الكلمة ودوسي على الصورة الصح!,"Speed game, first time",assets/audio/ar-shatoura/i_g_spd_ar-shatoura.m4a
 i_good_1_ar-shatoura,Shatoura (girl's voice),—,v1,good_1,برافو عليك! كمّلي هكي!,"After the first right answer of a lesson, then every 4th",assets/audio/ar-shatoura/i_good_1_ar-shatoura.m4a
-i_good_2_ar-shatoura,Shatoura (girl's voice),—,v1,good_2,فخورة بكي يا بطلة!,Same moments as good_1 (they take turns),assets/audio/ar-shatoura/i_good_2_ar-shatoura.m4a
+i_good_2_ar-shatoura,Shatoura (girl's voice),—,v1,good_2,فخورة بيك يا بطلة!,Same moments as good_1 (they take turns),assets/audio/ar-shatoura/i_good_2_ar-shatoura.m4a
 i_oops_1_ar-shatoura,Shatoura (girl's voice),—,v1,oops_1,مش مشكلة، خلّينا نجرّبوا مرة ثانية.,After every 2nd mistake,assets/audio/ar-shatoura/i_oops_1_ar-shatoura.m4a
 i_oops_2_ar-shatoura,Shatoura (girl's voice),—,v1,oops_2,حاولي مرة ثانية، واسمعي كويس.,Same moments as oops_1 (they take turns),assets/audio/ar-shatoura/i_oops_2_ar-shatoura.m4a
 i_cel_perfect_ar-shatoura,Shatoura (girl's voice),—,v1,cel_perfect,ممتاز! برافو يا بطلة!,Lesson finished with no mistakes,assets/audio/ar-shatoura/i_cel_perfect_ar-shatoura.m4a

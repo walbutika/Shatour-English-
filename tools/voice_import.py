@@ -26,6 +26,11 @@ def voice_fx(voice):
     except FileNotFoundError: return ''
     return (V.get('presets') or {}).get(V.get('preset') or '', '') if V.get('preset') else ''
 
+def voice_used(voice):
+    """False when the owner decided a character's recordings are not used (voice_fx.json "use": false)."""
+    try: return json.load(open(os.path.join(ROOT, 'audio', 'voice-script', 'voice_fx.json'), encoding='utf-8'))['voices'].get(voice, {}).get('use', True) is not False
+    except FileNotFoundError: return True
+
 def convert(src, dst, voice=''):
     fx = voice_fx(voice)
     af = ((fx + ',') if fx else '') + ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,'
@@ -102,6 +107,7 @@ def import_part(z, zf, man, d, inv, M, review_dir, report, dry):
                 for af in ([it['alt_file']] if it.get('alt_file') else []) + it.get('alt_files', []):
                     open(os.path.join(review_dir, vkey + '__' + os.path.basename(af)), 'wb').write(zf.read(af))
             if not it.get('recorded'): row['result'] = 'not recorded'; report.append(row); continue
+            if not voice_used(vkey): row['result'] = 'SKIPPED: this character\'s recordings are not used (voice_fx.json)'; report.append(row); continue
             if it.get('original_text') != inv[aid]['text']:
                 row['result'] = 'NOTE: recorded against older wording; check it'
             if it.get('used_alt'):

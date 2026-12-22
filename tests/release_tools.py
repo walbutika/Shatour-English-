@@ -292,6 +292,7 @@ def _f0(p):
 _hz = {}
 for _v in ('', 'mum', 'salem', 'shatour'):
     _o = os.path.join(_d, f'o{_v}.m4a'); _VI.convert(_src, _o, _v); _hz[_v or 'none'] = round(_f0(_o))
+rec('import: Mum\'s recordings are not used (owner 22 Dec), Salem keeps preset B', not _VI.voice_used('mum') and _VI.voice_used('salem') and _VI.voice_used('shatour'), '')
 rec('import: Mum\'s recordings are made female (higher), Uncle Salem\'s disguised (lower), the heroes unchanged (voice_fx.json)',
     _hz['none'] == 200 and _hz['shatour'] == 200 and _hz['mum'] > 240 and _hz['salem'] < 185, _hz)
 
