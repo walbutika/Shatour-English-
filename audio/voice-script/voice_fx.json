@@ -1,15 +1,15 @@
 {
- "note": "Voice changes applied when approved recordings are imported (owner, 22 Dec 2026). The owner recorded Mum and Uncle Salem himself: Mum is made to sound female, Salem is changed so the owner's voice is not recognised. Filters run before trimming and loudness. Pick a preset per voice after listening to the previews; an empty filter means no change.",
+ "note": "Voice changes applied when approved recordings are imported (owner, 22 Dec 2026). Mum is recorded by a woman whose voice is changed so she is not recognised; Uncle Salem is recorded by the owner and changed so his voice is not recognised. Filters run before trimming and loudness. Pick a preset per voice after listening to the previews; an empty filter means no change.",
  "voices": {
   "mum": {
-   "preset": "B",
+   "preset": "C",
    "presets": {
-    "A": "rubberband=pitch=1.26:formant=shifted:pitchq=quality,highpass=f=120",
-    "B": "rubberband=pitch=1.33:formant=shifted:pitchq=quality,highpass=f=120",
-    "C": "rubberband=pitch=1.41:formant=preserved:pitchq=quality,equalizer=f=3000:t=q:w=1:g=3,highpass=f=140"
+    "A": "rubberband=pitch=0.89:formant=shifted:pitchq=quality,equalizer=f=300:t=q:w=1:g=1.5,highpass=f=90",
+    "B": "rubberband=pitch=0.92:formant=shifted:pitchq=quality,rubberband=pitch=1.087:formant=preserved:pitchq=quality,highpass=f=90",
+    "C": "rubberband=pitch=1.08:formant=preserved:pitchq=quality,equalizer=f=3000:t=q:w=1:g=2,equalizer=f=250:t=q:w=1:g=-2,highpass=f=100"
    },
-   "use": false,
-   "why": "Owner, 22 Dec 2026: his own Mum recordings are not used (Mum stays text only); any approved Mum take is skipped at import."
+   "use": true,
+   "why": "Owner, 22 Dec 2026: Mum is now recorded by a woman (the owner's own takes are not used); preset C (a little higher and brighter) chosen after previews so her voice is not recognised. The owner confirms all permissions are in place, kept privately."
   },
   "salem": {
    "preset": "B",
