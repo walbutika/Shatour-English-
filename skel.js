@@ -123,13 +123,14 @@ function skHTML(side,a,items,px,C){if(!SKNEED)return'';try{
  const I=(src,cl='')=>`<img class="${cl}" src="${src}" alt="" style="position:absolute;${box}">`;
  const O=(x,y)=>`${px(x,C.w,C.x)} ${px(y,C.h,C.y)}`,ex=a[1]+B.E[0],ey=a[2]+B.E[1],wx=a[1]+B.Wr[0],wy=a[2]+B.Wr[1];
  const mk=(x,y,c)=>`<i class="skm ${c}" style="left:${px(x,C.w,C.x)};top:${px(y,C.h,C.y)}"></i>`;
- /* gesture hands can also bend at the wrist: their pivot is the wrist centre */
+ /* gesture hands can also bend at the wrist: their pivot is the wrist centre.
+    They are drawn IN FRONT of the sleeve (outline, then fill), so a wide cuff such as the Libyan kaftan's never covers the hand (owner, 23 Dec 2026). */
  const wo=`transform-origin:${((B.Wr[0]+P)/w*100).toFixed(2)}% ${((B.Wr[1]+P)/h*100).toFixed(2)}%`;
  const IH=(src,cl)=>`<img class="${cl}" src="${src}" alt="" style="position:absolute;${box};${wo}">`;
  const HL=Object.entries(B.hands).map(([n,h])=>IH(h.line,'skh skh-'+n)).join(''),HF=Object.entries(B.hands).map(([n,h])=>IH(h.fill,'skh skh-'+n)).join('');
  return`<div class="g sk">`+I(B.line.U)+
-  `<div class="g skf" style="transform-origin:${O(ex,ey)}">${I(B.line.F)}${I(B.line.H,'sko')}${HL}</div>`+
-  I(B.joint.E)+I(B.fill.U)+`<div class="g skf" style="transform-origin:${O(ex,ey)}">${I(B.joint.W)}${HF}${I(B.fill.F)}${I(B.fill.H,'sko')}${mk(wx,wy,'mw')}</div>`+
+  `<div class="g skf" style="transform-origin:${O(ex,ey)}">${I(B.line.F)}${I(B.line.H,'sko')}</div>`+
+  I(B.joint.E)+I(B.fill.U)+`<div class="g skf" style="transform-origin:${O(ex,ey)}">${I(B.joint.W)}${I(B.fill.F)}${I(B.fill.H,'sko')}${HL}${HF}${mk(wx,wy,'mw')}</div>`+
   mk(a[5],a[6],'ms')+mk(ex,ey,'me')+`</div>`}catch(e){console.warn('skel',e);return''}}
 
 /* load the gesture-hand pictures and measure their skin colour */
