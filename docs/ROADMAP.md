@@ -93,6 +93,15 @@ Next release candidate (RC2) — when the owner provides the updated approved ZI
 6. **Version code:** 100 has **not** been uploaded to Google Play, so RC2 may still use 100. After any upload, every
    later build uses a higher number (101, 102, …).
 
+## Store screenshots approved (owner, 23 Dec 2026)
+
+- Arabic and English Play screenshot collections (8 each, 1080 × 1920 PNG, real gameplay) **creatively approved**.
+  Store order: learn · listen · cities · letters→sentences · first conversation · hero style · stars · parents.
+- Screenshot 5 (first conversation, At the Shop) is **conditional on At the Shop shipping in V1.0**; if it is
+  switched off, upload the other 7.
+- Files, generators, source captures and the compliance checklist are kept outside the repository (studio archive).
+  The task is closed unless a release issue requires a change.
+
 ## Device test and Salem's voice (owner, 16 Dec 2026)
 
 - First phone test (Samsung S25 Ultra, RC1 APK): false "sounds did not load" on the welcome sound test (fixed);
