@@ -14,12 +14,12 @@ The full script (`tests/DEVICE-TEST-SCRIPT.md`) still applies before the product
 - [ ] A2 At the Shop → picking step: the **paper list** (words only) is shown above the items; each item you pick is ticked ✓.
 - [ ] A3 Shatour voice (play as a boy): welcome on the home screen once after the tour; **🔁 الشرح** on lesson screens; praise after right answers. Note any place you expected his voice and heard nothing.
 - [ ] A4 Same as A3 as Shatoura (new profile, girl).
-- [ ] A5 Uncle Salem: each bubble sounds like **one person**. His English lines are in his own voice (once recorded); the child's answers (e.g. "I'm fine, thank you.") are in the learning voice.
+- [ ] A5 Uncle Salem: each bubble sounds like **one person**. His English lines are his recorded voice (voice change B); the child's answers (e.g. "I'm fine, thank you.") are in the learning voice.
 - [ ] A6 English mode, At the Shop → "Give me the money. What do you say?" reads correctly (no "?" at the start).
 
 ## B. At the Shop, start to finish (as a boy, then as a girl)
 
-- [ ] B1 Kitchen with Mum (picture), her lines as **text only**, no error and no silent pause that blocks the game.
+- [ ] B1 Kitchen with Mum (picture): her Arabic lines are **spoken** (a woman's voice with voice change C, since 22 Dec), match the text, no error and no silent pause that blocks the game.
 - [ ] B2 Shop with Uncle Salem in all poses: welcome, talking, holding out his hand, waving goodbye. Adults face the child.
 - [ ] B3 "How are you?" → answer; sentence builder; picking; counting three apples; paying five dinars; "Thank you"; goodbye.
 - [ ] B4 Back home: Mum happy, stars and the At the Shop reward appear.
@@ -75,6 +75,11 @@ The full script (`tests/DEVICE-TEST-SCRIPT.md`) still applies before the product
 - [ ] J6 Parents area → 🎵 Music → Off: no menu music, no cue, and the startup logo is silent next time; voices and the usual sound effects still work. Turn it back on.
 - [ ] J7 Phone on silent / volume down: the music follows the phone, like all game sound.
 - [ ] J8 Audio focus: play music in another app (e.g. YouTube Music / Spotify), then open the game. Note whether the other music pauses, ducks or keeps playing under the logo, the menu music and the voices, and whether it resumes afterwards (recorded, not a failure in itself).
+
+## K. Changes since RC1 (added 23 Dec)
+
+- [ ] K1 Avatar 👍 (e.g. wardrobe or celebration with the thumbs-up move): the back of the hand faces you, knuckles showing, in front of the sleeve; the wrist joins the arm cleanly. Check Shatoura in the kaftan and Shatour.
+- [ ] K2 Parents area → privacy policy: the backup row mentions the child's name or nickname; date 23 December 2026.
 
 ## H. Out of scope for V1.0 (should not appear)
 
