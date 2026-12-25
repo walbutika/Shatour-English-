@@ -840,8 +840,12 @@ function instrClip(id){id=INSTR_ALIAS[id]||id;if(!FEATURES.phonics&&id==='q_aL')
 /* a short spoken line (celebration, welcome): only if recorded, never over other sound */
 function voiceLine(id,wait){if(!instrOn())return false;const c=instrClip(id);if(!c)return false;setTimeout(()=>{if(!AUDIO.busy())AUDIO.say('',{ids:[c],lang:'ar'})},wait||350);return true}
 function instrOn(){return S.ins!=='off'}
-function instrThen(id,next,force){const c=instrClip(id);next=next||(()=>{});
- if(!c||!instrOn()||(!force&&INSTR_HEARD.has(id))||(!force&&AUDIO.busy()))return next();
+/* alive(): is the screen that asked still showing? Owner's phone test 25 Dec: an explanation that met another sound
+   (a praise line, the last word) was skipped, so some were only heard by tapping 🔁. It now waits for that sound to
+   end (up to ~4 s) and then plays; it still never plays over another voice, and it is dropped if the screen changed. */
+function instrThen(id,next,force,alive){const c=instrClip(id);next=next||(()=>{});alive=alive||(()=>true);
+ if(!c||!instrOn()||(!force&&INSTR_HEARD.has(id)))return next();
+ if(!force&&AUDIO.busy()){let n=0;const w=()=>{if(!alive())return;if(!AUDIO.busy())return instrThen(id,next,false,alive);if(++n>26)return next();setTimeout(w,150)};setTimeout(w,150);return}
  INSTR_HEARD.add(id);AUDIO.say('',{ids:[c],lang:'ar'}).then(r=>{if(!r||!r.interrupted)setTimeout(next,250)})}
 const instrBtn=id=>instrClip(id)&&instrOn()?`<div style="text-align:end"><button class="say insB" data-i="${id}" aria-label="${tx('عاود الشرح','Hear the instructions again')}" style="min-width:44px">🔁 ${tx('الشرح','Help')}</button></div>`:'';
 const qHelp=()=>{const q=LS&&LS.q&&LS.q[LS.i];return q?instrBtn('q_'+q.k):''};
@@ -1333,6 +1337,10 @@ const SENT={
  clothes:w=>({en:w.en==='trousers'||w.en==='shoes'||w.en==='socks'?`I wear my ${w.en}.`:`I wear a ${w.en}.`,ar:`نلبس ${w.ar}`}),
  weather:w=>(['happy','sad','hot','cold'].includes(w.en)?{en:`I am ${w.en}.`,ar:{happy:'أنا فرحان',sad:'أنا زعلان',hot:'حاس بالسخانة',cold:'حاس بالبرد'}[w.en]}:{en:`It is ${w.en}.`,ar:`الجو ${w.ar}`}),
  jobs:w=>({en:`I want to be a ${w.en==='police'?'police officer':w.en}.`,ar:`نبي نكون ${w.ar}`})};
+/* mini-games show the numbers 1–8 as numerals: their pictures are apples (three apples next to "apple" was ambiguous,
+   owner's phone test 25 Dec). Numbers 9–20 are numerals already; lessons keep the counting pictures. */
+const NUMD={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8};
+const GP=w=>w&&w.t==='numbers'&&NUMD[w.en]?`<span class="nd">${NUMD[w.en]}</span>`:WP(w);
 const WP=(w,c)=>ART.wimg&&ART.wimg[w.en]&&!w.L?`<img class="wp ${c||''}" src="${ART.wimg[w.en]}" alt="">`:w.e;
 const SP=x=>{const s=sentOf(x);return s&&s.e!==x.e?s.e:WP(x)};
 const XP=w=>ART.wimg&&ART.wimg[w.ex]?`<img class="wp" src="${ART.wimg[w.ex]}" alt="">`:w.xe;
@@ -1917,7 +1925,7 @@ function step(){
  $('#app').innerHTML=`<div class="pad sb lsn">${lsSky()}${lessonTop()}${speechOK()?'':noVoiceMsg()}<div class="qcard">${qHelp()}${body}<div class="feed" id="feed"></div></div></div>${miniGuide()}`;
  $('#back').onclick=()=>{endTimer();map()};
  const s1=$('#s1');if(s1)s1.onclick=()=>{S.st.listen++;speak(w.en,.8)};const s2=$('#s2');if(s2)s2.onclick=()=>{S.st.listen++;speak(w.en,.45)};
- setTimeout(()=>instrThen('q_'+q.k,()=>{if(w&&q.k!=='word'&&LS&&LS.q[LS.i]===q)speak(w.en,.8)}),300);instrBind();
+ setTimeout(()=>instrThen('q_'+q.k,()=>{if(w&&q.k!=='word'&&LS&&LS.q[LS.i]===q)speak(w.en,.8)},false,()=>!!(LS&&LS.q[LS.i]===q)),300);instrBind();
  if(q.k==='learn'){$('#nx').onclick=()=>{LS.i++;step()};setTimeout(()=>guideSay(AR()?pick(['قولها معاي! 🗣️','اسمع وعاود 👂','كلمة حلوة! ✨']):pick(['Say it with me! 🗣️','Listen and repeat 👂'])),700)}
  if(q.k==='pic'||q.k==='word'||q.k==='listen')$$('.opt').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.a===w.en;
@@ -2714,7 +2722,7 @@ function gSpdRelax(){let sc=0,n=0,target;const N=12,no=gLevel('spd')===1?3:4,see
  gShell('🐢 '+tx('اقرا واختار','Read and choose'),`<div style="text-align:center;color:var(--ink);margin:8px 0" id="sn"></div><div class="qcard"><div class="sent" id="sw" dir="ltr" style="font-size:40px"></div><button class="say" id="sh" style="display:block;margin:0 auto 8px">🔊 ${tx('اسمع','Listen')}</button><div class="opts pics" id="so"></div></div>`);
  $('#sh').onclick=()=>target&&speak(target.en,.75);
  const next=()=>{if(n>=N){const nb=gBest('spdR',sc);gLearn('spd',res);return gEnd(tx('برافو!','Bravo!'),`${tx('صح من أول مرة','Right first time')}: <b>${sc}/${N}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}`,Math.round(sc*1.5),gSpd)}
-  n++;$('#sn').textContent=`${n}/${N}`;let first=true;const o=gWords(no);target=pick(o);$('#sw').textContent=target.en;$('#so').innerHTML=o.map(w=>`<button class="opt" data-a="${w.en}">${WP(w)}</button>`).join('');
+  n++;$('#sn').textContent=`${n}/${N}`;let first=true;const o=gWords(no);target=pick(o);$('#sw').textContent=target.en;$('#so').innerHTML=o.map(w=>`<button class="opt" data-a="${w.en}">${GP(w)}</button>`).join('');
   $$('#so .opt').forEach(b=>b.onclick=()=>{if(first){res.push(b.dataset.a===target.en);gCount(seen,target,b.dataset.a===target.en)}if(b.dataset.a===target.en){if(first)sc++;sGood();$('#gS').textContent='⭐ '+sc;b.classList.add('ok');$$('#so .opt').forEach(x=>x.onclick=null);speak(target.en,.8);setTimeout(next,900)}else{first=false;sBad();b.classList.add('bad');speak(target.en,.75)}})};
  next()}
 /* ===== GAME-1 (Phase 2.4, 7 Dec 2026) =====
@@ -2737,7 +2745,7 @@ const gLvTag=g=>`<small style="opacity:.9">${'⭐'.repeat(gLevel(g))}${S.gRelax?
 // 1) memory: level 1 picture↔picture (3 pairs), level 2 picture↔sound (4 pairs), level 3 picture↔word (6 pairs)
 function gMem(){const lv=gLevel('mem'),np=[3,4,6][lv-1],mode=['pp','ps','pw'][lv-1],ws=gWords(np);
  const cards=shuffle([].concat(...ws.map(w=>[{w,t:'p'},{w,t:mode==='pp'?'p':mode==='ps'?'s':'w'}])));let open=[],moves=0,found=0,lock=false;
- const face=c=>c.t==='p'?WP(c.w):c.t==='s'?'<span style="font-size:44px">🔊</span>':`<b dir="ltr">${c.w.en}</b>`;
+ const face=c=>c.t==='p'?GP(c.w):c.t==='s'?'<span style="font-size:44px">🔊</span>':`<b dir="ltr">${c.w.en}</b>`;
  gShell('🃏 '+tx('لعبة الذاكرة','Memory'),`<div style="text-align:center;color:var(--ink);margin:8px 0"><span id="mv">${tx('حركات','Moves')}: 0</span> · ${gLvTag('mem')} · ${mode==='pp'?tx('صورة وصورة','picture + picture'):mode==='ps'?tx('صورة وصوت','picture + sound'):tx('صورة وكلمة','picture + word')}</div><div class="mem" style="${(()=>{/* the column count that gives the biggest cards on this screen (owner review 17 Dec: cards were small) */
   const n=np*2,W=Math.min(innerWidth,560)-48,Hh=innerHeight-230;let best=[3,0];for(const c of[2,3,4]){const r=Math.ceil(n/c),z=Math.min(W/c,Hh/r)*(n%c?.88:1);if(z>best[1])best=[c,z]}
   const cols=best[0],rows=Math.ceil(n/cols);return`grid-template-columns:repeat(${cols},1fr);max-width:calc((100dvh - 230px)*${cols}/${rows} + 24px);margin:0 auto`})()}">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="${tx('كرت','card')} ${i+1}"><span class="mf">⭐</span><span class="mk">${face(c)}</span></button>`).join('')}</div>`);
@@ -2755,31 +2763,31 @@ function gPop(){const lv=gLevel('pop'),nb=[3,4,5][lv-1],R=10,seen=new Set(),res=
  const end=()=>{gLearn('pop',res);const best=gBest('pop',ok);const out=!S.gRelax&&lives<=0;
   gEnd(out?tx('حاولت كويس! 💪','Good try! 💪'):ok>=8?tx('ممتاز! 🎉','Excellent! 🎉'):tx('برافو! 👍','Well done! 👍'),`${tx('فقّعت صح','Popped right')}: <b>${ok}/${r}</b>${best?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}${out?`<div>${tx('القلوب خلصت، ترجع كاملة في اللعبة الجاية.','The hearts ran out; they come back full next game.')}</div>`:''}${gPractise(miss)}`,ok+(lives===3?5:0),gPop)};
  const round=()=>{if(r>=R||(!S.gRelax&&lives<=0))return end();r++;first=true;$('#pr').textContent=`${r}/${R}`;const o=gWords(nb);target=pick(o);const pond=$('#pond');
-  pond.innerHTML=o.map((w,i)=>`<button class="bub" data-a="${w.en}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;animation-delay:${i*.4}s;${nb>4?'width:34%':''}">${WP(w)}</button>`).join('');
+  pond.innerHTML=o.map((w,i)=>`<button class="bub" data-a="${w.en}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;animation-delay:${i*.4}s;${nb>4?'width:34%':''}">${GP(w)}</button>`).join('');
   setTimeout(()=>speak(target.en,.8),300);
   pond.querySelectorAll('.bub').forEach(b=>b.onclick=()=>{const right=b.dataset.a===target.en;if(first){first=false;res.push(right);gCount(seen,target,right)}
    if(right){b.classList.add('popd');sGood();ok++;gCombo(st,true);$('#gS').textContent='⭐ '+ok;pond.querySelectorAll('.bub').forEach(x=>x.onclick=null);setTimeout(round,700)}
    else{gCombo(st,false);miss=target;b.classList.add('bad');sBad();speak(target.en,.75);setTimeout(()=>b.classList.remove('bad'),400);if(S.gRelax)return;lives--;$('#pl').textContent='❤️'.repeat(lives)+'🤍'.repeat(3-lives);if(lives<=0){pond.querySelectorAll('.bub').forEach(x=>x.onclick=null);setTimeout(round,900)}}})};
- instrThen('g_pop',()=>{});$('#ps').onclick=()=>target&&speak(target.en,.7);round()}
+ $('#ps').onclick=()=>target&&speak(target.en,.7);/* first round only after the explanation: the game's words stop any voice, so they cut it off (owner 25 Dec) */instrThen('g_pop',()=>{if($('#pond'))round()},false,()=>!!$('#pond'))}
 // 3) speed: level 1 three pictures, levels 2-3 four (level 3 also 40 s); Easy = no clock (gSpdRelax)
 function gSpd(){if(S.gRelax)return gSpdRelax();const lv=gLevel('spd'),no=lv===1?3:4,T0=lv===3?40:45,seen=new Set(),res=[],st={c:0};let sc=0,t=T0,tm,target,first,miss=null;
  gShell('⚡ '+tx('تحدّي السرعة','Speed'),`<div style="text-align:center;color:var(--ink)">${gLvTag('spd')}</div><div class="lvbar" style="height:12px;margin:8px 0"><i id="st" style="width:100%;background:linear-gradient(90deg,#ffcf3a,#ff5a7a)"></i></div><div class="qcard"><div class="sent" id="sw" dir="ltr" style="font-size:40px"></div><div class="opts pics" id="so" style="grid-template-columns:repeat(${no===3?3:2},1fr)"></div></div>`);
- const next=()=>{first=true;const o=gWords(no);target=pick(o);$('#sw').textContent=target.en;$('#so').innerHTML=o.map(w=>`<button class="opt" data-a="${w.en}">${WP(w)}</button>`).join('');
+ const next=()=>{first=true;const o=gWords(no);target=pick(o);$('#sw').textContent=target.en;$('#so').innerHTML=o.map(w=>`<button class="opt" data-a="${w.en}">${GP(w)}</button>`).join('');
   $$('#so .opt').forEach(b=>b.onclick=()=>{const right=b.dataset.a===target.en;if(first){first=false;res.push(right);gCount(seen,target,right)}
    if(right){sc++;sGood();gCombo(st,true);$('#gS').textContent='⭐ '+sc;b.classList.add('ok');setTimeout(next,250)}else{gCombo(st,false);miss=target;sBad();b.classList.add('bad');t=Math.max(0,t-3);speak(target.en,.8)}})};
- instrThen('g_spd');next();tm=setInterval(()=>{if(!$('#st')){clearInterval(tm);return}t-=.25;$('#st').style.width=(t/T0*100)+'%';if(t<=0){clearInterval(tm);$$('#so .opt').forEach(b=>b.onclick=null);gLearn('spd',res);const nb=gBest('spd',sc);
-  gEnd(sc>=12?tx('سريع برشا! ⚡','Super fast! ⚡'):tx('برافو! 👍','Well done! 👍'),`${tx('النتيجة','Score')}: <b>${sc}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}${gPractise(miss)}`,Math.min(20,sc),gSpd)}},250)}
+ next();/* the clock starts after the explanation (owner 25 Dec) */instrThen('g_spd',()=>{if($('#st'))startClock()},false,()=>!!$('#st'));function startClock(){tm=setInterval(()=>{if(!$('#st')){clearInterval(tm);return}t-=.25;$('#st').style.width=(t/T0*100)+'%';if(t<=0){clearInterval(tm);$$('#so .opt').forEach(b=>b.onclick=null);gLearn('spd',res);const nb=gBest('spd',sc);
+  gEnd(sc>=12?tx('سريع برشا! ⚡','Super fast! ⚡'):tx('برافو! 👍','Well done! 👍'),`${tx('النتيجة','Score')}: <b>${sc}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}${gPractise(miss)}`,Math.min(20,sc),gSpd)}},250)}}
 // 4) sound pop (Sounds 1 prototype, provisional audio): hear a sound, pop the picture whose word starts with it
 function gSnd(){const R=8,seen=new Set(),st={c:0};let r=0,ok=0,target,first;
  gShell('🔤 '+tx('فقّع الصوت','Sound pop'),`<div style="display:flex;justify-content:space-between;color:var(--ink);margin:8px 4px;font-weight:700"><small>🧪 ${tx('تجريبي','Trial')}</small><span id="pr"></span></div><button class="bigsay" id="ps" style="margin:4px auto 8px">🔉</button><div class="pond" id="pond"></div>`);
  const say=()=>target&&AUDIO.say('',{ids:['ph_'+target.en[0],'ph_'+target.en[0]]});
  const round=()=>{if(r>=R){const nb=gBest('snd',ok);return gEnd(ok>=6?tx('ودنك ذهب! 👂','Golden ears! 👂'):tx('برافو! 👍','Well done! 👍'),`${tx('صح من أول مرة','Right first time')}: <b>${ok}/${R}</b>${nb?' 🏆 '+tx('رقم قياسي جديد!','New record!'):''}`,ok+2,gSnd)}
   r++;first=true;$('#pr').textContent=`${r}/${R}`;const firsts=shuffle([...new Set(SND_W.map(w=>w.en[0]))]).slice(0,3);const o=firsts.map(l=>pick(SND_W.filter(w=>w.en[0]===l)));target=pick(o);
-  const pond=$('#pond');pond.innerHTML=o.map((w,i)=>`<button class="bub" data-a="${w.en}" style="left:${[6,52,28][i]}%;top:${[6,14,54][i]}%;animation-delay:${i*.4}s">${WP(w)}</button>`).join('');setTimeout(say,300);
+  const pond=$('#pond');pond.innerHTML=o.map((w,i)=>`<button class="bub" data-a="${w.en}" style="left:${[6,52,28][i]}%;top:${[6,14,54][i]}%;animation-delay:${i*.4}s">${GP(w)}</button>`).join('');setTimeout(say,300);
   pond.querySelectorAll('.bub').forEach(b=>b.onclick=()=>{const right=b.dataset.a===target.en;if(first){first=false;if(right)ok++}
    if(right){b.classList.add('popd');sGood();gCombo(st,true);speak(target.en,.8);$('#gS').textContent='⭐ '+ok;pond.querySelectorAll('.bub').forEach(x=>x.onclick=null);setTimeout(round,1100)}
    else{gCombo(st,false);b.classList.add('bad');sBad();speak(b.dataset.a,.8);setTimeout(()=>{b.classList.remove('bad');say()},900)}})};
- instrThen('g_snd');$('#ps').onclick=say;round()}
+ $('#ps').onclick=say;instrThen('g_snd',()=>{if($('#pond'))round()},false,()=>!!$('#pond'))}
 
 /* ================= BACKUP ================= */
 const BKK='shatour-backup-v1';
