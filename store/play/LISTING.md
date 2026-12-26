@@ -1,6 +1,6 @@
 # Google Play store listing — drafts (Shatour English V1.0)
 
-Status: **descriptions under review by the owner (with ChatGPT)**; titles approved 11 Dec 2026. Limits from Google Play: title ≤ 30 characters, short description
+Status: **final for closed testing (26 Dec 2026)**: At the Shop ships, so the [if shipped] lines stay; "everything stays on the phone" replaced (parents can export reports); titles approved 11 Dec 2026. Limits from Google Play: title ≤ 30 characters, short description
 ≤ 80, full description ≤ 4,000; no emojis or "best/#1/free" style claims in the title, icon or developer name; no
 unattributed testimonials. The description must match what the app really does. The lines marked **[if shipped]**
 come out if At the Shop is switched off on 16 Dec. Phonics (letter sounds, Sounds 1, Sound pop) is **not in V1.0**
@@ -24,7 +24,7 @@ come out if At the Shop is switched off on 16 Dec. Phonics (letter sounds, Sound
 • الغلطة ترجع لين يتعلّمها، ومراجعة يومية للكلمات الصعبة.
 • نجوم وأوسمة ومحل لبسات وقصّات وحركات رقص للشخصية — تحفيز بدون فلوس حقيقية.
 • ألعاب صغيرة: الذاكرة، الفقاعات، وتحدّي السرعة.
-• [if shipped] مغامرة «في البقالة»: الطفل يشري الفطور بالإنجليزي مع عمّي سالم.
+• مغامرة «في البقالة»: الطفل يشري الفطور بالإنجليزي مع عمّي سالم.
 
 للأهل
 • صفحة الوالدين: التقدّم، الكلمات اللي يحتاج يراجعها، وهدف أسبوعي بجايزة تختاروها انتم.
@@ -35,7 +35,7 @@ come out if At the Shop is switched off on 16 Dec. Phonics (letter sounds, Sound
 خصوصية وأمان
 • بدون إعلانات، بدون حسابات، بدون مشتريات.
 • يخدم كامل بدون إنترنت، وما يطلب حتى إذن من التلفون.
-• ما يجمع حتى معلومة: كل شي يقعد في التلفون.
+• ما يجمع حتى معلومة، والمشاركة مع العيلة تبدا بس من الوالدين.
 
 من JAWNA Studios — لعبة معمولة في ليبيا لأطفال ليبيا.
 
@@ -59,7 +59,7 @@ Why Shatour English?
 • Mistakes come back until they are learned, plus a daily review of tricky words.
 • Stars, badges and a shop of outfits, hairstyles and dance moves for the character — motivation without real money.
 • Mini-games: memory cards, bubble pop and a speed challenge.
-• [if shipped] "At the Shop" adventure: buy breakfast in English with Uncle Salem.
+• "At the Shop" adventure: buy breakfast in English with Uncle Salem.
 
 For parents
 • A parents page with progress, words to practise and a weekly goal with a reward you choose.
@@ -70,7 +70,7 @@ For parents
 Privacy and safety
 • No ads, no accounts, no purchases.
 • Works fully offline and asks for no device permissions.
-• Collects no data: everything stays on the phone.
+• Collects no data. Sharing with family only happens when a parent chooses.
 
 By JAWNA Studios — made in Libya for Libyan children.
 
@@ -99,4 +99,6 @@ By JAWNA Studios — made in Libya for Libyan children.
 5. The style shop
 6. A celebration (new city)
 7. Parents page (progress + weekly goal)
-8. [if shipped] At the Shop adventure
+8. At the Shop adventure
+
+(Superseded: the approved 8-screenshot sets of 23 Dec are in the studio archive.)
